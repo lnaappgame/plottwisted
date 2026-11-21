@@ -1253,4 +1253,334 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avatarEventLocked => 'Halloween event avatars';
+
+  @override
+  String get homeParty => '🎉 PARTY MODE';
+
+  @override
+  String get partyTitle => '🎉 PARTY MODE';
+
+  @override
+  String get partyIntro =>
+      'A movie board game for friends or family: one phone set between the teams, 3 rounds and a final, about 25 minutes.';
+
+  @override
+  String get partyAudience => 'WHO\'S PLAYING?';
+
+  @override
+  String get partyModeFamily => '👨‍👩‍👧 Family';
+
+  @override
+  String get partyModeFriends => '🍿 Friends';
+
+  @override
+  String get partyModeFamilyHelp =>
+      'More animated and recent movies. In rounds 1 to 3, the names in the pitches are the real ones: the twist only comes in the final.';
+
+  @override
+  String get partyModeFriendsHelp =>
+      'The names are twisted from round one, just like in the game. Bonus if you find which movie the red name comes from.';
+
+  @override
+  String get partyPlayers => 'PLAYERS';
+
+  @override
+  String get partyTeams => 'TEAMS';
+
+  @override
+  String get partyTeamDefaultNames =>
+      'Red Team|Blue Team|Green Team|Yellow Team';
+
+  @override
+  String get partyTeamNameHint => 'Team name';
+
+  @override
+  String get partyGm => 'GAME MASTER';
+
+  @override
+  String get partyGmOddQuestion =>
+      'Odd number of players: does someone want to be the game master? They join no team, read the questions and judge the answers.';
+
+  @override
+  String get partyGmDedicated => 'Yes, a game master';
+
+  @override
+  String get partyGmRotating => 'No, take turns';
+
+  @override
+  String get partyGmRotatingHelp =>
+      'The game master role rotates: for each round 2 question, a player from another team reads it aloud.';
+
+  @override
+  String partyErrorPlayers(int count) {
+    return 'You need at least $count players for this setup.';
+  }
+
+  @override
+  String get partyErrorTeamName => 'Every team needs a name.';
+
+  @override
+  String get partyStart => 'START THE PARTY';
+
+  @override
+  String get partyNoAds => 'No ads during the game.';
+
+  @override
+  String partyRoundLabel(int n) {
+    return 'ROUND $n';
+  }
+
+  @override
+  String get partyFinalLabel => 'FINAL';
+
+  @override
+  String get partyRound1Name => 'The Pitch';
+
+  @override
+  String get partyRound1Rules =>
+      'The pitch appears word by word. The first team to buzz answers out loud. 3 points for an early buzz, 2 in the middle, 1 at the end. Wrong answer: that team is locked out and the others can buzz.';
+
+  @override
+  String get partyRound1Bonus =>
+      'Bonus: +1 if the team also names the movie the red name comes from.';
+
+  @override
+  String get partyRound2Name => 'Absurd Choice';
+
+  @override
+  String get partyRound2Rules =>
+      'Each team gets a question in turn. The reader reads the question and the 4 answers out loud; the team being asked picks A, B, C or D. 2 points per right answer.';
+
+  @override
+  String get partyRound3Name => 'Ping-Pong';
+
+  @override
+  String get partyRound3Rules =>
+      'One theme. On its turn, each team has 10 seconds to name a movie, no repeats. A team that dries up is out of the theme. The point goes to the last team that answered right: 3 points per theme.';
+
+  @override
+  String get partyFinalName => 'Double Twist';
+
+  @override
+  String get partyFinalRules =>
+      'Twisted pitches, and harder ones. Find the title (5 points), then who\'s behind the red name: the actor, or the movie that name comes from (5 points).';
+
+  @override
+  String get partyGo => 'LET\'S GO';
+
+  @override
+  String partyQuestionOf(int n, int total) {
+    return '$n/$total';
+  }
+
+  @override
+  String partyPointsInPlay(int points) {
+    return '$points pts at stake';
+  }
+
+  @override
+  String get partyJudgeGm => 'The game master judges.';
+
+  @override
+  String get partyJudgeOthers => 'The other teams judge.';
+
+  @override
+  String get partyBuzz => 'BUZZ!';
+
+  @override
+  String partyAnswering(String team) {
+    return '🔔 $team, your answer!';
+  }
+
+  @override
+  String get partyRight => '✓ RIGHT';
+
+  @override
+  String get partyWrong => '✗ WRONG';
+
+  @override
+  String get partyBonusCheck => '+1: the red name\'s movie too';
+
+  @override
+  String get partyHoldToSee => '👁 Press and hold to see the answer';
+
+  @override
+  String partyAnswerLabel(String answer) {
+    return 'Answer: $answer';
+  }
+
+  @override
+  String partyRedNameFrom(String name, String film) {
+    return '\"$name\" comes from: $film';
+  }
+
+  @override
+  String partyRedNameActor(String name, String actor) {
+    return 'Behind \"$name\": $actor';
+  }
+
+  @override
+  String get partyNobody => 'Nobody got it.';
+
+  @override
+  String partyTeamScored(String team, int points) {
+    return '$team: +$points';
+  }
+
+  @override
+  String get partySkip => 'NOBODY KNOWS';
+
+  @override
+  String get partyNext => 'NEXT';
+
+  @override
+  String get partyItWas => 'IT WAS…';
+
+  @override
+  String get partyReaderGm => 'The game master takes the phone.';
+
+  @override
+  String partyReaderTeam(String team) {
+    return 'Reader: a player from \"$team\".';
+  }
+
+  @override
+  String partyQuestionFor(String team) {
+    return 'Question for: $team';
+  }
+
+  @override
+  String partyDontLook(String team) {
+    return '$team, don\'t look at the screen!';
+  }
+
+  @override
+  String get partyIAmReader => 'I\'M THE READER';
+
+  @override
+  String get partyReadAloud => 'Read the question and the 4 answers out loud.';
+
+  @override
+  String get partyHoldCorrect => '👁 Press and hold to see the right answer';
+
+  @override
+  String partyCorrectIs(String letter) {
+    return 'Right answer: $letter';
+  }
+
+  @override
+  String get partyShowKeys => 'DONE: SHOW A B C D';
+
+  @override
+  String partyChooseFor(String team) {
+    return '$team, your answer?';
+  }
+
+  @override
+  String get partyTrialQuestion => 'Trial question';
+
+  @override
+  String partyChoiceRight(int points) {
+    return 'Right answer! +$points';
+  }
+
+  @override
+  String partyChoiceWrong(String letter) {
+    return 'Wrong! The right answer was $letter.';
+  }
+
+  @override
+  String partyThemeLabel(int n, int total) {
+    return 'THEME $n/$total';
+  }
+
+  @override
+  String partyTurnOf(String team) {
+    return '$team, name a movie!';
+  }
+
+  @override
+  String get partyNoRepeat => 'No repeats!';
+
+  @override
+  String partyCited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count movies named',
+      one: '1 movie named',
+      zero: 'No movies named yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyTimeUp => 'Time\'s up!';
+
+  @override
+  String get partyStopTheme => 'END THE THEME';
+
+  @override
+  String partyThemeWinner(String team, int points) {
+    return 'Point to $team! +$points';
+  }
+
+  @override
+  String get partyThemeNobody => 'Nobody scores on this theme.';
+
+  @override
+  String get partyReferenceList => 'REFERENCE LIST';
+
+  @override
+  String get partyReferenceToComplete => 'Reference list still to be written.';
+
+  @override
+  String get partyFindTitle => 'Find the title!';
+
+  @override
+  String partyTwistQuestion(String name) {
+    return 'Who\'s behind \"$name\"? The actor, or the movie that name comes from.';
+  }
+
+  @override
+  String partyTwistTurn(String team) {
+    return '$team: title found! Your shot at the twist.';
+  }
+
+  @override
+  String get partyHandPasses => 'Over to the other teams!';
+
+  @override
+  String get partyEndTitle => 'PARTY\'S OVER';
+
+  @override
+  String partyWinner(String team) {
+    return '🏆 Winner: $team!';
+  }
+
+  @override
+  String get partyTie => '🏆 It\'s a tie!';
+
+  @override
+  String get partyRematch => 'REMATCH?';
+
+  @override
+  String get partyHome => 'HOME';
+
+  @override
+  String partyShareText(int count, String ranking, String link) {
+    return '🎉 Plot Twist(ed) party night · $count teams\n$ranking\nYour turn 👉 $link';
+  }
+
+  @override
+  String get partyQuitTitle => 'Leave the party?';
+
+  @override
+  String get partyQuitBody => 'The current game will be lost.';
+
+  @override
+  String get partyQuitConfirm => 'Leave';
+
+  @override
+  String get partyScores => 'SCORES';
 }

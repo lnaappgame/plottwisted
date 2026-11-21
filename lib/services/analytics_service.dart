@@ -49,6 +49,26 @@ class AnalyticsService {
   Future<void> logWheelSpin({required bool afterAd, required int segment}) =>
       _log('wheel_spin', {'after_ad': afterAd ? 1 : 0, 'segment': segment});
 
+  // ─── Mode Soirée ───
+
+  /// Début d'une partie (ou d'une revanche). [mode] : 'single' (un seul
+  /// téléphone) ou 'connected' (salon en ligne, phase 2).
+  Future<void> logPartyStart({required String mode, required int teams, required int players, required bool family}) =>
+      _log('party_start', {'mode': mode, 'teams': teams, 'players': players, 'family': family ? 1 : 0});
+
+  /// Fin d'une manche : [round] de 1 à 3, 4 pour la finale.
+  Future<void> logPartyRound({required int round, required int seconds}) =>
+      _log('party_round', {'round': round, 'seconds': seconds});
+
+  /// Fin d'une partie, envoyée en quittant l'écran de fin : [rematch] vrai
+  /// si les joueurs ont choisi « Revanche ? ».
+  Future<void> logPartyEnd({required int seconds, required bool rematch}) =>
+      _log('party_end', {'seconds': seconds, 'rematch': rematch ? 1 : 0});
+
+  /// Un partage lancé depuis le jeu ([content] : 'party_score' pour le
+  /// score d'une soirée).
+  Future<void> logShare({required String content}) => _log('share', {'content': content});
+
   Future<void> _log(String name, Map<String, Object> params) async {
     if (!_supported) return;
     try {

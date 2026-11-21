@@ -102,7 +102,7 @@ void main() {
       expect(tooFew.error, PartyConfigError.tooFewPlayers);
       final oneTeam = PartyConfig(mode: PartyMode.family, players: 4, teams: _config(2).teams.sublist(0, 1), gm: GmMode.rotating, seed: 1);
       expect(oneTeam.error, PartyConfigError.teamCount);
-      final noName = const PartyConfig(
+      const noName = PartyConfig(
           mode: PartyMode.family, players: 4, teams: [PartyTeam(' ', 0), PartyTeam('B', 1)], gm: GmMode.rotating, seed: 1);
       expect(noName.error, PartyConfigError.emptyTeamName);
       expect(PartyConfig.fromJson(_config(4, gm: GmMode.dedicated).toJson()).toJson(), _config(4, gm: GmMode.dedicated).toJson());

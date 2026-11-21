@@ -2226,6 +2226,534 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Avatars de l\'event Halloween'**
   String get avatarEventLocked;
+
+  /// Entrée du mode Soirée (jeu de plateau entre amis ou en famille) sur l'accueil
+  ///
+  /// In fr, this message translates to:
+  /// **'🎉 MODE SOIRÉE'**
+  String get homeParty;
+
+  /// No description provided for @partyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'🎉 MODE SOIRÉE'**
+  String get partyTitle;
+
+  /// No description provided for @partyIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un jeu de plateau ciné, entre amis ou en famille : un seul téléphone posé entre les équipes, 3 manches et une finale, environ 25 minutes.'**
+  String get partyIntro;
+
+  /// No description provided for @partyAudience.
+  ///
+  /// In fr, this message translates to:
+  /// **'POUR QUI ?'**
+  String get partyAudience;
+
+  /// No description provided for @partyModeFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'👨‍👩‍👧 Famille'**
+  String get partyModeFamily;
+
+  /// No description provided for @partyModeFriends.
+  ///
+  /// In fr, this message translates to:
+  /// **'🍿 Amis'**
+  String get partyModeFriends;
+
+  /// No description provided for @partyModeFamilyHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de dessins animés et de films récents. Dans les manches 1 à 3, les noms des pitchs sont les vrais : le piège n\'arrive qu\'en finale.'**
+  String get partyModeFamilyHelp;
+
+  /// No description provided for @partyModeFriendsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les noms sont piégés dès la première manche, comme dans le jeu. Bonus si vous trouvez de quel film vient le nom rouge.'**
+  String get partyModeFriendsHelp;
+
+  /// No description provided for @partyPlayers.
+  ///
+  /// In fr, this message translates to:
+  /// **'JOUEURS'**
+  String get partyPlayers;
+
+  /// No description provided for @partyTeams.
+  ///
+  /// In fr, this message translates to:
+  /// **'ÉQUIPES'**
+  String get partyTeams;
+
+  /// Noms par défaut des 4 équipes (rouge, bleu, vert, jaune), séparés par |
+  ///
+  /// In fr, this message translates to:
+  /// **'Les Rouges|Les Bleus|Les Verts|Les Jaunes'**
+  String get partyTeamDefaultNames;
+
+  /// No description provided for @partyTeamNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'équipe'**
+  String get partyTeamNameHint;
+
+  /// No description provided for @partyGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'MAÎTRE DU JEU'**
+  String get partyGm;
+
+  /// No description provided for @partyGmOddQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de joueurs impair : un joueur veut-il être maître du jeu ? Il n\'est dans aucune équipe, lit les questions et valide les réponses.'**
+  String get partyGmOddQuestion;
+
+  /// No description provided for @partyGmDedicated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, un maître du jeu'**
+  String get partyGmDedicated;
+
+  /// No description provided for @partyGmRotating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, le rôle tourne'**
+  String get partyGmRotating;
+
+  /// No description provided for @partyGmRotatingHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rôle de maître du jeu tourne : à chaque question de la manche 2, un joueur d\'une autre équipe lit la question à voix haute.'**
+  String get partyGmRotatingHelp;
+
+  /// No description provided for @partyErrorPlayers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faut au moins {count} joueurs pour cette configuration.'**
+  String partyErrorPlayers(int count);
+
+  /// No description provided for @partyErrorTeamName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque équipe a besoin d\'un nom.'**
+  String get partyErrorTeamName;
+
+  /// No description provided for @partyStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'LANCER LA SOIRÉE'**
+  String get partyStart;
+
+  /// No description provided for @partyNoAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune pub pendant la partie.'**
+  String get partyNoAds;
+
+  /// No description provided for @partyRoundLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'MANCHE {n}'**
+  String partyRoundLabel(int n);
+
+  /// No description provided for @partyFinalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'FINALE'**
+  String get partyFinalLabel;
+
+  /// No description provided for @partyRound1Name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le Pitch'**
+  String get partyRound1Name;
+
+  /// No description provided for @partyRound1Rules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le pitch s\'affiche mot à mot. La première équipe qui buzze répond à voix haute. 3 points si elle buzze tôt, 2 au milieu, 1 à la fin. Mauvaise réponse : l\'équipe est bloquée et la main passe.'**
+  String get partyRound1Rules;
+
+  /// No description provided for @partyRound1Bonus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonus : +1 si l\'équipe dit aussi de quel film vient le nom rouge.'**
+  String get partyRound1Bonus;
+
+  /// No description provided for @partyRound2Name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix absurde'**
+  String get partyRound2Name;
+
+  /// No description provided for @partyRound2Rules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque équipe reçoit une question à son tour. Le lecteur lit la question et les 4 réponses à voix haute ; l\'équipe interrogée choisit A, B, C ou D. 2 points par bonne réponse.'**
+  String get partyRound2Rules;
+
+  /// No description provided for @partyRound3Name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ping-pong'**
+  String get partyRound3Name;
+
+  /// No description provided for @partyRound3Rules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un thème. À son tour, chaque équipe a 10 secondes pour citer un film, sans répétition. Une équipe qui sèche sort du thème. Le point va à la dernière équipe qui a bien répondu : 3 points par thème.'**
+  String get partyRound3Rules;
+
+  /// No description provided for @partyFinalName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double twist'**
+  String get partyFinalName;
+
+  /// No description provided for @partyFinalRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des pitchs piégés, plus durs. Trouvez le titre (5 points), puis qui se cache derrière le nom rouge : l\'acteur, ou le film d\'où vient ce nom (5 points).'**
+  String get partyFinalRules;
+
+  /// No description provided for @partyGo.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'EST PARTI'**
+  String get partyGo;
+
+  /// No description provided for @partyQuestionOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n}/{total}'**
+  String partyQuestionOf(int n, int total);
+
+  /// No description provided for @partyPointsInPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{points} pts en jeu'**
+  String partyPointsInPlay(int points);
+
+  /// No description provided for @partyJudgeGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le maître du jeu valide.'**
+  String get partyJudgeGm;
+
+  /// No description provided for @partyJudgeOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les autres équipes valident.'**
+  String get partyJudgeOthers;
+
+  /// No description provided for @partyBuzz.
+  ///
+  /// In fr, this message translates to:
+  /// **'BUZZ !'**
+  String get partyBuzz;
+
+  /// No description provided for @partyAnswering.
+  ///
+  /// In fr, this message translates to:
+  /// **'🔔 À {team} de répondre !'**
+  String partyAnswering(String team);
+
+  /// No description provided for @partyRight.
+  ///
+  /// In fr, this message translates to:
+  /// **'✓ JUSTE'**
+  String get partyRight;
+
+  /// No description provided for @partyWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'✗ FAUX'**
+  String get partyWrong;
+
+  /// No description provided for @partyBonusCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'+1 : le film du nom rouge aussi'**
+  String get partyBonusCheck;
+
+  /// No description provided for @partyHoldToSee.
+  ///
+  /// In fr, this message translates to:
+  /// **'👁 Appui long pour voir la réponse'**
+  String get partyHoldToSee;
+
+  /// No description provided for @partyAnswerLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse : {answer}'**
+  String partyAnswerLabel(String answer);
+
+  /// No description provided for @partyRedNameFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » vient de : {film}'**
+  String partyRedNameFrom(String name, String film);
+
+  /// No description provided for @partyRedNameActor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derrière « {name} » : {actor}'**
+  String partyRedNameActor(String name, String actor);
+
+  /// No description provided for @partyNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne n\'a trouvé.'**
+  String get partyNobody;
+
+  /// No description provided for @partyTeamScored.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} : +{points}'**
+  String partyTeamScored(String team, int points);
+
+  /// No description provided for @partySkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'PERSONNE NE TROUVE'**
+  String get partySkip;
+
+  /// No description provided for @partyNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'SUIVANT'**
+  String get partyNext;
+
+  /// No description provided for @partyItWas.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'ÉTAIT…'**
+  String get partyItWas;
+
+  /// No description provided for @partyReaderGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le maître du jeu prend le téléphone.'**
+  String get partyReaderGm;
+
+  /// No description provided for @partyReaderTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecteur : un joueur de l\'équipe « {team} ».'**
+  String partyReaderTeam(String team);
+
+  /// No description provided for @partyQuestionFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question pour : {team}'**
+  String partyQuestionFor(String team);
+
+  /// No description provided for @partyDontLook.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team}, ne regardez pas l\'écran !'**
+  String partyDontLook(String team);
+
+  /// No description provided for @partyIAmReader.
+  ///
+  /// In fr, this message translates to:
+  /// **'JE SUIS LE LECTEUR'**
+  String get partyIAmReader;
+
+  /// No description provided for @partyReadAloud.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lis la question et les 4 réponses à voix haute.'**
+  String get partyReadAloud;
+
+  /// No description provided for @partyHoldCorrect.
+  ///
+  /// In fr, this message translates to:
+  /// **'👁 Appui long pour voir la bonne réponse'**
+  String get partyHoldCorrect;
+
+  /// No description provided for @partyCorrectIs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne réponse : {letter}'**
+  String partyCorrectIs(String letter);
+
+  /// No description provided for @partyShowKeys.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'EST LU : MONTRER A B C D'**
+  String get partyShowKeys;
+
+  /// No description provided for @partyChooseFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team}, votre réponse ?'**
+  String partyChooseFor(String team);
+
+  /// No description provided for @partyTrialQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question d\'essai'**
+  String get partyTrialQuestion;
+
+  /// No description provided for @partyChoiceRight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne réponse ! +{points}'**
+  String partyChoiceRight(int points);
+
+  /// No description provided for @partyChoiceWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raté ! La bonne réponse était {letter}.'**
+  String partyChoiceWrong(String letter);
+
+  /// No description provided for @partyThemeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'THÈME {n}/{total}'**
+  String partyThemeLabel(int n, int total);
+
+  /// No description provided for @partyTurnOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team}, citez un film !'**
+  String partyTurnOf(String team);
+
+  /// No description provided for @partyNoRepeat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de répétition !'**
+  String get partyNoRepeat;
+
+  /// No description provided for @partyCited.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun film cité} =1{1 film cité} other{{count} films cités}}'**
+  String partyCited(int count);
+
+  /// No description provided for @partyTimeUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps écoulé !'**
+  String get partyTimeUp;
+
+  /// No description provided for @partyStopTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'ARRÊTER LE THÈME'**
+  String get partyStopTheme;
+
+  /// No description provided for @partyThemeWinner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point pour {team} ! +{points}'**
+  String partyThemeWinner(String team, int points);
+
+  /// No description provided for @partyThemeNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne ne marque sur ce thème.'**
+  String get partyThemeNobody;
+
+  /// No description provided for @partyReferenceList.
+  ///
+  /// In fr, this message translates to:
+  /// **'LISTE DE RÉFÉRENCE'**
+  String get partyReferenceList;
+
+  /// No description provided for @partyReferenceToComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste de référence à compléter.'**
+  String get partyReferenceToComplete;
+
+  /// No description provided for @partyFindTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvez le titre !'**
+  String get partyFindTitle;
+
+  /// No description provided for @partyTwistQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui se cache derrière « {name} » ? L\'acteur, ou le film d\'où vient ce nom.'**
+  String partyTwistQuestion(String name);
+
+  /// No description provided for @partyTwistTurn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} : titre trouvé ! À vous le twist.'**
+  String partyTwistTurn(String team);
+
+  /// No description provided for @partyHandPasses.
+  ///
+  /// In fr, this message translates to:
+  /// **'La main passe !'**
+  String get partyHandPasses;
+
+  /// No description provided for @partyEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'FIN DE LA SOIRÉE'**
+  String get partyEndTitle;
+
+  /// No description provided for @partyWinner.
+  ///
+  /// In fr, this message translates to:
+  /// **'🏆 Victoire : {team} !'**
+  String partyWinner(String team);
+
+  /// No description provided for @partyTie.
+  ///
+  /// In fr, this message translates to:
+  /// **'🏆 Égalité !'**
+  String get partyTie;
+
+  /// No description provided for @partyRematch.
+  ///
+  /// In fr, this message translates to:
+  /// **'REVANCHE ?'**
+  String get partyRematch;
+
+  /// No description provided for @partyHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'ACCUEIL'**
+  String get partyHome;
+
+  /// No description provided for @partyShareText.
+  ///
+  /// In fr, this message translates to:
+  /// **'🎉 Soirée Plot Twist(ed) · {count} équipes\n{ranking}\nÀ vous de jouer 👉 {link}'**
+  String partyShareText(int count, String ranking, String link);
+
+  /// No description provided for @partyQuitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter la soirée ?'**
+  String get partyQuitTitle;
+
+  /// No description provided for @partyQuitBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La partie en cours sera perdue.'**
+  String get partyQuitBody;
+
+  /// No description provided for @partyQuitConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter'**
+  String get partyQuitConfirm;
+
+  /// No description provided for @partyScores.
+  ///
+  /// In fr, this message translates to:
+  /// **'SCORES'**
+  String get partyScores;
 }
 
 class _AppLocalizationsDelegate
