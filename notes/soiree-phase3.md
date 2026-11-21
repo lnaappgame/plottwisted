@@ -1,0 +1,79 @@
+# Mode Soirée : compte rendu de la phase 3, le contenu et les 3 soirées + Noël (21/11/2026)
+
+Branche `soiree` (worktree `agent-a650cf163b3a2a1ee`), à la suite de la phase 2 (`c2c3dc0`). Rien n'a été poussé. `main`, `noel-avent` et la version de `pubspec.yaml` n'ont pas bougé. Aucun build (ni Android, ni iOS, ni web, ni Gradle) : seulement `flutter test` et `flutter analyze`. `kSoireeModeEnabled` reste à `true` sur la branche.
+Règles Firestore : **aucun changement** (`firestore.rules` n'a pas été touché ; le champ `content` du salon existait déjà, limité à 40 caractères, et les ids de soirée en font moins de 10).
+
+Commits :
+- contenu : manches 2 et 3 sourcées, 3 soirées + Noël, répliques de nanars, énigme de la finale ;
+- écrans : choix de la soirée, contenu du salon, lancer de dés animé ;
+- ce compte rendu.
+
+## Ce qui est fait
+
+### Manche 2, « Choix absurde » (40 questions)
+- Les 30 questions M2-01 à M2-30 et les 10 de Noël N2-01 à N2-10 sont dans `lib/data/soiree_banks_data.dart`, générées depuis `notes/pt-banc-essai/cowork-soiree-contenu.md` (texte et sources repris tels quels ; la bonne réponse est en A dans les données, comme chez Cowork).
+- **Mélange identique sur tous les téléphones** : `answerOrder(seed, id, n)` (dans `party_content.dart`) donne l'ordre d'affichage à partir de la graine de la partie et de l'id de la question, avec un petit générateur maison (xorshift32 sur un hachage FNV de l'id), sans le `Random` de Dart ni aucun hasard local, donc le même sur iPhone, Android et web. `resolveChoice(..., seed:)` l'applique.
+- Tests : la bonne réponse tombe sur A, B, C et D selon les questions ; deux moteurs avec la même graine donnent le même ordre (et les mêmes lettres correctes) ; une autre graine, un autre ordre ; l'ordre est toujours une permutation et la bonne réponse reste la bonne.
+- La correction M2-04 « Les Incroyable » (sans s) est gardée telle quelle.
+
+### Manche 3, « Ping-pong » (20 thèmes)
+- Les 15 thèmes M3-01 à M3-15 et les 5 de Noël N3-01 à N3-05, avec leurs listes de référence (au moins 8 entrées chacune), dans le même fichier. Les listes de Cowork n'ont ni année ni titre anglais : elles sont affichées telles quelles (`RefFilm.fr`), notes entre parenthèses comprises.
+- **N3-05** (acteurs du Père Noël) : drapeau `byActor`, intitulé « À vous ! Citez un acteur ! » à la place de « Citez un film ! ».
+- La mention « Liste indicative : c'est le maître du jeu (ou l'équipe adverse) qui tranche » reste en tête de chaque liste (déjà en phase 2).
+- **Thèmes qui révèlent une fin** (M3-05 « le héros meurt », M3-06 « le méchant gagne ») : drapeau `adultsOnly`, jamais proposés en mode Famille, même pour compléter (Cowork : amis seulement).
+- Corrections de la contre-vérification prises en compte (N3-01 : fiche Pathé Home, NF-2, M3-03, M3-14) ; un test les vérifie.
+
+### Répliques de nanars
+- R-01 à R-15 ajoutées dans `soiree_pause_messages.dart` avec film, année et source (page Nanarland, ou AlloCiné pour R-15). Texte exact, fautes et lettres étirées comprises.
+- Famille : les 12 marquées « famille » (jamais R-10, R-14, R-15) ; Amis : les 15. Elles s'affichent chez les équipes qui ne voient plus les lettres.
+- Anglais : la VO pour R-01 (donnée par Nanarland), la traduction littérale de Cowork pour les autres (ce n'est pas la réplique d'origine).
+
+### Les 3 soirées et Noël (`lib/data/soirees_data.dart`)
+| Soirée | Pitchs Famille | Pitchs Amis | Manche 2 | Manche 3 | Finale aux dés | Double twist |
+|---|---|---|---|---|---|---|
+| 1 : Avant-première | 10 | 10 | 10 (5 famille, 5 amis) | 5 thèmes | Jack Sparrow (famille), Les Dents de la mer (amis) | 2 famille + 3 amis |
+| 2 : Salle comble | 10 | 10 | 10 (5 + 5) | 5 thèmes | Barbie, Apocalypse Now | 2 + 3 |
+| 3 : Clap de fin | 10 | 10 | 10 (6 + 4) | 5 thèmes | Katniss Everdeen, Sueurs froides | 1 + 3 |
+| Noël | 10 (tous famille) | les mêmes | 10 (N2) | 5 (N3) | NF-1 ou NF-2 selon la graine | 3 |
+
+- **4 équipes** : 10 pitchs, 8 questions de manche 2, 4 thèmes, dans chaque soirée et chaque public (un test le vérifie pour les 4 soirées en Famille comme en Amis).
+- Pitchs Famille : monde 24 (animation) en premier, puis des films tous publics des mondes 2, 7, 12, 22, 27 ; vrais noms. Pitchs Amis : mondes 31 à 35, nom rouge et `decoyFilm`, donc bonus du nom rouge sur tous (un test le vérifie).
+- Finale aux dés : une énigme de type « énigme de la semaine » par public et par soirée, tirée de `kEnigmes` (texte et sujet de la base de PT, versions anglaises comprises). Pour Noël, NF-1 et NF-2 de Cowork. Elle remplace le premier pitch piégé. Le plan de partie choisit : mode connecté = énigme de la finale, un seul téléphone = « Double twist » avec 3 pitchs piégés.
+- **Aucune question ne se répète d'une soirée à l'autre** : test sur les pitchs (finales comprises), les questions, les thèmes et les énigmes de finale.
+- **Noël verrouillé jusqu'au 18/12/2026**, date locale (`unlockAt: DateTime(2026, 12, 18)`), visible avec « Disponible le 18 décembre » (« Available on December 18 » en anglais). Forcer le déverrouillage : `kSoireeUnlockAll = true` (dans `soirees_data.dart`), ou injecter la date (`SoireeSetupScreen(now: ...)`, `isSoireeUnlocked(s, now: ...)`).
+- **Règle rouge ou violet** : `resolvePitch` donne aussi l'acteur caché derrière un nom violet (sans film d'origine, donc sans bonus). Aucun des pitchs choisis n'est violet : c'est prêt si Damien en veut, et testé sur la base.
+
+### Choix de la soirée
+- Écran de configuration : une section « LA SOIRÉE » avec les 4 soirées (nom, phrase, cadenas pour Noël). Le choix est transmis au salon (`PartyRoomSession.create(content:)`) : le champ `content` porte l'id (`soiree-1`, `soiree-2`, `soiree-3`, `noel`), et chaque téléphone joue le contenu de `soireeForRoom(room.content)`. Les anciens salons (`essai`) gardent la soirée d'essai ; un id inconnu retombe sur la soirée 1.
+- Un seul téléphone : la soirée choisie est passée à l'écran de partie.
+
+### Lancer de dés animé
+- `lib/widgets/party_dice.dart` : deux dés, faces qui défilent 1,2 s (au plus 1,5 s) puis s'arrêtent sur les valeurs du journal de partie. Purement visuel : le hasard de l'animation n'entre jamais dans la partie.
+
+## Nombre de tests
+`flutter test` : **413 tests, tous verts** (395 en fin de phase 2, soit 18 nouveaux : 14 sur le contenu des soirées dans `test/soiree_content_test.dart`, 1 sur les répliques de nanars, 3 sur l'écran : choix de la soirée en deux cas, et lancer de dés). `flutter analyze` : aucune erreur ni alerte dans `lib` et `test` ; les seules erreurs du projet sont celles, déjà présentes, de `tool/export_xlsx.dart` (paquet `excel` absent).
+
+## Ce qui reste
+- **Lien profond** (App Links Android et Universal Links iOS) : le QR mène toujours au store. Non fait, à la demande.
+- **Image de score à partager** : toujours le texte seul. Non fait, à la demande.
+- Reprise par l'hôte après un plantage (déjà noté en phase 2).
+- Version anglaise du contenu de Cowork : voir « Contenu manquant ».
+- `kSoireeModeEnabled` à vérifier avant toute fusion dans une version des stores (sortie prévue en 1.0.17).
+- Pas de nouvelle chaîne publiée côté stores ni côté confidentialité : rien à changer depuis la phase 2.
+
+## Contenu manquant (rien n'a été comblé ni inventé)
+1. **Anglais** : le fichier de Cowork est en français seulement (titres québécois, titres allemands et japonais retraduits en français, listes de références sans titres anglais). En anglais, les questions de manche 2, les noms des thèmes, les listes de manche 3 et NF-1 / NF-2 s'affichent donc en français ; il n'y a pas de titre québécois à traduire pour un joueur anglophone. Les pitchs, les énigmes de la base de PT, les messages de la pause et les noms de soirée sont bien bilingues. Un salon dont l'hôte est anglophone joue Noël avec une énigme de finale en français : à traiter avant de proposer Noël en anglais (ou de masquer Noël en anglais).
+2. **Années et titres anglais des listes de manche 3** : aucune année n'est affichée (le fichier n'en donne pas).
+3. **Manche 2 en famille à 4 équipes** : il y a 16 questions « famille » pour 14 « amis » en tout. Les soirées 1 et 2 ont 5 questions de chaque public, la soirée 3 en a 6 « famille » et 4 « amis » ; or 4 équipes jouent 8 questions. Une soirée en Famille à 4 équipes joue donc 5 ou 6 questions famille et 2 ou 3 questions marquées « amis » (par exemple Very Bad Trip), de même pour les Amis. Pour une manche 2 « pure » à 4 équipes, il faudrait environ 12 questions de chaque public par soirée.
+4. **Manche 3 en famille** : seulement 7 thèmes « famille » sur 15 (6 en famille, 1 dans la soirée 3). La soirée 3 en Famille à 4 équipes joue 1 thème famille et 3 thèmes amis (sans fin révélée : Di Caprio, Belmondo, chauve, prénom en J version adultes).
+5. **Double twist** : la soirée 3 n'a qu'un pitch « famille » pour la finale, les autres sont complétés avec des pitchs « amis » (noms piégés, comme prévu).
+6. **Pitchs de Noël** : la base de PT n'a pas de pitchs de films de Noël. Les 10 pitchs de la manche 1 de Noël sont des films tous publics de la base, sans lien avec Noël. Le Père Noël du calendrier de l'Avent (branche `noel-avent`) pourrait fournir de vrais pitchs de Noël après fusion.
+7. **Énigmes de finale des soirées 1 à 3** : elles viennent des énigmes de la semaine déjà dans la base de PT (rotation hebdomadaire de PT) ; un joueur qui a vu l'énigme de la semaine peut la reconnaître. Cowork n'en a écrit que pour Noël.
+
+## Points à valider par Damien
+1. **Étiquettes « famille » des pitchs** (choix de PT, pas de Cowork) : dessins animés, Harry Potter, Narnia, Marvel, Jumanji, La Momie, The Mask, Aquaman, etc. À relire, surtout The Mask, La Momie, Aquaman, Wonder Woman et Edward aux mains d'argent.
+2. **Noms des soirées** : « Avant-première », « Salle comble », « Clap de fin », « Soirée de Noël ».
+3. **M3-06 (« le méchant gagne »)** : Cowork propose de retirer Lecter (Le Silence des agneaux) s'il veut une liste sans débat ; M3-15 en version adultes, M3-04 et M3-15 se recoupent (Titanic, Jack Sparrow) mais sont dans deux soirées différentes.
+4. **Anglais** : voir plus haut, que faire de Noël en anglais ?
+5. **Dés** : 1,2 s de lancer ; la valeur reste celle du journal.
+6. **Déverrouillage de Noël** : date locale du téléphone de l'hôte ; un invité peut rejoindre un salon de Noël avant le 18/12 si l'hôte l'a ouvert (le verrou est à la création du salon). L'heure du téléphone se règle à la main : le verrou n'est pas une sécurité.
