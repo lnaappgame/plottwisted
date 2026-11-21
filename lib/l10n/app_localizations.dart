@@ -2806,7 +2806,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyConnectedRolesHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Les joueurs rejoignent la soirée avec son code et choisissent leur équipe. Le maître du jeu se décide dans le salon.'**
+  /// **'3 joueurs minimum, dont un maître du jeu. Les joueurs rejoignent avec le code et choisissent leur équipe ; l\'hôte est le maître du jeu par défaut, et peut en désigner un autre dans le salon.'**
   String get partyConnectedRolesHelp;
 
   /// No description provided for @partyCreate.
@@ -3202,13 +3202,13 @@ abstract class AppLocalizations {
   /// Règle du jeu, à la configuration et dans le salon. Juste avec ou sans maître du jeu dédié.
   ///
   /// In fr, this message translates to:
-  /// **'Les réponses sont validées par le maître du jeu (ou l\'équipe adverse) : en cas de doute, sa décision l\'emporte.'**
+  /// **'Les réponses sont validées par le maître du jeu : en cas de doute, sa décision l\'emporte.'**
   String get partyRulesJudging;
 
   /// Sous les boutons ✓ ✗ des réponses à voix haute (manches 1 et 3, Double twist).
   ///
   /// In fr, this message translates to:
-  /// **'En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'**
+  /// **'En cas de doute, le maître du jeu tranche.'**
   String get partyJudgeCall;
 
   /// En tête de la liste de référence du ping-pong (manche 3).
@@ -3300,6 +3300,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le saviez-vous ?'**
   String get partyDidYouKnow;
+
+  /// No description provided for @partyRoundEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'FIN DE LA MANCHE {n}'**
+  String partyRoundEnd(int n);
+
+  /// No description provided for @partyRound1Bullets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le pitch s\'affiche mot à mot.\nBuzzez dès que vous avez trouvé : 3, 2 ou 1 point.\nLe maître du jeu dit Juste ou Faux.\nUn Faux : le pitch s\'arrête, la main passe.'**
+  String get partyRound1Bullets;
+
+  /// No description provided for @partyRound2Bullets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question pour chaque équipe, à tour de rôle.\nLe maître du jeu lit la question et les 4 réponses.\nL\'équipe interrogée choisit A, B, C ou D, puis valide.\n2 points par bonne réponse.'**
+  String get partyRound2Bullets;
+
+  /// No description provided for @partyRound3Bullets.
+  ///
+  /// In fr, this message translates to:
+  /// **'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.'**
+  String get partyRound3Bullets;
+
+  /// No description provided for @partyDiceBullets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le maître du jeu lance les dés, une fois pour tout le monde.\nLe pitch se dévoile lettre après lettre.\nTrouvé ? Appuyez sur ON A TROUVÉ et répondez à voix haute.\nJuste : vous gagnez la soirée !'**
+  String get partyDiceBullets;
+
+  /// No description provided for @partyRulesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles'**
+  String get partyRulesButton;
+
+  /// No description provided for @partyRulesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les règles'**
+  String get partyRulesTitle;
+
+  /// No description provided for @partyHoldPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get partyHoldPause;
+
+  /// No description provided for @partyHoldResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get partyHoldResume;
+
+  /// No description provided for @partyHeldBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'⏸ Pause du maître du jeu'**
+  String get partyHeldBanner;
+
+  /// No description provided for @partySkipQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get partySkipQuestion;
+
+  /// No description provided for @partyScoreAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Score ±'**
+  String get partyScoreAdjust;
+
+  /// No description provided for @partyScoreFixTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger les scores'**
+  String get partyScoreFixTitle;
+
+  /// No description provided for @partyEndRoundNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de manche'**
+  String get partyEndRoundNow;
+
+  /// No description provided for @partyClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get partyClose;
+
+  /// No description provided for @partyCorrection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction du MJ : {team} {delta}'**
+  String partyCorrection(String team, String delta);
+
+  /// No description provided for @partyResumeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'REPRENDRE'**
+  String get partyResumeButton;
+
+  /// No description provided for @partyConfirmChoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider {letter} ?'**
+  String partyConfirmChoice(String letter);
+
+  /// No description provided for @partyYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get partyYes;
+
+  /// No description provided for @partyChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get partyChange;
+
+  /// No description provided for @partyFoundIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'ON A TROUVÉ !'**
+  String get partyFoundIt;
+
+  /// No description provided for @partyDiceAnswering.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} répond à voix haute…'**
+  String partyDiceAnswering(String team);
+
+  /// No description provided for @partyDiceTurnWait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun son tour : une autre équipe doit proposer d\'abord.'**
+  String get partyDiceTurnWait;
+
+  /// No description provided for @partyWinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez gagné !'**
+  String get partyWinTitle;
+
+  /// No description provided for @partyLoseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Perdu… de peu !'**
+  String get partyLoseTitle;
+
+  /// No description provided for @partyFinalRanking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classement final'**
+  String get partyFinalRanking;
+
+  /// No description provided for @partyRoomWhoGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui est le maître du jeu ?'**
+  String get partyRoomWhoGm;
+
+  /// No description provided for @partyRoomWhoGmHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut, l\'hôte. Touchez un joueur pour le désigner.'**
+  String get partyRoomWhoGmHelp;
+
+  /// No description provided for @partyRoomMakeGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désigner comme maître du jeu'**
+  String get partyRoomMakeGm;
+
+  /// No description provided for @partyRoomProblemNeedMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Encore 1 joueur} other{Encore {count} joueurs}}'**
+  String partyRoomProblemNeedMore(int count);
+
+  /// No description provided for @partyRoomProblemNoGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le maître du jeu'**
+  String get partyRoomProblemNoGm;
+
+  /// No description provided for @partyMin3Rule.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 joueurs minimum, dont un maître du jeu : celui qui tient le téléphone, lit et valide.'**
+  String get partyMin3Rule;
+
+  /// No description provided for @partyGmAlways.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le maître du jeu est celui qui tient le téléphone : il lit les questions et dit Juste ou Faux.'**
+  String get partyGmAlways;
 }
 
 class _AppLocalizationsDelegate

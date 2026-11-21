@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../soiree/party_config.dart';
 import '../soiree/party_content.dart';
 import '../theme/app_theme.dart';
+import 'soiree_anim.dart';
 
 /// Couleurs des équipes du mode Soirée : rouge, bleu, vert, jaune.
 const List<Color> kPartyTeamColors = [
@@ -42,9 +43,12 @@ class PartyScoreStrip extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: highlight == t ? AppColors.goldBright : Colors.transparent, width: 2),
             ),
-            child: Text(
-              '${teams[t].name} · ${scores[t]}',
-              style: AppTextStyles.body(size: 12, weight: FontWeight.w800, color: partyTeamInk(teams[t])),
+            child: PartyPulse(
+              value: scores[t],
+              child: Text(
+                '${teams[t].name} · ${scores[t]}',
+                style: AppTextStyles.body(size: 16, weight: FontWeight.w800, color: partyTeamInk(teams[t])),
+              ),
             ),
           ),
       ],
@@ -212,7 +216,7 @@ class PartyPitchText extends StatelessWidget {
     required this.shown,
     required this.colors,
     required this.colorblind,
-    this.size = 18,
+    this.size = 26,
   });
 
   @override
@@ -265,12 +269,12 @@ class PartyButton extends StatelessWidget {
         key: buttonKey,
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          padding: const EdgeInsets.symmetric(vertical: 18),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
         onPressed: onPressed,
         child: Text(label,
-            textAlign: TextAlign.center, style: AppTextStyles.display(size: 19, color: textColor ?? Colors.white)),
+            textAlign: TextAlign.center, style: AppTextStyles.display(size: 24, color: textColor ?? Colors.white)),
       ),
     );
   }

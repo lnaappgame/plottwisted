@@ -47,7 +47,6 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
   int _teamCount = 2;
 
   /// Réponse à « un joueur veut-il être MJ ? » (nombre impair seulement).
-  bool _dedicatedGm = false;
   List<TextEditingController>? _names;
   TextEditingController? _hostName;
 
@@ -127,7 +126,7 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
   void _openJoin() => Navigator.of(context)
       .pushReplacement(MaterialPageRoute(builder: (_) => SoireeJoinScreen(connect: widget.connect)));
 
-  GmMode get _gm => PartyConfig.offersDedicatedGm(_players, teamCount: _teamCount) && _dedicatedGm ? GmMode.dedicated : GmMode.rotating;
+  GmMode get _gm => GmMode.dedicated;
 
   PartyConfig _config(String locale) => PartyConfig(
         mode: _mode,
@@ -363,36 +362,15 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
               if (_connected)
                 Text(t.partyConnectedRolesHelp,
                     style: AppTextStyles.body(size: 12, color: colors.muted).copyWith(height: 1.4))
-              else if (PartyConfig.offersDedicatedGm(_players, teamCount: _teamCount)) ...[
-                Text(t.partyGmOddQuestion,
-                    style: AppTextStyles.body(size: 12, color: colors.cream).copyWith(height: 1.4)),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _Choice(
-                        key: const ValueKey('partyGm:dedicated'),
-                        label: t.partyGmDedicated,
-                        selected: _dedicatedGm,
-                        colors: colors,
-                        onTap: () => setState(() => _dedicatedGm = true),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _Choice(
-                        key: const ValueKey('partyGm:rotating'),
-                        label: t.partyGmRotating,
-                        selected: !_dedicatedGm,
-                        colors: colors,
-                        onTap: () => setState(() => _dedicatedGm = false),
-                      ),
-                    ),
-                  ],
-                ),
-              ] else
-                Text(t.partyGmRotatingHelp,
-                    style: AppTextStyles.body(size: 12, color: colors.muted).copyWith(height: 1.4)),
+              else ...[
+                Text(t.partyGmAlways,
+                    key: const ValueKey('partyGmAlways'),
+                    style: AppTextStyles.body(size: 14, color: colors.cream).copyWith(height: 1.4)),
+                const SizedBox(height: 6),
+                Text(t.partyMin3Rule,
+                    key: const ValueKey('partyMin3Rule'),
+                    style: AppTextStyles.body(size: 13, color: colors.muted).copyWith(height: 1.4)),
+              ],
               const SizedBox(height: 22),
               if (_connected) ...[
                 if ((_connectError ?? connectedError) case final message?) ...[

@@ -1612,7 +1612,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyConnectedRolesHelp =>
-      'Players join the party with its code and pick their team. The game master is decided in the lobby.';
+      'At least 3 players, including a game master. Players join with the code and pick a team; the host is the game master by default and can pick someone else in the lobby.';
 
   @override
   String get partyCreate => 'CREATE THE PARTY';
@@ -1867,11 +1867,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyRulesJudging =>
-      'Answers are judged by the game master (or the other team): when in doubt, their call is final.';
+      'Answers are judged by the game master: when in doubt, their decision wins.';
 
   @override
-  String get partyJudgeCall =>
-      'When in doubt, the game master (or the other team) has the final say.';
+  String get partyJudgeCall => 'When in doubt, the game master decides.';
 
   @override
   String get partyReferenceIndicative =>
@@ -1932,4 +1931,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyDidYouKnow => 'Did you know?';
+
+  @override
+  String partyRoundEnd(int n) {
+    return 'END OF ROUND $n';
+  }
+
+  @override
+  String get partyRound1Bullets =>
+      'The pitch appears word by word.\nBuzz as soon as you know: 3, 2 or 1 point.\nThe game master says Right or Wrong.\nWrong: the pitch stops and the others can buzz.';
+
+  @override
+  String get partyRound2Bullets =>
+      'One question per team, in turn.\nThe game master reads the question and the 4 answers.\nThe team picks A, B, C or D, then confirms.\n2 points per right answer.';
+
+  @override
+  String get partyRound3Bullets =>
+      'In turn, each team names a movie from the theme.\n10 seconds per turn.\nNo repeats.\nThe game master decides if an answer is right.';
+
+  @override
+  String get partyDiceBullets =>
+      'The game master rolls the dice, once for everyone.\nThe pitch appears letter by letter.\nGot it? Hit WE GOT IT and answer out loud.\nRight: you win the party!';
+
+  @override
+  String get partyRulesButton => 'Rules';
+
+  @override
+  String get partyRulesTitle => 'The rules';
+
+  @override
+  String get partyHoldPause => 'Pause';
+
+  @override
+  String get partyHoldResume => 'Resume';
+
+  @override
+  String get partyHeldBanner => '⏸ Game master pause';
+
+  @override
+  String get partySkipQuestion => 'Skip';
+
+  @override
+  String get partyScoreAdjust => 'Score ±';
+
+  @override
+  String get partyScoreFixTitle => 'Fix the scores';
+
+  @override
+  String get partyEndRoundNow => 'End round';
+
+  @override
+  String get partyClose => 'Close';
+
+  @override
+  String partyCorrection(String team, String delta) {
+    return 'Game master correction: $team $delta';
+  }
+
+  @override
+  String get partyResumeButton => 'RESUME';
+
+  @override
+  String partyConfirmChoice(String letter) {
+    return 'Confirm $letter?';
+  }
+
+  @override
+  String get partyYes => 'Yes';
+
+  @override
+  String get partyChange => 'Change';
+
+  @override
+  String get partyFoundIt => 'WE GOT IT!';
+
+  @override
+  String partyDiceAnswering(String team) {
+    return '$team is answering out loud…';
+  }
+
+  @override
+  String get partyDiceTurnWait => 'Take turns: another team must try first.';
+
+  @override
+  String get partyWinTitle => 'You won!';
+
+  @override
+  String get partyLoseTitle => 'So close!';
+
+  @override
+  String get partyFinalRanking => 'Final ranking';
+
+  @override
+  String get partyRoomWhoGm => 'Who is the game master?';
+
+  @override
+  String get partyRoomWhoGmHelp =>
+      'The host by default. Tap a player to choose them.';
+
+  @override
+  String get partyRoomMakeGm => 'Make game master';
+
+  @override
+  String partyRoomProblemNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more players',
+      one: '1 more player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyRoomProblemNoGm => 'Choose the game master';
+
+  @override
+  String get partyMin3Rule =>
+      'At least 3 players, including a game master: whoever holds the phone reads and judges.';
+
+  @override
+  String get partyGmAlways =>
+      'The game master is whoever holds the phone: they read the questions and say Right or Wrong.';
 }

@@ -1619,7 +1619,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyConnectedRolesHelp =>
-      'Les joueurs rejoignent la soirée avec son code et choisissent leur équipe. Le maître du jeu se décide dans le salon.';
+      '3 joueurs minimum, dont un maître du jeu. Les joueurs rejoignent avec le code et choisissent leur équipe ; l\'hôte est le maître du jeu par défaut, et peut en désigner un autre dans le salon.';
 
   @override
   String get partyCreate => 'CRÉER LA SOIRÉE';
@@ -1878,11 +1878,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyRulesJudging =>
-      'Les réponses sont validées par le maître du jeu (ou l\'équipe adverse) : en cas de doute, sa décision l\'emporte.';
+      'Les réponses sont validées par le maître du jeu : en cas de doute, sa décision l\'emporte.';
 
   @override
-  String get partyJudgeCall =>
-      'En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.';
+  String get partyJudgeCall => 'En cas de doute, le maître du jeu tranche.';
 
   @override
   String get partyReferenceIndicative =>
@@ -1943,4 +1942,127 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyDidYouKnow => 'Le saviez-vous ?';
+
+  @override
+  String partyRoundEnd(int n) {
+    return 'FIN DE LA MANCHE $n';
+  }
+
+  @override
+  String get partyRound1Bullets =>
+      'Le pitch s\'affiche mot à mot.\nBuzzez dès que vous avez trouvé : 3, 2 ou 1 point.\nLe maître du jeu dit Juste ou Faux.\nUn Faux : le pitch s\'arrête, la main passe.';
+
+  @override
+  String get partyRound2Bullets =>
+      'Une question pour chaque équipe, à tour de rôle.\nLe maître du jeu lit la question et les 4 réponses.\nL\'équipe interrogée choisit A, B, C ou D, puis valide.\n2 points par bonne réponse.';
+
+  @override
+  String get partyRound3Bullets =>
+      'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.';
+
+  @override
+  String get partyDiceBullets =>
+      'Le maître du jeu lance les dés, une fois pour tout le monde.\nLe pitch se dévoile lettre après lettre.\nTrouvé ? Appuyez sur ON A TROUVÉ et répondez à voix haute.\nJuste : vous gagnez la soirée !';
+
+  @override
+  String get partyRulesButton => 'Règles';
+
+  @override
+  String get partyRulesTitle => 'Les règles';
+
+  @override
+  String get partyHoldPause => 'Pause';
+
+  @override
+  String get partyHoldResume => 'Reprendre';
+
+  @override
+  String get partyHeldBanner => '⏸ Pause du maître du jeu';
+
+  @override
+  String get partySkipQuestion => 'Passer';
+
+  @override
+  String get partyScoreAdjust => 'Score ±';
+
+  @override
+  String get partyScoreFixTitle => 'Corriger les scores';
+
+  @override
+  String get partyEndRoundNow => 'Fin de manche';
+
+  @override
+  String get partyClose => 'Fermer';
+
+  @override
+  String partyCorrection(String team, String delta) {
+    return 'Correction du MJ : $team $delta';
+  }
+
+  @override
+  String get partyResumeButton => 'REPRENDRE';
+
+  @override
+  String partyConfirmChoice(String letter) {
+    return 'Valider $letter ?';
+  }
+
+  @override
+  String get partyYes => 'Oui';
+
+  @override
+  String get partyChange => 'Changer';
+
+  @override
+  String get partyFoundIt => 'ON A TROUVÉ !';
+
+  @override
+  String partyDiceAnswering(String team) {
+    return '$team répond à voix haute…';
+  }
+
+  @override
+  String get partyDiceTurnWait =>
+      'Chacun son tour : une autre équipe doit proposer d\'abord.';
+
+  @override
+  String get partyWinTitle => 'Vous avez gagné !';
+
+  @override
+  String get partyLoseTitle => 'Perdu… de peu !';
+
+  @override
+  String get partyFinalRanking => 'Classement final';
+
+  @override
+  String get partyRoomWhoGm => 'Qui est le maître du jeu ?';
+
+  @override
+  String get partyRoomWhoGmHelp =>
+      'Par défaut, l\'hôte. Touchez un joueur pour le désigner.';
+
+  @override
+  String get partyRoomMakeGm => 'Désigner comme maître du jeu';
+
+  @override
+  String partyRoomProblemNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count joueurs',
+      one: 'Encore 1 joueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyRoomProblemNoGm => 'Choisissez le maître du jeu';
+
+  @override
+  String get partyMin3Rule =>
+      '3 joueurs minimum, dont un maître du jeu : celui qui tient le téléphone, lit et valide.';
+
+  @override
+  String get partyGmAlways =>
+      'Le maître du jeu est celui qui tient le téléphone : il lit les questions et dit Juste ou Faux.';
 }
