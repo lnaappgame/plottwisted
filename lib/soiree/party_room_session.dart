@@ -314,9 +314,11 @@ class PartyRoomSession {
     return null;
   }
 
-  /// Nombre de joueurs impair (ou MJ déjà choisi) : on propose qu'un joueur
-  /// soit maître du jeu dédié. Sinon le rôle tourne.
-  bool get gmOffered => members.length.isOdd || gm != null;
+  /// Nombre de joueurs impair et assez nombreux (au moins 3, et au moins un
+  /// joueur par équipe une fois le MJ retiré), ou MJ déjà choisi : on propose
+  /// qu'un joueur soit maître du jeu dédié. Sinon le rôle tourne.
+  bool get gmOffered =>
+      gm != null || PartyConfig.offersDedicatedGm(members.length, teamCount: room.config.teamCount);
 
   /// Le MJ dédié est libre pour ce joueur.
   bool get gmAvailable => gmOffered && (gm == null || gm!.uid == uid);

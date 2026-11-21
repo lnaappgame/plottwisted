@@ -22,6 +22,18 @@ class PartyRules {
   /// Finale aux dés : une mauvaise proposition bloque l'équipe 3 s.
   static const int wrongGuessBlockMs = 3000;
 
+  /// Manche 1 : temps de réponse après un buzz ; à 0, la main passe comme
+  /// pour une mauvaise réponse (mode connecté).
+  static const int pitchAnswerMs = 10000;
+
+  /// Finale aux dés : une lettre du titre toutes les 3 s une fois le pitch
+  /// entièrement affiché (dernier indice).
+  static const int diceTitleLetterEveryMs = 3000;
+
+  /// Finale aux dés : les caractères d'avance ne dépassent jamais cette part
+  /// du pitch.
+  static const double dicePitchCapRatio = 0.7;
+
   /// Finale aux dés : durée de la « PAUSE 10 s » (une par équipe).
   static const int dicePauseMs = 10000;
 
@@ -74,14 +86,19 @@ class PartyRules {
   /// Lance 2 dés de 1 à 6.
   static (int, int) rollDice(math.Random rng) => (1 + rng.nextInt(6), 1 + rng.nextInt(6));
 
-  /// Lettres d'avance = arrondi(score × total des dés ÷ 10), plafonnées à la
-  /// moitié des lettres du titre moins 1. Les espaces et la ponctuation
-  /// sont donnés d'office et ne comptent pas.
-  static int headStartLetters({required int score, required int diceTotal, required int letterCount}) {
-    final cap = math.max(0, letterCount ~/ 2 - 1);
-    final raw = (score * diceTotal / 10).round();
-    return math.max(0, math.min(raw, cap));
+  /// Caractères du pitch montrés d'avance à une équipe = son score × le
+  /// total du lancer commun (2 à 12), plafonnés à [dicePitchCapRatio] du
+  /// pitch. Une équipe à 0 point part de 0.
+  static int headStartChars({required int score, required int diceTotal, required int charCount}) {
+    final cap = (charCount * dicePitchCapRatio).floor();
+    return math.max(0, math.min(score * diceTotal, cap));
   }
+
+  /// Nombre de caractères d'un texte (points de code).
+  static int charCount(String text) => text.runes.length;
+
+  /// Les [n] premiers caractères de [text].
+  static String prefix(String text, int n) => String.fromCharCodes(text.runes.take(n));
 
   static final RegExp _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
 

@@ -127,7 +127,7 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
   void _openJoin() => Navigator.of(context)
       .pushReplacement(MaterialPageRoute(builder: (_) => SoireeJoinScreen(connect: widget.connect)));
 
-  GmMode get _gm => PartyConfig.offersDedicatedGm(_players) && _dedicatedGm ? GmMode.dedicated : GmMode.rotating;
+  GmMode get _gm => PartyConfig.offersDedicatedGm(_players, teamCount: _teamCount) && _dedicatedGm ? GmMode.dedicated : GmMode.rotating;
 
   PartyConfig _config(String locale) => PartyConfig(
         mode: _mode,
@@ -363,7 +363,7 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
               if (_connected)
                 Text(t.partyConnectedRolesHelp,
                     style: AppTextStyles.body(size: 12, color: colors.muted).copyWith(height: 1.4))
-              else if (PartyConfig.offersDedicatedGm(_players)) ...[
+              else if (PartyConfig.offersDedicatedGm(_players, teamCount: _teamCount)) ...[
                 Text(t.partyGmOddQuestion,
                     style: AppTextStyles.body(size: 12, color: colors.cream).copyWith(height: 1.4)),
                 const SizedBox(height: 8),

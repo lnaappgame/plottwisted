@@ -41,6 +41,11 @@ class ChoiceQuestion {
   /// D'où vient la question (source vérifiable), pour la relecture.
   final String source;
 
+  /// « Le saviez-vous ? » : explication ou note déjà écrite (et sourcée) dans
+  /// le contenu de Cowork, montrée après la réponse. Vide : pas de carte.
+  final String anecdote;
+  final String anecdoteUs;
+
   const ChoiceQuestion({
     required this.id,
     required this.question,
@@ -51,6 +56,8 @@ class ChoiceQuestion {
     required this.family,
     required this.source,
     this.aRemplacer = false,
+    this.anecdote = '',
+    this.anecdoteUs = '',
   });
 }
 
@@ -256,6 +263,9 @@ class ChoiceItem {
   final int correct;
   final bool family;
   final bool aRemplacer;
+
+  /// « Le saviez-vous ? » (vide : pas de carte).
+  final String anecdote;
   const ChoiceItem({
     required this.id,
     required this.question,
@@ -263,6 +273,7 @@ class ChoiceItem {
     required this.correct,
     required this.family,
     required this.aRemplacer,
+    this.anecdote = '',
   });
 }
 
@@ -453,6 +464,7 @@ ChoiceItem resolveChoice(ChoiceQuestion c, String locale, {int? seed}) {
     correct: order.indexOf(c.correct),
     family: c.family,
     aRemplacer: c.aRemplacer,
+    anecdote: en && c.anecdoteUs.isNotEmpty ? c.anecdoteUs : c.anecdote,
   );
 }
 
@@ -482,9 +494,43 @@ PitchQuestion resolveFinalEnigma(FinalEnigma e, String locale) {
   }
   return PitchQuestion(
     id: id,
-    tokens: [for (final w in text.split(RegExp(r's+')).where((w) => w.isNotEmpty)) PitchToken(w)],
+    tokens: [for (final w in text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty)) PitchToken(w)],
     answer: answer,
     year: year,
     family: e.family,
   );
+}
+
+// ─── Suggestion de lecture (manche 2) ───
+
+/// Façons de lire une question à voix haute : une SUGGESTION discrète, jamais
+/// une obligation. (français, anglais)
+const List<(String, String)> kReadingTips = [
+  ('comme une bande-annonce de film catastrophe', 'like a disaster-movie trailer'),
+  ('en chuchotant, comme un secret', 'in a whisper, like a secret'),
+  ('comme un commentateur sportif en pleine finale', 'like a sports commentator in the middle of a final'),
+  ('comme le présentateur du journal de 20 h', 'like the evening news anchor'),
+  ('très lentement, avec beaucoup de suspense', 'very slowly, with lots of suspense'),
+  ('le plus vite possible', 'as fast as you can'),
+  ('avec une voix de robot', 'in a robot voice'),
+  ('comme si tu annonçais un mariage', 'as if you were announcing a wedding'),
+  ('comme un guide de musée', 'like a museum guide'),
+  ('avec une voix de méchant de film', 'in a movie villain voice'),
+  ('comme une publicité de parfum', 'like a perfume ad'),
+  ('comme un professeur très sévère', 'like a very strict teacher'),
+];
+
+const (String, String) kQuebecReadingTip = ('avec l\'accent québécois (si tu oses)', 'with a Québécois accent (if you dare)');
+
+/// Titre québécois : question qui parle du Québec.
+bool isQuebecQuestion(String question) => question.contains('Québec') || question.contains('québécois');
+
+/// Suggestion de lecture de la question [id] : toujours l'accent québécois
+/// pour un titre québécois, sinon tirée de [kReadingTips] à partir de la
+/// graine et de l'id (donc identique sur tous les téléphones).
+String readingTip({required int seed, required String id, required String question, required String locale}) {
+  final tip = isQuebecQuestion(question)
+      ? kQuebecReadingTip
+      : kReadingTips[answerOrder(seed, 'tip:$id', kReadingTips.length).first];
+  return locale == 'en' ? tip.$2 : tip.$1;
 }

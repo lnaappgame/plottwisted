@@ -85,10 +85,14 @@ class PitchResult {
 /// cette question et la main passe : le pitch reprend là où il s'était
 /// arrêté.
 class PitchRound extends PartyRound {
-  PitchRound(super.teamCount, this.questions, {this.wordMs = PartyRules.pitchWordMs});
+  PitchRound(super.teamCount, this.questions,
+      {this.wordMs = PartyRules.pitchWordMs, this.answerMs = PartyRules.pitchAnswerMs});
 
   final List<PitchQuestion> questions;
   final int wordMs;
+
+  /// Temps de réponse après un buzz (10 s) ; la main passe ensuite.
+  final int answerMs;
 
   @override
   int get number => 1;
@@ -115,6 +119,7 @@ class PitchRound extends PartyRound {
   void startQuestion(int atMs) {
     _revealStartMs = atMs;
     _buzzWords = null;
+    buzzAtMs = null;
     buzzTeam = null;
     locked.clear();
     result = null;
@@ -135,12 +140,31 @@ class PitchRound extends PartyRound {
 
   bool canBuzz(int team) => result == null && buzzTeam == null && validTeam(team) && !locked.contains(team);
 
+  /// Instant du buzz de l'équipe qui répond.
+  int? buzzAtMs;
+
+  /// Millisecondes qu'il reste à l'équipe qui a buzzé (10 s de réponse).
+  int answerRemainingMs(int now) =>
+      buzzAtMs == null ? answerMs : math.max(0, buzzAtMs! + answerMs - now);
+
+  void _wrongAnswer(int team, int atMs) {
+    locked.add(team);
+    final shown = _buzzWords!;
+    buzzTeam = null;
+    buzzAtMs = null;
+    _buzzWords = null;
+    // Le pitch reprend là où il s'était arrêté.
+    _revealStartMs = atMs - (shown - 1) * wordMs;
+    if (locked.length >= teamCount) result = const PitchResult.nobody();
+  }
+
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
     switch (action) {
       case BuzzAction(:final team, :final atMs):
         if (!canBuzz(team)) return false;
         _buzzWords = wordsShownAt(atMs);
+        buzzAtMs = atMs;
         buzzTeam = team;
         return true;
       case JudgeAction(:final correct, :final bonus, :final atMs):
@@ -152,14 +176,13 @@ class PitchRound extends PartyRound {
           award(team, base + extra);
           result = PitchResult(team: team, points: base + extra, bonus: extra > 0);
         } else {
-          locked.add(team);
-          final shown = _buzzWords!;
-          buzzTeam = null;
-          _buzzWords = null;
-          // Le pitch reprend là où il s'était arrêté.
-          _revealStartMs = atMs - (shown - 1) * wordMs;
-          if (locked.length >= teamCount) result = const PitchResult.nobody();
+          _wrongAnswer(team, atMs);
         }
+        return true;
+      case TurnTimeoutAction(:final team, :final atMs):
+        // Les 10 s de réponse sont écoulées : comme une mauvaise réponse.
+        if (result != null || team != buzzTeam || buzzAtMs == null || atMs < buzzAtMs! + answerMs) return false;
+        _wrongAnswer(team, atMs);
         return true;
       case SkipAction():
         if (result != null) return false;
@@ -252,10 +275,17 @@ class ChoiceRound extends PartyRound {
 /// Si personne n'a encore bien répondu, la dernière équipe en jeu tente sa
 /// chance. Le MJ peut aussi arrêter le thème (liste épuisée) : même règle.
 class PingPongRound extends PartyRound {
-  PingPongRound(super.teamCount, this.themes, {this.turnMs = PartyRules.pingPongTurnMs});
+  PingPongRound(super.teamCount, this.themes, {this.turnMs = PartyRules.pingPongTurnMs, this.announce = false});
 
   final List<ThemeItem> themes;
   final int turnMs;
+
+  /// Mode connecté : chaque thème s'ouvre sur un écran d'annonce, et le
+  /// premier chrono ne part qu'au « Commencer » du MJ (ou de l'hôte).
+  final bool announce;
+
+  /// Écran d'annonce du thème en cours : rien ne tourne encore.
+  bool awaitingStart = false;
 
   @override
   int get number => 3;
@@ -282,7 +312,7 @@ class PingPongRound extends PartyRound {
   int get activeCount => teamCount - out.length;
   bool isIn(int team) => !out.contains(team);
 
-  int remainingMs(int now) => math.max(0, turnStartMs + turnMs - now);
+  int remainingMs(int now) => awaitingStart ? turnMs : math.max(0, turnStartMs + turnMs - now);
 
   @override
   bool get resolved => themeOver;
@@ -296,6 +326,7 @@ class PingPongRound extends PartyRound {
     answers = 0;
     themeOver = false;
     winner = null;
+    awaitingStart = announce;
   }
 
   int _nextActive(int from) {
@@ -325,6 +356,15 @@ class PingPongRound extends PartyRound {
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
     if (themeOver) return false;
+    if (awaitingStart) {
+      // Écran d'annonce : seul « Commencer » lance le premier chrono.
+      if (action is GmReadyAction) {
+        awaitingStart = false;
+        turnStartMs = action.atMs;
+        return true;
+      }
+      return false;
+    }
     switch (action) {
       case JudgeAction(:final correct, :final atMs):
         if (correct) {
@@ -434,37 +474,45 @@ class TwistFinal extends PartyRound {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Finale aux dés (mode connecté, phase 2 : moteur prêt et testé)
+// Finale aux dés (mode connecté)
 // ─────────────────────────────────────────────────────────────────────────
 
 enum DiceStep { rolling, racing, won }
 
-/// Chaque équipe lance 2 dés. Ses lettres d'avance dépendent de son score
-/// multiplié par le total des dés (voir PartyRules.headStartLetters). Après
-/// un compte à rebours, une lettre de plus se révèle chaque seconde pour
-/// tout le monde. La première équipe qui tape le bon titre gagne la
-/// partie, quel que soit le score ; une mauvaise proposition la bloque 3 s.
+/// Un seul lancer de 2 dés pour toute la table (le MJ, ou l'hôte) : le total
+/// (2 à 12) vaut pour toutes les équipes. Ce qui se révèle, c'est le PITCH
+/// (une énigme de la semaine), caractère par caractère, jamais le titre.
+/// Au départ, chaque équipe voit déjà « son score × le total » caractères
+/// (plafonné à PartyRules.dicePitchCapRatio du pitch), puis un caractère de
+/// plus par seconde pour tout le monde. Quand tout le pitch est affiché
+/// pour toutes les équipes sans que personne ait trouvé, les lettres du
+/// titre se révèlent une par une, toutes les 3 s, pour tous (dernier
+/// indice ; espaces et ponctuation montrés d'office). La première équipe
+/// qui tape le bon titre gagne la partie, quel que soit le score ; une
+/// mauvaise proposition la bloque 3 s.
 ///
 /// « PAUSE 10 s » (décision de Damien, 21/11) : une fois dans la finale,
-/// chaque équipe peut arrêter la révélation des lettres pendant 10 s, pour
-/// tout le monde. Pendant ce temps, seule cette équipe voit encore les
-/// lettres ; les autres les voient masquées, mais tout le monde peut
-/// proposer un titre. Jamais deux pauses en même temps. Tout se calcule sur
+/// chaque équipe peut arrêter la révélation pendant 10 s, pour tout le
+/// monde. Pendant ce temps, seule cette équipe voit encore le texte ; les
+/// autres voient un message drôle, mais tout le monde peut proposer un
+/// titre. Jamais deux pauses en même temps. Tout se calcule sur
 /// l'horodatage de la pause (horloge commune), comme la révélation.
 class DiceFinal extends PartyRound {
   DiceFinal(super.teamCount, {required this.answer, required this.clue, required int seed, required this.scores})
       : revealOrder = PartyRules.revealOrder(answer, seed),
-        letterCount = PartyRules.letterCount(answer);
+        letterCount = PartyRules.letterCount(answer),
+        clueLength = PartyRules.charCount(clue);
 
   /// Titre à trouver.
   final String answer;
 
-  /// Texte de l'énigme affiché à toutes les équipes.
+  /// Pitch de l'énigme, révélé caractère par caractère.
   final String clue;
+  final int clueLength;
   final List<int> revealOrder;
   final int letterCount;
 
-  /// Scores de la partie au moment du dernier lancer.
+  /// Scores de la partie au moment du lancer.
   final List<int> Function() scores;
 
   @override
@@ -473,7 +521,10 @@ class DiceFinal extends PartyRound {
   int get length => 1;
 
   DiceStep step = DiceStep.rolling;
-  late List<(int, int)?> rolls = List.filled(teamCount, null);
+
+  /// Le lancer commun, null tant que personne n'a lancé.
+  (int, int)? roll;
+  int get diceTotal => roll == null ? 0 : roll!.$1 + roll!.$2;
   List<int> headStarts = const [];
   int raceStartMs = 0;
   final Map<int, int> _blockedUntil = {};
@@ -488,7 +539,7 @@ class DiceFinal extends PartyRound {
   @override
   void startQuestion(int atMs) {
     step = DiceStep.rolling;
-    rolls = List.filled(teamCount, null);
+    roll = null;
     headStarts = const [];
     _blockedUntil.clear();
     winner = null;
@@ -506,20 +557,43 @@ class DiceFinal extends PartyRound {
     return math.max(0, elapsed);
   }
 
-  /// Lettres révélées pour l'équipe [team] à l'instant [now] (avance + une
-  /// par seconde de course, hors pauses).
+  /// Caractères du pitch révélés à l'équipe [team] à l'instant [now]
+  /// (avance + un par seconde de course, hors pauses).
   int revealedFor(int team, int now) {
     if (step == DiceStep.rolling || headStarts.isEmpty) return 0;
-    if (step == DiceStep.won) return letterCount;
+    if (step == DiceStep.won) return clueLength;
     final elapsed = raceElapsedMs(now) ~/ PartyRules.diceRevealEveryMs;
-    return math.min(letterCount, headStarts[team] + elapsed);
+    return math.min(clueLength, headStarts[team] + elapsed);
   }
 
-  /// Ce que l'équipe [team] voit du titre : ses lettres révélées, ou des
-  /// « ? » pendant la pause d'une autre équipe.
+  /// Le pitch tel que l'équipe [team] le voit : ses premiers caractères, ou
+  /// rien pendant la pause d'une autre équipe.
+  String pitchFor(int team, int now) => hiddenFor(team, now) ? '' : PartyRules.prefix(clue, revealedFor(team, now));
+
+  /// Temps de course (hors pauses) à partir duquel le pitch est entièrement
+  /// affiché à toutes les équipes : la moins avancée l'atteint en dernier.
+  int get pitchCompleteAfterMs {
+    if (headStarts.isEmpty) return 0;
+    final slowest = headStarts.reduce(math.min);
+    return math.max(0, clueLength - slowest) * PartyRules.diceRevealEveryMs;
+  }
+
+  /// Lettres du titre révélées (pour tous) : aucune tant que le pitch n'est
+  /// pas affiché en entier pour toutes les équipes, puis une toutes les 3 s.
+  int titleLettersAt(int now) {
+    if (step == DiceStep.rolling || headStarts.isEmpty) return 0;
+    if (step == DiceStep.won) return letterCount;
+    final since = raceElapsedMs(now) - pitchCompleteAfterMs;
+    if (since < 0) return 0;
+    return math.min(letterCount, since ~/ PartyRules.diceTitleLetterEveryMs);
+  }
+
+  /// Le titre à trouver tel que l'équipe [team] le voit : des « _ » (jamais
+  /// de lettre avant le dernier indice), ou des « ? » pendant la pause d'une
+  /// autre équipe.
   String maskFor(int team, int now) => hiddenFor(team, now)
       ? PartyRules.hiddenMask(answer)
-      : PartyRules.mask(answer, revealOrder, revealedFor(team, now));
+      : PartyRules.mask(answer, revealOrder, titleLettersAt(now));
 
   bool isBlocked(int team, int now) => now < (_blockedUntil[team] ?? 0);
 
@@ -549,7 +623,7 @@ class DiceFinal extends PartyRound {
   bool canPause(int team, int now) =>
       step == DiceStep.racing && validTeam(team) && now >= raceStartMs && !hasPaused(team) && !_overlapsPause(now);
 
-  /// Lettres masquées pour l'équipe [team] : une autre équipe a mis pause.
+  /// Texte masqué pour l'équipe [team] : une autre équipe a mis pause.
   bool hiddenFor(int team, int now) {
     final p = pauseAt(now);
     return p != null && p.team != team;
@@ -558,19 +632,17 @@ class DiceFinal extends PartyRound {
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
     switch (action) {
-      case RollDiceAction(:final team, :final d1, :final d2, :final atMs):
-        if (step != DiceStep.rolling || !validTeam(team) || rolls[team] != null) return false;
+      case RollDiceAction(:final d1, :final d2, :final atMs):
+        if (step != DiceStep.rolling || roll != null) return false;
         if (!PartyRules.isDieValue(d1) || !PartyRules.isDieValue(d2)) return false;
-        rolls[team] = (d1, d2);
-        if (rolls.every((r) => r != null)) {
-          final s = scores();
-          headStarts = [
-            for (var t = 0; t < teamCount; t++)
-              PartyRules.headStartLetters(score: s[t], diceTotal: rolls[t]!.$1 + rolls[t]!.$2, letterCount: letterCount),
-          ];
-          raceStartMs = atMs + PartyRules.diceCountdownMs;
-          step = DiceStep.racing;
-        }
+        roll = (d1, d2);
+        final s = scores();
+        headStarts = [
+          for (var t = 0; t < teamCount; t++)
+            PartyRules.headStartChars(score: s[t], diceTotal: d1 + d2, charCount: clueLength),
+        ];
+        raceStartMs = atMs + PartyRules.diceCountdownMs;
+        step = DiceStep.racing;
         return true;
       case ProposeTitleAction(:final team, :final text, :final atMs):
         if (step != DiceStep.racing || !validTeam(team)) return false;

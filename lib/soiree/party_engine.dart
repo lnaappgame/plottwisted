@@ -27,7 +27,7 @@ class PartyEngine {
     rounds = [
       PitchRound(teams, plan.pitches),
       ChoiceRound(teams, plan.choices, dedicatedGm: config.hasDedicatedGm),
-      PingPongRound(teams, plan.themes),
+      PingPongRound(teams, plan.themes, announce: config.link == PartyLink.connected),
       if (config.finale == FinaleKind.dice && plan.finals.isNotEmpty)
         DiceFinal(teams,
             answer: plan.finals.first.answer,
@@ -101,9 +101,12 @@ class PartyEngine {
   void gmReady() => _send(GmReadyAction(now));
   void choose(int team, int choice) => _send(ChooseAction(now, team, choice));
   void timeout(int team) => _send(TurnTimeoutAction(now, team));
-  void rollDice(int team, [math.Random? rng]) {
+  /// Finale aux dés : UN seul lancer pour toute la table, par le MJ (ou
+  /// l'hôte). Les valeurs voyagent dans l'action ; le champ `team` (obligatoire
+  /// présent) vaut 0 : il ne désigne personne.
+  void rollDice([math.Random? rng]) {
     final (d1, d2) = PartyRules.rollDice(rng ?? math.Random());
-    _send(RollDiceAction(now, team, d1, d2));
+    _send(RollDiceAction(now, 0, d1, d2));
   }
 
   void proposeTitle(int team, String text) => _send(ProposeTitleAction(now, team, text));

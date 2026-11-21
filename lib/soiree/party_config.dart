@@ -84,8 +84,11 @@ class PartyConfig {
   /// joue la finale « Double twist ».
   FinaleKind get finale => link == PartyLink.connected ? FinaleKind.dice : FinaleKind.doubleTwist;
 
-  /// Nombre de joueurs impair : on propose qu'un joueur soit MJ dédié.
-  static bool offersDedicatedGm(int players) => players.isOdd;
+  /// Nombre de joueurs impair, et assez nombreux pour qu'il reste au moins
+  /// [teamCount] joueurs (donc 2 équipes d'au moins 1 joueur) une fois le MJ
+  /// retiré : on propose qu'un joueur soit MJ dédié. Jamais à moins de 3.
+  static bool offersDedicatedGm(int players, {int teamCount = minTeams}) =>
+      players.isOdd && players >= teamCount + 1;
 
   /// Joueurs nécessaires : au moins un par équipe, plus le MJ dédié.
   static int minPlayersFor(int teamCount, GmMode gm) {

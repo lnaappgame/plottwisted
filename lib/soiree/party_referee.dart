@@ -39,7 +39,7 @@ class PartyReferee {
     final sub = switch (r) {
       PitchRound p => '${p.buzzTeam}/${p.locked.length}/${p.resolved}',
       ChoiceRound c => c.step.name,
-      PingPongRound p => '${p.turnStartMs}/${p.themeOver}',
+      PingPongRound p => '${p.turnStartMs}/${p.themeOver}/${p.awaitingStart}',
       DiceFinal d => d.step.name,
       TwistFinal t => '${t.step.name}/${t.buzzTeam}/${t.locked.length}',
       _ => '',
@@ -118,11 +118,11 @@ class PartyReferee {
     return switch (action) {
       StartPartyAction() || TurnTimeoutAction() => false,
       StartRoundAction() || NextAction() || SkipAction() => m.gm,
-      GmReadyAction() => isReader(m),
+      GmReadyAction() => engine.round is PingPongRound ? m.gm : isReader(m),
+      RollDiceAction() => m.gm,
       JudgeAction() => canJudge(m),
       BuzzAction(:final team) ||
       ChooseAction(:final team) ||
-      RollDiceAction(:final team) ||
       PauseAction(:final team) =>
         m.team == team,
       ProposeTitleAction(:final team, :final text) =>
@@ -130,8 +130,8 @@ class PartyReferee {
     };
   }
 
-  /// Finale aux dés : lettres d'avance de l'équipe [team] (0 tant que tout
-  /// le monde n'a pas lancé).
+  /// Finale aux dés : caractères du pitch d'avance de l'équipe [team] (0 tant
+  /// que personne n'a lancé).
   int headStart(int team) {
     final f = engine.finaleRound;
     if (f is! DiceFinal || f.headStarts.isEmpty) return 0;
