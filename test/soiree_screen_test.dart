@@ -153,8 +153,10 @@ void main() {
     expect(find.text('LISTE DE RÉFÉRENCE'), findsOneWidget);
     expect(find.text('Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.'), findsOneWidget);
     await _tap(tester, 'partyNext');
-    await _tap(tester, 'partyStopTheme');
-    await _tap(tester, 'partyNext');
+    for (var i = 1; i < plan.themes.length; i++) {
+      await _tap(tester, 'partyStopTheme');
+      await _tap(tester, 'partyNext');
+    }
 
     // Finale « Double twist ».
     expect(find.text('DOUBLE TWIST'), findsOneWidget);

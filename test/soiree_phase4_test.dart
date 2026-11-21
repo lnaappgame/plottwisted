@@ -156,11 +156,11 @@ void main() {
   });
 
   group('finale : pitchs des énigmes de la semaine', () {
-    test('de 160 à 200 caractères, un par public et par soirée, tous différents', () {
+    test('de 160 à 200 caractères, 4 par public et par soirée, tous différents', () {
       final answers = <String>[];
       for (final s in kSoirees.where((s) => s.id != 'noel')) {
-        expect(s.finalEnigmas, hasLength(2), reason: '${s.id} : un famille, un amis');
-        expect(s.finalEnigmas.where((e) => e.family), hasLength(1), reason: s.id);
+        expect(s.finalEnigmas, hasLength(8), reason: '${s.id} : 4 famille, 4 amis');
+        expect(s.finalEnigmas.where((e) => e.family), hasLength(4), reason: s.id);
         for (final e in s.finalEnigmas) {
           final base = kEnigmes.firstWhere((b) => b.sujet == e.baseSubject);
           expect(base.texte.length, inInclusiveRange(160, 200), reason: '${s.id} ${e.baseSubject}');

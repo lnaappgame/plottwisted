@@ -162,3 +162,45 @@ Nouveaux types d'action `hold` (pause générale, booléen dans `correct`), `adj
 ### À savoir
 - Les tests de la phase 4 sont mis à jour : retrait des tests du MJ tournant, du chrono de 10 s et de la saisie de la finale.
 - Sons : `correct.wav` et `wrong.wav` (aucun nouveau fichier), comme en phase 4.
+
+## Phase 6 : 3e test du 21/11
+
+Troisième test de Damien (« là c'est pas mal »). Branche `soiree`, sans build ni push. Les `.arb` restent du JSON valide (`flutter gen-l10n` lancé à la fin, sans erreur ; les retours à la ligne des puces sont des `\n` échappés).
+
+### 1. Manche 1 : bonus « acteur »
+- Si le nom rouge est aussi un titre de film (le Joker, Beetlejuice, Sherlock Holmes, Deadpool…), le bonus devient « Quel acteur a joué ce rôle ? ». Détection : `namesOverlap` (titre normalisé de `decoyFilm` contient le nom rouge normalisé, ou l'inverse ; accents, articles et casse ignorés ; mots entiers). Champs : `PitchQuestion.redIsTitle`, `bonusIsActor`. Toujours +1 point.
+- Le MJ voit la réponse attendue (« Bonus : « le Joker » est joué par Joaquin Phoenix »). L'acteur est le champ `actor` de la base de PT (le vrai acteur du pitch : le rôle rouge vient d'un autre film du même acteur). **Aucun cas manquant** : tous les pitchs des soirées qui passent en bonus « acteur » ont leur acteur (test sur toute la base des soirées).
+- Test avec un exemple réel : Napoléon (nom rouge « le Joker », film « Joker », acteur Joaquin Phoenix) ; contre-exemple : Top Gun Maverick (Ethan Hunt, Mission : Impossible) garde le bonus « film ».
+
+### 2. Manche 2 : 3 questions par équipe
+- `PartyRules.choicesPerTeam = 3` (2 équipes = 6 questions, 4 équipes = 12), tirage sans répétition dans la soirée. En Amis : questions Amis d'abord, complétées par des questions Famille. En Famille : **jamais** de question Amis. Quand le stock manque, la manche est raccourcie à un nombre entier de questions par équipe.
+- **Stock insuffisant (à signaler à Cowork)** : chaque soirée n'a que 10 questions (5 ou 6 « famille » et 4 ou 5 « amis ») :
+  - soirées 1 et 2, Famille : 4/6 questions à 2 équipes, 3/9 à 3, 4/12 à 4 ;
+  - soirée 3, Famille : 6/6 à 2 équipes, 6/9 à 3, 4/12 à 4 ;
+  - soirées 1 à 3, Amis : complet à 2 et 3 équipes, 8/12 à 4 ;
+  - Noël (10 questions, toutes famille) : complet à 2 et 3 équipes, 8/12 à 4.
+  Pour 12 questions Famille à 4 équipes, il faudrait environ 12 questions « famille » par soirée.
+
+### 3. Manche 3 : 3 thèmes par équipe
+- `PartyRules.themesPerTeam = 3` (6, 9 ou 12 thèmes). L'équipe qui commence change à chaque thème (déjà le cas : équipe = numéro du thème modulo le nombre d'équipes). Aucun thème répété dans une soirée.
+- Les thèmes propres à la soirée d'abord (5), complétés par le fonds commun `kThemeBank` (`SoireeContent.extraThemes`) : un thème peut donc revenir d'une soirée à l'autre. Test d'unicité assoupli pour les thèmes seulement (strict pour la manche 2, les pitchs et les énigmes de finale). Noël n'a pas de fonds commun : 5 thèmes seulement. Le MJ peut toujours couper la manche avec « Fin de manche ».
+
+### 4. Finale : le MJ choisit le film
+- Avant le lancer, le MJ voit 4 énigmes de la semaine (160 à 200 caractères, titre visible pour lui seul) et touche celle à faire deviner. Le choix passe par le journal (action `choose`, déjà acceptée, index 0 à 3 : d'où 4 propositions et non 5). Les autres écrans affichent « Le maître du jeu choisit le film… » avec une animation. Avec une seule énigme, elle est choisie d'office.
+- Stock propre à chaque soirée et à chaque public (4 + 4 par soirée, 24 énigmes en tout, aucune répétition d'une soirée à l'autre, test). Noël : NF-1 et NF-2 seulement (en attendant Cowork).
+- Famille : Jack Sparrow, Jennifer Lawrence, Morgan Freeman, Johnny Depp (soirée 1) ; Barbie, Natalie Portman, Chris Hemsworth, Leonardo DiCaprio (2) ; Katniss Everdeen, Thanos, Samuel L. Jackson, Nicole Kidman (3). Amis : Les Dents de la mer, Le Terminator, Rocky, Charlize Theron (1) ; Apocalypse Now, Le Parrain, Jason Voorhees, Ana de Armas (2) ; Sueurs froides, Le Protecteur, Christian Bale, Florence Pugh (3). (Étiquettes famille / amis : choix de PT, à relire par Damien.)
+
+### 5. Pubs pendant la soirée (léger)
+- Avant la manche 1 : message d'excuse chaleureux sous les règles, sur tous les écrans (FR et EN). Le MJ continue avec « C'est parti ». La phrase « Aucune pub pendant la partie » est retirée (configuration, accueil de jonction et salon).
+- Manche 2 : à chaque question, les joueurs des équipes NON interrogées voient une interstitielle. Le MJ ne lit la question qu'une fois que tous l'ont fermée : « Pub en cours chez N joueurs… ». Chaque téléphone signale « pub terminée » par l'action `adDone` (nouveau type, voir règles ci-dessous), comptée par joueur (`by`) dans le journal, donc identique partout. Pub non chargée, refusée, sans consentement, sans pub (achat) ou en erreur : terminée tout de suite. Délai maximal 45 s (`PartyRules.partyAdTimeoutMs`), la pause du MJ ne le décompte pas. Plafond de 3 pubs par téléphone pendant la manche 2 (`PartyRules.partyAdsPerPhone`).
+- `AdService.showPartyAd()` réutilise l'emplacement interstitiel existant (mêmes règles : consentement UMP, « sans pub »). Le futur plafond de 3 clics par jour de la 1.0.16 s'appliquera à la fusion.
+- Sur le web : fausse pub de test en plein écran (« PUB (test) », bouton Fermer après 3 s).
+- Mesure : `party_ad {round, result: shown|closed|failed|skipped|timeout}` ; la vraie impression est `ad_watched` avec `placement: party_r2`.
+- Pas fait, noté pour plus tard : les pauses pub humoristiques entre les manches.
+
+### Règles Firestore
+`validAction` : ajouter le type `'adDone'` (champ `team` déjà accepté). Un seul changement : `'pause', 'hold', 'adjust', 'endRound', 'adDone'`.
+
+### Durée estimée d'une soirée (à confirmer au test)
+- 2 équipes : pitchs 6 (environ 8 min), manche 2 de 6 questions (environ 7 min pubs comprises), manche 3 de 6 thèmes (environ 9 min), finale (environ 4 min), transitions (environ 3 min) : **environ 30 minutes**.
+- 4 équipes : pitchs 10 (environ 12 min), manche 2 de 8 à 12 questions (environ 10 min), manche 3 de 12 thèmes (environ 20 min), finale, transitions : **environ 50 minutes**. Le MJ peut raccourcir avec « Fin de manche ».

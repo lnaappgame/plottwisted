@@ -57,13 +57,24 @@ void main() {
         themes.addAll(s.themes.map((t) => t.id));
         enigmas.addAll([for (final e in s.finalEnigmas) resolveFinalEnigma(e, 'fr').answer]);
       }
-      for (final list in [pitches, choices, themes, enigmas]) {
+      // Thèmes : un thème peut revenir d'une soirée à l'autre (fonds commun quand le
+      // stock ne suffit pas, 3 par équipe) ; l'unicité reste stricte pour les pitchs,
+      // la manche 2 et les énigmes de finale.
+      for (final list in [pitches, choices, enigmas]) {
         expect(list.toSet().length, list.length, reason: 'doublon dans $list');
       }
       // La réponse d'une énigme de finale n'est pas non plus un pitch.
       expect(answers.toSet().intersection(enigmas.toSet()), isEmpty);
       expect(choices.length, 40, reason: '3 × 10 + 10 de Noël');
-      expect(themes.length, 20, reason: '3 × 5 + 5 de Noël');
+      expect(themes.length, 20, reason: '3 × 5 + 5 de Noël (les thèmes propres de chaque soirée)');
+      for (final s in kSoirees) {
+        for (var teams = 2; teams <= 4; teams++) {
+          for (final family in [true, false]) {
+            final ids = PartyPlan.build(s, _config(teams, family: family)).themes.map((t) => t.id).toList();
+            expect(ids.toSet().length, ids.length, reason: 'aucun thème répété dans une soirée : ${s.id}');
+          }
+        }
+      }
     });
 
     test('à 4 équipes : assez de questions, Famille comme Amis, dans chaque soirée', () {
@@ -71,9 +82,12 @@ void main() {
         for (final family in [true, false]) {
           final plan = PartyPlan.build(s, _config(4, family: family));
           expect(plan.pitches, hasLength(PartyRules.pitchCount(4)), reason: '${s.id} famille=$family');
-          expect(plan.choices, hasLength(PartyRules.choiceCount(4)), reason: '${s.id} famille=$family');
-          expect(plan.themes, hasLength(PartyRules.themeCount(4)), reason: '${s.id} famille=$family');
-          expect(plan.finals, hasLength(1), reason: 'finale aux dés : une énigme');
+          // 3 questions par équipe quand le stock du public suffit ; en Famille, jamais de
+          // question Amis (manche plus courte, par équipes entières si le stock manque).
+          expect(plan.choices.length, lessThanOrEqualTo(PartyRules.choiceCount(4)), reason: '${s.id} famille=$family');
+          expect(plan.choices.length % 4, 0);
+          expect(plan.themes, hasLength(s.id == 'noel' ? 5 : PartyRules.themeCount(4)), reason: '${s.id} famille=$family');
+          expect(plan.finals, hasLength(s.id == 'noel' ? 2 : 4), reason: 'finale aux dés : le MJ choisit parmi 4 énigmes');
           expect(plan.pitches.map((p) => p.id).toSet(), hasLength(plan.pitches.length));
           // En mode connecté ou non, Double twist : 3 pitchs.
           final single = PartyPlan.build(s, _config(4, family: family, connected: false));
@@ -219,7 +233,7 @@ void main() {
       final answers = <String>{};
       for (var seed = 0; seed < 30; seed++) {
         final plan = PartyPlan.build(noel, _config(2, family: true, seed: seed));
-        answers.add(plan.finals.single.answer);
+        answers.addAll(plan.finals.map((q) => q.answer));
       }
       expect(answers, {'MAMAN, J\'AI RATÉ L\'AVION !', 'LE GRINCH'});
       // Ponctuation et espaces donnés d'office, tolérance sur l'article.
@@ -239,16 +253,17 @@ void main() {
   });
 
   group('finale : énigme', () {
-    test('aux dés : une énigme de la base de PT par public, en français comme en anglais', () {
+    test('aux dés : 4 énigmes de la base de PT par public pour le choix du MJ, en français comme en anglais', () {
       for (final s in kSoirees.where((s) => s.id != 'noel')) {
-        final family = PartyPlan.build(s, _config(3, family: true)).finals.single;
-        final friends = PartyPlan.build(s, _config(3)).finals.single;
-        expect(family.family, isTrue, reason: s.id);
-        expect(friends.family, isFalse, reason: s.id);
-        expect(family.answer, isNot(friends.answer));
-        final en = PartyPlan.build(s, _config(3, locale: 'en')).finals.single;
-        expect(en.answer, isNotEmpty);
-        expect(en.hasBonus, isFalse);
+        final family = PartyPlan.build(s, _config(3, family: true)).finals;
+        final friends = PartyPlan.build(s, _config(3)).finals;
+        expect(family, hasLength(4), reason: s.id);
+        expect(friends, hasLength(4), reason: s.id);
+        expect(family.every((q) => q.family), isTrue, reason: s.id);
+        expect(friends.every((q) => !q.family), isTrue, reason: s.id);
+        expect(family.map((q) => q.answer).toSet().intersection(friends.map((q) => q.answer).toSet()), isEmpty);
+        final en = PartyPlan.build(s, _config(3, locale: 'en')).finals;
+        expect(en.every((q) => q.answer.isNotEmpty && !q.hasBonus), isTrue);
       }
       // Sujet qui n'est pas un film : pas de « (année) » vide.
       final jack = resolveFinalEnigma(const FinalEnigma.base('JACK SPARROW', family: true), 'fr');

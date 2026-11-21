@@ -138,7 +138,8 @@ class _Phone {
 
   void open() {
     transport = session.openGame();
-    engine = PartyEngine.fromContent(kSoireeEssai, session.room.config, transport!);
+    engine = PartyEngine.fromContent(kSoireeEssai, session.room.config, transport!,
+        teamSizes: [for (var t = 0; t < session.room.config.teamCount; t++) session.membersOfTeam(t).length]);
     transport!.attach(engine!);
   }
 
@@ -529,6 +530,15 @@ void main() {
     final f = host.finaleRound as DiceFinal;
     expect(find.text('FINALE · FINALE AUX DÉS'), findsOneWidget);
 
+    // Avant le lancer, le MJ choisit le film : Lina attend (animation).
+    expect(f.step, DiceStep.picking);
+    expect(find.byKey(const ValueKey('partyDiceWaitPick')), findsOneWidget);
+    expect(find.text('Le maître du jeu choisit le film…'), findsOneWidget);
+    host.choose(0, 1);
+    await _settle(tester);
+    expect(f.picked, 1);
+    expect(f.step, DiceStep.rolling);
+    expect(f.answer, host.plan.finals[1].answer);
     // Un seul lancer pour la table : Lina ne le fait pas, le MJ lance.
     expect(find.byKey(const ValueKey('partyRoll')), findsNothing, reason: 'un joueur d\'équipe ne lance pas');
     expect(f.roll, isNull);
@@ -579,6 +589,97 @@ void main() {
     host.judge(correct: false);
     await _settle(tester);
     expect(find.byKey(const ValueKey('partyDiceTurnWait')), findsOneWidget, reason: 'chacun son tour');
+    expect(tester.takeException(), isNull);
+    await table.dispose(tester);
+  });
+
+  testWidgets('manche 2 : pub pour les équipes non interrogées, le MJ attend qu\'elles aient fini', (tester) async {
+    final table = await _Table.create(tester);
+    final lina = await table.join(tester, 'g1', 'Lina'); // Les Rouges
+    final paul = await table.join(tester, 'g2', 'Paul'); // Les Bleus
+    final linaPhone = _Phone(table.server.phone('g1'), lina);
+    table.phones.add(linaPhone);
+    await _drive(tester, table.host.session.startGame());
+    table.host.open();
+    linaPhone.open();
+    final host = table.host.e;
+    host.startParty();
+    host.startRound();
+    host.endRound();
+    host.next();
+    host.next();
+    final runs = <Completer<String>>[];
+    await _pump(
+      tester,
+      SoireeRoomScreen(
+        session: paul,
+        adRunner: (context) {
+          final c = Completer<String>();
+          runs.add(c);
+          return c.future;
+        },
+      ),
+    );
+    await _settle(tester);
+    expect(runs, isEmpty, reason: 'pas de pub avant la manche 2');
+    host.startRound();
+    await _settle(tester);
+    final r = host.choiceRound;
+    expect(r.adsEnabled, isTrue);
+    // Question 1 : pour Les Rouges (Lina). Paul (Bleus) voit une pub ; le MJ attend.
+    expect(r.targetTeam, 0);
+    expect(runs, hasLength(1));
+    expect(r.adPending, 1);
+    expect(r.adBlocking(host.now), isTrue);
+    // Paul ferme la pub : il signale « pub terminée », le MJ est libéré.
+    runs.single.complete('closed');
+    await _settle(tester);
+    expect(r.adPending, 0);
+    expect(r.adBlocking(host.now), isFalse);
+    // Question 2 : pour Les Bleus (Paul) : pas de pub pour lui, mais pour Lina.
+    host.skip();
+    host.next();
+    await _settle(tester);
+    expect(r.targetTeam, 1);
+    expect(runs, hasLength(1), reason: 'l\'équipe interrogée ne voit pas de pub');
+    expect(r.adPending, 1);
+    expect(r.adBlocking(host.now), isTrue, reason: 'Lina n\'a pas fini');
+    linaPhone.e.adDone(0);
+    await _settle(tester);
+    expect(r.adBlocking(host.now), isFalse);
+    expect(tester.takeException(), isNull);
+    await table.dispose(tester);
+  });
+
+  testWidgets('écran du MJ en manche 2 : « Pub en cours chez N joueurs… » tant qu\'il reste une pub', (tester) async {
+    final table = await _Table.create(tester);
+    final lina = await table.join(tester, 'g1', 'Lina');
+    final paul = await table.join(tester, 'g2', 'Paul');
+    final linaPhone = _Phone(table.server.phone('g1'), lina);
+    final paulPhone = _Phone(table.server.phone('g2'), paul);
+    table.phones.addAll([linaPhone, paulPhone]);
+    await _pump(tester, SoireeRoomScreen(session: table.host.session));
+    await _settle(tester);
+    await _tap(tester, 'partyRoomStart');
+    linaPhone.open();
+    paulPhone.open();
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyAdSorry')), findsOneWidget, reason: 'excuse avant la manche 1');
+    await _tap(tester, 'partyGo');
+    await _tap(tester, 'partyBarEnd');
+    await _tap(tester, 'partyEndRoundConfirm');
+    await _tap(tester, 'partyNext');
+    await _tap(tester, 'partyNext');
+    await _tap(tester, 'partyGo');
+    // Question 1 (Rouges) : Paul (Bleus) regarde une pub ; le MJ ne lit pas encore.
+    expect(find.byKey(const ValueKey('partyAdWaiting')), findsOneWidget);
+    expect(find.text('Pub en cours chez 1 joueur…'), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyReaderPanel')), findsNothing, reason: 'question cachée au MJ');
+    paulPhone.e.adDone(1);
+    await _settle(tester);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const ValueKey('partyAdWaiting')), findsNothing);
+    expect(find.byKey(const ValueKey('partyReaderPanel')), findsOneWidget);
     expect(tester.takeException(), isNull);
     await table.dispose(tester);
   });

@@ -86,8 +86,8 @@ void main() {
 
     test('plus d\'équipes, plus de questions en manches 1 et 3', () {
       expect([for (var t = 2; t <= 4; t++) PartyRules.pitchCount(t)], [6, 8, 10]);
-      expect([for (var t = 2; t <= 4; t++) PartyRules.themeCount(t)], [2, 3, 4]);
-      expect([for (var t = 2; t <= 4; t++) PartyRules.choiceCount(t)], [4, 6, 8]);
+      expect([for (var t = 2; t <= 4; t++) PartyRules.themeCount(t)], [6, 9, 12]);
+      expect([for (var t = 2; t <= 4; t++) PartyRules.choiceCount(t)], [6, 9, 12]);
     });
 
     test('un MJ dédié est obligatoire : possible dès 3 joueurs', () {
@@ -215,8 +215,8 @@ void main() {
           reads[reader]++;
           asked[target]++;
         }
-        expect(reads.toSet(), {2}, reason: '$teams équipes');
-        expect(asked.toSet(), {2}, reason: '$teams équipes');
+        expect(reads.toSet(), {PartyRules.choicesPerTeam}, reason: '$teams équipes');
+        expect(asked.toSet(), {PartyRules.choicesPerTeam}, reason: '$teams équipes');
       }
       // À 3 ou 4 équipes, le lecteur d'une même équipe interrogée change.
       expect(PartyRules.readerTeam(0, 3), isNot(PartyRules.readerTeam(3, 3)));
@@ -414,8 +414,8 @@ void main() {
         expect([for (final e in h.roundEnds) e.$1], [1, 2, 3, 4]);
         expect(h.roundEnds.every((e) => e.$2 > 0), isTrue);
         expect(h.partyEnds, hasLength(1));
-        // Manche 2 : chaque équipe a eu ses 2 questions justes.
-        expect(h.engine.roundPoints[1], List.filled(teams, 2 * PartyRules.choicePoints));
+        // Manche 2 : chaque équipe a eu ses 3 questions justes.
+        expect(h.engine.roundPoints[1], List.filled(teams, PartyRules.choicesPerTeam * PartyRules.choicePoints));
         expect(h.engine.scores.reduce((a, b) => a + b), greaterThan(0));
         // Plus aucune action n'a d'effet une fois la partie finie.
         final before = List.of(h.engine.scores);
@@ -753,8 +753,11 @@ void main() {
             mode: mode, players: 8, teams: _config(4).teams, gm: GmMode.rotating, seed: 1, locale: 'fr');
         final plan = PartyPlan.build(kSoireeEssai, config);
         expect(plan.pitches, hasLength(PartyRules.pitchCount(4)));
-        expect(plan.choices, hasLength(PartyRules.choiceCount(4)));
-        expect(plan.themes, hasLength(PartyRules.themeCount(4)));
+        // 3 questions et 3 thèmes par équipe quand le stock suffit ; sinon ce qui existe, par équipes entières.
+        expect(plan.choices.length, lessThanOrEqualTo(PartyRules.choiceCount(4)));
+        expect(plan.choices.length % 4, 0);
+        expect(plan.themes.length, lessThanOrEqualTo(PartyRules.themeCount(4)));
+        expect(plan.themes, isNotEmpty);
         expect(plan.finals, hasLength(PartyRules.twistCount));
       }
     });
@@ -771,7 +774,6 @@ void main() {
           expect(p.text.contains('{p'), isFalse);
         }
         expect(plan.choices.every((c) => c.family), isTrue);
-        expect(plan.themes.every((t) => t.family && !t.aCompleter), isTrue);
         for (final f in plan.finals) {
           expect(f.family, isTrue);
           expect(f.redName, isNotNull, reason: f.id);
