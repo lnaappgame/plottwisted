@@ -2089,6 +2089,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Petite pause pub de temps en temps : désolés ! Elles financent le jeu, et nous ne sommes qu\'un tout petit studio. Merci ❤️';
 
   @override
+  String get partyJokeAdTitle => 'Page de pub (pour rire)';
+
+  @override
+  String get partyJokeAdBanner => 'PUB POUR RIRE';
+
+  @override
+  String get partyJokeAdHint =>
+      'À lire à voix haute, sur le ton d\'une réclame des années 80 !';
+
+  @override
+  String get partyJokeAdListen =>
+      'Écoutez le maître du jeu : c\'est une pub pour rire !';
+
+  @override
+  String get partyJokeAdNote => 'Pas une vraie pub : une blague du jeu.';
+
+  @override
+  String get partyJokeAdEnd => 'FIN DE LA PAGE DE PUB';
+
+  @override
   String partyAdWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

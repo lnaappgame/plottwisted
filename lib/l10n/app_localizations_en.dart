@@ -2077,6 +2077,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'An ad break now and then: sorry! They fund the game, and we are just a tiny studio. Thank you ❤️';
 
   @override
+  String get partyJokeAdTitle => 'Commercial break (just for laughs)';
+
+  @override
+  String get partyJokeAdBanner => 'JOKE AD';
+
+  @override
+  String get partyJokeAdHint => 'Read it out loud, in an 80s commercial voice!';
+
+  @override
+  String get partyJokeAdListen => 'Listen to the game master: it is a joke ad!';
+
+  @override
+  String get partyJokeAdNote => 'Not a real ad: just a joke from the game.';
+
+  @override
+  String get partyJokeAdEnd => 'END OF THE AD BREAK';
+
+  @override
   String partyAdWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

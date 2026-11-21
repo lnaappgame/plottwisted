@@ -37,6 +37,10 @@ class AnalyticsService {
   Future<void> logPartyAd({required int round, required String result}) =>
       _log('party_ad', {'round': round, 'result': result});
 
+  /// Mode Soirée : une « page de pub (pour rire) » entre deux manches
+  /// (fausse pub humoristique, id de la pub). Ce n'est pas une pub AdMob.
+  Future<void> logPartyFakeAd({required String id}) => _log('party_fake_ad', {'id': id});
+
   /// Le joueur vient de terminer le tout dernier niveau du tout dernier
   /// monde disponible (Jeu principal) — pas de nouveau contenu à proposer
   /// tant qu'une mise à jour n'en ajoute pas. [worldCount] = nombre de

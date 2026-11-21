@@ -387,6 +387,9 @@ void main() {
     expect(find.byKey(const ValueKey('partyRecap')), findsOneWidget, reason: 'récapitulatif des scores');
     host.next();
     await _settle(tester);
+    expect(find.byKey(const ValueKey('partyJokeAdTv')), findsOneWidget, reason: 'page de pub pour rire');
+    host.next();
+    await _settle(tester);
     expect(find.text('CHOIX ABSURDE'), findsOneWidget, reason: 'annonce de la manche suivante');
     host.startRound();
     await _settle(tester);
@@ -495,6 +498,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2000));
     expect(tester.widget<Text>(find.byKey(const ValueKey('partyRecapScore1'))).data, '1');
     await _tap(tester, 'partyNext');
+    // Page de pub pour rire : le MJ la passe avec « Fin de la page de pub ».
+    expect(find.byKey(const ValueKey('partyJokeAdTv')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyJokeAdBanner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyJokeAdEnd')), findsOneWidget);
+    await _tap(tester, 'partyJokeAdEnd');
     expect(find.byKey(const ValueKey('partyRoundBullets')), findsOneWidget);
     expect(find.text('CHOIX ABSURDE'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -522,6 +530,7 @@ void main() {
       }
       host.next();
       host.next();
+      host.next(); // page de pub pour rire
     }
     expect(host.stage, PartyStage.finale);
     host.startRound();
@@ -608,6 +617,7 @@ void main() {
     host.endRound();
     host.next();
     host.next();
+    host.next(); // page de pub pour rire
     final runs = <Completer<String>>[];
     await _pump(
       tester,
@@ -670,6 +680,7 @@ void main() {
     await _tap(tester, 'partyEndRoundConfirm');
     await _tap(tester, 'partyNext');
     await _tap(tester, 'partyNext');
+    await _tap(tester, 'partyJokeAdEnd');
     await _tap(tester, 'partyGo');
     // Question 1 (Rouges) : Paul (Bleus) regarde une pub ; le MJ ne lit pas encore.
     expect(find.byKey(const ValueKey('partyAdWaiting')), findsOneWidget);

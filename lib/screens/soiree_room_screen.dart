@@ -28,6 +28,7 @@ import '../theme/app_theme.dart';
 import '../widgets/scifi_background.dart';
 import '../widgets/party_dice.dart';
 import '../widgets/party_fake_ad.dart';
+import '../widgets/party_joke_ad.dart';
 import '../widgets/soiree_anim.dart';
 import '../widgets/soiree_widgets.dart';
 
@@ -157,8 +158,21 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     if (transport != null) unawaited(transport.close());
   }
 
+  int? _jokeAdLogged;
+
+  /// Mesure `party_fake_ad {id}` : une fois par page de pub pour rire, par le
+  /// téléphone du pilote seulement (pas un par joueur).
+  void _logJokeAd() {
+    final e = _engine;
+    final ad = e?.fakeAd;
+    if (e == null || ad == null || _jokeAdLogged == e.finishedRoundNumber) return;
+    _jokeAdLogged = e.finishedRoundNumber;
+    if (PartyReferee.canPilot(session.me, isHost: session.isHost)) unawaited(_analytics.logPartyFakeAd(id: ad.id));
+  }
+
   void _onEngine() {
     _soundOnReveal();
+    _logJokeAd();
     _maybeShowAd();
     if (mounted) setState(() {});
   }
@@ -942,6 +956,8 @@ class _RoomView {
       content = roundEnd();
     } else if (e.outro == 2) {
       content = recap();
+    } else if (e.outro == 3) {
+      content = jokeAd();
     } else if (e.intro) {
       content = intro();
     } else {
@@ -1103,6 +1119,31 @@ class _RoomView {
       ),
       const SizedBox(height: 20),
       nextButton(),
+    ]);
+  }
+
+  /// « Page de pub (pour rire) » : entre le récapitulatif et l'annonce de la
+  /// manche suivante. Le MJ lit le spot à voix haute puis passe.
+  Widget jokeAd() {
+    final ad = e.fakeAd;
+    if (ad == null) return Center(child: nextButton());
+    return scrollable([
+      Align(alignment: Alignment.centerLeft, child: closeButton()),
+      banners(),
+      Text(t.partyJokeAdTitle.toUpperCase(),
+          key: const ValueKey('partyJokeAdTitle'),
+          textAlign: TextAlign.center,
+          style: AppTextStyles.body(size: 16, weight: FontWeight.w800, color: AppColors.gold).copyWith(letterSpacing: 2)),
+      const SizedBox(height: 10),
+      PartyJokeAd(banner: t.partyJokeAdBanner, product: ad.product, slogan: ad.slogan, lines: ad.lines),
+      const SizedBox(height: 10),
+      body(isGm ? t.partyJokeAdHint : t.partyJokeAdListen, size: 13, color: AppColors.goldBright, weight: FontWeight.w700),
+      body(t.partyJokeAdNote, key: const ValueKey('partyJokeAdNote'), size: 11, color: colors.muted),
+      const SizedBox(height: 14),
+      if (canPilot)
+        PartyButton(buttonKey: const ValueKey('partyJokeAdEnd'), label: t.partyJokeAdEnd, onPressed: e.next)
+      else
+        body(t.partyWaitPilot(pilotName), size: 12, color: colors.muted),
     ]);
   }
 

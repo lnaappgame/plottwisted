@@ -3535,6 +3535,42 @@ abstract class AppLocalizations {
   /// **'Petite pause pub de temps en temps : désolés ! Elles financent le jeu, et nous ne sommes qu\'un tout petit studio. Merci ❤️'**
   String get partyAdSorry;
 
+  /// No description provided for @partyJokeAdTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page de pub (pour rire)'**
+  String get partyJokeAdTitle;
+
+  /// No description provided for @partyJokeAdBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'PUB POUR RIRE'**
+  String get partyJokeAdBanner;
+
+  /// No description provided for @partyJokeAdHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'À lire à voix haute, sur le ton d\'une réclame des années 80 !'**
+  String get partyJokeAdHint;
+
+  /// No description provided for @partyJokeAdListen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écoutez le maître du jeu : c\'est une pub pour rire !'**
+  String get partyJokeAdListen;
+
+  /// No description provided for @partyJokeAdNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas une vraie pub : une blague du jeu.'**
+  String get partyJokeAdNote;
+
+  /// No description provided for @partyJokeAdEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'FIN DE LA PAGE DE PUB'**
+  String get partyJokeAdEnd;
+
   /// No description provided for @partyAdWaiting.
   ///
   /// In fr, this message translates to:
