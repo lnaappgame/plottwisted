@@ -204,3 +204,57 @@ Troisième test de Damien (« là c'est pas mal »). Branche `soiree`, sans buil
 ### Durée estimée d'une soirée (à confirmer au test)
 - 2 équipes : pitchs 6 (environ 8 min), manche 2 de 6 questions (environ 7 min pubs comprises), manche 3 de 6 thèmes (environ 9 min), finale (environ 4 min), transitions (environ 3 min) : **environ 30 minutes**.
 - 4 équipes : pitchs 10 (environ 12 min), manche 2 de 8 à 12 questions (environ 10 min), manche 3 de 12 thèmes (environ 20 min), finale, transitions : **environ 50 minutes**. Le MJ peut raccourcir avec « Fin de manche ».
+
+
+## Phase 7 : contenu Cowork du 21/11
+
+Contenu de `notes/pt-banc-essai/cowork-soiree-contenu.md` (à partir de la ligne 224) et « vraies fausses pubs » entre les manches. Branche `soiree`, sans build ni push. Rien n'est inventé : tout vient du fichier de Cowork. `flutter gen-l10n` lancé, les `.arb` sont du JSON valide (les nouvelles chaînes n'ont aucun retour à la ligne).
+
+### Contenu intégré
+- **Manche 2 réécrite (lot 3 bis)** : M2-01 à M2-32 avec les fausses réponses « folles » et l'anecdote `anecdote` (« Le saviez-vous ? ») sur chaque question. M2-06 et M2-17 sont remplacées par M2-31 et M2-32 (les ids `m2-06` et `m2-17` n'existent plus). La bonne réponse reste en A (le mélange existait déjà). Les questions et sources des 28 questions gardées sont conservées ; la source de l'anecdote est ajoutée quand elle diffère.
+- **Stock de manche 2** : M2-33 à M2-62. Total : **60 questions, 36 Famille et 24 Amis** (Cowork compte 62 en incluant les 2 remplacées).
+- **Stock de ping-pong** : M3-16 à M3-37. Total : **37 thèmes, 20 Famille et 17 Amis** (il en manque 3, Amis). M3-37 (Jugnot) n'a que 7 films : marqué `aCompleter`, donc tiré en dernier.
+- **Noël** (`lib/data/soiree_noel_data.dart`, généré) : 10 pitchs de manche 1 (5 Famille, 5 Amis avec nom rouge, film d'origine et acteur pour le bonus), 12 questions de manche 2 (N2-01 à N2-16, 12 retenues), 12 thèmes (N3-01 à N3-12), 5 finales NF-1 à NF-5 (193 à 200 caractères). Le MJ en voit 4 sur 5, tirées avec la graine.
+- **Répliques de fin** : 11 de victoire (9 Famille) et 11 de défaite (10 Famille) dans `kSoireeWinQuotes` et `kSoireeLoseQuotes`, texte VF exact, film, année, source (première URL de Cowork ; D-05 et D-06 reprennent la page de D-04). « Je suis le maître du monde ! » reste pour Titanic. Seule la version française est utilisée (colonne EN de Cowork non reprise).
+- **N3-05** : toujours `byActor`, test ajouté.
+
+### Nouveautés de code
+- `PitchRef.custom(CustomPitch)` : pitch écrit à part, hors base de PT. Le nom rouge est marqué `**Max**` dans le texte, avec `redFilm` et `redActor`. Un pitch Amis écrit à part n'est jamais proposé en Famille (il n'a pas de vrai nom). `SoireeContent.extraPitches` : complément de la manche 1 (Noël : les anciens pitchs de la base de PT, Famille seulement, après les 5 pitchs Famille de Noël).
+- `ChoiceQuestion.film` : le film (ou la licence) dont parle la question, relevé depuis la source de Cowork. Le tirage de la manche 2 évite deux questions du même film dans une partie tant que le stock le permet.
+- **Thèmes** : en Famille, plus jamais de thème Amis (avant : complétait en dernier recours) ; en Amis, les thèmes Amis (soirée puis fonds commun) passent avant les thèmes Famille. N3-10 (Cowork : Amis) est marqué `adultsOnly` pour que Noël Famille ne le propose pas.
+
+### Répartition des 3 soirées
+Chaque soirée a **20 questions : 12 Famille + 8 Amis**. Aucune question n'est dans deux soirées. **Un même film n'apparaît jamais deux fois dans une soirée** (test), ce qui couvre toutes les paires listées par Cowork (Piège de cristal 3 questions, Dents de la mer, Nemo, Là-haut, Monstres et Cie, E.T., Star Wars, SOS Fantômes, Retour vers le futur, Roi lion) et d'autres que Cowork n'avait pas relevées (Toy Story, Cars, Les Indestructibles, Moi moche et méchant, Jurassic Park, Titanic…). Famille : 12 questions Famille ; Amis : 8 Amis + 4 Famille. Les licences Seigneur des anneaux : « Les Deux Tours » (M2-15, 51, 58) est séparée par soirée ; « Le Retour du roi » (M2-29) est vue comme un autre film.
+- Thèmes propres à chaque soirée (le reste vient du fonds commun `kThemeBank`) : soirée 1 : 13 thèmes (7 Famille, 6 Amis), soirée 2 : 13 (7, 6), soirée 3 : 11 (6, 5).
+
+### État du stock (à 4 équipes = 12 questions et 12 thèmes)
+| | Famille | Amis |
+|---|---|---|
+| Soirées 1, 2, 3, manche 1 | 10 pitchs (inchangé) | 10 pitchs (inchangé) |
+| Soirées 1, 2, 3, manche 2 | 12 sur 12 | 12 sur 12 (8 Amis + 4 Famille) |
+| Soirées 1, 2, 3, manche 3 | 12 sur 12 (stock Famille 20) | 12 sur 12 (stock 37) |
+| Noël, manche 1 | 5 Noël + 5 de la base de PT | 10 (5 + 5) |
+| Noël, manche 2 | 12 sur 12 | 12 sur 12 |
+| Noël, manche 3 | **11 sur 12** (N3-10 est Amis) | 12 sur 12 |
+| Noël, finale | 4 sur 5 énigmes au choix | 4 sur 5 |
+
+Noël : 12 questions mais 7 films seulement (Elfe 3 fois, Grinch 2, Maman j'ai raté l'avion 2, La vie est belle 2). La règle « jamais deux questions du même film » ne peut donc tenir que jusqu'à 7 questions (à 2 équipes, 6 questions : tenue). À 3 et 4 équipes, des doublons de film sont inévitables avec ce stock. À signaler à Cowork : 2 à 5 questions Noël sur d'autres films.
+
+### Fausses pubs (« PUB POUR RIRE »)
+- `lib/data/soiree_fake_ads_data.dart` (généré) : 20 pubs (14 Famille, 6 Amis), produit, slogan et spot ; `FakeAd.lines` coupe le spot par phrases pour la lecture.
+- `pickFakeAds(seed, family)` : 3 pubs par partie, déterministes (graine), sans répétition ; jamais une pub Amis en Famille ; en Amis, les pubs Amis d'abord. `PartyPlan.fakeAds`.
+- Moteur : un nouvel écran de transition `outro` 3, après le récapitulatif (`outro` 2) et avant l'annonce de la manche suivante. Le MJ passe avec `next` (type d'action existant : **aucun changement des règles Firestore**). Une pub par transition (3 par soirée), pas après la finale. `PartyEngine.fakeAd` donne la pub de la transition en cours. Un seul téléphone : pas de transition, donc pas de pub (inchangé).
+- Écran (`lib/widgets/party_joke_ad.dart`) : petit téléviseur doré sur fond sombre, bandeau cramoisi « PUB POUR RIRE », lignes de balayage, allumage en trait lumineux, balayage et scintillement, animation FINIE (1,3 s). Texte : « Page de pub (pour rire) », consigne au MJ (« À lire à voix haute… »), « Pas une vraie pub : une blague du jeu. », bouton « FIN DE LA PAGE DE PUB » pour le MJ (ou l'hôte). Aucun lien, aucun bouton qui imite la fermeture d'une vraie pub (test), aucune croix.
+- Mesure `party_fake_ad {id}`, envoyée une fois par page de pub, par le téléphone du pilote seulement (pas un par joueur). Ce n'est pas une pub AdMob : aucun appel à `AdService`, rien dans le plafond des vraies pubs.
+- Pubs écrites en français : **pas de page de pub en anglais** (`PartyPlan.fakeAds` vide, la transition garde ses 2 écrans), comme les pitchs de Noël qui restent en français.
+- Textes de l'écran dans les `.arb` : `partyJokeAdTitle`, `partyJokeAdBanner`, `partyJokeAdHint`, `partyJokeAdListen`, `partyJokeAdNote`, `partyJokeAdEnd` (FR et EN).
+
+### Tests
+Nouveau `test/soiree_phase7_test.dart` (stocks, répartition 12 + 8, 3 par équipe, paires de films, Noël complet, répliques, fausses pubs : une par transition, sans répétition, Famille respectée, écran sans bouton). Tests existants mis à jour (compteurs, Noël à 5 finales, nouvelle étape de transition) ; connexion à 3 téléphones inchangée et verte. Total : 487 tests verts, `flutter analyze` sans erreur.
+
+### Ce qui manque (à demander à Cowork)
+- **30 finales** des soirées 1 à 3 : en attendant, le jeu pioche toujours dans les énigmes de la semaine de PT (4 par public et par soirée).
+- **3 thèmes Amis** (ping-pong : 37 sur 40) ; Noël Famille n'a que 11 thèmes (N3-10 est Amis).
+- **1 réplique de victoire et 1 de défaite** (11 sur 12).
+- Noël : des questions sur d'autres films (7 films seulement pour 12 questions) ; les pubs et les répliques n'ont pas de version anglaise.
+- M3-37 (Jugnot) : 7 films, à compléter ; M3-21, M3-35 : listes tronquées selon Cowork (le MJ accepte les autres films justes).
