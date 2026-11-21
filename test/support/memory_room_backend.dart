@@ -180,8 +180,9 @@ class MemoryRoomBackend implements PartyRoomBackend {
   Future<void> updateMember(String code, PartyMember member) async {
     await _net();
     server._checkWrite();
-    if (member.uid != uid) throw StateError('permission-denied');
-    final data = server.players[code]?[uid];
+    // Règles Firestore : soi-même, ou l'hôte (maître du jeu choisi par l'hôte).
+    if (member.uid != uid && server.rooms[code]?['hostUid'] != uid) throw StateError('permission-denied');
+    final data = server.players[code]?[member.uid];
     if (data == null) throw StateError('not-found');
     data.addAll(member.toJson());
     server._changed();

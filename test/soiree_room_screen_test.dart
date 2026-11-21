@@ -226,9 +226,9 @@ void main() {
     expect(find.text('Lina'), findsOneWidget);
     expect(find.text('Paul'), findsOneWidget);
     expect(find.text('3 joueurs'), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyRoomGm')), findsOneWidget, reason: 'impair : MJ proposé');
+    expect(find.byKey(const ValueKey('partyRoomGm')), findsOneWidget, reason: 'qui est le maître du jeu ?');
 
-    // Lancement : le carton de la manche 1, puis le pitch et le buzzer.
+    // Lancement : le carton de la manche 1 (règles en puces), puis le pitch.
     await _tap(tester, 'partyRoomStart');
     expect(find.text('LE PITCH'), findsOneWidget);
     expect(analytics.events, ['party_start mode=connected teams=2 players=3']);
@@ -238,16 +238,16 @@ void main() {
     await _settle(tester);
     await _tap(tester, 'partyGo');
     expect(find.byKey(const ValueKey('partyPitch')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyCommandBar')), findsOneWidget, reason: 'le MJ a sa barre de commandes');
     expect(table.phones.first.e.stage, PartyStage.round1);
-    await _tap(tester, 'partyMyBuzzer');
-    expect(find.byKey(const ValueKey('partyYourTurn')), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyJudgeCall')), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyRight')), findsNothing, reason: 'on ne se valide pas soi-même');
-    // Lina (Les Bleus) valide sur son téléphone.
-    table.phones.first.e.judge(correct: true);
+    // Lina (Les Rouges) buzze sur son téléphone : le MJ valide sur le sien.
+    table.phones.first.e.buzz(0);
     await _settle(tester);
+    expect(find.byKey(const ValueKey('partyRight')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyJudgeCall')), findsOneWidget);
+    await _tap(tester, 'partyRight');
     expect(find.textContaining('Les Rouges : +'), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyNext')), findsOneWidget, reason: 'l\'hôte mène la partie');
+    expect(find.byKey(const ValueKey('partyNext')), findsOneWidget, reason: 'le MJ mène la partie');
     expect(tester.takeException(), isNull);
 
     await table.dispose(tester);
@@ -273,10 +273,10 @@ void main() {
     expect(find.text('Lina (toi)'), findsOneWidget);
     expect(find.text('En attente du lancement par Damien…'), findsOneWidget);
     expect(analytics.events, ['party_join via=code']);
-    // Lina arrive chez Les Bleus (l'équipe la moins remplie), puis change.
-    expect(table.server.players[table.code]!['g1']!['team'], 1);
-    await _tap(tester, 'partyRoomTeam0');
+    // Lina arrive chez Les Rouges (l'équipe la moins remplie, le MJ n'en a pas), puis change.
     expect(table.server.players[table.code]!['g1']!['team'], 0);
+    await _tap(tester, 'partyRoomTeam1');
+    expect(table.server.players[table.code]!['g1']!['team'], 1);
     await table.dispose(tester);
   });
 
@@ -355,92 +355,171 @@ void main() {
     await table.dispose(tester);
   });
 
-  testWidgets('manche 2 sur le téléphone d\'un joueur : lecteur, puis équipe interrogée', (tester) async {
+  testWidgets('manche 2 sur le téléphone d\'un joueur : pavé A B C D tout de suite, confirmation avant d\'envoyer', (tester) async {
     final table = await _Table.create(tester);
-    final lina = await table.join(tester, 'g1', 'Lina'); // Les Bleus
-    final paul = await table.join(tester, 'g2', 'Paul'); // Les Rouges
+    final lina = await table.join(tester, 'g1', 'Lina'); // Les Rouges, interrogés en premier
+    final paul = await table.join(tester, 'g2', 'Paul'); // Les Bleus
     table.phones.add(_Phone(table.server.phone('g2'), paul));
     await _drive(tester, table.host.session.startGame());
     table.host.open();
     table.phones.last.open();
-    table.host.e.startParty();
+    final host = table.host.e;
+    host.startParty();
     await _pump(tester, SoireeRoomScreen(session: lina));
     await _settle(tester);
     expect(find.text('LE PITCH'), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyWaitPilot')), findsOneWidget, reason: 'seul le meneur lance la manche');
+    expect(find.byKey(const ValueKey('partyWaitPilot')), findsOneWidget, reason: 'seul le MJ lance la manche');
+    expect(find.byKey(const ValueKey('partyRoundBullets')), findsOneWidget, reason: 'règles en puces');
     expect(find.byKey(const ValueKey('partyMe')), findsOneWidget);
 
-    // L'hôte passe les pitchs.
-    final host = table.host.e;
+    // Le MJ passe les pitchs, puis les écrans de transition.
     host.startRound();
     for (var i = 0; i < host.pitchRound.length; i++) {
       host.skip();
       host.next();
     }
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyRoundEnd')), findsOneWidget, reason: 'écran « Fin de la manche 1 »');
+    expect(find.text('FIN DE LA MANCHE 1'), findsOneWidget);
+    host.next();
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyRecap')), findsOneWidget, reason: 'récapitulatif des scores');
+    host.next();
+    await _settle(tester);
+    expect(find.text('CHOIX ABSURDE'), findsOneWidget, reason: 'annonce de la manche suivante');
     host.startRound();
     await _settle(tester);
     expect(host.stage, PartyStage.round2);
     final r = host.choiceRound;
     final q = r.current;
 
-    // Question 1 : pour Les Rouges, lue par Les Bleus (Lina).
+    // Question 1 : pour Les Rouges (Lina) : le pavé en grand, tout de suite.
     expect(r.targetTeam, 0);
-    expect(find.byKey(const ValueKey('partyReaderPanel')), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyReaderCorrect')), findsNothing);
-    expect(find.textContaining('✓'), findsNothing, reason: 'la bonne réponse ne s\'affiche pas avant le choix');
-    expect(find.byKey(const ValueKey('partyReadingTip')), findsOneWidget);
-    expect(find.textContaining('Suggestion : lis-la'), findsOneWidget);
-    expect(find.text(q.question), findsOneWidget);
-    await _tap(tester, 'partyShowKeys');
-    expect(r.step, ChoiceStep.answering);
-    expect(find.text('Les Rouges : réponse en cours…'), findsOneWidget);
-    // La question et les 4 propositions restent affichées pour le lecteur.
-    expect(find.byKey(const ValueKey('partyReaderPanel')), findsOneWidget);
-    expect(find.textContaining('A. '), findsOneWidget);
-    expect(find.textContaining('D. '), findsOneWidget);
-    expect(find.textContaining('✓'), findsNothing, reason: 'toujours masquée tant que l\'équipe n\'a pas répondu');
-    host.choose(0, q.correct);
+    expect(find.byKey(const ValueKey('partyChoice0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyChoice3')), findsOneWidget);
+    await _tap(tester, 'partyChoice${q.correct}');
     await _settle(tester);
+    expect(find.byKey(const ValueKey('partyConfirmText')), findsOneWidget);
+    expect(find.text('Valider ${'ABCD'[q.correct]} ?'), findsOneWidget);
+    expect(r.step, ChoiceStep.reading, reason: 'rien n\'est envoyé avant la confirmation');
+    // « Changer » : retour au pavé, toujours rien d'envoyé.
+    await _tap(tester, 'partyConfirmChange');
+    expect(find.byKey(const ValueKey('partyChoice0')), findsOneWidget);
+    expect(r.step, ChoiceStep.reading);
+    await _tap(tester, 'partyChoice${q.correct}');
+    await _settle(tester);
+    await _tap(tester, 'partyConfirmYes');
+    expect(r.step, ChoiceStep.revealed);
     expect(find.text('Bonne réponse ! +2'), findsOneWidget);
-    expect(find.textContaining('✓'), findsOneWidget, reason: 'mise en évidence une fois la réponse donnée');
     expect(find.byKey(const ValueKey('partyNext')), findsNothing);
-    host.next();
-    await _settle(tester);
-
-    // Question 2 : pour Les Bleus. Lina n'entend que la question, puis A B C D.
-    expect(r.targetTeam, 1);
-    expect(find.byKey(const ValueKey('partyListen')), findsOneWidget);
-    expect(find.text(r.current.question), findsNothing, reason: 'l\'équipe interrogée ne voit pas la question');
-    host.gmReady();
-    await _settle(tester);
-    await _tap(tester, 'partyChoice${r.current.correct}');
-    expect(host.scores, [2, 2]);
-    expect(find.text('Bonne réponse ! +2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await table.dispose(tester);
   });
 
-  testWidgets('finale aux dés sur le téléphone d\'un joueur : dés, lettres, proposition', (tester) async {
+  testWidgets('écran du MJ : barre de commandes, pitch en entier, Reprendre, pause, scores, règles, fin de manche', (tester) async {
     final table = await _Table.create(tester);
-    final lina = await table.join(tester, 'g1', 'Lina'); // Les Bleus
+    final lina = await table.join(tester, 'g1', 'Lina');
+    final paul = await table.join(tester, 'g2', 'Paul');
+    final linaPhone = _Phone(table.server.phone('g1'), lina);
+    final paulPhone = _Phone(table.server.phone('g2'), paul);
+    table.phones.addAll([linaPhone, paulPhone]);
+    await _pump(tester, SoireeRoomScreen(session: table.host.session));
+    await _settle(tester);
+    expect(table.host.session.me?.gm, isTrue, reason: 'l\'hôte est le MJ par défaut');
+    await _tap(tester, 'partyRoomStart');
+    linaPhone.open();
+    paulPhone.open();
+    await _settle(tester);
+    // Barre de commandes toujours affichée, avec les 5 boutons.
+    for (final k in ['partyBarHold', 'partyBarSkip', 'partyBarScore', 'partyBarEnd', 'partyBarRules']) {
+      expect(find.byKey(ValueKey(k)), findsOneWidget, reason: k);
+    }
+    await _tap(tester, 'partyGo');
+    // Le MJ voit le pitch en entier, le titre et la réponse du bonus.
+    expect(find.byKey(const ValueKey('partyGmAnswer')), findsOneWidget);
+    // Un buzz : plus de chrono, c'est le MJ qui dit Juste ou Faux.
+    linaPhone.e.buzz(0);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyAnswerTimer')), findsNothing, reason: 'plus de chrono de 10 s');
+    table.server.clock.advance(30000);
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.byKey(const ValueKey('partyRight')), findsOneWidget);
+    await _tap(tester, 'partyWrong');
+    // Faux : le pitch reste arrêté jusqu'à « Reprendre ».
+    expect(find.byKey(const ValueKey('partyResume')), findsOneWidget);
+    await _tap(tester, 'partyResume');
+    expect(find.byKey(const ValueKey('partyResume')), findsNothing);
+
+    // Pause générale, partout, puis reprise.
+    await _tap(tester, 'partyBarHold');
+    expect(find.byKey(const ValueKey('partyHeldBanner')), findsOneWidget);
+    expect(find.text('Reprendre'), findsOneWidget);
+    await _tap(tester, 'partyBarHold');
+    expect(find.byKey(const ValueKey('partyHeldBanner')), findsNothing);
+
+    // Corriger un score : plusieurs appuis sans refermer le panneau.
+    await _tap(tester, 'partyBarScore');
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('partyScoreSheet')), findsOneWidget);
+    await _tap(tester, 'partyAdjust0Plus');
+    await _settle(tester);
+    await _tap(tester, 'partyAdjust0Plus');
+    await _settle(tester);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('partyAdjustScore0'))).data, '2');
+    await _tap(tester, 'partyScoreSheetClose');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Correction du MJ : Les Rouges +1'), findsOneWidget, reason: 'visible chez tous');
+    expect(table.phones.last.e.scores[0], 2, reason: 'identique sur tous les téléphones');
+
+    // Les règles, par-dessus le jeu, sans pause.
+    await _tap(tester, 'partyBarRules');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const ValueKey('partyRulesSheet')), findsOneWidget);
+    Navigator.of(tester.element(find.byKey(const ValueKey('partyRulesSheet')))).pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.byKey(const ValueKey('partyRulesSheet')), findsNothing);
+    expect(find.byKey(const ValueKey('partyHeldBanner')), findsNothing, reason: 'les règles ne mettent pas en pause');
+
+    // Fin de manche immédiate : « Fin de la manche 1 », puis les scores, puis l'annonce.
+    await _tap(tester, 'partyBarEnd');
+    await _tap(tester, 'partyEndRoundConfirm');
+    expect(find.byKey(const ValueKey('partyRoundEnd')), findsOneWidget);
+    await _tap(tester, 'partyNext');
+    expect(find.byKey(const ValueKey('partyRecap')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2000));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('partyRecapScore0'))).data, '2', reason: 'compteur animé jusqu\'au score');
+    // Sur le récapitulatif, le MJ corrige aussi les scores (± de chaque équipe).
+    await _tap(tester, 'partyRecapAdjust1Plus');
+    await tester.pump(const Duration(milliseconds: 2000));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('partyRecapScore1'))).data, '1');
+    await _tap(tester, 'partyNext');
+    expect(find.byKey(const ValueKey('partyRoundBullets')), findsOneWidget);
+    expect(find.text('CHOIX ABSURDE'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await table.dispose(tester);
+  });
+
+  testWidgets('finale aux dés sur le téléphone d\'un joueur : un seul lancer, « On a trouvé ! », pause figée ou page drôle', (tester) async {
+    final table = await _Table.create(tester);
+    final lina = await table.join(tester, 'g1', 'Lina'); // Les Rouges
+    final paul = await table.join(tester, 'g2', 'Paul'); // Les Bleus
+    table.phones.add(_Phone(table.server.phone('g2'), paul));
     await _drive(tester, table.host.session.startGame());
     table.host.open();
+    table.phones.last.open();
     final host = table.host.e;
     host.startParty();
-    // L'hôte passe les trois manches.
-    host.startRound();
-    for (var i = 0; i < host.pitchRound.length; i++) {
-      host.skip();
+    // Le MJ passe les trois manches (avec leurs transitions).
+    for (final length in [host.pitchRound.length, host.choiceRound.length, host.pingPongRound.length]) {
+      host.startRound();
+
+      for (var i = 0; i < length; i++) {
+        if (host.stage == PartyStage.round3) host.gmReady(); // « Commencer » chaque thème
+        host.skip();
+        host.next();
+      }
       host.next();
-    }
-    host.startRound();
-    for (var i = 0; i < host.choiceRound.length; i++) {
-      host.skip();
-      host.next();
-    }
-    host.startRound();
-    for (var i = 0; i < host.pingPongRound.length; i++) {
-      host.gmReady(); // « Commencer » le thème
-      host.skip();
       host.next();
     }
     expect(host.stage, PartyStage.finale);
@@ -450,116 +529,57 @@ void main() {
     final f = host.finaleRound as DiceFinal;
     expect(find.text('FINALE · FINALE AUX DÉS'), findsOneWidget);
 
-    // Un seul lancer pour la table : Lina ne le voit pas, l'hôte lance.
-    expect(find.byKey(const ValueKey('partyRoll')), findsNothing, reason: 'un joueur d équipe ne lance pas');
+    // Un seul lancer pour la table : Lina ne le fait pas, le MJ lance.
+    expect(find.byKey(const ValueKey('partyRoll')), findsNothing, reason: 'un joueur d\'équipe ne lance pas');
     expect(f.roll, isNull);
     host.rollDice();
     await _settle(tester);
     expect(f.step, DiceStep.racing);
     expect(find.byKey(const ValueKey('partyDiceCountdown')), findsOneWidget);
 
-    // Après le compte à rebours : le titre masqué, puis une proposition.
+    // Après le compte à rebours : le pitch, le titre en « _ », plus de saisie.
     table.server.clock.advance(PartyRules.diceCountdownMs + 500);
     await tester.pump(const Duration(milliseconds: 150));
     expect(find.byKey(const ValueKey('partyDiceMask')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyDicePitch')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyProposal')), findsNothing, reason: 'la réponse se donne à voix haute');
+    expect(find.byKey(const ValueKey('partyFoundIt')), findsOneWidget);
 
-    // Les Rouges mettent PAUSE : chez Lina, lettres cachées, compte à
-    // rebours, message pour rire, et son bouton de pause grisé.
-    host.pause(0);
+    // Les Bleus mettent PAUSE : chez Lina, seulement la page drôle en plein écran.
+    host.pause(1);
     await _settle(tester);
     await tester.pump(const Duration(milliseconds: 150));
-    expect(find.byKey(const ValueKey('partyPauseBanner')), findsOneWidget);
-    expect(find.text('⏸ Les Rouges : pause ! Texte caché 10 s'), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyPausePage')), findsOneWidget);
+    expect(find.text('⏸ Les Bleus : pause ! Texte caché 10 s'), findsOneWidget);
     expect(find.byKey(const ValueKey('partyPauseMessage')), findsOneWidget);
-    final hidden = tester.widget<Text>(find.byKey(const ValueKey('partyDiceMask'))).data!;
-    expect(hidden, PartyRules.hiddenMask(f.answer));
-    expect(find.byKey(const ValueKey('partyDicePitch')), findsNothing, reason: 'le pitch est caché chez les autres');
-    expect(tester.widget<OutlinedButton>(find.byKey(const ValueKey('partyPause'))).onPressed, isNull);
-    // 10 s plus tard, Lina met pause à son tour.
+    expect(find.byKey(const ValueKey('partyDicePitch')), findsNothing, reason: 'plus rien d\'autre à l\'écran');
+    expect(find.byKey(const ValueKey('partyFoundIt')), findsNothing);
+    // 10 s plus tard, Lina met pause à son tour : son écran reste FIGÉ tel quel.
     table.server.clock.advance(PartyRules.dicePauseMs + 100);
     await tester.pump(const Duration(milliseconds: 150));
-    expect(find.byKey(const ValueKey('partyPauseBanner')), findsNothing);
+    expect(find.byKey(const ValueKey('partyPausePage')), findsNothing);
     await _tap(tester, 'partyPause');
     await tester.pump(const Duration(milliseconds: 150));
-    expect(f.pauses.map((p) => p.team), [0, 1]);
-    expect(find.textContaining('Votre pause'), findsOneWidget);
-    expect(find.text('⏸ Pause utilisée'), findsOneWidget);
-
-    // Pendant sa pause, Lina propose : raté, bloquée 3 s, puis le bon titre.
-    await _type(tester, 'partyProposal', 'Le Roi Scorpion');
-    await _tap(tester, 'partyPropose');
-    expect(find.byKey(const ValueKey('partyBlocked')), findsOneWidget);
-    table.server.clock.advance(PartyRules.wrongGuessBlockMs + 100);
+    expect(f.pauses.map((p) => p.team), [1, 0]);
+    final frozen = tester.widget<Text>(find.byKey(const ValueKey('partyDicePitch'))).data;
+    final frozenMask = tester.widget<Text>(find.byKey(const ValueKey('partyDiceMask'))).data;
+    expect(find.byKey(const ValueKey('partyPausePage')), findsNothing, reason: 'aucun changement d\'affichage');
+    table.server.clock.advance(6000);
     await tester.pump(const Duration(milliseconds: 150));
-    expect(find.byKey(const ValueKey('partyBlocked')), findsNothing);
-    await _type(tester, 'partyProposal', f.answer.toLowerCase());
-    await _tap(tester, 'partyPropose');
-    expect(f.winner, 1);
-    expect(find.byKey(const ValueKey('partyDiceWinner')), findsOneWidget);
-    host.next();
-    await _settle(tester);
-    expect(find.text('🏆 Victoire : Les Bleus !'), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyRematchWait')), findsOneWidget, reason: 'seul l\'hôte relance');
-    await table.dispose(tester);
-  });
+    expect(tester.widget<Text>(find.byKey(const ValueKey('partyDicePitch'))).data, frozen);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('partyDiceMask'))).data, frozenMask);
 
-  testWidgets('MJ dédié : pitch en entier et réponse tout de suite en manche 1, chrono de 10 s, annonce du ping-pong', (tester) async {
-    final table = await _Table.create(tester);
-    final lina = await table.join(tester, 'g1', 'Lina');
-    final gm = await table.join(tester, 'g2', 'Max');
-    await _drive(tester, table.host.session.chooseTeam(0));
-    await _drive(tester, lina.chooseTeam(1));
-    expect(gm.gmOffered, isTrue, reason: '3 joueurs : un MJ dédié est possible');
-    await _drive(tester, gm.chooseGm());
-    await _drive(tester, table.host.session.startGame());
-    table.host.open();
-    final host = table.host.e;
-    expect(host.config.hasDedicatedGm, isTrue);
-    host.startParty();
-    host.startRound();
-    await _pump(tester, SoireeRoomScreen(session: gm));
+    // Après la pause : « On a trouvé ! », le MJ dit Faux, chacun son tour.
+    table.server.clock.advance(PartyRules.dicePauseMs);
+    await tester.pump(const Duration(milliseconds: 150));
+    await _tap(tester, 'partyFoundIt');
+    expect(f.buzzTeam, 0);
+    expect(find.byKey(const ValueKey('partyDiceAnswering')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyRight')), findsNothing, reason: 'seul le MJ valide');
+    host.judge(correct: false);
     await _settle(tester);
-    final q = host.pitchRound.current;
-    // Le MJ voit tout de suite le titre et la réponse du bonus, avant tout buzz.
-    expect(find.byKey(const ValueKey('partyGmAnswer')), findsOneWidget);
-    expect(find.textContaining(q.answer), findsWidgets);
-    if (q.redFilm != null) expect(find.textContaining(q.redFilm!), findsWidgets);
-    // Un buzz : le chrono de 10 s s'affiche pour tous.
-    host.buzz(0);
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('partyAnswerTimer')), findsOneWidget);
-    expect(find.text('10 s pour répondre'), findsOneWidget);
-    // Les 10 s écoulées : la main passe (comme une mauvaise réponse).
-    table.server.clock.advance(PartyRules.pitchAnswerMs + 100);
-    host.timeout(0);
-    await _settle(tester);
-    expect(host.pitchRound.buzzTeam, isNull);
-    expect(host.pitchRound.locked, {0});
-    // Manche 3 : écran d'annonce, rien ne démarre avant « Commencer ».
-    for (var i = 0; i < host.pitchRound.length; i++) {
-      host.skip();
-      host.next();
-    }
-    host.startRound();
-    for (var i = 0; i < host.choiceRound.length; i++) {
-      host.skip();
-      host.next();
-    }
-    host.startRound();
-    await _settle(tester);
-    final r = host.pingPongRound;
-    expect(r.awaitingStart, isTrue);
-    expect(find.byKey(const ValueKey('partyPingIntro')), findsOneWidget);
-    expect(find.byKey(const ValueKey('partyCountdown')), findsNothing);
-    table.server.clock.advance(30000);
-    host.timeout(r.currentTeam);
-    host.judge(correct: true);
-    expect(r.awaitingStart, isTrue, reason: 'ni chrono ni validation avant Commencer');
-    expect(r.answers, 0);
-    await _tap(tester, 'partyPingStart');
-    expect(r.awaitingStart, isFalse);
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('partyCountdown')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyDiceTurnWait')), findsOneWidget, reason: 'chacun son tour');
+    expect(tester.takeException(), isNull);
     await table.dispose(tester);
   });
 

@@ -129,7 +129,15 @@ class _Room {
     await settle();
   }
 
-  /// Le meneur (l'hôte) ouvre la manche en cours.
+  /// Le MJ passe « Fin de la manche », puis les scores, jusqu'à l'annonce.
+  Future<void> transition() async {
+    host.e.next();
+    await settle();
+    host.e.next();
+    await settle();
+  }
+
+  /// Le MJ (l'hôte) ouvre la manche en cours.
   Future<void> go() async {
     host.e.startRound();
     await settle();
@@ -194,23 +202,19 @@ void main() {
   });
 
   group('Salon d\'attente', () {
-    test('3 téléphones : équipes équilibrées, MJ proposé si impair, lancement', () async {
+    test('3 téléphones : l\'hôte est MJ par défaut, équipes équilibrées, lancement', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       for (final p in room.phones) {
         expect(p.session.members.length, 3, reason: p.name);
       }
-      // Arrivée : chacun va dans l'équipe la moins remplie.
-      expect(room.host.team, 0);
-      expect(room.guests[0].team, 1);
-      expect(room.guests[1].team, 0);
+      // L'hôte est le maître du jeu par défaut (hors équipe) ; les joueurs
+      // vont dans l'équipe la moins remplie.
+      expect(room.host.me.gm, isTrue);
+      expect(room.host.session.gm?.uid, 'host');
+      expect(room.guests[0].team, 0);
+      expect(room.guests[1].team, 1);
       expect(room.guests[0].session.isNewMember, isTrue);
-      // 3 joueurs : un MJ dédié est proposé ; un seul à la fois.
-      expect(room.guests[1].session.gmOffered, isTrue);
-      await room.guests[1].session.chooseGm();
-      await settle();
-      expect(room.host.session.gm?.uid, 'g2');
-      expect(room.guests[0].session.gmAvailable, isFalse);
       expect(room.host.session.startProblem, isNull);
       await room.start(_plan());
       final config = room.host.session.room.config;
@@ -223,20 +227,42 @@ void main() {
       expect(room.guests[0].e.config.seed, config.seed);
     });
 
-    test('lancement impossible tant qu\'une équipe est vide', () async {
+    test('lancement impossible sous 3 joueurs : « Encore 1 joueur »', () async {
       final room = await _Room.create(guests: 1);
       addTearDown(room.dispose);
-      await room.guests[0].session.chooseTeam(0);
+      final problem = room.host.session.startProblem;
+      expect(problem?.problem, PartyStartProblem.tooFewPlayers);
+      expect(problem?.team, 1, reason: 'il manque 1 joueur');
+      expect(await room.host.session.startGame(), isNull);
+      final alone = await _Room.create(guests: 0);
+      addTearDown(alone.dispose);
+      expect(alone.host.session.startProblem?.team, 2);
+    });
+
+    test('lancement impossible sans MJ, ou tant qu\'une équipe est vide', () async {
+      final room = await _Room.create();
+      addTearDown(room.dispose);
+      // Le MJ (l\'hôte) rejoint une équipe : plus de MJ.
+      await room.host.session.chooseTeam(0);
       await settle();
+      expect(room.host.session.startProblem?.problem, PartyStartProblem.noGm);
+      expect(await room.host.session.startGame(), isNull);
+      // L\'hôte désigne Joueur 2 maître du jeu : l\'équipe 1 se vide.
+      await room.host.session.makeGm('g2');
+      await settle();
+      expect(room.host.session.gm?.uid, 'g2');
+      expect(room.guests[1].me.gm, isTrue);
       final problem = room.host.session.startProblem;
       expect(problem?.problem, PartyStartProblem.emptyTeam);
       expect(problem?.team, 1);
-      expect(await room.host.session.startGame(), isNull);
+      // Un joueur ne peut pas désigner le MJ à la place de l\'hôte.
+      await room.guests[0].session.makeGm('g1');
+      expect(room.host.session.gm?.uid, 'g2');
     });
   });
 
   group('Horloge commune', () {
-    test('chaque téléphone estime l\'heure du serveur ; pitch, 10 s et lettres avancent pareil partout', () async {
+    test('chaque téléphone estime l\'heure du serveur ; pitch et chrono avancent pareil partout', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       for (final p in room.phones) {
@@ -257,7 +283,10 @@ void main() {
       await settle();
       room.host.e.next(); // fin de la manche 1
       await settle();
-      await room.go(); // manche 2 vide
+      await room.transition(); // récapitulatif, annonce
+      room.host.e.startRound(); // manche 2 vide
+      await settle();
+      await room.transition();
       expect(room.host.e.stage, PartyStage.round3);
       await room.go(); // carton de la manche 3
       room.host.e.gmReady(); // « Commencer » : le premier chrono part
@@ -277,10 +306,10 @@ void main() {
       await room.start(_plan());
       await room.go();
       room.wait(1000);
-      final blue = room.guests[0]; // Les Bleus
-      final red = room.guests[1]; // Les Rouges
-      expect(blue.team, 1);
+      final red = room.guests[0]; // Les Rouges
+      final blue = room.guests[1]; // Les Bleus
       expect(red.team, 0);
+      expect(blue.team, 1);
       // Les deux appuient dans la même milliseconde.
       blue.e.buzz(blue.team);
       red.e.buzz(red.team);
@@ -297,41 +326,52 @@ void main() {
       room.expectSameState();
     });
 
-    test('l\'hôte et un joueur buzzent ensemble ; après une erreur, la main passe', () async {
+    test('après un Faux du MJ, le pitch reste arrêté jusqu\'à « Reprendre » ; la main passe', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       await room.start(_plan());
       await room.go();
-      final blue = room.guests[0];
-      room.host.e.buzz(room.host.team);
+      final red = room.guests[0];
+      final blue = room.guests[1];
+      room.wait(1000);
+      red.e.buzz(red.team);
+      await settle();
+      expect(room.host.e.pitchRound.buzzTeam, 0);
+      // Un joueur ne valide pas : seul le MJ.
+      blue.e.judge(correct: true);
+      await settle();
+      expect(room.host.e.pitchRound.buzzTeam, 0);
+      // Aucun chrono : 20 s plus tard, l'équipe répond toujours.
+      room.wait(20000);
+      expect(room.host.e.pitchRound.buzzTeam, 0);
+      room.host.e.judge(correct: false);
+      await settle();
+      final words = room.host.e.pitchRound.wordsShownAt(room.host.e.now);
+      for (final p in room.phones) {
+        expect(p.e.pitchRound.locked, {0}, reason: p.name);
+        expect(p.e.pitchRound.awaitingResume, isTrue, reason: p.name);
+      }
+      // Le pitch reste arrêté : plus de mot, plus de buzz.
+      room.wait(5000);
+      expect(room.host.e.pitchRound.wordsShownAt(room.host.e.now), words);
       blue.e.buzz(blue.team);
       await settle();
-      expect(room.host.t.applied.whereType<BuzzAction>(), hasLength(1));
-      final first = room.host.e.pitchRound.buzzTeam!;
-      // L'autre équipe juge : faux. L'équipe est bloquée, le buzzer se rouvre.
-      final judge = first == 0 ? blue : room.host;
-      judge.e.judge(correct: false);
-      await settle();
-      for (final p in room.phones) {
-        expect(p.e.pitchRound.locked, {first}, reason: p.name);
-        expect(p.e.pitchRound.buzzTeam, isNull, reason: p.name);
-      }
-      // L'équipe bloquée ne peut plus buzzer (ni sur son téléphone, ni en
-      // forçant le buzzer commun : l'hôte le rouvre) ; l'autre oui.
-      final lockedPhone = first == 0 ? room.guests[1] : blue;
-      lockedPhone.e.buzz(first);
-      await settle();
-      expect(lockedPhone.t.lastBuzzWon, isNull, reason: 'bouton inactif');
-      final forced = await lockedPhone.backend.takeBuzzer(room.code,
-          game: lockedPhone.t.game, key: lockedPhone.t.referee!.buzzKey()!, team: first, atMs: lockedPhone.e.now);
-      expect(forced, isTrue);
-      await settle();
       expect(room.host.e.pitchRound.buzzTeam, isNull);
-      final other = first == 0 ? blue : room.guests[1];
-      other.e.buzz(other.team);
+      // Un joueur ne reprend pas ; le MJ reprend.
+      blue.e.gmReady();
+      await settle();
+      expect(room.host.e.pitchRound.awaitingResume, isTrue);
+      room.host.e.gmReady();
       await settle();
       for (final p in room.phones) {
-        expect(p.e.pitchRound.buzzTeam, other.team, reason: p.name);
+        expect(p.e.pitchRound.awaitingResume, isFalse, reason: p.name);
+      }
+      // L'équipe fautive est bloquée ; l'autre buzze.
+      red.e.buzz(red.team);
+      blue.e.buzz(blue.team);
+      await settle();
+      for (final p in room.phones) {
+        expect(p.e.pitchRound.buzzTeam, 1, reason: p.name);
       }
       room.expectSameState();
     });
@@ -341,7 +381,7 @@ void main() {
       addTearDown(room.dispose);
       await room.start(_plan());
       await room.go();
-      final blue = room.guests[0];
+      final blue = room.guests[1];
       // Le joueur buzze avec une vue en retard : la question a changé entre-temps.
       final staleKey = blue.t.referee!.buzzKey()!;
       room.host.e.skip();
@@ -356,40 +396,33 @@ void main() {
   });
 
   group('Actions des joueurs', () {
-    test('deux ✓ simultanés au ping-pong ne comptent qu\'une fois', () async {
-      // 3 équipes, un téléphone chacune : quand les Rouges répondent, les
-      // Bleus et les Verts peuvent valider tous les deux.
-      final room = await _Room.create(teams: const [..._teams, PartyTeam('Les Verts', 2)]);
+    test('seul le MJ valide ; deux ✓ simultanés ne comptent qu\'une fois', () async {
+      // 3 équipes : MJ + un téléphone par équipe (4 téléphones).
+      final room = await _Room.create(guests: 3, teams: const [..._teams, PartyTeam('Les Verts', 2)]);
       addTearDown(room.dispose);
-      expect([for (final p in room.phones) p.team], [0, 1, 2]);
+      expect([for (final p in room.guests) p.team], [0, 1, 2]);
       await room.start(_plan(pitches: 0, choices: 0));
       await room.go(); // manche 1 vide
+      await room.transition();
       await room.go(); // manche 2 vide
+      await room.transition();
       await room.go(); // manche 3
       room.host.e.gmReady(); // « Commencer »
       await settle();
       expect(room.host.e.stage, PartyStage.round3);
       final r = room.host.e.pingPongRound;
       expect(r.currentTeam, 0);
-      // Les Rouges citent un film ; les Bleus et les Verts valident ensemble.
-      room.guests[0].e.judge(correct: true);
+      // Les Bleus et les Verts ne valident pas : refusé.
       room.guests[1].e.judge(correct: true);
+      room.guests[2].e.judge(correct: true);
       await settle();
-      // Sans contrôle, la seconde validation aurait donné le tour suivant
-      // aux Bleus sans qu'ils répondent.
-      expect(r.answers, 1, reason: 'la seconde validation visait le même tour');
+      expect(r.answers, 0);
+      expect(room.host.t.rejectedIntents, 2);
+      // Le MJ valide deux fois d'affilée avec la même vue : une seule compte.
+      room.host.e.judge(correct: true);
+      await settle();
+      expect(r.answers, 1);
       expect(r.currentTeam, 1);
-      expect(room.host.t.staleIntents, 1);
-      room.expectSameState();
-      // Les Bleus citent un film : un seul ✓ (les Verts), puis ✗ des Rouges
-      // pour les Verts.
-      room.guests[1].e.judge(correct: true);
-      await settle();
-      expect(r.currentTeam, 2);
-      room.host.e.judge(correct: false);
-      await settle();
-      expect(r.isIn(2), isFalse);
-      expect(r.answers, 2);
       room.expectSameState();
     });
 
@@ -398,30 +431,106 @@ void main() {
       addTearDown(room.dispose);
       await room.start(_plan(pitches: 0));
       await room.go(); // manche 1 vide
+      await room.transition();
       await room.go(); // manche 2
       final r = room.host.e.choiceRound;
       expect(r.targetTeam, 0);
-      final blue = room.guests[0];
-      // Lecteur de la question 1 : un joueur des Bleus.
-      expect(blue.t.referee!.isReader(blue.me), isTrue);
-      expect(room.guests[1].t.referee!.isReader(room.guests[1].me), isFalse);
-      blue.e.gmReady();
-      await settle();
-      expect(r.step, ChoiceStep.answering);
+      final red = room.guests[0];
+      final blue = room.guests[1];
+      // Le MJ est le lecteur.
+      expect(room.host.t.referee!.isReader(room.host.me), isTrue);
+      expect(red.t.referee!.isReader(red.me), isFalse);
       // Les Bleus tentent de répondre à la place des Rouges : refusé.
       blue.e.choose(0, r.current.correct);
       // Un faux joueur écrit au nom d'un autre : refusé.
-      blue.backend.forgeIntent(room.code, blue.t.game, ChooseAction(blue.e.now, 0, 1, by: 'g2'), by: 'g1');
+      blue.backend.forgeIntent(room.code, blue.t.game, ChooseAction(blue.e.now, 0, 1, by: 'g1'), by: 'g2');
       // Un joueur qui n'est pas MJ ne mène pas la partie : refusé.
-      room.guests[1].e.skip();
+      blue.e.skip();
       await settle();
-      expect(r.step, ChoiceStep.answering);
+      expect(r.step, ChoiceStep.reading);
       expect(room.host.t.rejectedIntents, 3);
-      // Les Rouges répondent eux-mêmes.
-      room.guests[1].e.choose(0, r.current.correct);
+      // Les Rouges répondent eux-mêmes, sans attendre le MJ.
+      red.e.choose(0, r.current.correct);
       await settle();
       expect(r.step, ChoiceStep.revealed);
       expect(room.host.e.scores, [PartyRules.choicePoints, 0]);
+      room.expectSameState();
+    });
+
+    test('panneau du MJ : pause générale, correction de score, fin de manche ; les joueurs ne peuvent pas', () async {
+      final room = await _Room.create();
+      addTearDown(room.dispose);
+      await room.start(_plan());
+      await room.go();
+      final red = room.guests[0];
+      room.wait(1000);
+      // Un joueur n'a pas accès au panneau.
+      red.e.hold(true);
+      red.e.adjustScore(0, 1);
+      red.e.endRound();
+      await settle();
+      expect(room.host.e.held, isFalse);
+      expect(room.host.e.scores, [0, 0]);
+      expect(room.host.t.rejectedIntents, 3);
+      // Le MJ met en pause : le pitch s'arrête pour tous.
+      final words = room.host.e.pitchRound.wordsShownAt(room.host.e.now);
+      room.host.e.hold(true);
+      await settle();
+      room.wait(10000);
+      for (final p in room.phones) {
+        expect(p.e.held, isTrue, reason: p.name);
+        expect(p.e.pitchRound.wordsShownAt(p.e.now), words, reason: p.name);
+      }
+      red.e.buzz(red.team); // rien ne passe pendant la pause
+      await settle();
+      expect(room.host.e.pitchRound.buzzTeam, isNull);
+      room.host.e.hold(false);
+      await settle();
+      room.wait(PartyRules.pitchWordMs);
+      for (final p in room.phones) {
+        expect(p.e.pitchRound.wordsShownAt(p.e.now), words + 1, reason: 'la pause n\'est pas décomptée: ${p.name}');
+      }
+      // Correction de score, visible partout.
+      room.host.e.adjustScore(1, 1);
+      room.host.e.adjustScore(0, -1); // jamais sous zéro
+      await settle();
+      for (final p in room.phones) {
+        expect(p.e.scores, [0, 1], reason: p.name);
+        expect(p.e.corrections.last.team, 0, reason: p.name);
+      }
+      // Fin de manche immédiate : transition « Fin de la manche 1 ».
+      room.host.e.endRound();
+      await settle();
+      for (final p in room.phones) {
+        expect(p.e.outro, 1, reason: p.name);
+        expect(p.e.finishedRoundNumber, 1, reason: p.name);
+      }
+      room.expectSameState();
+    });
+
+    test('transition entre les manches : fin de manche, scores, annonce, puis la manche', () async {
+      final room = await _Room.create();
+      addTearDown(room.dispose);
+      await room.start(_plan(pitches: 0));
+      await room.go(); // manche 1 vide : elle finit tout de suite
+      for (final p in room.phones) {
+        expect(p.e.outro, 1, reason: p.name);
+        expect(p.e.intro, isFalse, reason: p.name);
+      }
+      room.guests[0].e.next(); // un joueur ne passe pas l'écran
+      await settle();
+      expect(room.host.e.outro, 1);
+      room.host.e.next();
+      await settle();
+      expect(room.host.e.outro, 2);
+      room.host.e.startRound(); // pas avant l'annonce
+      await settle();
+      expect(room.host.e.outro, 2);
+      room.host.e.next();
+      await settle();
+      expect(room.host.e.outro, 0);
+      expect(room.host.e.intro, isTrue);
+      expect(room.host.e.stage, PartyStage.round2);
       room.expectSameState();
     });
   });
@@ -432,36 +541,35 @@ void main() {
       addTearDown(room.dispose);
       await room.start(_plan());
       await room.go();
-      final blue = room.guests[0];
-      // Coupure : le téléphone des Bleus disparaît.
-      await blue.dispose();
+      final red = room.guests[0];
+      final blue = room.guests[1];
+      // Coupure : le téléphone des Rouges disparaît.
+      await red.dispose();
       room.wait(1200);
-      room.host.e.buzz(room.host.team);
+      blue.e.buzz(blue.team);
       await settle();
-      room.guests[1].e.judge(correct: false); // un Rouge ne juge pas les Rouges : refusé
-      await settle();
-      expect(room.host.e.pitchRound.buzzTeam, 0);
-      room.host.e.skip(); // le meneur passe
+      expect(room.host.e.pitchRound.buzzTeam, 1);
+      room.host.e.skip(); // le MJ passe
       room.host.e.next();
       await settle();
       expect(room.host.e.pitchRound.index, 1);
       // Retour avec le code : même identifiant, même équipe, même état.
       final back = await PartyRoomSession.join(
-          backend: blue.backend, code: room.code.toLowerCase(), name: 'Joueur 1', localNowMs: blue.backend.localNowMs);
+          backend: red.backend, code: room.code.toLowerCase(), name: 'Joueur 1', localNowMs: red.backend.localNowMs);
       expect(back.error, isNull);
-      blue.session = back.session!;
-      expect(blue.session.isNewMember, isFalse);
-      expect(blue.team, 1);
-      blue.open(_plan());
-      expect(blue.t.replaying, isTrue);
+      red.session = back.session!;
+      expect(red.session.isNewMember, isFalse);
+      expect(red.team, 0);
+      red.open(_plan());
+      expect(red.t.replaying, isTrue);
       await settle();
-      expect(blue.t.replaying, isFalse);
+      expect(red.t.replaying, isFalse);
       room.expectSameState();
-      expect(blue.e.pitchRound.index, 1);
+      expect(red.e.pitchRound.index, 1);
       // Il rejoue normalement.
-      blue.e.buzz(blue.team);
+      red.e.buzz(red.team);
       await settle();
-      expect(room.host.e.pitchRound.buzzTeam, 1);
+      expect(room.host.e.pitchRound.buzzTeam, 0);
       room.expectSameState();
     });
 
@@ -527,63 +635,87 @@ void main() {
   });
 
   group('Finale aux dés en connecté', () {
-    test('un seul lancer pour la table (par l hôte) ; la première bonne proposition gagne', () async {
+    /// Amène le salon à la finale (manches vides), les Rouges (guests[0])
+    /// ayant 3 points.
+    Future<_Room> toFinale() async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       await room.start(_plan(pitches: 1, choices: 0, themes: 0));
       await room.go();
-      // Manche 1 : les Rouges marquent 3 points.
+      // Manche 1 : les Rouges marquent 3 points, validés par le MJ.
       room.wait(300);
-      room.host.e.buzz(room.host.team);
+      room.guests[0].e.buzz(room.guests[0].team);
       await settle();
-      room.guests[0].e.judge(correct: true);
+      room.host.e.judge(correct: true);
       await settle();
       expect(room.host.e.scores, [3, 0]);
       room.host.e.next();
       await settle();
+      await room.transition();
       await room.go(); // manche 2 vide
+      await room.transition();
       await room.go(); // manche 3 vide
+      await room.transition();
       expect(room.host.e.stage, PartyStage.finale);
       expect(room.host.e.finaleRound, isA<DiceFinal>());
-      await room.go(); // carton de la finale
-      final blue = room.guests[0];
-      final red = room.guests[1];
-      // Un seul lancer pour toute la table, par l'hôte (sans MJ dédié) : le
-      // lancer d'un joueur d'équipe est refusé par l'hôte.
+      await room.go(); // annonce de la finale
+      return room;
+    }
+
+    test('un seul lancer par le MJ ; « On a trouvé ! », Juste ou Faux à voix haute, chacun son tour', () async {
+      final room = await toFinale();
+      final red = room.guests[0];
+      final blue = room.guests[1];
+      // Un joueur d'équipe ne lance pas les dés : refusé par l'hôte.
       red.e.rollDice(math.Random(3));
       await settle();
-      expect((room.host.e.finaleRound as DiceFinal).step, DiceStep.rolling, reason: 'un joueur d\'équipe ne lance pas');
+      expect((room.host.e.finaleRound as DiceFinal).step, DiceStep.rolling);
       room.host.e.rollDice(math.Random(4));
       await settle();
       room.host.e.rollDice(math.Random(5)); // déjà lancé : ignoré
       await settle();
       final f = room.host.e.finaleRound as DiceFinal;
       expect(f.step, DiceStep.racing);
-      expect(room.host.t.applied.whereType<RollDiceAction>().length, lessThanOrEqualTo(2));
       for (final p in room.phones) {
         expect((p.e.finaleRound as DiceFinal).roll, f.roll, reason: '${p.name} : mêmes dés partout');
       }
-      final total = f.diceTotal;
-      expect(f.headStarts[0], PartyRules.headStartChars(score: 3, diceTotal: total, charCount: f.clueLength));
-      expect(f.headStarts[1], 0, reason: 'zéro point : zéro caractère');
-      // Compte à rebours, puis 2,5 s de course : un caractère par seconde.
+      expect(f.headStarts[0], PartyRules.headStartChars(score: 3, diceTotal: f.diceTotal, charCount: f.clueLength));
+      expect(f.headStarts[1], 0);
       room.wait(PartyRules.diceCountdownMs + 2500);
       for (final p in room.phones) {
         final pf = p.e.finaleRound as DiceFinal;
         expect(pf.revealedFor(1, p.e.now), 2, reason: p.name);
-        expect(pf.revealedFor(0, p.e.now), math.min(pf.clueLength, f.headStarts[0] + 2), reason: p.name);
         expect(pf.pitchFor(1, p.e.now), f.pitchFor(1, room.host.e.now), reason: p.name);
-        expect(pf.maskFor(1, p.e.now), f.maskFor(1, room.host.e.now), reason: p.name);
+        expect(pf.titleMask(p.e.now), f.titleMask(room.host.e.now), reason: p.name);
       }
-      // Les Rouges se trompent : bloqués 3 s. Les Bleus trouvent, sans article.
-      red.e.proposeTitle(red.team, 'Le Roi Scorpion');
+      // Les Rouges appuient sur « On a trouvé ! » : la révélation s'arrête pour tous.
+      red.e.buzz(red.team);
       await settle();
-      expect(f.isBlocked(0, room.host.e.now), isTrue);
-      red.e.proposeTitle(red.team, 'Le Roi Lion');
-      blue.e.proposeTitle(blue.team, 'roi lion');
-      await settle();
-      expect(f.winner, 1);
       for (final p in room.phones) {
+        expect((p.e.finaleRound as DiceFinal).buzzTeam, 0, reason: p.name);
+      }
+      final frozen = f.revealedFor(1, room.host.e.now);
+      room.wait(5000);
+      expect(f.revealedFor(1, room.host.e.now), frozen);
+      // Un joueur ne dit pas Juste ou Faux : seul le MJ.
+      blue.e.judge(correct: true);
+      await settle();
+      expect(f.step, DiceStep.racing);
+      room.host.e.judge(correct: false);
+      await settle();
+      expect(f.lastWrongTeam, 0);
+      // Chacun son tour : les Rouges ne rebuzzent pas, les Bleus oui.
+      red.e.buzz(red.team);
+      await settle();
+      expect(f.buzzTeam, isNull);
+      blue.e.buzz(blue.team);
+      await settle();
+      expect(f.buzzTeam, 1);
+      room.host.e.judge(correct: true);
+      await settle();
+      for (final p in room.phones) {
+        final pf = p.e.finaleRound as DiceFinal;
+        expect(pf.winner, 1, reason: p.name);
         expect(p.e.diceWinner, 1, reason: p.name);
       }
       room.host.e.next();
@@ -595,44 +727,45 @@ void main() {
       room.expectSameState();
     });
 
-    test('PAUSE 10 s en connecté : lettres cachées chez les autres, une pause à la fois', () async {
+    test('PAUSE 10 s en connecté : page drôle chez les autres, écran figé chez l\'équipe, une pause à la fois', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       await room.start(_plan(pitches: 0, choices: 0, themes: 0));
-      for (var i = 0; i < 4; i++) {
-        await room.go(); // trois manches vides, puis la finale
+      await room.go();
+      for (var i = 0; i < 3; i++) {
+        await room.transition();
+        await room.go(); // manches vides, puis la finale
       }
-      final blue = room.guests[0];
-      final red = room.guests[1];
+      final red = room.guests[0];
+      final blue = room.guests[1];
       room.host.e.rollDice(math.Random(1));
       await settle();
       room.wait(PartyRules.diceCountdownMs + 1500);
-      // Les Bleus et les Rouges appuient sur PAUSE presque ensemble : une
+      // Les Rouges et les Bleus appuient sur PAUSE presque ensemble : une
       // seule pause passe, celle qui arrive la première au journal.
-      blue.e.pause(blue.team);
       red.e.pause(red.team);
+      blue.e.pause(blue.team);
       await settle();
       for (final p in room.phones) {
         final f = p.e.finaleRound as DiceFinal;
-        expect(f.pauses.map((x) => x.team), [blue.team], reason: p.name);
-        expect(f.hiddenFor(red.team, p.e.now), isTrue, reason: p.name);
-        expect(f.maskFor(red.team, p.e.now), PartyRules.hiddenMask(f.answer), reason: p.name);
-        expect(f.hiddenFor(blue.team, p.e.now), isFalse, reason: p.name);
-        expect(f.canPause(red.team, p.e.now), isFalse, reason: '${p.name} : bouton grisé');
+        expect(f.pauses.map((x) => x.team), [red.team], reason: p.name);
+        expect(f.hiddenFor(blue.team, p.e.now), isTrue, reason: '${p.name} : page drôle');
+        expect(f.hiddenFor(red.team, p.e.now), isFalse, reason: '${p.name} : écran figé');
+        expect(f.canPause(blue.team, p.e.now), isFalse, reason: '${p.name} : bouton grisé');
       }
-      // Les Rouges proposent quand même, de mémoire.
-      red.e.proposeTitle(red.team, 'Titanic');
+      // Pendant la pause, personne ne buzze.
+      blue.e.buzz(blue.team);
       await settle();
-      expect((room.host.e.finaleRound as DiceFinal).isBlocked(red.team, room.host.e.now), isTrue);
-      // 10 s plus tard : la révélation reprend, et les Rouges peuvent mettre pause.
+      expect((room.host.e.finaleRound as DiceFinal).buzzTeam, isNull);
+      // 10 s plus tard : la révélation reprend, et les Bleus peuvent mettre pause.
       room.wait(PartyRules.dicePauseMs + 200);
       final f = room.host.e.finaleRound as DiceFinal;
-      expect(f.hiddenFor(red.team, room.host.e.now), isFalse);
-      expect(f.revealedFor(red.team, room.host.e.now), 1, reason: '1,7 s de course hors pause');
-      red.e.pause(red.team);
+      expect(f.hiddenFor(blue.team, room.host.e.now), isFalse);
+      expect(f.revealedFor(blue.team, room.host.e.now), 1, reason: '1,7 s de course hors pause');
+      blue.e.pause(blue.team);
       await settle();
-      expect(f.pauses.map((x) => x.team), [blue.team, red.team]);
-      expect(f.hiddenFor(blue.team, room.host.e.now), isTrue);
+      expect(f.pauses.map((x) => x.team), [red.team, blue.team]);
+      expect(f.hiddenFor(red.team, room.host.e.now), isTrue);
       room.expectSameState();
     });
 

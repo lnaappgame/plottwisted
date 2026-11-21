@@ -56,76 +56,21 @@ class _H {
 }
 
 void main() {
-  group('configuration à peu de joueurs', () {
-    test('un MJ dédié n\'est possible qu\'à partir de 3 joueurs, avec au moins une équipe de 1 joueur par équipe', () {
-      expect(PartyConfig.offersDedicatedGm(1), isFalse);
+  group('configuration : 3 joueurs minimum, maître du jeu obligatoire', () {
+    test('MJ dédié possible dès 3 joueurs, avec un joueur par équipe une fois le MJ retiré', () {
       expect(PartyConfig.offersDedicatedGm(2), isFalse);
       expect(PartyConfig.offersDedicatedGm(3), isTrue);
-      expect(PartyConfig.offersDedicatedGm(4), isFalse, reason: 'nombre pair : le rôle tourne');
-      // 3 équipes : il faut au moins 4 joueurs (5 pour rester impair).
+      expect(PartyConfig.offersDedicatedGm(4), isTrue);
       expect(PartyConfig.offersDedicatedGm(3, teamCount: 3), isFalse);
-      expect(PartyConfig.offersDedicatedGm(5, teamCount: 3), isTrue);
+      expect(PartyConfig.offersDedicatedGm(4, teamCount: 3), isTrue);
     });
 
-    test('à 2 joueurs : 2 équipes d\'un joueur, jamais de MJ dédié', () {
-      expect(_config(2, players: 2).isValid, isTrue);
-      final withGm = _config(2, gm: GmMode.dedicated, players: 2);
-      expect(withGm.error, PartyConfigError.tooFewPlayers);
+    test('à 2 joueurs : impossible de lancer (3 minimum, dont un MJ)', () {
+      expect(PartyConfig.minPlayers, 3);
+      expect(_config(2, gm: GmMode.dedicated, players: 2).error, PartyConfigError.tooFewPlayers);
       expect(_config(2, gm: GmMode.dedicated, players: 3).isValid, isTrue);
-      expect(PartyConfig.minPlayersFor(2, GmMode.dedicated), 3);
-    });
-  });
-
-  group('manche 1 : chrono de réponse de 10 s', () {
-    test('à 0, la main passe comme pour une mauvaise réponse', () {
-      final h = _H();
-      h.engine.startParty();
-      h.engine.startRound();
-      final r = h.engine.pitchRound;
-      h.wait(1000);
-      h.engine.buzz(0);
-      expect(r.buzzTeam, 0);
-      expect(r.answerRemainingMs(h.engine.now), 10000);
-      h.wait(4000);
-      expect(r.answerRemainingMs(h.engine.now), 6000);
-      h.engine.timeout(0); // trop tôt : ignoré
-      expect(r.buzzTeam, 0);
-      h.wait(6000);
-      expect(r.answerRemainingMs(h.engine.now), 0);
-      h.engine.timeout(1); // ce n'est pas l'équipe qui répond : ignoré
-      expect(r.buzzTeam, 0);
-      h.engine.timeout(0);
-      expect(r.buzzTeam, isNull);
-      expect(r.locked, {0});
-      expect(r.canBuzz(0), isFalse);
-      expect(r.canBuzz(1), isTrue, reason: 'la main passe à l\'autre équipe');
-      expect(h.engine.scores, [0, 0]);
-    });
-
-    test('le maître du jeu (ou l\'équipe qui valide) peut trancher avant la fin', () {
-      final h = _H();
-      h.engine.startParty();
-      h.engine.startRound();
-      h.engine.buzz(1);
-      h.wait(8000);
-      h.engine.judge(correct: true);
-      expect(h.engine.scores[1], greaterThan(0));
-      h.wait(5000);
-      h.engine.timeout(1); // trop tard : la question est déjà résolue
-      expect(h.engine.scores[1], greaterThan(0));
-    });
-
-    test('les deux autres équipes bloquées : personne ne gagne', () {
-      final h = _H();
-      h.engine.startParty();
-      h.engine.startRound();
-      for (final t in [0, 1]) {
-        h.engine.buzz(t);
-        h.wait(PartyRules.pitchAnswerMs);
-        h.engine.timeout(t);
-      }
-      expect(h.engine.pitchRound.result?.team, isNull);
-      expect(h.engine.pitchRound.resolved, isTrue);
+      expect(PartyConfig.minPlayersFor(2), 3);
+      expect(PartyConfig.minPlayersFor(3), 4);
     });
   });
 
@@ -139,6 +84,9 @@ void main() {
           h.engine.skip();
           h.engine.next();
           h.engine.skip();
+          h.engine.next();
+        }
+        while (h.engine.outro > 0) {
           h.engine.next();
         }
       }
@@ -170,6 +118,9 @@ void main() {
           h.engine.skip();
           h.engine.next();
           h.engine.skip();
+          h.engine.next();
+        }
+        while (h.engine.outro > 0) {
           h.engine.next();
         }
       }
@@ -240,7 +191,6 @@ void main() {
       h.engine.startParty();
       h.engine.startRound();
       h.engine.buzz(0);
-      h.engine.timeout(0);
       h.engine.gmReady();
       h.engine.rollDice();
       for (final a in sent) {

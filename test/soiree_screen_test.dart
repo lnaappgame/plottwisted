@@ -77,7 +77,7 @@ PartyConfig _config(
     );
 
 void main() {
-  testWidgets('configuration : MJ proposé si le nombre de joueurs est impair, puis lancement', (tester) async {
+  testWidgets('configuration : un seul téléphone : le MJ tient le téléphone, 3 joueurs minimum, puis lancement', (tester) async {
     await _pump(tester, const SoireeSetupScreen());
     expect(find.text('POUR QUI ?'), findsOneWidget);
     expect(find.byKey(const ValueKey('partyRulesJudging')), findsOneWidget, reason: 'règle de validation annoncée');
@@ -85,13 +85,12 @@ void main() {
     expect(find.byKey(const ValueKey('partyCreate')), findsOneWidget);
     expect(find.byKey(const ValueKey('partyPlayersPlus')), findsNothing);
     await _tap(tester, 'partyLink:single');
-    expect(find.byKey(const ValueKey('partyGm:dedicated')), findsNothing, reason: '4 joueurs : le rôle tourne');
-    await _tap(tester, 'partyPlayersPlus');
-    expect(find.byKey(const ValueKey('partyGm:dedicated')), findsOneWidget, reason: '5 joueurs : MJ proposé');
-    await _tap(tester, 'partyGm:dedicated');
+    expect(find.byKey(const ValueKey('partyGm:dedicated')), findsNothing, reason: 'plus de choix de MJ');
+    expect(find.byKey(const ValueKey('partyGm:rotating')), findsNothing, reason: 'plus de MJ tournant');
+    expect(find.byKey(const ValueKey('partyGmAlways')), findsOneWidget, reason: 'le MJ tient le téléphone');
+    expect(find.byKey(const ValueKey('partyMin3Rule')), findsOneWidget, reason: '3 joueurs minimum, dont un MJ');
     await _tap(tester, 'partyTeams:4');
-    await _tap(tester, 'partyPlayersMinus'); // 4 joueurs, 4 équipes : plus de MJ dédié possible, le rôle tourne
-    expect(find.byKey(const ValueKey('partyGm:dedicated')), findsNothing);
+    await _tap(tester, 'partyPlayersPlus'); // 4 équipes : 5 joueurs au minimum (MJ compris)
     await _tap(tester, 'partyMode:friends');
     await _tap(tester, 'partyStart');
     await tester.pump(const Duration(milliseconds: 500));
@@ -112,10 +111,12 @@ void main() {
     expect(find.byKey(const ValueKey('partyBuzzer1')), findsOneWidget);
     await _tap(tester, 'partyBuzzer0');
     expect(find.text('🔔 À Les Rouges de répondre !'), findsOneWidget);
-    expect(find.text('En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'), findsOneWidget);
+    expect(find.text('En cas de doute, le maître du jeu tranche.'), findsOneWidget);
     // La réponse n'apparaît que tant que le MJ garde le doigt appuyé.
     final answer = '${plan.pitches.first.answer} (${plan.pitches.first.year})';
     expect(find.text(answer), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('partyHold')));
+    await tester.pump();
     final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('partyHold'))));
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text(answer), findsOneWidget);
@@ -159,7 +160,7 @@ void main() {
     expect(find.text('DOUBLE TWIST'), findsOneWidget);
     await _tap(tester, 'partyGo');
     await _tap(tester, 'partyBuzzer1');
-    expect(find.text('En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'), findsOneWidget);
+    expect(find.text('En cas de doute, le maître du jeu tranche.'), findsOneWidget);
     await _tap(tester, 'partyRight');
     expect(find.textContaining('Qui se cache derrière'), findsOneWidget);
     await _tap(tester, 'partyRight');

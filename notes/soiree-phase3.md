@@ -84,31 +84,81 @@ Premier test de Damien, plusieurs fenêtres Chrome. Corrections sur `soiree`, sa
 
 ### Manche 1 : Le Pitch
 - **MJ dédié** : son écran montre tout de suite le pitch en entier, le titre et la réponse du bonus (film du nom rouge), sans attendre le mot à mot (réservé aux équipes). Sans MJ dédié, rien ne change.
-- **Chrono de réponse de 10 s** après un buzz, affiché pour tous (`PartyRules.pitchAnswerMs`). À 0, la main passe comme pour une mauvaise réponse : l hôte envoie `timeout` (même type et mêmes champs que pour le ping-pong, 0,8 s de grâce), le moteur le traite comme un ✗ (`PitchRound.buzzAtMs`, `answerRemainingMs`). Le MJ ou l équipe qui valide peut trancher avant.
+- **Chrono de réponse de 10 s** après un buzz, affiché pour tous (`PartyRules.pitchAnswerMs`). À 0, la main passe comme pour une mauvaise réponse : l'hôte envoie `timeout` (même type et mêmes champs que pour le ping-pong, 0,8 s de grâce), le moteur le traite comme un ✗ (`PitchRound.buzzAtMs`, `answerRemainingMs`). Le MJ ou l'équipe qui valide peut trancher avant.
 
 ### Peu de joueurs
-- `PartyConfig.offersDedicatedGm(players, teamCount:)` : MJ dédié seulement si le nombre de joueurs est impair, au moins 3, et assez grand pour qu il reste un joueur par équipe. Même règle dans le salon (`gmOffered`).
-- On ne lance pas la soirée tant que 2 équipes n ont pas chacune un joueur (déjà bloqué par `startProblem` : équipe vide) ; test à 2 joueurs ajouté.
+- `PartyConfig.offersDedicatedGm(players, teamCount:)` : MJ dédié seulement si le nombre de joueurs est impair, au moins 3, et assez grand pour qu'il reste un joueur par équipe. Même règle dans le salon (`gmOffered`).
+- On ne lance pas la soirée tant que 2 équipes n'ont pas chacune un joueur (déjà bloqué par `startProblem` : équipe vide) ; test à 2 joueurs ajouté.
 
 ### Manche 2 : Choix absurde
-- Écran du lecteur : la question et les 4 propositions restent affichées pendant tout l étape de réponse ; la bonne réponse n est mise en évidence qu après le choix de l équipe interrogée (`readerPanel`).
-- **Suggestion de lecture** (une ligne discrète, jamais une obligation) : 12 façons FR/EN dans `kReadingTips`, tirées avec la graine et l id de la question (identique partout) ; « avec l accent québécois (si tu oses) » pour toute question de titre québécois.
-- **« Le saviez-vous ? »** : champ optionnel `anecdote` (et `anecdoteUs`) sur `ChoiceQuestion`. Rempli seulement avec les notes déjà écrites par Cowork (colonne « Preuve » de `cowork-soiree-contenu.md`) : M2-04, 07, 08, 10, 11, 12, 14, 15, 23, 24, 25, 26, 28, 29, 30 et N2-04, 05, 06, 07, 08, 10 (21 questions). Les autres, qui n ont qu une citation de source, n ont pas de carte. Le texte des réponses n a pas été touché : pour les remplacer, il suffit de changer `answers` (la bonne en premier) dans `lib/data/soiree_banks_data.dart`.
-- **Sons** : bonne réponse = `correct.wav`, mauvaise = `wrong.wav` (déjà dans PT, aucun nouveau fichier). Ce ne sont pas des sons « comiques » : il n y avait rien de plus adapté dans `assets/sounds` (clap, correct, tap, wrong).
+- Écran du lecteur : la question et les 4 propositions restent affichées pendant tout l'étape de réponse ; la bonne réponse n'est mise en évidence qu'après le choix de l'équipe interrogée (`readerPanel`).
+- **Suggestion de lecture** (une ligne discrète, jamais une obligation) : 12 façons FR/EN dans `kReadingTips`, tirées avec la graine et l'id de la question (identique partout) ; « avec l'accent québécois (si tu oses) » pour toute question de titre québécois.
+- **« Le saviez-vous ? »** : champ optionnel `anecdote` (et `anecdoteUs`) sur `ChoiceQuestion`. Rempli seulement avec les notes déjà écrites par Cowork (colonne « Preuve » de `cowork-soiree-contenu.md`) : M2-04, 07, 08, 10, 11, 12, 14, 15, 23, 24, 25, 26, 28, 29, 30 et N2-04, 05, 06, 07, 08, 10 (21 questions). Les autres, qui n'ont qu'une citation de source, n'ont pas de carte. Le texte des réponses n'a pas été touché : pour les remplacer, il suffit de changer `answers` (la bonne en premier) dans `lib/data/soiree_banks_data.dart`.
+- **Sons** : bonne réponse = `correct.wav`, mauvaise = `wrong.wav` (déjà dans PT, aucun nouveau fichier). Ce ne sont pas des sons « comiques » : il n'y avait rien de plus adapté dans `assets/sounds` (clap, correct, tap, wrong).
 - Refusés par Damien, non faits : le « vol » de point et le « quitte ou double ».
 
 ### Manche 3 : Ping-pong
-- En connecté, chaque thème s ouvre sur un écran d annonce pour tous (thème, rappel court des règles, équipe qui commence). Rien ne démarre avant « Commencer » (MJ dédié, ou hôte sans MJ dédié) : l action est `gmReady` (`PingPongRound.awaitingStart`). Un seul téléphone : inchangé.
+- En connecté, chaque thème s'ouvre sur un écran d'annonce pour tous (thème, rappel court des règles, équipe qui commence). Rien ne démarre avant « Commencer » (MJ dédié, ou hôte sans MJ dédié) : l'action est `gmReady` (`PingPongRound.awaitingStart`). Un seul téléphone : inchangé.
 
 ### Finale aux dés (mécanique changée)
 - **Un seul lancer** pour toute la table (MJ, ou hôte) : total de 2 à 12 pour toutes les équipes. L action `roll` garde son champ `team`, toujours à 0.
-- **Ce qui se révèle, c est le pitch**, caractère par caractère, jamais le titre. Avance de chaque équipe = score × total, plafonnée à 70 % du pitch (`PartyRules.dicePitchCapRatio`) ; 0 point = 0 caractère. Puis +1 caractère par seconde pour tous.
-- **Dernier indice** : quand tout le pitch est affiché pour toutes les équipes, une lettre du titre toutes les 3 s (`diceTitleLetterEveryMs`), pour tous ; espaces et ponctuation montrés d office. Avant, le titre n apparaît qu en « _ ».
+- **Ce qui se révèle, c'est le pitch**, caractère par caractère, jamais le titre. Avance de chaque équipe = score × total, plafonnée à 70 % du pitch (`PartyRules.dicePitchCapRatio`) ; 0 point = 0 caractère. Puis +1 caractère par seconde pour tous.
+- **Dernier indice** : quand tout le pitch est affiché pour toutes les équipes, une lettre du titre toutes les 3 s (`diceTitleLetterEveryMs`), pour tous ; espaces et ponctuation montrés d office. Avant, le titre n'apparaît qu en « _ ».
 - Saisie inchangée (accents, articles, blocage 3 s). **Pause de 10 s** inchangée, elle arrête aussi les lettres du titre ; les autres équipes voient le message drôle et ni le pitch ni le titre.
 - Les pitchs sont les énigmes de la semaine de PT (`kEnigmes`), 160 à 200 caractères, une par public et par soirée, jamais deux fois la même (test). Déjà le cas : Jack Sparrow / Les Dents de la mer, Barbie / Apocalypse Now, Katniss Everdeen / Sueurs froides.
 - **Noël** : NF-1 (148 caractères) et NF-2 (209) gardées. NF-1 est sous les 160 et NF-2 au-dessus de 200 : à signaler à Cowork pour des versions de 160 à 200.
 - « Double twist » (un seul téléphone) : inchangé.
-- Bug corrigé au passage : le découpage des mots de l énigme de finale utilisait `s+` au lieu de `\s+` (il coupait aux lettres « s »).
+- Bug corrigé au passage : le découpage des mots de l'énigme de finale utilisait `s+` au lieu de `\s+` (il coupait aux lettres « s »).
 
 ### Règles Firestore
-Aucun diff : `roll`, `gmReady`, `timeout` et leurs champs (`team`, `d1`, `d2`) sont déjà acceptés. Seules les décisions de l hôte changent : `RollDiceAction` n est plus accepté que du MJ dédié ; l hôte envoie lui-même `timeout` (déjà interdit aux joueurs).
+Aucun diff : `roll`, `gmReady`, `timeout` et leurs champs (`team`, `d1`, `d2`) sont déjà acceptés. Seules les décisions de l'hôte changent : `RollDiceAction` n'est plus accepté que du MJ dédié ; l'hôte envoie lui-même `timeout` (déjà interdit aux joueurs).
+
+## Phase 5 : 2e test du 21/11
+
+Deuxième test de Damien (« on s'emmerde un peu » entre les manches). But : plus grand, plus vivant, plus simple, avec plus de contrôle pour le maître du jeu (MJ). Branche `soiree`, sans build ni push.
+
+### Règle de base : 3 joueurs minimum, MJ obligatoire
+- Mode connecté : on ne lance pas avant 3 joueurs (`PartyConfig.minPlayers = 3`), dont un MJ, et au moins 2 équipes d'au moins 1 joueur. Le salon demande « Qui est le maître du jeu ? » : l'hôte par défaut, et il peut désigner un autre joueur en le touchant (`PartyRoomSession.makeGm`). Message d'attente explicite : « Encore 1 joueur », « Choisissez le maître du jeu », « L'équipe X n'a personne ».
+- Le MJ tournant n'existe plus dans l'interface (ni configuration, ni salon). La config envoyée garde `gm: dedicated`. Le moteur garde `GmMode.rotating` en interne (anciens tests, anciennes parties) mais plus aucun écran ne le propose.
+- Un seul téléphone : le MJ est celui qui tient le téléphone ; la règle des 3 joueurs minimum est affichée dans l'explication.
+- Partout, le MJ a la barre de commandes ; seul lui valide, mène la partie, lance les dés et lit les questions.
+
+### Lisibilité et animations
+- Textes agrandis sur tous les écrans de partie : texte courant ×1,25, pitch 26 pt (au lieu de 18), boutons 24 pt, scores 16 pt, thème du ping-pong 40 pt, pavé A B C D 130 pt de haut. Les tests d'écran tournent à 360 × 640 avec le texte à ×1,3 : aucun débordement (`takeException` vérifié après chaque appui).
+- Animations simples, sans paquet, toutes finies (`lib/widgets/soiree_anim.dart`) : entrée des cartes (`PartyEntry`), score qui pulse quand il change (`PartyPulse`, dans le bandeau des scores), confettis (`PartyConfetti`), récapitulatif animé (`PartyRecap` : compteurs qui montent, classement qui se réordonne, confettis pour la tête).
+
+### Manche 1
+- Plus de chrono de 10 s : c'est le MJ qui dit Juste ou Faux. `PartyRules.pitchAnswerMs` et le chrono côté écran sont supprimés ; l'action `timeout` ne sert plus qu'au ping-pong.
+- Après un Faux, le pitch reste arrêté jusqu'à « Reprendre » du MJ (`PitchRound.awaitingResume`, action `gmReady`). Un seul téléphone : reprise automatique, inchangée.
+
+### Transitions entre les manches (mode connecté)
+- Dans l'ordre : « Fin de la manche N » (`outro` 1), récapitulatif des scores en grand, animé (`outro` 2), annonce de la manche suivante (nom en grand, règles en 3 ou 4 puces). Le MJ passe d'un écran à l'autre avec `next` (type existant). Un seul téléphone : pas de transition, inchangé.
+
+### Manche 2
+- L'équipe interrogée voit tout de suite le pavé A B C D en grand ; un appui demande « Valider B ? » (Oui / Changer) et seule la confirmation envoie `choose`. Le lecteur est toujours le MJ. L'étape « lecture » est supprimée côté écran (`gmReady` n'est plus utilisé ici).
+
+### Manche 3
+- Explication remplacée par 4 puces. Le thème s'affiche en grand (40 pt) pendant toute la manche. Le MJ voit la liste de référence pendant le jeu, avec « liste indicative ».
+
+### Finale aux dés
+- La réponse se donne à voix haute : saisie au clavier supprimée. « On a trouvé ! » (un buzz, par le buzzer commun) arrête la révélation pour tous ; le MJ dit Juste (l'équipe gagne) ou Faux (la révélation reprend). Chacun son tour : l'équipe qui vient de se tromper ne buzze plus tant qu'une autre n'a pas proposé (à 2 équipes : stricte alternance). Le MJ voit le titre pendant toute la finale.
+- Pause de 10 s : l'équipe qui la met garde son écran FIGÉ tel quel (aucun changement d'affichage) ; les autres voient seulement la page drôle, en plein écran. Une pause par équipe, jamais deux à la fois, ni pendant un buzz ; pas de buzz pendant une pause.
+- Inchangé : un seul lancer, avance score × dés plafonnée à 70 %, un caractère par seconde, lettres du titre toutes les 3 s une fois le pitch entier, Double twist à un seul téléphone.
+
+### Panneau du MJ (barre fixe en bas de l'écran du MJ)
+- Boutons : Pause / Reprendre (partout, y compris pendant le pitch et le chrono du ping-pong), Passer, Score ±, Fin de manche (avec confirmation), Règles (puces de la manche en cours, par-dessus le jeu, sans pause).
+- Score ± : un panneau avec chaque équipe, son score en grand et − / + (plusieurs appuis sans refermer) ; le MJ peut aussi corriger depuis le récapitulatif. Chaque correction s'affiche chez tous : « Correction du MJ : Les Bleus +1 ».
+- Tout passe par le journal. La pause générale fige l'heure de la partie (`PartyEngine.now`) ; à la reprise, les repères de temps des manches sont décalés (`PartyRound.shift`).
+
+### Écran de fin
+- Équipe gagnante : « Vous avez gagné ! » en grand, confettis, réplique animée. Équipe perdante : « Perdu… de peu ! » et une réplique de consolation. MJ : classement final. Tirage déterministe (graine + équipe).
+- `lib/data/soiree_end_quotes.dart` : `kSoireeWinQuotes` et `kSoireeLoseQuotes`, VIDES pour l'instant (texte, film, année, source, langue, famille). Tant qu'elles sont vides, seul le titre est affiché. Un test exige film, année et source pour chaque entrée future. Cowork fournit les répliques sourcées.
+
+### Règles Firestore : DIFF À PUBLIER avant le test
+Nouveaux types d'action `hold` (pause générale, booléen dans `correct`), `adjust` (correction de score, nouveau champ `delta`) et `endRound` ; et l'hôte peut désigner le MJ (modifier le document d'un autre joueur). Les types existants sont réutilisés ailleurs (`next`, `skip`, `gmReady`, `roll`, `buzz`, `judge`, `pause`). Voir `git diff firestore.rules` :
+- `validAction` : clés + `'delta'` ; types + `'hold', 'adjust', 'endRound'` ; `delta` entier de -1 à 1.
+- `players/{uid}` : `allow update` si `request.auth.uid == uid || isHost()`.
+
+### À savoir
+- Les tests de la phase 4 sont mis à jour : retrait des tests du MJ tournant, du chrono de 10 s et de la saisie de la finale.
+- Sons : `correct.wav` et `wrong.wav` (aucun nouveau fichier), comme en phase 4.
