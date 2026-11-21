@@ -1780,7 +1780,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyDiceRules =>
-      'Each team rolls 2 dice. Its score times the dice gives it a head start: letters of the title shown in advance. Then one more letter appears every second, for everyone. The first team to type the right title wins the party, whatever its score! Once per final, each team can hit PAUSE for 10 s: no new letters, and the other teams can no longer see the letters.';
+      'The game master rolls 2 dice, once for the whole table: the total applies to every team. Each team\'s score times that total already shows it some characters of the pitch. Then one more character appears every second, for everyone. Once the whole pitch is shown, the letters of the title appear one by one, every 3 seconds. The first team to type the right title wins the party, whatever its score! Once per final, each team can hit PAUSE for 10 s: nothing new appears, and the other teams can no longer see the text.';
 
   @override
   String get partyPauseButton => '⏸ PAUSE 10 S';
@@ -1790,7 +1790,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String partyPauseOther(String team, int seconds) {
-    return '⏸ $team: pause! Letters hidden for $seconds s';
+    return '⏸ $team: pause! Text hidden for $seconds s';
   }
 
   @override
@@ -1807,15 +1807,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get partyDiceWaiting => 'The teams are rolling their dice…';
+  String get partyDiceWaiting => 'Waiting for the dice roll…';
 
   @override
   String partyDiceHeadStart(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count letters head start',
-      one: '1 letter head start',
+      other: '$count characters head start',
+      one: '1 character head start',
       zero: 'No head start',
     );
     return '$_temp0';
@@ -1828,7 +1828,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyDiceClue => 'THE RIDDLE';
 
   @override
-  String get partyDiceHint => 'One more letter every second. Type the title!';
+  String get partyDiceHint =>
+      'One more character every second. Type the title!';
 
   @override
   String get partyProposalHint => 'The film\'s title';
@@ -1886,4 +1887,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String partySoireeLocked(String when) {
     return 'Available $when';
   }
+
+  @override
+  String partyAnswerTimer(int seconds) {
+    return '$seconds s to answer';
+  }
+
+  @override
+  String get partyGmAnswerLabel => 'Answer';
+
+  @override
+  String partyReaderWaiting(String team) {
+    return '$team is answering… The right answer will show afterwards.';
+  }
+
+  @override
+  String get partyPingIntroRules =>
+      '10 seconds per team to name a movie, no repeats. A team that dries up is out: 3 points to the last team that answered right.';
+
+  @override
+  String get partyPingStart => 'START';
+
+  @override
+  String partyDiceTotal(int d1, int d2, int total) {
+    return 'Dice total: $d1 + $d2 = $total, for every team';
+  }
+
+  @override
+  String get partyDiceRollOnce => 'One roll for the whole table';
+
+  @override
+  String get partyDiceTitleHint =>
+      'The whole pitch is shown: one letter of the title every 3 seconds!';
+
+  @override
+  String partyDiceChars(int shown, int total) {
+    return '$shown / $total characters';
+  }
+
+  @override
+  String partyReadingTip(String tip) {
+    return 'Suggestion: read it $tip';
+  }
+
+  @override
+  String get partyDidYouKnow => 'Did you know?';
 }

@@ -61,6 +61,7 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
   // État d'affichage seulement (jamais dans le moteur).
   bool _bonus = false;
   int? _timeoutSentFor;
+  int? _pitchTimeoutFor;
   bool _starting = false;
   int _errorUntil = 0;
   final TextEditingController _proposal = TextEditingController();
@@ -113,6 +114,8 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     _endLogged = false;
     _bonus = false;
     _timeoutSentFor = null;
+    _pitchTimeoutFor = null;
+    _revealSoundFor = null;
     _proposal.clear();
     if (session.isHost) {
       // Mesure : une seule fois par partie, par l'hôte.
@@ -143,7 +146,23 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
   }
 
   void _onEngine() {
+    _soundOnReveal();
     if (mounted) setState(() {});
+  }
+
+  int? _revealSoundFor;
+
+  /// Manche 2 : un son court quand la réponse est montrée (bonne : le son de
+  /// victoire de PT, mauvaise : son d'erreur de PT ; aucun nouveau fichier).
+  void _soundOnReveal() {
+    final e = _engine;
+    if (!mounted || e == null || e.stage != PartyStage.round2 || e.intro) return;
+    final r = e.choiceRound;
+    if (r.step != ChoiceStep.revealed || r.chosen == null || _revealSoundFor == r.index) return;
+    _revealSoundFor = r.index;
+    if (!context.read<AppSettings>().sfxOn) return;
+    final sound = context.read<SoundService>();
+    r.answeredRight ? sound.playCorrect() : sound.playWrong();
   }
 
   /// Ce qui dépend du temps : mots du pitch, 10 s du ping-pong, compte à
@@ -153,10 +172,24 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     if (!mounted || e == null || e.intro) return;
     switch (e.stage) {
       case PartyStage.round1:
-        if (!e.pitchRound.resolved && e.pitchRound.buzzTeam == null) setState(() {});
+        final p = e.pitchRound;
+        if (p.resolved) return;
+        setState(() {});
+        // 10 s après un buzz, la main passe (comme une mauvaise réponse).
+        // Une petite seconde de grâce pour les validateurs ; seul l'hôte
+        // l'envoie.
+        final buzzAt = p.buzzAtMs;
+        if (session.isHost &&
+            p.buzzTeam != null &&
+            buzzAt != null &&
+            e.now >= buzzAt + p.answerMs + 800 &&
+            _pitchTimeoutFor != buzzAt) {
+          _pitchTimeoutFor = buzzAt;
+          e.timeout(p.buzzTeam!);
+        }
       case PartyStage.round3:
         final r = e.pingPongRound;
-        if (r.themeOver) return;
+        if (r.themeOver || r.awaitingStart) return;
         setState(() {});
         // Une petite seconde de grâce pour les validateurs, puis le temps
         // écoulé compte comme un raté. Seul l'hôte l'envoie.
@@ -795,6 +828,7 @@ class _RoomView {
 
   Widget pitch() {
     final r = e.pitchRound;
+    final gmView = isGm && e.config.hasDedicatedGm;
     final q = r.current;
     final now = e.now;
     final answering = r.buzzTeam;
@@ -802,8 +836,23 @@ class _RoomView {
     final team = myTeam;
     final children = <Widget>[
       ...top(1, t.partyQuestionOf(r.index + 1, r.length), highlight: answering ?? result?.team),
-      pitchCard(q, r.wordsShownAt(now)),
+      // Le MJ dédié voit tout de suite le pitch en entier, le titre et la
+      // réponse du bonus ; le mot à mot est pour les équipes.
+      pitchCard(q, gmView ? r.totalWords : r.wordsShownAt(now)),
       const SizedBox(height: 12),
+      if (gmView && result == null) ...[
+        panel(
+          Column(
+            key: const ValueKey('partyGmAnswer'),
+            children: [
+              body(t.partyGmAnswerLabel, size: 12, color: AppColors.gold, weight: FontWeight.w800),
+              answerBlock(q),
+            ],
+          ),
+          border: AppColors.greenBright.withValues(alpha: 0.6),
+        ),
+        const SizedBox(height: 12),
+      ],
     ];
     if (result != null) {
       children.addAll([
@@ -825,6 +874,15 @@ class _RoomView {
       ]);
     } else if (answering != null) {
       children.add(body(t.partyAnswering(teamName(answering)), size: 17, weight: FontWeight.w800, color: AppColors.goldBright));
+      // 10 s pour répondre, pour tous ; à 0, la main passe.
+      final remaining = r.answerRemainingMs(now);
+      children.add(body(
+        remaining == 0 ? t.partyTimeUp : t.partyAnswerTimer((remaining / 1000).ceil()),
+        key: const ValueKey('partyAnswerTimer'),
+        size: 20,
+        weight: FontWeight.w800,
+        color: remaining <= 3000 ? AppColors.redBright : colors.cream,
+      ));
       if (team == answering) {
         children.add(body(t.partyYourTurnAnswer,
             key: const ValueKey('partyYourTurn'), size: 22, weight: FontWeight.w800, color: partyTeamColor(teams[team!])));
@@ -832,7 +890,8 @@ class _RoomView {
       if (referee.canJudge(me)) {
         children.addAll([
           const SizedBox(height: 8),
-          HoldToReveal(key: const ValueKey('partyHold'), hint: t.partyHoldToSee, colors: colors, revealed: answerBlock(q)),
+          if (!gmView)
+            HoldToReveal(key: const ValueKey('partyHold'), hint: t.partyHoldToSee, colors: colors, revealed: answerBlock(q)),
           if (q.hasBonus)
             CheckboxListTile(
               key: const ValueKey('partyBonus'),
@@ -867,6 +926,24 @@ class _RoomView {
 
   // ─── Manche 2 : Choix absurde ───
 
+  /// La question et les 4 propositions, toujours affichées pour le lecteur
+  /// (MJ dédié ou lecteur tournant) afin de pouvoir les relire. La bonne
+  /// réponse n'est JAMAIS mise en évidence ici : elle ne l'est qu'une fois
+  /// que l'équipe interrogée a répondu (étape « revealed »).
+  Widget readerPanel(ChoiceItem q) => panel(Column(
+        key: const ValueKey('partyReaderPanel'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          body(q.question, size: 17, weight: FontWeight.w700, align: TextAlign.left),
+          const SizedBox(height: 10),
+          for (var i = 0; i < q.answers.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: body('${_kLetters[i]}. ${q.answers[i]}', size: 15, align: TextAlign.left),
+            ),
+        ],
+      ));
+
   Widget choice() {
     final r = e.choiceRound;
     final q = r.current;
@@ -893,25 +970,15 @@ class _RoomView {
                 textAlign: TextAlign.center, style: AppTextStyles.display(size: 22, color: targetColor)),
             body(t.partyReadAloud, size: 12, color: colors.muted),
             const SizedBox(height: 8),
-            panel(Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                body(q.question, size: 17, weight: FontWeight.w700, align: TextAlign.left),
-                const SizedBox(height: 10),
-                for (var i = 0; i < q.answers.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: body(
-                      '${i == q.correct ? '✓' : '  '} ${_kLetters[i]}. ${q.answers[i]}',
-                      key: i == q.correct ? const ValueKey('partyReaderCorrect') : null,
-                      size: 15,
-                      align: TextAlign.left,
-                      weight: i == q.correct ? FontWeight.w800 : FontWeight.w400,
-                      color: i == q.correct ? AppColors.greenBright : colors.cream,
-                    ),
-                  ),
-              ],
-            )),
+            readerPanel(q),
+            const SizedBox(height: 6),
+            // Une simple suggestion, jamais une obligation.
+            body(
+              t.partyReadingTip(readingTip(seed: e.config.seed, id: q.id, question: q.question, locale: settings.locale)),
+              key: const ValueKey('partyReadingTip'),
+              size: 12,
+              color: colors.muted,
+            ),
             const SizedBox(height: 14),
             PartyButton(buttonKey: const ValueKey('partyShowKeys'), label: t.partyShowKeys, onPressed: e.gmReady),
           ]);
@@ -959,6 +1026,15 @@ class _RoomView {
         } else {
           children.add(body(t.partyChoosing(teamName(target)),
               key: const ValueKey('partyChoosing'), size: 18, weight: FontWeight.w800, color: targetColor));
+          if (referee.isReader(me)) {
+            children.addAll([
+            const SizedBox(height: 10),
+            readerPanel(q),
+            const SizedBox(height: 8),
+            body(t.partyReaderWaiting(teamName(target)),
+                key: const ValueKey('partyReaderWaiting'), size: 13, color: colors.muted),
+            ]);
+          }
         }
       case ChoiceStep.revealed:
         children.addAll([
@@ -994,6 +1070,19 @@ class _RoomView {
                 ),
             ],
           )),
+          if (q.anecdote.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            panel(
+              Column(
+                key: const ValueKey('partyDidYouKnow'),
+                children: [
+                  body(t.partyDidYouKnow, size: 12, weight: FontWeight.w800, color: AppColors.gold),
+                  const SizedBox(height: 4),
+                  body(q.anecdote, size: 13),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           nextButton(),
         ]);
@@ -1014,7 +1103,27 @@ class _RoomView {
       Text(theme.title, key: const ValueKey('partyThemeTitle'), textAlign: TextAlign.center, style: AppTextStyles.display(size: 26)),
       const SizedBox(height: 12),
     ];
-    if (!r.themeOver) {
+    if (r.awaitingStart) {
+      // Annonce du thème : rien ne tourne avant le « Commencer » du MJ (ou
+      // de l'hôte).
+      final starter = teams[r.starter];
+      children.addAll([
+        panel(Column(
+          key: const ValueKey('partyPingIntro'),
+          children: [
+            body(t.partyPingIntroRules, size: 14),
+            const SizedBox(height: 8),
+            body(t.partyTurnOf(starter.name),
+                size: 16, weight: FontWeight.w800, color: partyTeamColor(starter)),
+          ],
+        )),
+        const SizedBox(height: 14),
+        if (canPilot)
+          PartyButton(buttonKey: const ValueKey('partyPingStart'), label: t.partyPingStart, onPressed: e.gmReady)
+        else
+          body(t.partyWaitPilot(pilotName), key: const ValueKey('partyWaitPilot'), size: 13, color: colors.muted),
+      ]);
+    } else if (!r.themeOver) {
       final team = teams[r.currentTeam];
       final remaining = r.remainingMs(now);
       children.addAll([
@@ -1098,53 +1207,32 @@ class _RoomView {
     final team = myTeam;
     final clue = e.plan.finals.first;
     final children = <Widget>[...top(4, '', highlight: f.winner)];
-
-    String rollText(int i) {
-      final roll = f.rolls[i];
-      return roll == null ? '${teamName(i)} : …' : t.partyDiceRolled(teamName(i), roll.$1, roll.$2, roll.$1 + roll.$2);
-    }
+    final roll = f.roll;
 
     switch (f.step) {
       case DiceStep.rolling:
+        // Un seul lancer pour toute la table, par le MJ (ou l'hôte).
         children.addAll([
-          panel(Column(
-            children: [
-              for (var i = 0; i < teams.length; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      PartyDice(d1: f.rolls[i]?.$1, d2: f.rolls[i]?.$2, color: partyTeamColor(teams[i]), size: 30),
-                      const SizedBox(width: 10),
-                      Flexible(
-                        child: body(rollText(i),
-                            size: 15,
-                            weight: FontWeight.w700,
-                            color: f.rolls[i] == null ? colors.muted : partyTeamColor(teams[i])),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          )),
+          body(t.partyDiceRollOnce, size: 15, weight: FontWeight.w800, color: AppColors.goldBright),
+          const SizedBox(height: 10),
+          const Center(child: PartyDice(d1: null, d2: null, color: AppColors.goldBright, size: 44)),
           const SizedBox(height: 14),
-          if (team != null && f.rolls[team] == null)
-            PartyButton(
-              buttonKey: const ValueKey('partyRoll'),
-              label: t.partyDiceRoll,
-              color: partyTeamColor(teams[team]),
-              textColor: partyTeamInk(teams[team]),
-              onPressed: () => e.rollDice(team),
-            )
+          if (canPilot)
+            PartyButton(buttonKey: const ValueKey('partyRoll'), label: t.partyDiceRoll, onPressed: e.rollDice)
           else
-            body(t.partyDiceWaiting, size: 13, color: colors.muted),
+            body(t.partyDiceWaiting, key: const ValueKey('partyDiceWaiting'), size: 13, color: colors.muted),
         ]);
       case DiceStep.racing:
         final countdown = referee.countdownMs(now);
         children.addAll([
+          if (roll != null) ...[
+            Center(child: PartyDice(d1: roll.$1, d2: roll.$2, color: AppColors.goldBright, size: 36)),
+            body(t.partyDiceTotal(roll.$1, roll.$2, f.diceTotal),
+                key: const ValueKey('partyDiceTotal'), size: 14, weight: FontWeight.w800, color: AppColors.goldBright),
+          ],
+          const SizedBox(height: 6),
           for (var i = 0; i < teams.length; i++)
-            body('🎲 ${rollText(i)} · ${t.partyDiceHeadStart(referee.headStart(i))}',
+            body('${teamName(i)} : ${t.partyDiceHeadStart(referee.headStart(i))}',
                 size: 12, color: i == team ? partyTeamColor(teams[i]) : colors.muted, weight: FontWeight.w700),
           const SizedBox(height: 8),
           if (countdown > 0) ...[
@@ -1155,16 +1243,6 @@ class _RoomView {
                 style: AppTextStyles.display(size: 72, color: AppColors.goldBright)),
           ] else ...[
             if (pauseBanner(f, team, now) case final banner?) ...[banner, const SizedBox(height: 10)],
-            body(t.partyDiceClue, size: 12, weight: FontWeight.w800, color: AppColors.gold),
-            const SizedBox(height: 4),
-            panel(PartyPitchText(
-              question: clue,
-              shown: clue.tokens.length,
-              colors: colors,
-              colorblind: settings.colorblindMode,
-              size: 15,
-            )),
-            const SizedBox(height: 10),
             if (team != null) ...myRace(f, team, now) else ...gmRace(f, now),
           ],
         ]);
@@ -1255,13 +1333,31 @@ class _RoomView {
     );
   }
 
-  /// La course de mon équipe : le titre avec mes lettres, la saisie.
+  /// La course de mon équipe : mon bout de pitch, le titre (lettres du
+  /// dernier indice), la saisie.
   List<Widget> myRace(DiceFinal f, int team, int now) {
     final blockedMs = f.isBlocked(team, now) ? PartyRules.wrongGuessBlockMs : 0;
     final blocked = blockedMs > 0;
+    final hidden = f.hiddenFor(team, now);
     return [
+      if (!hidden) ...[
+        body(t.partyDiceClue, size: 12, weight: FontWeight.w800, color: AppColors.gold),
+        const SizedBox(height: 4),
+        panel(Column(
+          children: [
+            Text(
+              f.pitchFor(team, now),
+              key: const ValueKey('partyDicePitch'),
+              style: AppTextStyles.body(size: 15, color: colors.cream).copyWith(height: 1.4),
+            ),
+            const SizedBox(height: 6),
+            body(t.partyDiceChars(f.revealedFor(team, now), f.clueLength), size: 11, color: colors.muted),
+          ],
+        )),
+        const SizedBox(height: 10),
+      ],
       mask(f.maskFor(team, now), key: const ValueKey('partyDiceMask')),
-      body(t.partyDiceHint, size: 12, color: colors.muted),
+      body(f.titleLettersAt(now) > 0 ? t.partyDiceTitleHint : t.partyDiceHint, size: 12, color: colors.muted),
       const SizedBox(height: 10),
       if (blocked)
         body(t.partyBlocked(PartyRules.wrongGuessBlockMs ~/ 1000),
@@ -1309,14 +1405,16 @@ class _RoomView {
     ];
   }
 
-  /// Le MJ dédié voit la réponse et la course de chaque équipe.
+  /// Le MJ dédié voit la réponse, la course de chaque équipe (caractères du
+  /// pitch montrés) et le titre tel que les équipes le voient.
   List<Widget> gmRace(DiceFinal f, int now) => [
         body(t.partyAnswerLabel(f.answer), size: 15, weight: FontWeight.w800, color: AppColors.greenBright),
         const SizedBox(height: 8),
-        for (var i = 0; i < teams.length; i++) ...[
-          body(teamName(i), size: 12, weight: FontWeight.w800, color: partyTeamColor(teams[i])),
-          mask(f.maskFor(i, now), size: 20, color: partyTeamColor(teams[i])),
-        ],
+        for (var i = 0; i < teams.length; i++)
+          body('${teamName(i)} : ${t.partyDiceChars(f.revealedFor(i, now), f.clueLength)}',
+              size: 12, weight: FontWeight.w800, color: partyTeamColor(teams[i])),
+        const SizedBox(height: 8),
+        mask(f.maskFor(0, now), key: const ValueKey('partyDiceMask'), size: 22),
       ];
 
   // ─── Fin ───

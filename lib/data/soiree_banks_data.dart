@@ -45,6 +45,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'https://fr.wikipedia.org/wiki/Les_Indestructibles',
+      anecdote: 'L\'orthographe sans « s » est la vraie réponse, incongrue.',
     ),
     ChoiceQuestion(
       id: 'm2-05',
@@ -75,6 +76,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'Stirb langsam (allemand)',
+      anecdote: 'Titre allemand de Die Hard (1988, McTiernan). « Stirb » = meurs, « langsam » = lentement.',
     ),
     ChoiceQuestion(
       id: 'm2-08',
@@ -85,6 +87,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'Die Eiskönigin – Völlig unverfroren (allemand)',
+      anecdote: 'Titre allemand de Frozen (2013). Wiktionary : « unverfroren » = effronté, culotté ; mot formé de « un- » (pas) et « verfroren » (gelé). Le jeu de mots est réel.',
     ),
     ChoiceQuestion(
       id: 'm2-09',
@@ -105,6 +108,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'カールじいさんの空飛ぶ家 (Kāru jīsan no sora tobu ie, japonais)',
+      anecdote: 'Titre japonais de Up (2009). Mot à mot : « la maison qui vole dans le ciel de grand-père Carl ».',
     ),
     ChoiceQuestion(
       id: 'm2-11',
@@ -115,6 +119,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: '怪盗グルーの月泥棒 (Kaitō Gurū no tsuki dorobō, japonais)',
+      anecdote: 'Fiche eiga.com (base de films japonaise) : titre 怪盗グルーの月泥棒 3D, « 原題: Despicable Me ». Wiktionary : 怪盗 = « voleur fantôme », le gentleman cambrioleur des fictions japonaises. 月泥棒 = vol (voleur) de la Lune.',
     ),
     ChoiceQuestion(
       id: 'm2-12',
@@ -125,6 +130,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'https://en.wikipedia.org/wiki/Dumbo',
+      anecdote: 'Le héros est appelé Dumbo, « whose real name is Jumbo Jr. » ; Mme Jumbo ne parle qu\'une fois, pour donner ce nom.',
     ),
     ChoiceQuestion(
       id: 'm2-13',
@@ -145,6 +151,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'https://en.wikipedia.org/wiki/Cool_Hand_Luke',
+      anecdote: '« he wins a bet that he can eat 50 hard-boiled eggs in an hour »',
     ),
     ChoiceQuestion(
       id: 'm2-15',
@@ -155,6 +162,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers',
+      anecdote: '« Mortensen broke two toes when he kicked an Orc helmet »',
     ),
     ChoiceQuestion(
       id: 'm2-16',
@@ -235,6 +243,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'レミーのおいしいレストラン (Remī no oishii resutoran, japonais)',
+      anecdote: 'Titre japonais de Ratatouille (sortie au Japon le 28/07/2007). Mot à mot : « le délicieux restaurant de Rémy ».',
     ),
     ChoiceQuestion(
       id: 'm2-24',
@@ -245,6 +254,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'Ich – Einfach unverbesserlich (allemand)',
+      anecdote: 'Titre allemand de Despicable Me (2010). « Einfach » = tout simplement, « unverbesserlich » = incorrigible.',
     ),
     ChoiceQuestion(
       id: 'm2-25',
@@ -255,6 +265,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'メリダとおそろしの森 (Merida to osoroshi no mori, japonais)',
+      anecdote: 'Titre japonais de Brave (2012). « おそろしの森 » = la forêt effrayante.',
     ),
     ChoiceQuestion(
       id: 'm2-26',
@@ -265,6 +276,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'Se mi lasci ti cancello (italien)',
+      anecdote: 'Titre italien du film de Gondry (2004). La page note que ce titre a été critiqué parce qu\'il ne rappelle pas l\'original.',
     ),
     ChoiceQuestion(
       id: 'm2-27',
@@ -285,6 +297,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'Die unglaubliche Reise in einem verrückten Flugzeug (allemand)',
+      anecdote: 'Titre allemand d\'Airplane! (1980). Mot à mot : « le voyage incroyable dans un avion fou ».',
     ),
     ChoiceQuestion(
       id: 'm2-29',
@@ -295,6 +308,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: true,
       source: 'https://en.wikipedia.org/wiki/Gollum',
+      anecdote: '« Serkis based the iconic "gollum" throat noise on the sound of his cat coughing up hairballs. »',
     ),
     ChoiceQuestion(
       id: 'm2-30',
@@ -305,6 +319,7 @@ const List<ChoiceQuestion> kChoiceBank = [
       correct: 0,
       family: false,
       source: 'https://en.wikipedia.org/wiki/Titanic_(1997_film)',
+      anecdote: '« Cameron sketched Jack\'s portrait of Rose; Winslet posed in a bathing suit. »',
     ),
 ];
 
@@ -348,6 +363,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'https://fr.wikipedia.org/wiki/Maman,_j%27ai_rat%C3%A9_l%27avion_!',
+      anecdote: 'La question piège : pour une fois, le titre est le même.',
     ),
     ChoiceQuestion(
       id: 'n2-05',
@@ -358,6 +374,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'Kevin – Allein zu Haus (allemand)',
+      anecdote: 'Titre allemand de Home Alone (1990). « Allein zu Haus » = seul à la maison.',
     ),
     ChoiceQuestion(
       id: 'n2-06',
@@ -368,6 +385,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'https://en.wikipedia.org/wiki/Home_Alone',
+      anecdote: 'Film dans le film, parodiant « Angels with Dirty Faces » (1938) ; son tournage a duré un jour, juste avant le tournage principal.',
     ),
     ChoiceQuestion(
       id: 'n2-07',
@@ -378,6 +396,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'https://fr.wikipedia.org/wiki/Elfe_(film)',
+      anecdote: 'La page indique que le bébé est nommé d\'après l\'étiquette de la marque de sa couche.',
     ),
     ChoiceQuestion(
       id: 'n2-08',
@@ -388,6 +407,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life',
+      anecdote: 'Russell Shearman a mis au point un mélange d\'eau, de savon en paillettes, de foamite (mousse d\'extincteur) et de sucre.',
     ),
     ChoiceQuestion(
       id: 'n2-09',
@@ -408,6 +428,7 @@ const List<ChoiceQuestion> kChoiceBankNoel = [
       correct: 0,
       family: true,
       source: 'https://fr.wikipedia.org/wiki/Klaus_(film)',
+      anecdote: '« Jesper, un facteur », élève de l\'Académie postale.',
     ),
 ];
 

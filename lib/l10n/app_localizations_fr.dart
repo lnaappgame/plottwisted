@@ -1791,7 +1791,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyDiceRules =>
-      'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus aucune lettre ne s\'ajoute, et les autres équipes ne voient plus les lettres.';
+      'Le maître du jeu lance 2 dés, une seule fois pour toute la table : le total vaut pour toutes les équipes. Le score de chaque équipe multiplié par ce total lui montre déjà des caractères du pitch. Puis un caractère de plus s\'affiche chaque seconde, pour tout le monde. Quand tout le pitch est affiché, les lettres du titre apparaissent une par une, toutes les 3 secondes. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus rien ne s\'affiche, et les autres équipes ne voient plus le texte.';
 
   @override
   String get partyPauseButton => '⏸ PAUSE 10 S';
@@ -1801,7 +1801,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String partyPauseOther(String team, int seconds) {
-    return '⏸ $team : pause ! Lettres cachées $seconds s';
+    return '⏸ $team : pause ! Texte caché $seconds s';
   }
 
   @override
@@ -1818,16 +1818,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get partyDiceWaiting => 'Les équipes lancent leurs dés…';
+  String get partyDiceWaiting => 'En attente du lancer de dés…';
 
   @override
   String partyDiceHeadStart(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lettres d\'avance',
-      one: '1 lettre d\'avance',
-      zero: 'Aucune lettre d\'avance',
+      other: '$count caractères d\'avance',
+      one: '1 caractère d\'avance',
+      zero: 'Aucun caractère d\'avance',
     );
     return '$_temp0';
   }
@@ -1840,7 +1840,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyDiceHint =>
-      'Une lettre de plus chaque seconde. Tapez le titre !';
+      'Un caractère de plus chaque seconde. Tapez le titre !';
 
   @override
   String get partyProposalHint => 'Le titre du film';
@@ -1898,4 +1898,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String partySoireeLocked(String when) {
     return 'Disponible $when';
   }
+
+  @override
+  String partyAnswerTimer(int seconds) {
+    return '$seconds s pour répondre';
+  }
+
+  @override
+  String get partyGmAnswerLabel => 'Réponse';
+
+  @override
+  String partyReaderWaiting(String team) {
+    return '$team répond… La bonne réponse s\'affichera ensuite.';
+  }
+
+  @override
+  String get partyPingIntroRules =>
+      '10 secondes par équipe pour citer un film, sans répétition. Qui sèche sort du thème : 3 points à la dernière équipe qui a bien répondu.';
+
+  @override
+  String get partyPingStart => 'COMMENCER';
+
+  @override
+  String partyDiceTotal(int d1, int d2, int total) {
+    return 'Total des dés : $d1 + $d2 = $total, pour toutes les équipes';
+  }
+
+  @override
+  String get partyDiceRollOnce => 'Un seul lancer pour toute la table';
+
+  @override
+  String get partyDiceTitleHint =>
+      'Tout le pitch est affiché : une lettre du titre toutes les 3 secondes !';
+
+  @override
+  String partyDiceChars(int shown, int total) {
+    return '$shown / $total caractères';
+  }
+
+  @override
+  String partyReadingTip(String tip) {
+    return 'Suggestion : lis-la $tip';
+  }
+
+  @override
+  String get partyDidYouKnow => 'Le saviez-vous ?';
 }

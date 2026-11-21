@@ -3076,7 +3076,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyDiceRules.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus aucune lettre ne s\'ajoute, et les autres équipes ne voient plus les lettres.'**
+  /// **'Le maître du jeu lance 2 dés, une seule fois pour toute la table : le total vaut pour toutes les équipes. Le score de chaque équipe multiplié par ce total lui montre déjà des caractères du pitch. Puis un caractère de plus s\'affiche chaque seconde, pour tout le monde. Quand tout le pitch est affiché, les lettres du titre apparaissent une par une, toutes les 3 secondes. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus rien ne s\'affiche, et les autres équipes ne voient plus le texte.'**
   String get partyDiceRules;
 
   /// No description provided for @partyPauseButton.
@@ -3094,7 +3094,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyPauseOther.
   ///
   /// In fr, this message translates to:
-  /// **'⏸ {team} : pause ! Lettres cachées {seconds} s'**
+  /// **'⏸ {team} : pause ! Texte caché {seconds} s'**
   String partyPauseOther(String team, int seconds);
 
   /// No description provided for @partyPauseMine.
@@ -3118,13 +3118,13 @@ abstract class AppLocalizations {
   /// No description provided for @partyDiceWaiting.
   ///
   /// In fr, this message translates to:
-  /// **'Les équipes lancent leurs dés…'**
+  /// **'En attente du lancer de dés…'**
   String get partyDiceWaiting;
 
   /// No description provided for @partyDiceHeadStart.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =0{Aucune lettre d\'avance} =1{1 lettre d\'avance} other{{count} lettres d\'avance}}'**
+  /// **'{count, plural, =0{Aucun caractère d\'avance} =1{1 caractère d\'avance} other{{count} caractères d\'avance}}'**
   String partyDiceHeadStart(int count);
 
   /// No description provided for @partyDiceGetReady.
@@ -3142,7 +3142,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyDiceHint.
   ///
   /// In fr, this message translates to:
-  /// **'Une lettre de plus chaque seconde. Tapez le titre !'**
+  /// **'Un caractère de plus chaque seconde. Tapez le titre !'**
   String get partyDiceHint;
 
   /// No description provided for @partyProposalHint.
@@ -3234,6 +3234,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Disponible {when}'**
   String partySoireeLocked(String when);
+
+  /// No description provided for @partyAnswerTimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seconds} s pour répondre'**
+  String partyAnswerTimer(int seconds);
+
+  /// No description provided for @partyGmAnswerLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse'**
+  String get partyGmAnswerLabel;
+
+  /// No description provided for @partyReaderWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} répond… La bonne réponse s\'affichera ensuite.'**
+  String partyReaderWaiting(String team);
+
+  /// No description provided for @partyPingIntroRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'10 secondes par équipe pour citer un film, sans répétition. Qui sèche sort du thème : 3 points à la dernière équipe qui a bien répondu.'**
+  String get partyPingIntroRules;
+
+  /// No description provided for @partyPingStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'COMMENCER'**
+  String get partyPingStart;
+
+  /// No description provided for @partyDiceTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total des dés : {d1} + {d2} = {total}, pour toutes les équipes'**
+  String partyDiceTotal(int d1, int d2, int total);
+
+  /// No description provided for @partyDiceRollOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul lancer pour toute la table'**
+  String get partyDiceRollOnce;
+
+  /// No description provided for @partyDiceTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le pitch est affiché : une lettre du titre toutes les 3 secondes !'**
+  String get partyDiceTitleHint;
+
+  /// No description provided for @partyDiceChars.
+  ///
+  /// In fr, this message translates to:
+  /// **'{shown} / {total} caractères'**
+  String partyDiceChars(int shown, int total);
+
+  /// No description provided for @partyReadingTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suggestion : lis-la {tip}'**
+  String partyReadingTip(String tip);
+
+  /// No description provided for @partyDidYouKnow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le saviez-vous ?'**
+  String get partyDidYouKnow;
 }
 
 class _AppLocalizationsDelegate
