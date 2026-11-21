@@ -478,6 +478,8 @@
   "partyHoldToSee": "👁 Appui long pour voir la réponse",
   "partyAnswerLabel": "Réponse : {answer}",
   "@partyAnswerLabel": {"placeholders": {"answer": {"type": "String"}}},
+  "partyAcceptedAlso": "Accepté aussi : {names}",
+  "@partyAcceptedAlso": {"placeholders": {"names": {"type": "String"}}},
   "partyRedNameFrom": "« {name} » vient de : {film}",
   "@partyRedNameFrom": {"placeholders": {"name": {"type": "String"}, "film": {"type": "String"}}},
   "partyRedNameActor": "Derrière « {name} » : {actor}",

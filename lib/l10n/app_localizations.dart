@@ -2491,6 +2491,12 @@ abstract class AppLocalizations {
   /// **'Réponse : {answer}'**
   String partyAnswerLabel(String answer);
 
+  /// No description provided for @partyAcceptedAlso.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepté aussi : {names}'**
+  String partyAcceptedAlso(String names);
+
   /// No description provided for @partyRedNameFrom.
   ///
   /// In fr, this message translates to:

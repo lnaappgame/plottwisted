@@ -452,6 +452,7 @@
   "partyBonusCheck": "+1: the red name's movie too",
   "partyHoldToSee": "👁 Press and hold to see the answer",
   "partyAnswerLabel": "Answer: {answer}",
+  "partyAcceptedAlso": "Also accepted: {names}",
   "partyRedNameFrom": "\"{name}\" comes from: {film}",
   "partyRedNameActor": "Behind \"{name}\": {actor}",
   "partyNobody": "Nobody got it.",

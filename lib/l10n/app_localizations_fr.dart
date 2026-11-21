@@ -1416,6 +1416,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String partyAcceptedAlso(String names) {
+    return 'Accepté aussi : $names';
+  }
+
+  @override
   String partyRedNameFrom(String name, String film) {
     return '« $name » vient de : $film';
   }

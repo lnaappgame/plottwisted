@@ -10,8 +10,9 @@
 //   questions (12 Famille + 8 Amis, un film jamais deux fois) et 11 à 13 thèmes
 //   par soirée, plus le fonds commun de thèmes ; Noël : 12 questions, 12 thèmes,
 //   10 pitchs et 5 finales (soiree_noel_data.dart).
-// - Finale aux dés : une énigme de la base de PT (énigmes de la semaine) par
-//   public ; Noël : NF-1 à NF-5 de Cowork. Finale « Double twist » (un seul
+// - Finale aux dés : soirées 1 à 3 : F-01 à F-15 (Famille) et A-01 à A-15
+//   (Amis) de Cowork, 5 par soirée et par public (soiree_finales_data.dart) ;
+//   Noël : NF-1 à NF-5 de Cowork. Finale « Double twist » (un seul
 //   téléphone) : pitchs piégés des mondes 31 à 35.
 // - Aucune question ne se répète d'une soirée à l'autre (un test le vérifie).
 //
@@ -20,6 +21,7 @@
 
 import '../soiree/party_content.dart';
 import 'soiree_banks_data.dart';
+import 'soiree_finales_data.dart';
 import 'soiree_noel_data.dart';
 import 'soiree_data.dart';
 
@@ -93,16 +95,8 @@ final SoireeContent _soiree1 = SoireeContent(
     PitchRef(34, 'MURDER MYSTERY', family: false),
   ],
   extraThemes: kThemeBank,
-  finalEnigmas: [
-    FinalEnigma.base('JACK SPARROW', family: true),
-    FinalEnigma.base('JENNIFER LAWRENCE', family: true),
-    FinalEnigma.base('MORGAN FREEMAN', family: true),
-    FinalEnigma.base('JOHNNY DEPP', family: true),
-    FinalEnigma.base('LES DENTS DE LA MER', family: false),
-    FinalEnigma.base('LE TERMINATOR', family: false),
-    FinalEnigma.base('ROCKY', family: false),
-    FinalEnigma.base('CHARLIZE THERON', family: false),
-  ],
+  // Finales de Cowork : 5 par public, le MJ en voit 4 (tirées avec la graine).
+  finalEnigmas: kFinalesSoiree1,
 );
 
 final SoireeContent _soiree2 = SoireeContent(
@@ -145,16 +139,8 @@ final SoireeContent _soiree2 = SoireeContent(
     PitchRef(34, 'FAMILLE RECOMPOSÉE', family: false),
   ],
   extraThemes: kThemeBank,
-  finalEnigmas: [
-    FinalEnigma.base('BARBIE', family: true),
-    FinalEnigma.base('NATALIE PORTMAN', family: true),
-    FinalEnigma.base('CHRIS HEMSWORTH', family: true),
-    FinalEnigma.base('LEONARDO DICAPRIO', family: true),
-    FinalEnigma.base('APOCALYPSE NOW', family: false),
-    FinalEnigma.base('LE PARRAIN', family: false),
-    FinalEnigma.base('JASON VOORHEES', family: false),
-    FinalEnigma.base('ANA DE ARMAS', family: false),
-  ],
+  // Finales de Cowork : 5 par public, le MJ en voit 4 (tirées avec la graine).
+  finalEnigmas: kFinalesSoiree2,
 );
 
 final SoireeContent _soiree3 = SoireeContent(
@@ -196,18 +182,8 @@ final SoireeContent _soiree3 = SoireeContent(
     PitchRef(34, 'LES NOCES REBELLES', family: false),
   ],
   extraThemes: kThemeBank,
-  // Le MJ choisit parmi 4 énigmes de la semaine par public (160 à 200
-  // caractères), propres à la soirée.
-  finalEnigmas: [
-    FinalEnigma.base('KATNISS EVERDEEN', family: true),
-    FinalEnigma.base('THANOS', family: true),
-    FinalEnigma.base('SAMUEL L. JACKSON', family: true),
-    FinalEnigma.base('NICOLE KIDMAN', family: true),
-    FinalEnigma.base('SUEURS FROIDES', family: false),
-    FinalEnigma.base('LE PROTECTEUR', family: false),
-    FinalEnigma.base('CHRISTIAN BALE', family: false),
-    FinalEnigma.base('FLORENCE PUGH', family: false),
-  ],
+  // Finales de Cowork : 5 par public, le MJ en voit 4 (tirées avec la graine).
+  finalEnigmas: kFinalesSoiree3,
 );
 
 final SoireeContent _noel = SoireeContent(

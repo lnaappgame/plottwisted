@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:cine_devinette/data/enigmes_data.dart';
 import 'package:cine_devinette/data/soiree_banks_data.dart';
+import 'package:cine_devinette/data/soiree_finales_data.dart';
 import 'package:cine_devinette/data/soirees_data.dart';
 import 'package:cine_devinette/soiree/party_actions.dart';
 import 'package:cine_devinette/soiree/party_clock.dart';
@@ -157,18 +157,76 @@ void main() {
   });
 
   group('finale : pitchs des énigmes de la semaine', () {
-    test('de 160 à 200 caractères, 4 par public et par soirée, tous différents', () {
+    test('de 160 à 200 caractères, 5 par public et par soirée (Cowork), tous différents', () {
       final answers = <String>[];
       for (final s in kSoirees.where((s) => s.id != 'noel')) {
-        expect(s.finalEnigmas, hasLength(8), reason: '${s.id} : 4 famille, 4 amis');
-        expect(s.finalEnigmas.where((e) => e.family), hasLength(4), reason: s.id);
+        expect(s.finalEnigmas, hasLength(10), reason: '${s.id} : 5 famille, 5 amis');
+        expect(s.finalEnigmas.where((e) => e.family), hasLength(5), reason: s.id);
         for (final e in s.finalEnigmas) {
-          final base = kEnigmes.firstWhere((b) => b.sujet == e.baseSubject);
-          expect(base.texte.length, inInclusiveRange(160, 200), reason: '${s.id} ${e.baseSubject}');
-          answers.add(base.sujet);
+          expect(e.baseSubject, isEmpty, reason: '${e.id} : texte de Cowork, plus l\'énigme de la semaine');
+          expect(e.text.length, inInclusiveRange(160, 200), reason: '${s.id} ${e.id}');
+          expect(e.trap, isNotEmpty, reason: '${e.id} : un nom piégé');
+          answers.add(e.answer);
         }
       }
+      expect(answers, hasLength(30));
       expect(answers.toSet().length, answers.length, reason: 'jamais la même énigme d\'une soirée à l\'autre');
+    });
+
+    test('le MJ voit 4 énigmes sur 5, selon la graine, pour chaque soirée et chaque public', () {
+      for (final s in kSoirees.where((s) => s.id != 'noel')) {
+        for (final family in [true, false]) {
+          final sets = <String>{};
+          for (var seed = 0; seed < 40; seed++) {
+            final cfg = PartyConfig(
+              mode: family ? PartyMode.family : PartyMode.friends,
+              players: 4,
+              teams: [PartyTeam('A', 0), PartyTeam('B', 1), PartyTeam('C', 2)],
+              gm: GmMode.dedicated,
+              seed: seed,
+              link: PartyLink.connected,
+              locale: 'fr',
+            );
+            final finals = PartyPlan.build(s, cfg).finals;
+            expect(finals, hasLength(4), reason: s.id);
+            expect({for (final q in finals) q.answer}, hasLength(4));
+            expect(finals.every((q) => q.family == family), isTrue, reason: s.id);
+            sets.add(finals.map((q) => q.answer).join('|'));
+          }
+          expect(sets.length, greaterThan(1), reason: '${s.id} : la graine change le choix');
+        }
+      }
+    });
+
+    test('réponses supplémentaires montrées au MJ : Sonic et Ocean\'s 11 seulement', () {
+      final all = [for (final s in kSoirees) ...s.finalEnigmas];
+      final withAlso = {for (final e in all) if (e.alsoAccepted.isNotEmpty) e.answer: e.alsoAccepted};
+      expect(withAlso, {'SONIC, LE FILM': ['Sonic'], "OCEAN'S ELEVEN": ["Ocean's 11"]});
+      final sonic = all.firstWhere((e) => e.answer == 'SONIC, LE FILM');
+      expect(resolveFinalEnigma(sonic, 'fr').alsoAccepted, ['Sonic']);
+    });
+
+    test('note de Cowork gardée : voix française de Jamel Debbouze (F-02, F-08, F-09)', () {
+      final all = [for (final s in kSoirees) ...s.finalEnigmas];
+      for (final id in ['sf-f-02', 'sf-f-08', 'sf-f-09']) {
+        expect(all.firstWhere((e) => e.id == id).note, contains('voix française'), reason: id);
+      }
+    });
+
+    test('dernier indice : Apollo 13, les chiffres se révèlent comme des lettres', () {
+      final apollo = kFinalesSoiree3.firstWhere((e) => e.answer == 'APOLLO 13');
+      expect(PartyRules.letterCount(apollo.answer), 8, reason: '6 lettres + 2 chiffres');
+      final order = PartyRules.revealOrder(apollo.answer, 5);
+      expect(order, hasLength(8));
+      expect(PartyRules.mask(apollo.answer, order, 0), '______ __');
+      expect(PartyRules.mask(apollo.answer, order, 8), 'APOLLO 13');
+      final digits = [for (var i = 0; i < apollo.answer.length; i++) if (RegExp(r'\d').hasMatch(apollo.answer[i])) i];
+      expect(order.toSet().containsAll(digits), isTrue);
+      for (var n = 1; n < 8; n++) {
+        final m = PartyRules.mask(apollo.answer, order, n);
+        expect(m[6], ' ', reason: 'l\'espace est donné d\'office');
+        expect('_'.allMatches(m).length, 8 - n);
+      }
     });
 
     test('Noël : NF-1 à NF-5 de Cowork, 160 à 200 caractères', () {

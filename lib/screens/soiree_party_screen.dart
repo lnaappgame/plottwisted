@@ -346,6 +346,7 @@ class _PartyView {
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
           Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
+          if (q.alsoAccepted.isNotEmpty) body(t.partyAcceptedAlso(q.alsoAccepted.join(", ")), size: 13, color: colors.muted),
           if (q.redName != null && actor && !q.bonusIsActor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
           if (q.redName != null && q.bonusIsActor)
             body(t.partyRedNameActorBonus(q.redName!, q.redActor!), size: 13)

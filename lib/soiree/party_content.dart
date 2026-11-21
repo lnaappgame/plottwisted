@@ -179,11 +179,25 @@ class FinalEnigma {
   final bool family;
   final String source;
 
+  /// Autres réponses que le MJ peut accepter (« Sonic » pour Sonic, le film).
+  /// La réponse se donne à voix haute et le MJ valide : c'est une aide, elle
+  /// n'agit sur aucune saisie.
+  final List<String> alsoAccepted;
+
+  /// Note de relecture (jamais affichée) : voix française, film de référence…
+  final String note;
+
+  /// Le nom piégé : nom → film d'où il vient (acteur), pour la relecture.
+  final String trap;
+
   const FinalEnigma.base(this.baseSubject, {required this.family})
       : id = 'base:$baseSubject',
         answer = '',
         text = '',
         year = '',
+        alsoAccepted = const [],
+        note = '',
+        trap = '',
         source = 'Base PT : énigme de la semaine';
 
   const FinalEnigma.text({
@@ -193,6 +207,9 @@ class FinalEnigma {
     required this.source,
     this.year = '',
     this.family = true,
+    this.alsoAccepted = const [],
+    this.note = '',
+    this.trap = '',
   }) : baseSubject = '';
 }
 
@@ -293,6 +310,9 @@ class PitchQuestion {
   final String year;
   final bool family;
 
+  /// Autres réponses acceptées, montrées au MJ à côté du titre.
+  final List<String> alsoAccepted;
+
   /// Le nom rouge affiché, l'acteur qui se cache derrière et le film d'où
   /// vient ce nom : null quand le pitch n'affiche pas de nom rouge
   /// accompagné de son film (vrais noms du mode Famille, par exemple).
@@ -306,6 +326,7 @@ class PitchQuestion {
     required this.answer,
     required this.year,
     required this.family,
+    this.alsoAccepted = const [],
     this.redName,
     this.redActor,
     this.redFilm,
@@ -696,6 +717,7 @@ PitchQuestion resolveFinalEnigma(FinalEnigma e, String locale) {
     answer: answer,
     year: year,
     family: e.family,
+    alsoAccepted: e.alsoAccepted,
   );
 }
 
