@@ -22,10 +22,6 @@ class PartyRules {
   /// Finale aux dés : une mauvaise proposition bloque l'équipe 3 s.
   static const int wrongGuessBlockMs = 3000;
 
-  /// Manche 1 : temps de réponse après un buzz ; à 0, la main passe comme
-  /// pour une mauvaise réponse (mode connecté).
-  static const int pitchAnswerMs = 10000;
-
   /// Finale aux dés : une lettre du titre toutes les 3 s une fois le pitch
   /// entièrement affiché (dernier indice).
   static const int diceTitleLetterEveryMs = 3000;

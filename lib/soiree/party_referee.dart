@@ -11,6 +11,9 @@ import 'party_rules.dart';
 ///   équipe, question du lecteur, touches A B C D, ✓ ou ✗…).
 /// - L'hôte s'en sert pour écarter une action qui ne revient pas à son
 ///   auteur, ou qui visait une question déjà dépassée.
+///
+/// Le mode connecté a toujours un maître du jeu (MJ) dédié, hors équipe :
+/// lui seul valide, mène la partie et tient la barre de commandes.
 class PartyReferee {
   PartyReferee(this.engine);
 
@@ -27,20 +30,21 @@ class PartyReferee {
       action is JudgeAction ||
       action is GmReadyAction ||
       action is ChooseAction ||
+      action is EndRoundAction ||
       action is TurnTimeoutAction;
 
-  /// Résumé de l'état de la partie : étape, carton d'annonce, question, et
-  /// ce qui est en train d'être jugé.
+  /// Résumé de l'état de la partie : étape, transition, carton d'annonce,
+  /// question, et ce qui est en train d'être jugé.
   String contextKey() {
     final e = engine;
     final r = e.round;
-    final head = '${e.stage.index}:${e.intro ? 1 : 0}:${r?.index ?? -1}';
-    if (r == null || e.intro) return head;
+    final head = '${e.stage.index}:${e.intro ? 1 : 0}:${e.outro}:${e.held ? 1 : 0}:${r?.index ?? -1}';
+    if (r == null || e.between) return head;
     final sub = switch (r) {
-      PitchRound p => '${p.buzzTeam}/${p.locked.length}/${p.resolved}',
+      PitchRound p => '${p.buzzTeam}/${p.locked.length}/${p.resolved}/${p.awaitingResume}',
       ChoiceRound c => c.step.name,
       PingPongRound p => '${p.turnStartMs}/${p.themeOver}/${p.awaitingStart}',
-      DiceFinal d => d.step.name,
+      DiceFinal d => '${d.step.name}/${d.buzzTeam}/${d.wrongCount}',
       TwistFinal t => '${t.step.name}/${t.buzzTeam}/${t.locked.length}',
       _ => '',
     };
@@ -52,7 +56,7 @@ class PartyReferee {
   String? buzzKey() {
     final e = engine;
     final r = e.round;
-    if (r == null || e.intro || r.finished) return null;
+    if (r == null || e.between || e.held || r.finished) return null;
     String locked(Set<int> s) => (s.toList()..sort()).join(',');
     bool anyone(bool Function(int) canBuzz) => [for (var t = 0; t < r.teamCount; t++) t].any(canBuzz);
     if (r is PitchRound && !r.resolved && r.buzzTeam == null && anyone(r.canBuzz)) {
@@ -61,72 +65,71 @@ class PartyReferee {
     if (r is TwistFinal && !r.resolved && r.buzzTeam == null && anyone(r.canBuzz)) {
       return 'twist:${r.index}:${r.step.name}:${locked(r.locked)}';
     }
+    if (r is DiceFinal && r.step == DiceStep.racing && r.buzzTeam == null) {
+      return 'dice:${r.wrongCount}:${r.lastWrongTeam}';
+    }
     return null;
   }
 
   /// L'équipe [team] peut-elle buzzer maintenant ?
   bool canBuzz(int team) {
-    if (engine.intro) return false;
+    if (engine.between || engine.held) return false;
     return switch (engine.round) {
       PitchRound p => p.canBuzz(team),
       TwistFinal t => t.canBuzz(team),
+      DiceFinal d => d.canBuzz(team, engine.now),
       _ => false,
     };
   }
 
-  /// Équipe qui doit répondre maintenant (elle ne peut pas se valider
-  /// elle-même), ou null.
+  /// Équipe qui doit répondre maintenant (elle ne se valide pas elle-même),
+  /// ou null.
   int? get answeringTeam {
-    if (engine.intro) return null;
+    if (engine.between) return null;
     return switch (engine.round) {
       PitchRound p => p.resolved ? null : p.buzzTeam,
       PingPongRound p => p.themeOver ? null : p.currentTeam,
       TwistFinal t => t.resolved ? null : t.buzzTeam,
+      DiceFinal d => d.resolved ? null : d.buzzTeam,
       _ => null,
     };
   }
 
-  bool get _dedicatedGm => engine.config.hasDedicatedGm;
-
-  /// Le joueur [m] peut-il valider ✓ ou ✗ maintenant ? Le MJ dédié s'il y
-  /// en a un ; sinon un joueur d'une autre équipe que celle qui répond.
+  /// Le joueur [m] peut-il valider ✓ ou ✗ maintenant ? Le MJ dédié ; à un
+  /// seul téléphone, c'est la personne qui tient le téléphone.
   bool canJudge(PartyMember? m) {
-    if (m == null) return false;
-    final answering = answeringTeam;
-    if (answering == null) return false;
-    if (_dedicatedGm) return m.gm;
-    return m.team != null && m.team != answering;
+    if (m == null || answeringTeam == null) return false;
+    return m.gm;
   }
 
-  /// Manche 2 : [m] est-il le lecteur de la question en cours ? Le MJ dédié,
-  /// ou un joueur de l'équipe qui lit.
+  /// Manche 2 : [m] est-il le lecteur de la question en cours ? Le MJ.
   bool isReader(PartyMember? m) {
     final r = engine.round;
-    if (m == null || r is! ChoiceRound || engine.intro) return false;
-    final reader = r.readerTeam;
-    return reader == null ? m.gm : m.team == reader;
+    if (m == null || r is! ChoiceRound || engine.between) return false;
+    return m.gm;
   }
 
   /// Qui mène la partie (« C'est parti », « Suivant », « Personne ne
-  /// trouve ») : l'hôte, et le MJ dédié s'il y en a un.
-  static bool canPilot(PartyMember? m, {required bool isHost}) => isHost || (m?.gm ?? false);
+  /// trouve ») : le MJ ; l'hôte garde la main s'il n'y a pas de MJ.
+  static bool canPilot(PartyMember? m, {required bool isHost}) => (m?.gm ?? false) || (isHost && m == null);
 
   /// L'hôte accepte-t-il cette action venue du joueur [m] ? (Les actions
   /// de l'hôte lui-même ne passent pas par ici.)
   bool allows(PartyAction action, PartyMember? m) {
     if (m == null) return false;
     return switch (action) {
-      StartPartyAction() || TurnTimeoutAction() => false,
-      StartRoundAction() || NextAction() || SkipAction() => m.gm,
-      GmReadyAction() => engine.round is PingPongRound ? m.gm : isReader(m),
-      RollDiceAction() => m.gm,
+      StartPartyAction() || TurnTimeoutAction() || ProposeTitleAction() => false,
+      StartRoundAction() ||
+      NextAction() ||
+      SkipAction() ||
+      GmReadyAction() ||
+      RollDiceAction() ||
+      HoldAction() ||
+      AdjustAction() ||
+      EndRoundAction() =>
+        m.gm,
       JudgeAction() => canJudge(m),
-      BuzzAction(:final team) ||
-      ChooseAction(:final team) ||
-      PauseAction(:final team) =>
-        m.team == team,
-      ProposeTitleAction(:final team, :final text) =>
-        m.team == team && text.length <= PartyRoomLimits.maxProposalLength,
+      BuzzAction(:final team) || ChooseAction(:final team) || PauseAction(:final team) => m.team == team,
     };
   }
 

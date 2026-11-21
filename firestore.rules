@@ -144,9 +144,9 @@ service cloud.firestore {
       // Une action de la partie (voir lib/soiree/party_actions.dart).
       function validAction(a) {
         return a is map
-          && a.keys().hasOnly(['type', 'at', 'by', 'team', 'correct', 'bonus', 'choice', 'd1', 'd2', 'text'])
+          && a.keys().hasOnly(['type', 'at', 'by', 'team', 'correct', 'bonus', 'choice', 'd1', 'd2', 'text', 'delta'])
           && a.type in ['startParty', 'startRound', 'next', 'buzz', 'judge', 'skip', 'gmReady',
-                        'choose', 'timeout', 'roll', 'propose', 'pause']
+                        'choose', 'timeout', 'roll', 'propose', 'pause', 'hold', 'adjust', 'endRound']
           && a.at is int
           && shortString(a.by, 128)
           && (!('team' in a) || (a.team is int && a.team >= 0 && a.team <= 3))
@@ -155,6 +155,7 @@ service cloud.firestore {
           && (!('d2' in a) || (a.d2 is int && a.d2 >= 1 && a.d2 <= 6))
           && (!('correct' in a) || a.correct is bool)
           && (!('bonus' in a) || a.bonus is bool)
+          && (!('delta' in a) || (a.delta is int && a.delta >= -1 && a.delta <= 1))
           && (!('text' in a) || shortString(a.text, 60));
       }
 
@@ -189,7 +190,7 @@ service cloud.firestore {
           && request.resource.data.joinedAt == request.time
           && roomData().status != 'ended'
           && fresh();
-        allow update: if signedIn() && request.auth.uid == uid
+        allow update: if signedIn() && (request.auth.uid == uid || isHost())
           && validPlayer(request.resource.data)
           && request.resource.data.joinedAt == resource.data.joinedAt
           && (!('probe' in request.resource.data)

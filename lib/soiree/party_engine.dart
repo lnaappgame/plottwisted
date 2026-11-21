@@ -25,7 +25,7 @@ class PartyEngine {
         roundPoints = List.generate(4, (_) => List.filled(config.teamCount, 0)) {
     final teams = config.teamCount;
     rounds = [
-      PitchRound(teams, plan.pitches),
+      PitchRound(teams, plan.pitches, requireResume: config.link == PartyLink.connected),
       ChoiceRound(teams, plan.choices, dedicatedGm: config.hasDedicatedGm),
       PingPongRound(teams, plan.themes, announce: config.link == PartyLink.connected),
       if (config.finale == FinaleKind.dice && plan.finals.isNotEmpty)
@@ -89,41 +89,96 @@ class PartyEngine {
   PingPongRound get pingPongRound => rounds[2] as PingPongRound;
   PartyRound get finaleRound => rounds[3];
 
-  int get now => transport.clock.nowMs();
+  int get _stamp => transport.clock.nowMs();
+
+  /// L'heure de la partie : figée pendant la pause du MJ.
+  int get now => held ? heldAtMs : transport.clock.nowMs();
 
   // ─── Actions envoyées par l'interface ───
-  void startParty() => _send(StartPartyAction(now));
-  void startRound() => _send(StartRoundAction(now));
-  void next() => _send(NextAction(now));
-  void buzz(int team) => _send(BuzzAction(now, team));
-  void judge({required bool correct, bool bonus = false}) => _send(JudgeAction(now, correct: correct, bonus: bonus));
-  void skip() => _send(SkipAction(now));
-  void gmReady() => _send(GmReadyAction(now));
-  void choose(int team, int choice) => _send(ChooseAction(now, team, choice));
-  void timeout(int team) => _send(TurnTimeoutAction(now, team));
+  void startParty() => _send(StartPartyAction(_stamp));
+  void startRound() => _send(StartRoundAction(_stamp));
+  void next() => _send(NextAction(_stamp));
+  void buzz(int team) => _send(BuzzAction(_stamp, team));
+  void judge({required bool correct, bool bonus = false}) => _send(JudgeAction(_stamp, correct: correct, bonus: bonus));
+  void skip() => _send(SkipAction(_stamp));
+  void gmReady() => _send(GmReadyAction(_stamp));
+  void timeout(int team) => _send(TurnTimeoutAction(_stamp, team));
+  void choose(int team, int choice) => _send(ChooseAction(_stamp, team, choice));
   /// Finale aux dés : UN seul lancer pour toute la table, par le MJ (ou
   /// l'hôte). Les valeurs voyagent dans l'action ; le champ `team` (obligatoire
   /// présent) vaut 0 : il ne désigne personne.
   void rollDice([math.Random? rng]) {
     final (d1, d2) = PartyRules.rollDice(rng ?? math.Random());
-    _send(RollDiceAction(now, 0, d1, d2));
+    _send(RollDiceAction(_stamp, 0, d1, d2));
   }
 
-  void proposeTitle(int team, String text) => _send(ProposeTitleAction(now, team, text));
 
   /// Finale aux dés : « PAUSE 10 s » de l'équipe [team].
-  void pause(int team) => _send(PauseAction(now, team));
+  void pause(int team) => _send(PauseAction(_stamp, team));
+
+  // Panneau du MJ.
+  void hold(bool on) => _send(HoldAction(_stamp, on: on));
+  void adjustScore(int team, int delta) => _send(AdjustAction(_stamp, team, delta));
+  void endRound() => _send(EndRoundAction(_stamp));
 
   void _send(PartyAction action) => transport.send(action);
 
   // ─── Application des actions reçues ───
+
+  /// Transition entre deux manches (mode connecté) : 0 = aucune, 1 = « Fin
+  /// de la manche N », 2 = récapitulatif des scores. Ensuite vient l'annonce
+  /// de la manche suivante ([intro]). Le MJ passe d'un écran à l'autre avec
+  /// « suivant ».
+  int outro = 0;
+
+  /// Entre deux manches, ou carton d'annonce : rien n'est en jeu.
+  bool get between => intro || outro > 0;
+
+  /// Pause générale du MJ : tout est figé jusqu'à la reprise.
+  bool held = false;
+  int heldAtMs = 0;
+
+  /// Corrections de score du MJ, dans l'ordre (la dernière s'affiche chez
+  /// tous un court instant).
+  final List<({int team, int delta, int atMs})> corrections = [];
+
   void _apply(PartyAction action) {
     var changed = false;
-    if (action is StartPartyAction) {
+    if (action is HoldAction) {
+      if (action.on && !held && _roundIndex >= 0 && stage != PartyStage.end) {
+        held = true;
+        heldAtMs = action.atMs;
+        changed = true;
+      } else if (!action.on && held) {
+        held = false;
+        if (!between) round?.shift(math.max(0, action.atMs - heldAtMs));
+        changed = true;
+      }
+    } else if (action is AdjustAction) {
+      if (_roundIndex >= 0 && action.team >= 0 && action.team < scores.length && action.delta.abs() == 1) {
+        final idx = (outro > 0 || stage == PartyStage.end ? _roundIndex - 1 : _roundIndex).clamp(0, 3);
+        final delta = math.max(action.delta, -scores[action.team]);
+        scores[action.team] += delta;
+        roundPoints[idx][action.team] += delta;
+        corrections.add((team: action.team, delta: action.delta, atMs: action.atMs));
+        changed = true;
+      }
+    } else if (held) {
+      // Pause du MJ : aucune autre action ne passe.
+    } else if (action is StartPartyAction) {
       if (_roundIndex == -1) {
         _roundIndex = 0;
         intro = true;
         partyStartMs = action.atMs;
+        changed = true;
+      }
+    } else if (outro > 0) {
+      if (action is NextAction) {
+        outro++;
+        if (outro > 2) {
+          outro = 0;
+          intro = true;
+        }
         changed = true;
       }
     } else if (action is StartRoundAction) {
@@ -132,6 +187,13 @@ class PartyEngine {
         intro = false;
         r.start(action.atMs);
         if (r.finished) _advance(action.atMs);
+        changed = true;
+      }
+    } else if (action is EndRoundAction) {
+      final r = round;
+      if (r != null && !intro && !r.finished) {
+        r.finishedAtMs = action.atMs;
+        _advance(action.atMs);
         changed = true;
       }
     } else {
@@ -160,10 +222,15 @@ class PartyEngine {
       intro = false;
       partyEndMs = atMs;
       onPartyEnd?.call(_seconds(partyStartMs ?? atMs, atMs));
+    } else if (config.link == PartyLink.connected) {
+      outro = 1;
     } else {
       intro = true;
     }
   }
+
+  /// Numéro de la manche qui vient de finir (pendant la transition).
+  int get finishedRoundNumber => _roundIndex >= 1 ? rounds[_roundIndex - 1].number : 0;
 
   static int _seconds(int fromMs, int toMs) => math.max(0, toMs - fromMs) ~/ 1000;
 

@@ -40,6 +40,9 @@ sealed class PartyAction {
       'roll' => RollDiceAction(at, i('team'), i('d1'), i('d2'), by: by),
       'propose' => ProposeTitleAction(at, i('team'), json['text'] as String, by: by),
       'pause' => PauseAction(at, i('team'), by: by),
+      'hold' => HoldAction(at, on: json['correct'] as bool, by: by),
+      'adjust' => AdjustAction(at, i('team'), i('delta'), by: by),
+      'endRound' => EndRoundAction(at, by: by),
       final other => throw FormatException('Action inconnue : $other'),
     };
   }
@@ -160,4 +163,34 @@ class ProposeTitleAction extends PartyAction {
   String get type => 'propose';
   @override
   Map<String, Object?> get fields => {'team': team, 'text': text};
+}
+
+/// Panneau du MJ : pause générale ([on] vrai) ou reprise ([on] faux). Tout
+/// s'arrête pour tous : pitch, chrono, finale. Le booléen voyage dans le
+/// champ `correct` (déjà accepté par les règles Firestore).
+class HoldAction extends PartyAction {
+  final bool on;
+  const HoldAction(super.atMs, {required this.on, super.by});
+  @override
+  String get type => 'hold';
+  @override
+  Map<String, Object?> get fields => {'correct': on};
+}
+
+/// Panneau du MJ : correction de score, +1 ou -1 pour l'équipe [team].
+class AdjustAction extends PartyAction {
+  final int team;
+  final int delta;
+  const AdjustAction(super.atMs, this.team, this.delta, {super.by});
+  @override
+  String get type => 'adjust';
+  @override
+  Map<String, Object?> get fields => {'team': team, 'delta': delta};
+}
+
+/// Panneau du MJ : terminer la manche en cours maintenant.
+class EndRoundAction extends PartyAction {
+  const EndRoundAction(super.atMs, {super.by});
+  @override
+  String get type => 'endRound';
 }

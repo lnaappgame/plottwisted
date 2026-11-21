@@ -24,7 +24,7 @@ enum PartyJoinError {
 }
 
 /// Ce qui empêche l'hôte de lancer la partie.
-enum PartyStartProblem { tooFewPlayers, tooManyPlayers, emptyTeam, noTeam }
+enum PartyStartProblem { tooFewPlayers, tooManyPlayers, emptyTeam, noTeam, noGm }
 
 /// Une soirée connectée, vue d'un téléphone : le salon, ses joueurs, le
 /// rôle de chacun, l'horloge commune, et la vie de l'hôte.
@@ -114,7 +114,7 @@ class PartyRoomSession {
           mode: mode,
           players: 0,
           teams: teams,
-          gm: GmMode.rotating,
+          gm: GmMode.dedicated,
           seed: 0,
           link: PartyLink.connected,
           locale: locale,
@@ -129,9 +129,9 @@ class PartyRoomSession {
         localNowMs: localNowMs ?? _systemNow,
         room: room,
       );
-      await backend.joinMember(code, PartyMember(uid: backend.uid, name: name, team: 0));
+      await backend.joinMember(code, PartyMember(uid: backend.uid, name: name, gm: true));
       session.isNewMember = true;
-      session.members = [PartyMember(uid: backend.uid, name: name, team: 0)];
+      session.members = [PartyMember(uid: backend.uid, name: name, gm: true)];
       await session._start();
       return session;
     }
@@ -314,14 +314,28 @@ class PartyRoomSession {
     return null;
   }
 
-  /// Nombre de joueurs impair et assez nombreux (au moins 3, et au moins un
-  /// joueur par équipe une fois le MJ retiré), ou MJ déjà choisi : on propose
-  /// qu'un joueur soit maître du jeu dédié. Sinon le rôle tourne.
-  bool get gmOffered =>
-      gm != null || PartyConfig.offersDedicatedGm(members.length, teamCount: room.config.teamCount);
+  /// Le maître du jeu est toujours obligatoire en mode connecté (l'hôte par
+  /// défaut) : le choix du MJ est toujours proposé.
+  bool get gmOffered => true;
 
-  /// Le MJ dédié est libre pour ce joueur.
-  bool get gmAvailable => gmOffered && (gm == null || gm!.uid == uid);
+  /// Ce joueur peut-il prendre le rôle de MJ (libre, ou c'est déjà lui) ?
+  bool get gmAvailable => gm == null || gm!.uid == uid;
+
+  /// L'hôte désigne [uid] maître du jeu : l'ancien MJ rejoint la plus petite
+  /// équipe.
+  Future<void> makeGm(String target) async {
+    if (!isHost || ended) return;
+    final next = memberOf(target);
+    if (next == null || next.gm) return;
+    final old = gm;
+    final updated = <PartyMember>[next.copyWith(gm: true, clearTeam: true)];
+    if (old != null) updated.add(old.copyWith(gm: false, team: _smallestTeam(room.config.teamCount, members)));
+    members = [for (final m in members) updated.firstWhere((u) => u.uid == m.uid, orElse: () => m)];
+    _notify();
+    for (final m in updated) {
+      await backend.updateMember(code, m);
+    }
+  }
 
   Future<void> chooseTeam(int team) => _updateMe((m) => m.copyWith(team: team, gm: false));
 
@@ -342,7 +356,10 @@ class PartyRoomSession {
   /// Ce qui manque pour lancer la partie, ou null.
   ({PartyStartProblem problem, int? team})? get startProblem {
     final teamCount = room.config.teamCount;
-    if (members.length < PartyConfig.minPlayers) return (problem: PartyStartProblem.tooFewPlayers, team: null);
+    if (members.length < PartyConfig.minPlayers) {
+      return (problem: PartyStartProblem.tooFewPlayers, team: PartyConfig.minPlayers - members.length);
+    }
+    if (gm == null) return (problem: PartyStartProblem.noGm, team: null);
     if (members.length > PartyConfig.maxPlayers) return (problem: PartyStartProblem.tooManyPlayers, team: null);
     if (members.any((m) => !m.gm && (m.team == null || m.team! >= teamCount))) {
       return (problem: PartyStartProblem.noTeam, team: null);
@@ -362,7 +379,7 @@ class PartyRoomSession {
       mode: base.mode,
       players: members.length,
       teams: base.teams,
-      gm: gm != null ? GmMode.dedicated : GmMode.rotating,
+      gm: GmMode.dedicated,
       seed: (rng ?? math.Random()).nextInt(1 << 31),
       link: PartyLink.connected,
       locale: base.locale,

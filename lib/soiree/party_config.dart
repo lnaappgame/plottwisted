@@ -45,7 +45,8 @@ class PartyTeam {
 class PartyConfig {
   static const int minTeams = 2;
   static const int maxTeams = 4;
-  static const int minPlayers = 2;
+  /// 3 joueurs au minimum, dont un maître du jeu (2 équipes d'au moins 1).
+  static const int minPlayers = 3;
   static const int maxPlayers = 30;
 
   final PartyMode mode;
@@ -84,15 +85,13 @@ class PartyConfig {
   /// joue la finale « Double twist ».
   FinaleKind get finale => link == PartyLink.connected ? FinaleKind.dice : FinaleKind.doubleTwist;
 
-  /// Nombre de joueurs impair, et assez nombreux pour qu'il reste au moins
-  /// [teamCount] joueurs (donc 2 équipes d'au moins 1 joueur) une fois le MJ
-  /// retiré : on propose qu'un joueur soit MJ dédié. Jamais à moins de 3.
-  static bool offersDedicatedGm(int players, {int teamCount = minTeams}) =>
-      players.isOdd && players >= teamCount + 1;
+  /// Le maître du jeu (MJ) dédié est obligatoire : il reste au moins
+  /// [teamCount] joueurs une fois le MJ retiré, et jamais moins de 3 en tout.
+  static bool offersDedicatedGm(int players, {int teamCount = minTeams}) => players >= teamCount + 1;
 
-  /// Joueurs nécessaires : au moins un par équipe, plus le MJ dédié.
-  static int minPlayersFor(int teamCount, GmMode gm) {
-    final needed = teamCount + (gm == GmMode.dedicated ? 1 : 0);
+  /// Joueurs nécessaires : au moins un par équipe, plus le MJ (toujours).
+  static int minPlayersFor(int teamCount, [GmMode gm = GmMode.dedicated]) {
+    final needed = teamCount + 1;
     return needed < minPlayers ? minPlayers : needed;
   }
 
