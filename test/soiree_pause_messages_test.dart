@@ -42,4 +42,33 @@ void main() {
     };
     expect(friends, {'famille', 'amis'});
   });
+  test('répliques de nanars R-01 à R-15 : film, année, source ; 12 en famille, les 15 entre amis', () {
+    final quotes = kPauseMessages.where((m) => m.isQuote).toList();
+    expect(quotes, hasLength(15));
+    expect(quotes.where((m) => m.family), hasLength(12));
+    for (final m in quotes) {
+      expect(m.audience, PauseAudience.others, reason: m.fr);
+      expect(m.film, isNotEmpty, reason: m.fr);
+      expect(m.filmEn, isNotEmpty, reason: m.fr);
+      expect(m.year, inInclusiveRange(1970, 2014), reason: m.fr);
+      expect(m.source, startsWith('https://www.'), reason: m.fr);
+      expect(m.credit('fr'), '${m.film} (${m.year})');
+    }
+    expect(quotes.map((m) => m.source).where((s) => s!.contains('nanarland')), hasLength(14));
+    // Texte exact de Cowork, fautes et lettres étirées comprises.
+    final texts = quotes.map((m) => m.fr).toSet();
+    expect(texts, contains('Elles-euh m\'inspirééé... elles-euh m\'aimééééééé'));
+    expect(texts, contains('Je mets les pieds où je veux, Littlejohn, et c\'est souvent dans la gueule !'));
+    // Entre amis : les 15 peuvent sortir ; en famille : jamais R-10, R-14, R-15.
+    final shownInFamily = {
+      for (var seed = 0; seed < 400; seed++) pickPauseMessage(audience: PauseAudience.others, family: true, seed: seed).fr,
+    };
+    expect(shownInFamily, isNot(contains('On se croirait au tir aux pigeons !')));
+    expect(shownInFamily, isNot(contains('Elles-euh m\'inspirééé... elles-euh m\'aimééééééé')));
+    final shownWithFriends = {
+      for (var seed = 0; seed < 400; seed++) pickPauseMessage(audience: PauseAudience.others, family: false, seed: seed).fr,
+    };
+    expect(shownWithFriends, containsAll(texts));
+    expect(quotes.firstWhere((m) => m.film == 'Doc Savage arrive').en, 'Mona, you\'re a brick');
+  });
 }

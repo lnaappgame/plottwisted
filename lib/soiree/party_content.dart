@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../data/enigmes_data.dart';
 import '../data/puzzles_data.dart';
 import '../models/puzzle.dart';
 import 'party_config.dart';
@@ -59,6 +60,12 @@ class RefFilm {
   final String us;
   final int year;
   const RefFilm(this.fr, this.us, this.year);
+
+  /// Entrée de liste sans année ni titre anglais (listes de Cowork : le
+  /// texte est affiché tel quel, notes entre parenthèses comprises).
+  const RefFilm.fr(this.fr)
+      : us = '',
+        year = 0;
 }
 
 /// Manche 3, « Ping-pong » : un thème et sa liste de référence, montrée à la
@@ -75,6 +82,13 @@ class PingPongTheme {
   final bool aCompleter;
   final String source;
 
+  /// Thème qui révèle une fin (« le héros meurt », « le méchant gagne ») :
+  /// jamais proposé en mode Famille, même pour compléter une manche.
+  final bool adultsOnly;
+
+  /// Les réponses sont des noms d'acteurs, pas des titres de films.
+  final bool byActor;
+
   const PingPongTheme({
     required this.id,
     required this.title,
@@ -83,12 +97,60 @@ class PingPongTheme {
     required this.reference,
     required this.source,
     this.aCompleter = false,
+    this.adultsOnly = false,
+    this.byActor = false,
   });
+}
+
+/// Énigme de la finale aux dés : un texte de type « énigme de la semaine »,
+/// dont la réponse est révélée lettre à lettre. Soit tirée de la base de PT
+/// ([FinalEnigma.base], par sujet, dans lib/data/enigmes_data.dart), soit
+/// écrite et sourcée à part ([FinalEnigma.text], pack de Noël).
+class FinalEnigma {
+  final String id;
+
+  /// Sujet de l'énigme de la base de PT (vide pour un texte propre).
+  final String baseSubject;
+  final String answer;
+  final String text;
+  final String year;
+  final bool family;
+  final String source;
+
+  const FinalEnigma.base(this.baseSubject, {required this.family})
+      : id = 'base:$baseSubject',
+        answer = '',
+        text = '',
+        year = '',
+        source = 'Base PT : énigme de la semaine';
+
+  const FinalEnigma.text({
+    required this.id,
+    required this.answer,
+    required this.text,
+    required this.source,
+    this.year = '',
+    this.family = true,
+  }) : baseSubject = '';
 }
 
 /// Une soirée complète.
 class SoireeContent {
   final String id;
+
+  /// Nom de la soirée, affiché au choix de la soirée.
+  final String title;
+  final String titleUs;
+
+  /// Une phrase pour la présenter.
+  final String blurb;
+  final String blurbUs;
+
+  /// Soirée verrouillée jusqu'à cette date locale (le jour même, dès minuit),
+  /// et le texte affiché tant qu'elle l'est (« le 18 décembre »).
+  final DateTime? unlockAt;
+  final String unlockLabel;
+  final String unlockLabelUs;
 
   /// Manche 1 (« Le Pitch »).
   final List<PitchRef> pitches;
@@ -99,8 +161,13 @@ class SoireeContent {
   /// Manche 3 (« Ping-pong »).
   final List<PingPongTheme> themes;
 
-  /// Finale : pitchs piégés (nom rouge et film d'où il vient).
+  /// Finale « Double twist » (un seul téléphone) : pitchs piégés (nom rouge
+  /// et film d'où il vient).
   final List<PitchRef> finals;
+
+  /// Finale aux dés (mode connecté) : une énigme de type « énigme de la
+  /// semaine ». Vide : la finale aux dés reprend le premier pitch piégé.
+  final List<FinalEnigma> finalEnigmas;
 
   const SoireeContent({
     required this.id,
@@ -108,7 +175,22 @@ class SoireeContent {
     required this.choices,
     required this.themes,
     required this.finals,
+    this.finalEnigmas = const [],
+    this.title = '',
+    this.titleUs = '',
+    this.blurb = '',
+    this.blurbUs = '',
+    this.unlockAt,
+    this.unlockLabel = '',
+    this.unlockLabelUs = '',
   });
+
+  String titleFor(String locale) => locale == 'en' && titleUs.isNotEmpty ? titleUs : title;
+  String blurbFor(String locale) => locale == 'en' && blurbUs.isNotEmpty ? blurbUs : blurb;
+  String unlockLabelFor(String locale) => locale == 'en' && unlockLabelUs.isNotEmpty ? unlockLabelUs : unlockLabel;
+
+  /// Verrouillée à la date locale [now] ? ([unlockAt] est une date locale.)
+  bool isLocked(DateTime now) => unlockAt != null && now.isBefore(unlockAt!);
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -161,6 +243,10 @@ class PitchQuestion {
   bool get hasBonus => redFilm != null;
 
   String get text => tokens.map((t) => t.display).join(' ');
+
+  /// « Titre (année) », ou le titre seul quand il n'y a pas d'année (énigme
+  /// de la finale sur un acteur ou un personnage).
+  String get answerLine => year.isEmpty ? answer : '$answer ($year)';
 }
 
 class ChoiceItem {
@@ -188,12 +274,14 @@ class ThemeItem {
   final List<String> reference;
   final bool family;
   final bool aCompleter;
+  final bool byActor;
   const ThemeItem({
     required this.id,
     required this.title,
     required this.reference,
     required this.family,
     required this.aCompleter,
+    this.byActor = false,
   });
 }
 
@@ -221,21 +309,29 @@ class PartyPlan {
         .map((r) => resolvePitch(r, locale: locale, realNames: config.family))
         .toList();
     final choices = _pick(content.choices, (c) => preferred(c.family), PartyRules.choiceCount(teams), rng(2))
-        .map((c) => resolveChoice(c, locale))
+        .map((c) => resolveChoice(c, locale, seed: config.seed))
         .toList();
     // Les thèmes dont la liste de référence est sûre passent avant ceux
     // qui restent à compléter.
-    final complete = content.themes.where((t) => !t.aCompleter).toList();
-    final toComplete = content.themes.where((t) => t.aCompleter).toList();
+    // En famille, les thèmes qui révèlent une fin ne sont jamais proposés.
+    final allowed = content.themes.where((t) => !(config.family && t.adultsOnly)).toList();
+    final complete = allowed.where((t) => !t.aCompleter).toList();
+    final toComplete = allowed.where((t) => t.aCompleter).toList();
     final themeCount = PartyRules.themeCount(teams);
     final themes = [
       ..._pick(complete, (t) => preferred(t.family), themeCount, rng(3)),
       ..._pick(toComplete, (t) => preferred(t.family), math.max(0, themeCount - complete.length), rng(4)),
     ].take(themeCount).map((t) => resolveTheme(t, locale)).toList();
-    final finals = _pick(content.finals, (p) => preferred(p.family), PartyRules.twistCount, rng(5))
-        // Le twist reste pour la finale, même en famille : noms piégés.
-        .map((r) => resolvePitch(r, locale: locale, realNames: false))
-        .toList();
+    // Finale aux dés (mode connecté) : une énigme de type « énigme de la
+    // semaine » ; sans énigme écrite pour la soirée, le premier pitch piégé.
+    // Finale « Double twist » (un seul téléphone) : trois pitchs piégés.
+    final dice = config.finale == FinaleKind.dice && content.finalEnigmas.isNotEmpty;
+    final finals = dice
+        ? _pick(content.finalEnigmas, (e) => preferred(e.family), 1, rng(6)).map((e) => resolveFinalEnigma(e, locale)).toList()
+        : _pick(content.finals, (p) => preferred(p.family), PartyRules.twistCount, rng(5))
+            // Le twist reste pour la finale, même en famille : noms piégés.
+            .map((r) => resolvePitch(r, locale: locale, realNames: false))
+            .toList();
     return PartyPlan(pitches: pitches, choices: choices, themes: themes, finals: finals);
   }
 
@@ -293,6 +389,11 @@ PitchQuestion resolvePitch(PitchRef ref, {required String locale, required bool 
       redName = name;
       redActor = _loc(locale, ref0.actor, ref0.actorUs);
       redFilm = film;
+    } else if (color == NameColor.violet && redName == null) {
+      // Règle de la spec : rouge ou violet, c'est le nom de l'acteur qu'on
+      // demande ; un nom violet n'a pas de film d'origine (pas de bonus).
+      redName = name;
+      redActor = _loc(locale, ref0.actor, ref0.actorUs);
     }
   }
   return PitchQuestion(
@@ -307,13 +408,49 @@ PitchQuestion resolvePitch(PitchRef ref, {required String locale, required bool 
   );
 }
 
-ChoiceItem resolveChoice(ChoiceQuestion c, String locale) {
+/// Ordre d'affichage des réponses d'une question : une permutation de
+/// 0..n-1 qui ne dépend que de la graine de la partie et de l'id de la
+/// question, avec un petit générateur maison (xorshift32 sur un hachage FNV
+/// de l'id), identique sur tous les téléphones d'un salon, quelle que soit
+/// la plateforme. Jamais un hasard local.
+List<int> answerOrder(int seed, String id, int n) {
+  var h = 0x811c9dc5 ^ (seed & 0xffffffff);
+  for (final unit in id.codeUnits) {
+    // h × 16777619 modulo 2^32, sans dépasser 2^53 (compatible web).
+    h ^= unit;
+    h = (((h & 0xff) << 24) + h * 0x193) & 0xffffffff;
+  }
+  var x = h == 0 ? 0x9e3779b9 : h;
+  int next() {
+    x ^= (x << 13) & 0xffffffff;
+    x ^= x >> 17;
+    x ^= (x << 5) & 0xffffffff;
+    return x;
+  }
+
+  final order = List<int>.generate(n, (i) => i);
+  for (var i = n - 1; i > 0; i--) {
+    final j = next() % (i + 1);
+    final tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return order;
+}
+
+/// Question de la manche 2 prête à jouer. Les données donnent la bonne
+/// réponse en premier (index [ChoiceQuestion.correct]) ; l'ordre affiché est
+/// mélangé par [answerOrder], donc le même partout. [seed] absent : ordre
+/// des données.
+ChoiceItem resolveChoice(ChoiceQuestion c, String locale, {int? seed}) {
   final en = locale == 'en' && c.questionUs.isNotEmpty;
+  final source = en ? c.answersUs : c.answers;
+  final order = seed == null ? List<int>.generate(source.length, (i) => i) : answerOrder(seed, c.id, source.length);
   return ChoiceItem(
     id: c.id,
     question: en ? c.questionUs : c.question,
-    answers: en ? c.answersUs : c.answers,
-    correct: c.correct,
+    answers: [for (final i in order) source[i]],
+    correct: order.indexOf(c.correct),
     family: c.family,
     aRemplacer: c.aRemplacer,
   );
@@ -322,7 +459,32 @@ ChoiceItem resolveChoice(ChoiceQuestion c, String locale) {
 ThemeItem resolveTheme(PingPongTheme t, String locale) => ThemeItem(
       id: t.id,
       title: _loc(locale, t.title, t.titleUs),
-      reference: [for (final f in t.reference) '${_loc(locale, f.fr, f.us)} (${f.year})'],
+      reference: [
+        for (final f in t.reference) f.year > 0 ? '${_loc(locale, f.fr, f.us)} (${f.year})' : _loc(locale, f.fr, f.us),
+      ],
       family: t.family,
       aCompleter: t.aCompleter,
+      byActor: t.byActor,
     );
+
+/// Énigme de la finale aux dés, mise en forme comme un pitch (texte mot à
+/// mot, sans nom coloré). Énigme de la base de PT : texte et réponse selon
+/// la langue ; énigme écrite à part : texte français pour toutes les langues.
+PitchQuestion resolveFinalEnigma(FinalEnigma e, String locale) {
+  var id = e.id, answer = e.answer, text = e.text, year = e.year;
+  if (e.baseSubject.isNotEmpty) {
+    final base = kEnigmes.firstWhere((b) => b.sujet == e.baseSubject,
+        orElse: () => throw StateError('Énigme introuvable : ${e.baseSubject}'));
+    final en = locale == 'en' && base.sujetUs.isNotEmpty && base.texteUs.isNotEmpty;
+    answer = en ? base.sujetUs : base.sujet;
+    text = en ? base.texteUs : base.texte;
+    year = base.anneeSortie ?? '';
+  }
+  return PitchQuestion(
+    id: id,
+    tokens: [for (final w in text.split(RegExp(r's+')).where((w) => w.isNotEmpty)) PitchToken(w)],
+    answer: answer,
+    year: year,
+    family: e.family,
+  );
+}

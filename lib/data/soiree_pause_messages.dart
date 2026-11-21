@@ -1,8 +1,8 @@
 // Messages affichés pendant la « PAUSE 10 s » de la finale aux dés (mode
 // Soirée connecté), sur le ton de l'humour : jamais méchants ni vulgaires.
 //
-// À COMPLÉTER : les répliques de nanars (films cultes ratés) seront
-// ajoutées avec leurs sources, fournies par Cowork. AUCUNE réplique ne doit
+// Les répliques de nanars (films cultes ratés) viennent de Cowork, avec leurs
+// sources. AUCUNE réplique ne doit
 // être inventée ni reformulée : texte exact, film et année vérifiés.
 //
 // Pour ajouter un message, copier une ligne et remplir :
@@ -160,6 +160,174 @@ const List<PauseMessage> kPauseMessages = [
   PauseMessage(fr: 'Tranquilles.', en: 'Chill.', kind: _h, audience: _mine, family: true),
   PauseMessage(
       fr: 'On a tout notre temps.', en: 'We\'ve got all the time in the world.', kind: _h, audience: _mine, family: true),
+
+  // ─── Répliques de nanars (doublage français), sourcées par Cowork (Nanarland / AlloCiné) ───
+  // Texte exact, fautes et « euh » compris. En famille : les 12 marquées « famille ».
+  // R-01
+  PauseMessage(
+      fr: 'Mona vous êtes bath',
+      en: 'Mona, you\'re a brick',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Doc Savage arrive',
+      filmEn: 'Doc Savage: The Man of Bronze',
+      year: 1974,
+      source: 'https://www.nanarland.com/chroniques/nanars-epiques/aventures/doc-savage-arrive.html'),
+  // R-02
+  PauseMessage(
+      fr: 'Oh ! un hélicoptère de gredins !',
+      en: 'Oh! A helicopter full of scoundrels!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Piège mortel à Hawaï',
+      filmEn: 'Hard Ticket to Hawaii',
+      year: 1987,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/pur-et-dur/piege-mortel-a-hawai.html'),
+  // R-03
+  PauseMessage(
+      fr: 'Tiens ! prends ça, vilain !',
+      en: 'Here! Take that, you naughty man!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Piège mortel à Hawaï',
+      filmEn: 'Hard Ticket to Hawaii',
+      year: 1987,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/pur-et-dur/piege-mortel-a-hawai.html'),
+  // R-04
+  PauseMessage(
+      fr: 'Qu\'est-ce que je vous sers ? – Euh… Une paire de cafés !',
+      en: 'What can I get you? – Uh… A pair of coffees!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Piège mortel à Hawaï',
+      filmEn: 'Hard Ticket to Hawaii',
+      year: 1987,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/pur-et-dur/piege-mortel-a-hawai.html'),
+  // R-05
+  PauseMessage(
+      fr: 'Mais que vont dire nos enfants, si leur père a une tête pareille ?',
+      en: 'What will our children say if their father has a head like that?',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Blood Freak',
+      filmEn: 'Blood Freak',
+      year: 1972,
+      source: 'https://www.nanarland.com/chroniques/nanars-monstrueux/epouvante/blood-freak.html'),
+  // R-06
+  PauseMessage(
+      fr: 'C\'est pas tant son apparence… c\'est sa tête !',
+      en: 'It\'s not so much his looks… it\'s his head!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Blood Freak',
+      filmEn: 'Blood Freak',
+      year: 1972,
+      source: 'https://www.nanarland.com/chroniques/nanars-monstrueux/epouvante/blood-freak.html'),
+  // R-07
+  PauseMessage(
+      fr: 'Et… et s\'ils ressemblent à leur père ??',
+      en: 'And… and what if they look like their father??',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Blood Freak',
+      filmEn: 'Blood Freak',
+      year: 1972,
+      source: 'https://www.nanarland.com/chroniques/nanars-monstrueux/epouvante/blood-freak.html'),
+  // R-08
+  PauseMessage(
+      fr: 'J\'ai bien fait de prendre ma crème solaire, moi.',
+      en: 'Good thing I brought my sunscreen.',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Air Strike',
+      filmEn: 'Air Strike',
+      year: 2002,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/guerre/air-strike.html'),
+  // R-09
+  PauseMessage(
+      fr: 'Alors ça, c\'est un bon tir ! – Je suis 100 % d\'accord !',
+      en: 'Now that\'s a good shot! – I agree 100%!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Air Strike',
+      filmEn: 'Air Strike',
+      year: 2002,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/guerre/air-strike.html'),
+  // R-10
+  PauseMessage(
+      fr: 'On se croirait au tir aux pigeons !',
+      en: 'It\'s like a pigeon shoot!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: false,
+      film: 'Air Strike',
+      filmEn: 'Air Strike',
+      year: 2002,
+      source: 'https://www.nanarland.com/chroniques/nanars-d-action/guerre/air-strike.html'),
+  // R-11
+  PauseMessage(
+      fr: 'oulala, ça mouille',
+      en: 'Oh dear, it\'s wet',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Eaux sauvages',
+      filmEn: 'Savage Water',
+      year: 1978,
+      source: 'https://www.nanarland.com/chroniques/nanars-monstrueux/slasher/eaux-sauvages.html'),
+  // R-12
+  PauseMessage(
+      fr: 'Whaou j\'en ai pris plein la poire',
+      en: 'Whoa, I got it right in the face',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Eaux sauvages',
+      filmEn: 'Savage Water',
+      year: 1978,
+      source: 'https://www.nanarland.com/chroniques/nanars-monstrueux/slasher/eaux-sauvages.html'),
+  // R-13
+  PauseMessage(
+      fr: 'Vous sentez l\'ambiance dans l\'atmosphère ?',
+      en: 'Can you feel the ambiance in the atmosphere?',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: true,
+      film: 'Dumbbells',
+      filmEn: 'Dumbbells',
+      year: 2014,
+      source: 'https://www.nanarland.com/chroniques/comedies-nanardes/teenage-comedies/dumbbells.html'),
+  // R-14
+  PauseMessage(
+      fr: 'Elles-euh m\'inspirééé... elles-euh m\'aimééééééé',
+      en: 'They-uh inspired meee… they-uh loved meeeee',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: false,
+      film: 'Jaguar Force',
+      filmEn: 'Jaguar Force Thunderbolt',
+      year: 1981,
+      source: 'https://www.nanarland.com/chroniques/nanars-a-main-armee/crimes-et-delits/jaguar-force.html'),
+  // R-15
+  PauseMessage(
+      fr: 'Je mets les pieds où je veux, Littlejohn, et c\'est souvent dans la gueule !',
+      en: 'I put my feet wherever I want, Littlejohn, and it\'s often in your face!',
+      kind: PauseMessageKind.replique,
+      audience: _others,
+      family: false,
+      film: 'Braddock : Portés disparus III',
+      filmEn: 'Braddock: Missing in Action III',
+      year: 1988,
+      source: 'https://www.allocine.fr/article/fichearticle_gen_carticle=1000122411.html'),
 ];
 
 /// Le message de la pause pour un téléphone : tiré parmi ceux qui
