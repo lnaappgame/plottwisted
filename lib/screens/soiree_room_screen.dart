@@ -1485,6 +1485,13 @@ class _RoomView {
         ),
         const SizedBox(height: 10),
         reference(),
+        // Classement du thème en grand, avec les points de chacun, animé.
+        PartyRecap(
+          teams: teams,
+          before: List.filled(teams.length, 0),
+          after: r.themeScores.isEmpty ? List.filled(teams.length, 0) : r.themeScores,
+          colors: colors,
+        ),
         const SizedBox(height: 14),
         nextButton(),
       ]);

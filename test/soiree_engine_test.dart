@@ -306,7 +306,7 @@ void main() {
       expect(round.currentTeam, 0, reason: 'l\'équipe 1, sortie, est sautée');
       h.engine.judge(correct: false); // 0 sort : il ne reste que 2
       expect(round.winner, 2);
-      expect(h.engine.scores, [0, 0, 3]);
+      expect(h.engine.scores, [1, 0, 3], reason: '0 éliminée en second : 1 point');
     });
 
     test('10 s écoulées = raté ; un délai annoncé trop tôt est refusé', () {

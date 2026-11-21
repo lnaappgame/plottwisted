@@ -339,6 +339,9 @@ class PingPongRound extends PartyRound {
   @override
   void startQuestion(int atMs) {
     out.clear();
+    eliminated.clear();
+    themeScores = const [];
+    themeRanking = const [];
     currentTeam = starter;
     turnStartMs = atMs;
     lastCorrect = null;
@@ -357,14 +360,43 @@ class PingPongRound extends PartyRound {
     return from;
   }
 
+  /// Équipes éliminées du thème, dans l'ordre (temps écoulé, film répété ou
+  /// jugé faux par le MJ).
+  final List<int> eliminated = [];
+
+  /// Points de chaque équipe sur ce thème, une fois le thème fini : la
+  /// dernière équipe en jeu gagne 3 points ; parmi les éliminées, la 1re
+  /// éliminée gagne 0, la 2e 1, la 3e 2 (À 3 équipes : 0, 1 et 3 ; à 4 : 0, 1,
+  /// 2 et 3 ; à 2 : 0 et 3).
+  List<int> themeScores = const [];
+
+  /// Classement du thème : la gagnante, puis les éliminées de la dernière
+  /// à la première.
+  List<int> themeRanking = const [];
+
   void _endTheme(PartyAward award) {
     themeOver = true;
     winner = lastCorrect;
-    if (winner != null) award(winner!, PartyRules.themePoints);
+    final scores = List.filled(teamCount, 0);
+    if (winner != null) scores[winner!] = PartyRules.themePoints;
+    // Un thème arrêté par le MJ : les équipes encore en jeu ne marquent rien.
+    final stillIn = [for (var t = 0; t < teamCount; t++) if (!out.contains(t) && t != winner) t];
+    final order = [...eliminated];
+    var rank = 0;
+    for (final t in order) {
+      if (t == winner) continue;
+      scores[t] = rank;
+      rank++;
+    }
+    themeScores = scores;
+    themeRanking = [if (winner != null) winner!, ...stillIn, ...order.reversed.where((t) => t != winner)];
+    for (var t = 0; t < teamCount; t++) {
+      if (scores[t] > 0) award(t, scores[t]);
+    }
   }
 
   void _fail(int atMs, PartyAward award) {
-    out.add(currentTeam);
+    if (out.add(currentTeam)) eliminated.add(currentTeam);
     if (activeCount == 0 || (activeCount == 1 && lastCorrect != null)) {
       _endTheme(award);
     } else {

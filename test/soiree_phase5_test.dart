@@ -6,6 +6,8 @@ import 'package:cine_devinette/soiree/party_clock.dart';
 import 'package:cine_devinette/soiree/party_config.dart';
 import 'package:cine_devinette/soiree/party_content.dart';
 import 'package:cine_devinette/soiree/party_engine.dart';
+import 'package:cine_devinette/soiree/party_rounds.dart';
+import 'package:cine_devinette/soiree/party_rules.dart';
 import 'package:cine_devinette/soiree/party_transport.dart';
 
 // Phase 5 : 2e test du 21/11 (moteur : pause générale, transitions, reprise).
@@ -155,6 +157,81 @@ void main() {
       h.engine.endRound();
       expect(h.engine.outro, 0);
       expect(h.engine.intro, isTrue);
+    });
+  });
+
+  group('manche 3 : points dégressifs selon l\'ordre d\'élimination', () {
+    /// Un thème à [teams] équipes (un seul téléphone : le chrono part tout de suite).
+    (PartyEngine, PingPongRound, ManualPartyClock) theme(int teams) {
+      final clock = ManualPartyClock(1000000);
+      final engine = PartyEngine(
+        config: PartyConfig(
+          mode: PartyMode.friends,
+          players: teams + 1,
+          teams: [for (var t = 0; t < teams; t++) PartyTeam('E$t', t)],
+          gm: GmMode.dedicated,
+          seed: 7,
+        ),
+        plan: PartyPlan(
+          pitches: const [],
+          choices: const [],
+          themes: const [ThemeItem(id: 't', title: 'Thème', reference: ['Film'], family: false, aCompleter: false)],
+          finals: [_pitch(12)],
+        ),
+        transport: LocalPartyTransport(clock: clock),
+      );
+      engine.startParty();
+      engine.startRound();
+      engine.next();
+      engine.startRound();
+      engine.next();
+      engine.startRound();
+      return (engine, engine.pingPongRound, clock);
+    }
+
+    test('2 équipes : rien ne change (0 et 3)', () {
+      final (e, r, _) = theme(2);
+      e.judge(correct: false); // E0 éliminée
+      e.judge(correct: true); // E1 reste seule et répond juste
+      expect(r.themeOver, isTrue);
+      expect(r.themeScores, [0, 3]);
+      expect(e.scores, [0, 3]);
+      expect(r.themeRanking, [1, 0]);
+    });
+
+    test('3 équipes : 0, 1 et 3 (la dernière en jeu gagne 3)', () {
+      final (e, r, _) = theme(3);
+      e.judge(correct: false); // E0 : 1re éliminée
+      e.judge(correct: false); // E1 : 2e éliminée
+      expect(r.themeOver, isFalse, reason: 'E2 reste seule en jeu : elle tente sa chance');
+      e.judge(correct: true);
+      expect(r.themeOver, isTrue);
+      expect(r.themeScores, [0, 1, 3]);
+      expect(e.scores, [0, 1, 3]);
+      expect(r.themeRanking, [2, 1, 0]);
+    });
+
+    test('4 équipes : 0, 1, 2 et 3 ; temps écoulé, film répété ou Faux du MJ éliminent pareil', () {
+      final (e, r, clock) = theme(4);
+      clock.advance(PartyRules.pingPongTurnMs + 100);
+      e.timeout(0); // E0 : temps écoulé
+      e.judge(correct: false); // E1 : film répété, jugé faux
+      e.judge(correct: false); // E2 : faux
+      expect(r.eliminated, [0, 1, 2]);
+      e.judge(correct: true);
+      expect(r.themeScores, [0, 1, 2, 3]);
+      expect(e.scores, [0, 1, 2, 3]);
+      expect(r.themeRanking, [3, 2, 1, 0]);
+    });
+
+    test('à 3 équipes, une bonne réponse puis deux éliminations : le survivant gagne 3', () {
+      final (e, r, _) = theme(3);
+      e.judge(correct: true); // E0 juste
+      e.judge(correct: false); // E1 éliminée en premier
+      e.judge(correct: false); // E2 éliminée en second : E0 reste seule
+      expect(r.themeOver, isTrue);
+      expect(r.winner, 0);
+      expect(r.themeScores, [3, 0, 1]);
     });
   });
 
