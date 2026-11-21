@@ -60,6 +60,11 @@ class AnalyticsService {
   Future<void> logPartyRound({required int round, required int seconds}) =>
       _log('party_round', {'round': round, 'seconds': seconds});
 
+  /// Un joueur entre dans une soirée connectée ([via] : 'code' ; 'qr' quand
+  /// le QR code sera là). Une seule fois par joueur et par salon : un retour
+  /// après une coupure ne compte pas.
+  Future<void> logPartyJoin({required String via}) => _log('party_join', {'via': via});
+
   /// Fin d'une partie, envoyée en quittant l'écran de fin : [rematch] vrai
   /// si les joueurs ont choisi « Revanche ? ».
   Future<void> logPartyEnd({required int seconds, required bool rematch}) =>

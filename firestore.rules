@@ -5,7 +5,9 @@ rules_version = '2';
 // par l'app (toute collection non listée ici est implicitement refusée dès
 // que ce fichier custom remplace les règles "mode test" par défaut — vérifié
 // contre lib/services/{leaderboard_service,cloud_sync_service,
-// multiplayer_matchmaking_service}.dart le 2026-09-06).
+// multiplayer_matchmaking_service}.dart le 2026-09-06). Le 21/11/2026
+// (branche soiree) : ajout de soiree_rooms et de ses sous-collections, pour
+// le mode Soirée connecté (en bas du fichier).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -62,6 +64,196 @@ service cloud.firestore {
     // anonyme ou lié à Google) peut le lire ou l'écraser.
     match /backups/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ─── Mode Soirée connecté (lib/soiree/party_room*.dart) ───────────────
+    // Un salon par soirée : soiree_rooms/{code}, code de 4 lettres sans
+    // caractères ambigus (ni I, L, O, Q, ni chiffres), créé par l'hôte.
+    // - Lecture et écriture réservées aux utilisateurs authentifiés
+    //   (identifiant anonyme Firebase, celui que le jeu utilise déjà).
+    // - Pas de liste des salons : on n'entre dans un salon qu'avec son code.
+    // - Le document du salon (statut, partie, configuration, battement de
+    //   cœur) n'est écrit que par l'hôte (hostUid).
+    // - Un joueur n'écrit que son propre document joueur (players/{uid}) et
+    //   ses propres actions (intents, avec by == son uid).
+    // - Le journal de la partie (log) n'est écrit que par l'hôte : c'est
+    //   l'état de la partie, rejoué par chaque téléphone.
+    // - Le buzzer (buzzer/state) : l'hôte l'ouvre ; un joueur ne le prend
+    //   que s'il est libre (open == true), pour sa propre équipe, sans rien
+    //   changer d'autre. Le client le prend par transaction : le premier
+    //   gagne.
+    // - Champs typés et bornés partout. Un salon de plus de 24 h n'accepte
+    //   plus de nouveau joueur.
+    // - Chaque document porte expireAt (création + 25 h) : créer dans la
+    //   console une règle TTL sur ce champ pour les groupes de collections
+    //   soiree_rooms, players, intents, log et buzzer.
+    match /soiree_rooms/{code} {
+      function signedIn() {
+        return request.auth != null;
+      }
+      function roomData() {
+        return get(/databases/$(database)/documents/soiree_rooms/$(code)).data;
+      }
+      function isHost() {
+        return signedIn() && roomData().hostUid == request.auth.uid;
+      }
+      function playerPath(uid) {
+        return /databases/$(database)/documents/soiree_rooms/$(code)/players/$(uid);
+      }
+      function isMember() {
+        return signedIn() && exists(playerPath(request.auth.uid));
+      }
+      function fresh() {
+        return roomData().createdAt > request.time - duration.value(24, 'h');
+      }
+      function shortString(v, max) {
+        return v is string && v.size() <= max;
+      }
+      function validTeam(t) {
+        return t is map && t.keys().hasOnly(['name', 'color'])
+          && shortString(t.name, 18) && t.color is int && t.color >= 0 && t.color <= 3;
+      }
+      function validConfig(c) {
+        return c is map
+          && c.keys().hasOnly(['mode', 'link', 'players', 'teams', 'gm', 'seed', 'locale'])
+          && c.mode in ['family', 'friends']
+          && c.link == 'connected'
+          && c.players is int && c.players >= 0 && c.players <= 30
+          && c.teams is list && c.teams.size() >= 2 && c.teams.size() <= 4
+          && validTeam(c.teams[0]) && validTeam(c.teams[1])
+          && (c.teams.size() < 3 || validTeam(c.teams[2]))
+          && (c.teams.size() < 4 || validTeam(c.teams[3]))
+          && c.gm in ['dedicated', 'rotating']
+          && c.seed is int
+          && c.locale in ['fr', 'en'];
+      }
+      function validRoom(d) {
+        return d.keys().hasOnly(['hostUid', 'hostName', 'status', 'game', 'config', 'content',
+                                 'endReason', 'createdAt', 'hostSeenAt', 'expireAt'])
+          && d.hostUid == request.auth.uid
+          && shortString(d.hostName, 20)
+          && d.status in ['lobby', 'playing', 'ended']
+          && d.game is int && d.game >= 0 && d.game <= 500
+          && validConfig(d.config)
+          && shortString(d.content, 40)
+          && (!('endReason' in d) || shortString(d.endReason, 20))
+          && d.createdAt is timestamp
+          && d.hostSeenAt == request.time
+          && d.expireAt is timestamp;
+      }
+      // Une action de la partie (voir lib/soiree/party_actions.dart).
+      function validAction(a) {
+        return a is map
+          && a.keys().hasOnly(['type', 'at', 'by', 'team', 'correct', 'bonus', 'choice', 'd1', 'd2', 'text'])
+          && a.type in ['startParty', 'startRound', 'next', 'buzz', 'judge', 'skip', 'gmReady',
+                        'choose', 'timeout', 'roll', 'propose']
+          && a.at is int
+          && shortString(a.by, 128)
+          && (!('team' in a) || (a.team is int && a.team >= 0 && a.team <= 3))
+          && (!('choice' in a) || (a.choice is int && a.choice >= 0 && a.choice <= 3))
+          && (!('d1' in a) || (a.d1 is int && a.d1 >= 1 && a.d1 <= 6))
+          && (!('d2' in a) || (a.d2 is int && a.d2 >= 1 && a.d2 <= 6))
+          && (!('correct' in a) || a.correct is bool)
+          && (!('bonus' in a) || a.bonus is bool)
+          && (!('text' in a) || shortString(a.text, 60));
+      }
+
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && code.matches('^[ABCDEFGHJKMNPRSTUVWXYZ]{4}$')
+        && validRoom(request.resource.data)
+        && request.resource.data.status == 'lobby'
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn()
+        && resource.data.hostUid == request.auth.uid
+        && validRoom(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      // Joueurs : prénom, équipe (-1 = aucune), rôle (joueur ou MJ dédié),
+      // et la sonde de l'horloge commune (heure du serveur).
+      match /players/{uid} {
+        function validPlayer(d) {
+          return d.keys().hasOnly(['name', 'team', 'role', 'joinedAt', 'expireAt', 'probe'])
+            && d.name is string && d.name.size() >= 1 && d.name.size() <= 20
+            && d.team is int && d.team >= -1 && d.team <= 3
+            && d.role in ['player', 'gm']
+            && d.joinedAt is timestamp
+            && d.expireAt is timestamp
+            && (!('probe' in d) || d.probe is timestamp);
+        }
+        allow read: if signedIn();
+        allow create: if signedIn() && request.auth.uid == uid
+          && validPlayer(request.resource.data)
+          && request.resource.data.joinedAt == request.time
+          && roomData().status != 'ended'
+          && fresh();
+        allow update: if signedIn() && request.auth.uid == uid
+          && validPlayer(request.resource.data)
+          && request.resource.data.joinedAt == resource.data.joinedAt
+          && (!('probe' in request.resource.data)
+              || request.resource.data.probe == request.time
+              || request.resource.data.probe == resource.data.get('probe', null));
+        allow delete: if signedIn() && (request.auth.uid == uid || isHost());
+      }
+
+      // Journal ordonné de la partie : l'hôte seul l'écrit, en ajout seul.
+      match /log/{entry} {
+        allow read: if signedIn();
+        allow create: if isHost()
+          && request.resource.data.keys().hasOnly(['game', 'seq', 'action', 'expireAt'])
+          && request.resource.data.game is int
+          && request.resource.data.seq is int
+          && request.resource.data.seq >= 1 && request.resource.data.seq <= 100000
+          && validAction(request.resource.data.action)
+          && request.resource.data.expireAt is timestamp;
+        allow update, delete: if false;
+      }
+
+      // Actions des joueurs (✓ ✗, A B C D, dés, propositions de titre…),
+      // en ajout seul, au nom de leur auteur. L'hôte les vérifie avant de
+      // les reporter dans le journal.
+      match /intents/{intent} {
+        allow read: if signedIn();
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['game', 'by', 'action', 'ctx', 'expireAt'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.game is int
+          && validAction(request.resource.data.action)
+          && request.resource.data.action.by == request.auth.uid
+          && !(request.resource.data.action.type in ['startParty', 'buzz', 'timeout'])
+          && shortString(request.resource.data.ctx, 200)
+          && request.resource.data.expireAt is timestamp
+          && roomData().status == 'playing';
+        allow update, delete: if false;
+      }
+
+      // Buzzer commun.
+      match /buzzer/{doc} {
+        function validBuzzer(d) {
+          return d.keys().hasOnly(['game', 'slot', 'key', 'open', 'team', 'by', 'at', 'expireAt'])
+            && d.game is int && d.slot is int
+            && shortString(d.key, 100)
+            && d.open is bool
+            && (d.team == null || (d.team is int && d.team >= 0 && d.team <= 3))
+            && (d.by == null || shortString(d.by, 128))
+            && (d.at == null || d.at is int)
+            && d.expireAt is timestamp;
+        }
+        allow read: if signedIn();
+        // L'hôte ouvre le buzzer pour chaque occasion de buzzer.
+        allow create, update: if doc == 'state' && isHost() && validBuzzer(request.resource.data);
+        // Un joueur le prend seulement s'il est libre, pour sa propre équipe.
+        allow update: if doc == 'state' && isMember()
+          && resource.data.open == true
+          && request.resource.data.open == false
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.team == get(playerPath(request.auth.uid)).data.team
+          && request.resource.data.at is int
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open', 'team', 'by', 'at']);
+        allow delete: if false;
+      }
     }
   }
 }
