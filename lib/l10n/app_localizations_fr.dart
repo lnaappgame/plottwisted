@@ -1958,7 +1958,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyRound3Bullets =>
-      'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.';
+      'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.\nPlus vous tenez longtemps, plus vous marquez.';
 
   @override
   String get partyDiceBullets =>

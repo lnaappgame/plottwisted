@@ -662,8 +662,7 @@
   "@partyRoundEnd": {"placeholders": {"n": {"type": "int"}}},
   "partyRound1Bullets": "Le pitch s'affiche mot à mot.\nBuzzez dès que vous avez trouvé : 3, 2 ou 1 point.\nLe maître du jeu dit Juste ou Faux.\nUn Faux : le pitch s'arrête, la main passe.",
   "partyRound2Bullets": "Une question pour chaque équipe, à tour de rôle.\nLe maître du jeu lit la question et les 4 réponses.\nL'équipe interrogée choisit A, B, C ou D, puis valide.\n2 points par bonne réponse.",
-  "partyRound3Bullets": "À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.
-Plus vous tenez longtemps, plus vous marquez.",
+  "partyRound3Bullets": "À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.\nPlus vous tenez longtemps, plus vous marquez.",
   "partyDiceBullets": "Le maître du jeu lance les dés, une fois pour tout le monde.\nLe pitch se dévoile lettre après lettre.\nTrouvé ? Appuyez sur ON A TROUVÉ et répondez à voix haute.\nJuste : vous gagnez la soirée !",
   "partyRulesButton": "Règles",
   "partyRulesTitle": "Les règles",

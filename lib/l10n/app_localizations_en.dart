@@ -1947,7 +1947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyRound3Bullets =>
-      'In turn, each team names a movie from the theme.\n10 seconds per turn.\nNo repeats.\nThe game master decides if an answer is right.';
+      'In turn, each team names a movie from the theme.\n10 seconds per turn.\nNo repeats.\nThe game master decides if an answer is right.\nThe longer you last, the more you score.';
 
   @override
   String get partyDiceBullets =>

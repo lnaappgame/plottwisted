@@ -3322,7 +3322,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyRound3Bullets.
   ///
   /// In fr, this message translates to:
-  /// **'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.'**
+  /// **'À tour de rôle, chaque équipe cite un film du thème.\n10 secondes par tour.\nPas de répétition.\nLe maître du jeu décide si une réponse est bonne.\nPlus vous tenez longtemps, plus vous marquez.'**
   String get partyRound3Bullets;
 
   /// No description provided for @partyDiceBullets.
