@@ -77,3 +77,38 @@ Commits :
 4. **Anglais** : voir plus haut, que faire de Noël en anglais ?
 5. **Dés** : 1,2 s de lancer ; la valeur reste celle du journal.
 6. **Déverrouillage de Noël** : date locale du téléphone de l'hôte ; un invité peut rejoindre un salon de Noël avant le 18/12 si l'hôte l'a ouvert (le verrou est à la création du salon). L'heure du téléphone se règle à la main : le verrou n'est pas une sécurité.
+
+## Phase 4 : retours du test du 21/11
+
+Premier test de Damien, plusieurs fenêtres Chrome. Corrections sur `soiree`, sans build (PT prime fait le build web). **Règles Firestore : aucun changement** (voir plus bas).
+
+### Manche 1 : Le Pitch
+- **MJ dédié** : son écran montre tout de suite le pitch en entier, le titre et la réponse du bonus (film du nom rouge), sans attendre le mot à mot (réservé aux équipes). Sans MJ dédié, rien ne change.
+- **Chrono de réponse de 10 s** après un buzz, affiché pour tous (`PartyRules.pitchAnswerMs`). À 0, la main passe comme pour une mauvaise réponse : l hôte envoie `timeout` (même type et mêmes champs que pour le ping-pong, 0,8 s de grâce), le moteur le traite comme un ✗ (`PitchRound.buzzAtMs`, `answerRemainingMs`). Le MJ ou l équipe qui valide peut trancher avant.
+
+### Peu de joueurs
+- `PartyConfig.offersDedicatedGm(players, teamCount:)` : MJ dédié seulement si le nombre de joueurs est impair, au moins 3, et assez grand pour qu il reste un joueur par équipe. Même règle dans le salon (`gmOffered`).
+- On ne lance pas la soirée tant que 2 équipes n ont pas chacune un joueur (déjà bloqué par `startProblem` : équipe vide) ; test à 2 joueurs ajouté.
+
+### Manche 2 : Choix absurde
+- Écran du lecteur : la question et les 4 propositions restent affichées pendant tout l étape de réponse ; la bonne réponse n est mise en évidence qu après le choix de l équipe interrogée (`readerPanel`).
+- **Suggestion de lecture** (une ligne discrète, jamais une obligation) : 12 façons FR/EN dans `kReadingTips`, tirées avec la graine et l id de la question (identique partout) ; « avec l accent québécois (si tu oses) » pour toute question de titre québécois.
+- **« Le saviez-vous ? »** : champ optionnel `anecdote` (et `anecdoteUs`) sur `ChoiceQuestion`. Rempli seulement avec les notes déjà écrites par Cowork (colonne « Preuve » de `cowork-soiree-contenu.md`) : M2-04, 07, 08, 10, 11, 12, 14, 15, 23, 24, 25, 26, 28, 29, 30 et N2-04, 05, 06, 07, 08, 10 (21 questions). Les autres, qui n ont qu une citation de source, n ont pas de carte. Le texte des réponses n a pas été touché : pour les remplacer, il suffit de changer `answers` (la bonne en premier) dans `lib/data/soiree_banks_data.dart`.
+- **Sons** : bonne réponse = `correct.wav`, mauvaise = `wrong.wav` (déjà dans PT, aucun nouveau fichier). Ce ne sont pas des sons « comiques » : il n y avait rien de plus adapté dans `assets/sounds` (clap, correct, tap, wrong).
+- Refusés par Damien, non faits : le « vol » de point et le « quitte ou double ».
+
+### Manche 3 : Ping-pong
+- En connecté, chaque thème s ouvre sur un écran d annonce pour tous (thème, rappel court des règles, équipe qui commence). Rien ne démarre avant « Commencer » (MJ dédié, ou hôte sans MJ dédié) : l action est `gmReady` (`PingPongRound.awaitingStart`). Un seul téléphone : inchangé.
+
+### Finale aux dés (mécanique changée)
+- **Un seul lancer** pour toute la table (MJ, ou hôte) : total de 2 à 12 pour toutes les équipes. L action `roll` garde son champ `team`, toujours à 0.
+- **Ce qui se révèle, c est le pitch**, caractère par caractère, jamais le titre. Avance de chaque équipe = score × total, plafonnée à 70 % du pitch (`PartyRules.dicePitchCapRatio`) ; 0 point = 0 caractère. Puis +1 caractère par seconde pour tous.
+- **Dernier indice** : quand tout le pitch est affiché pour toutes les équipes, une lettre du titre toutes les 3 s (`diceTitleLetterEveryMs`), pour tous ; espaces et ponctuation montrés d office. Avant, le titre n apparaît qu en « _ ».
+- Saisie inchangée (accents, articles, blocage 3 s). **Pause de 10 s** inchangée, elle arrête aussi les lettres du titre ; les autres équipes voient le message drôle et ni le pitch ni le titre.
+- Les pitchs sont les énigmes de la semaine de PT (`kEnigmes`), 160 à 200 caractères, une par public et par soirée, jamais deux fois la même (test). Déjà le cas : Jack Sparrow / Les Dents de la mer, Barbie / Apocalypse Now, Katniss Everdeen / Sueurs froides.
+- **Noël** : NF-1 (148 caractères) et NF-2 (209) gardées. NF-1 est sous les 160 et NF-2 au-dessus de 200 : à signaler à Cowork pour des versions de 160 à 200.
+- « Double twist » (un seul téléphone) : inchangé.
+- Bug corrigé au passage : le découpage des mots de l énigme de finale utilisait `s+` au lieu de `\s+` (il coupait aux lettres « s »).
+
+### Règles Firestore
+Aucun diff : `roll`, `gmReady`, `timeout` et leurs champs (`team`, `d1`, `d2`) sont déjà acceptés. Seules les décisions de l hôte changent : `RollDiceAction` n est plus accepté que du MJ dédié ; l hôte envoie lui-même `timeout` (déjà interdit aux joueurs).

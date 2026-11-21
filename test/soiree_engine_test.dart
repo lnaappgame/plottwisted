@@ -439,17 +439,17 @@ void main() {
   });
 
   group('Finale aux dés (préparée pour le mode connecté)', () {
-    test('lettres d\'avance = arrondi(score × dés ÷ 10), plafonnées à la moitié des lettres moins 1', () {
-      expect(PartyRules.headStartLetters(score: 3, diceTotal: 2, letterCount: 20), 1); // 0,6 → 1
-      expect(PartyRules.headStartLetters(score: 5, diceTotal: 5, letterCount: 20), 3); // 2,5 → 3
-      expect(PartyRules.headStartLetters(score: 4, diceTotal: 3, letterCount: 20), 1); // 1,2 → 1
-      expect(PartyRules.headStartLetters(score: 0, diceTotal: 12, letterCount: 20), 0);
-      expect(PartyRules.headStartLetters(score: 12, diceTotal: 7, letterCount: 20), 8); // 8,4 → 8
-      // Plafond : TITANIC = 7 lettres → 7 ÷ 2 − 1 = 2.
-      expect(PartyRules.headStartLetters(score: 30, diceTotal: 12, letterCount: 7), 2);
-      expect(PartyRules.headStartLetters(score: 30, diceTotal: 12, letterCount: 2), 0);
+    test('caractères d\'avance = score × total des dés, plafonnés à 70 % du pitch', () {
+      expect(PartyRules.dicePitchCapRatio, 0.7);
+      expect(PartyRules.headStartChars(score: 3, diceTotal: 2, charCount: 200), 6);
+      expect(PartyRules.headStartChars(score: 5, diceTotal: 7, charCount: 200), 35);
+      expect(PartyRules.headStartChars(score: 0, diceTotal: 12, charCount: 200), 0, reason: 'zéro point : zéro caractère');
+      // Plafond : 70 % de 200 = 140.
+      expect(PartyRules.headStartChars(score: 30, diceTotal: 12, charCount: 200), 140);
+      expect(PartyRules.headStartChars(score: 12, diceTotal: 12, charCount: 100), 70);
       expect(PartyRules.letterCount('LE ROI LION'), 9);
       expect(PartyRules.letterCount('E.T.'), 2);
+      expect(PartyRules.prefix('Élémentaire', 3), 'Élé');
     });
 
     test('2 dés de 1 à 6', () {
@@ -460,7 +460,9 @@ void main() {
       }
     });
 
-    test('course aux lettres : avance, une lettre par seconde, blocage de 3 s, victoire directe', () {
+    /// Finale à 2 équipes : pitch de 10 mots « mot0 … mot9 » (49 caractères),
+    /// titre « LE ROI LION » (9 lettres).
+    (_Harness, DiceFinal) finale({int a = 10, int b = 2}) {
       final plan = PartyPlan(
         pitches: const [],
         choices: const [],
@@ -468,49 +470,106 @@ void main() {
         finals: [_pitch(10, bonus: true, answer: 'LE ROI LION')],
       );
       final h = _Harness(2, plan: plan, link: PartyLink.connected);
-      // Manches vides : on arrive directement à la finale.
       h.engine.startParty();
       for (var r = 0; r < 3; r++) {
         h.engine.startRound();
       }
       expect(h.engine.stage, PartyStage.finale);
-      h.engine.scores[0] = 10; // équipe largement en tête
-      h.engine.scores[1] = 2;
+      h.engine.scores[0] = a;
+      h.engine.scores[1] = b;
       h.engine.startRound();
-      final f = h.engine.finaleRound as DiceFinal;
+      return (h, h.engine.finaleRound as DiceFinal);
+    }
+
+    test('un seul lancer pour toute la table : le total vaut pour toutes les équipes', () {
+      final (h, f) = finale();
       expect(f.step, DiceStep.rolling);
       h.transport.send(RollDiceAction(h.engine.now, 0, 7, 1)); // dé invalide : refusé
-      expect(f.rolls[0], isNull);
-      h.transport.send(RollDiceAction(h.engine.now, 0, 3, 3)); // 10 × 6 ÷ 10 = 6 → plafond 9 ÷ 2 − 1 = 3
-      h.transport.send(RollDiceAction(h.engine.now, 0, 6, 6)); // déjà lancé : refusé
-      expect(f.rolls[0], (3, 3));
-      h.transport.send(RollDiceAction(h.engine.now, 1, 2, 3)); // 2 × 5 ÷ 10 = 1
-      expect(f.step, DiceStep.racing);
-      expect(f.headStarts, [3, 1]);
-      expect(f.revealedFor(0, h.engine.now), 3);
-      expect(f.maskFor(1, h.engine.now).replaceAll(RegExp('[^_]'), '').length, 8);
-      // Proposition pendant le compte à rebours : ignorée.
-      h.engine.proposeTitle(1, 'le roi lion');
+      expect(f.roll, isNull);
+      h.transport.send(RollDiceAction(h.engine.now, 0, 2, 1)); // total 3
+      expect(f.roll, (2, 1));
+      expect(f.diceTotal, 3);
+      expect(f.step, DiceStep.racing, reason: 'un seul lancer suffit');
+      h.transport.send(RollDiceAction(h.engine.now, 1, 6, 6)); // second lancer : refusé
+      expect(f.roll, (2, 1));
+      // 49 caractères : plafond 70 % = 34. Équipe 0 : 10 × 3 = 30 ; équipe 1 : 2 × 3 = 6.
+      expect(f.headStarts, [30, 6]);
+    });
+
+    test('plafond à 70 % et zéro point = zéro caractère', () {
+      final (h, f) = finale(a: 10, b: 0);
+      h.transport.send(RollDiceAction(h.engine.now, 0, 6, 6)); // total 12
+      expect(f.headStarts, [34, 0], reason: '10 × 12 = 120, plafonné à 70 % de 49 = 34');
+      expect(f.revealedFor(1, h.engine.now), 0);
+      expect(f.pitchFor(1, h.engine.now), '');
+    });
+
+    test('le pitch se révèle caractère par caractère, jamais la réponse ; titre en dernier indice', () {
+      final (h, f) = finale();
+      h.transport.send(RollDiceAction(h.engine.now, 0, 2, 1)); // avances 30 et 6
+      final pitch = _pitch(10).text;
+      expect(pitch.length, 49);
+      expect(f.pitchFor(0, h.engine.now), pitch.substring(0, 30));
+      expect(f.pitchFor(1, h.engine.now), pitch.substring(0, 6));
+      expect(f.pitchFor(1, h.engine.now).toUpperCase().contains('ROI'), isFalse);
+      // Pendant le compte à rebours, rien ne bouge ; le titre est entièrement masqué.
+      h.wait(PartyRules.diceCountdownMs - 1);
+      expect(f.revealedFor(1, h.engine.now), 6);
+      expect(f.maskFor(1, h.engine.now), '__ ___ ____');
+      h.wait(1 + 5000);
+      expect(f.revealedFor(1, h.engine.now), 11, reason: '6 d\'avance + 5 s');
+      expect(f.revealedFor(0, h.engine.now), 35);
+      // Le pitch est affiché en entier pour la dernière équipe 43 s après le départ.
+      h.wait(37000);
+      expect(f.revealedFor(1, h.engine.now), 48);
+      expect(f.revealedFor(0, h.engine.now), 49);
+      expect(f.titleLettersAt(h.engine.now), 0, reason: 'le pitch n\'est pas encore complet pour tous');
+      expect(f.maskFor(1, h.engine.now), '__ ___ ____');
+      h.wait(1000);
+      expect(f.revealedFor(1, h.engine.now), 49);
+      expect(f.titleLettersAt(h.engine.now), 0);
+      h.wait(2999);
+      expect(f.titleLettersAt(h.engine.now), 0);
+      h.wait(1);
+      expect(f.titleLettersAt(h.engine.now), 1, reason: 'une lettre toutes les 3 s');
+      h.wait(3000);
+      final mask = f.maskFor(0, h.engine.now);
+      expect(mask.replaceAll(RegExp('[^_]'), '').length, 7, reason: '2 lettres sur 9, espaces montrés d\'office');
+      expect(mask.length, 11);
+      expect(f.maskFor(1, h.engine.now), mask, reason: 'le dernier indice est le même pour tous');
+    });
+
+    test('blocage de 3 s, victoire directe, titre toléré sans article ni accent', () {
+      final (h, f) = finale();
+      h.transport.send(RollDiceAction(h.engine.now, 0, 2, 1));
+      h.engine.proposeTitle(1, 'roi lion'); // pendant le compte à rebours : ignoré
       expect(f.step, DiceStep.racing);
       h.wait(PartyRules.diceCountdownMs + 2000);
-      expect(f.revealedFor(1, h.engine.now), 3, reason: '1 lettre d\'avance + 2 secondes');
-      expect(f.revealedFor(0, h.engine.now), 5);
-      // L'équipe en tête se trompe : bloquée 3 s.
       h.engine.proposeTitle(0, 'Le Roi Scorpion');
       expect(f.isBlocked(0, h.engine.now), isTrue);
       h.wait(1000);
       h.engine.proposeTitle(0, 'Le Roi Lion');
       expect(f.step, DiceStep.racing, reason: 'encore bloquée');
-      // L'outsider trouve, sans article ni accent : il gagne la partie.
       h.engine.proposeTitle(1, 'roi lion');
       expect(f.step, DiceStep.won);
       expect(f.winner, 1);
-      expect(h.engine.stage, PartyStage.finale);
+      expect(f.titleLettersAt(h.engine.now), 9);
       h.engine.next();
       expect(h.engine.stage, PartyStage.end);
       expect(h.engine.diceWinner, 1);
       expect(h.engine.ranks, [2, 1]);
-      expect(h.engine.winners, [1]);
+    });
+
+    test('la pause arrête aussi les lettres du titre', () {
+      final (h, f) = finale();
+      h.transport.send(RollDiceAction(h.engine.now, 0, 2, 1));
+      h.wait(PartyRules.diceCountdownMs + 43000 + 3000);
+      expect(f.titleLettersAt(h.engine.now), 1);
+      h.engine.pause(0);
+      h.wait(10000);
+      expect(f.titleLettersAt(h.engine.now), 1, reason: 'figé pendant les 10 s de pause');
+      h.wait(3000);
+      expect(f.titleLettersAt(h.engine.now), 2);
     });
 
     group('PAUSE 10 s', () {
@@ -529,9 +588,7 @@ void main() {
           h.engine.startRound();
         }
         final f = h.engine.finaleRound as DiceFinal;
-        for (var t = 0; t < 3; t++) {
-          h.transport.send(RollDiceAction(h.engine.now, t, 1, 1));
-        }
+        h.transport.send(RollDiceAction(h.engine.now, 0, 1, 1)); // un seul lancer pour la table
         expect(f.step, DiceStep.racing);
         return (h, f);
       }

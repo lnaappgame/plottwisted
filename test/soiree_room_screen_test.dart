@@ -385,14 +385,24 @@ void main() {
 
     // Question 1 : pour Les Rouges, lue par Les Bleus (Lina).
     expect(r.targetTeam, 0);
-    expect(find.byKey(const ValueKey('partyReaderCorrect')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyReaderPanel')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyReaderCorrect')), findsNothing);
+    expect(find.textContaining('✓'), findsNothing, reason: 'la bonne réponse ne s\'affiche pas avant le choix');
+    expect(find.byKey(const ValueKey('partyReadingTip')), findsOneWidget);
+    expect(find.textContaining('Suggestion : lis-la'), findsOneWidget);
     expect(find.text(q.question), findsOneWidget);
     await _tap(tester, 'partyShowKeys');
     expect(r.step, ChoiceStep.answering);
     expect(find.text('Les Rouges : réponse en cours…'), findsOneWidget);
+    // La question et les 4 propositions restent affichées pour le lecteur.
+    expect(find.byKey(const ValueKey('partyReaderPanel')), findsOneWidget);
+    expect(find.textContaining('A. '), findsOneWidget);
+    expect(find.textContaining('D. '), findsOneWidget);
+    expect(find.textContaining('✓'), findsNothing, reason: 'toujours masquée tant que l\'équipe n\'a pas répondu');
     host.choose(0, q.correct);
     await _settle(tester);
     expect(find.text('Bonne réponse ! +2'), findsOneWidget);
+    expect(find.textContaining('✓'), findsOneWidget, reason: 'mise en évidence une fois la réponse donnée');
     expect(find.byKey(const ValueKey('partyNext')), findsNothing);
     host.next();
     await _settle(tester);
@@ -429,6 +439,7 @@ void main() {
     }
     host.startRound();
     for (var i = 0; i < host.pingPongRound.length; i++) {
+      host.gmReady(); // « Commencer » le thème
       host.skip();
       host.next();
     }
@@ -439,11 +450,10 @@ void main() {
     final f = host.finaleRound as DiceFinal;
     expect(find.text('FINALE · FINALE AUX DÉS'), findsOneWidget);
 
-    // Lina lance les dés de son équipe, puis l'hôte ceux des Rouges.
-    await _tap(tester, 'partyRoll');
-    expect(f.rolls[1], isNotNull);
-    expect(find.byKey(const ValueKey('partyRoll')), findsNothing);
-    host.rollDice(0);
+    // Un seul lancer pour la table : Lina ne le voit pas, l'hôte lance.
+    expect(find.byKey(const ValueKey('partyRoll')), findsNothing, reason: 'un joueur d équipe ne lance pas');
+    expect(f.roll, isNull);
+    host.rollDice();
     await _settle(tester);
     expect(f.step, DiceStep.racing);
     expect(find.byKey(const ValueKey('partyDiceCountdown')), findsOneWidget);
@@ -459,10 +469,11 @@ void main() {
     await _settle(tester);
     await tester.pump(const Duration(milliseconds: 150));
     expect(find.byKey(const ValueKey('partyPauseBanner')), findsOneWidget);
-    expect(find.text('⏸ Les Rouges : pause ! Lettres cachées 10 s'), findsOneWidget);
+    expect(find.text('⏸ Les Rouges : pause ! Texte caché 10 s'), findsOneWidget);
     expect(find.byKey(const ValueKey('partyPauseMessage')), findsOneWidget);
     final hidden = tester.widget<Text>(find.byKey(const ValueKey('partyDiceMask'))).data!;
     expect(hidden, PartyRules.hiddenMask(f.answer));
+    expect(find.byKey(const ValueKey('partyDicePitch')), findsNothing, reason: 'le pitch est caché chez les autres');
     expect(tester.widget<OutlinedButton>(find.byKey(const ValueKey('partyPause'))).onPressed, isNull);
     // 10 s plus tard, Lina met pause à son tour.
     table.server.clock.advance(PartyRules.dicePauseMs + 100);
@@ -489,6 +500,66 @@ void main() {
     await _settle(tester);
     expect(find.text('🏆 Victoire : Les Bleus !'), findsOneWidget);
     expect(find.byKey(const ValueKey('partyRematchWait')), findsOneWidget, reason: 'seul l\'hôte relance');
+    await table.dispose(tester);
+  });
+
+  testWidgets('MJ dédié : pitch en entier et réponse tout de suite en manche 1, chrono de 10 s, annonce du ping-pong', (tester) async {
+    final table = await _Table.create(tester);
+    final lina = await table.join(tester, 'g1', 'Lina');
+    final gm = await table.join(tester, 'g2', 'Max');
+    await _drive(tester, table.host.session.chooseTeam(0));
+    await _drive(tester, lina.chooseTeam(1));
+    expect(gm.gmOffered, isTrue, reason: '3 joueurs : un MJ dédié est possible');
+    await _drive(tester, gm.chooseGm());
+    await _drive(tester, table.host.session.startGame());
+    table.host.open();
+    final host = table.host.e;
+    expect(host.config.hasDedicatedGm, isTrue);
+    host.startParty();
+    host.startRound();
+    await _pump(tester, SoireeRoomScreen(session: gm));
+    await _settle(tester);
+    final q = host.pitchRound.current;
+    // Le MJ voit tout de suite le titre et la réponse du bonus, avant tout buzz.
+    expect(find.byKey(const ValueKey('partyGmAnswer')), findsOneWidget);
+    expect(find.textContaining(q.answer), findsWidgets);
+    if (q.redFilm != null) expect(find.textContaining(q.redFilm!), findsWidgets);
+    // Un buzz : le chrono de 10 s s'affiche pour tous.
+    host.buzz(0);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyAnswerTimer')), findsOneWidget);
+    expect(find.text('10 s pour répondre'), findsOneWidget);
+    // Les 10 s écoulées : la main passe (comme une mauvaise réponse).
+    table.server.clock.advance(PartyRules.pitchAnswerMs + 100);
+    host.timeout(0);
+    await _settle(tester);
+    expect(host.pitchRound.buzzTeam, isNull);
+    expect(host.pitchRound.locked, {0});
+    // Manche 3 : écran d'annonce, rien ne démarre avant « Commencer ».
+    for (var i = 0; i < host.pitchRound.length; i++) {
+      host.skip();
+      host.next();
+    }
+    host.startRound();
+    for (var i = 0; i < host.choiceRound.length; i++) {
+      host.skip();
+      host.next();
+    }
+    host.startRound();
+    await _settle(tester);
+    final r = host.pingPongRound;
+    expect(r.awaitingStart, isTrue);
+    expect(find.byKey(const ValueKey('partyPingIntro')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyCountdown')), findsNothing);
+    table.server.clock.advance(30000);
+    host.timeout(r.currentTeam);
+    host.judge(correct: true);
+    expect(r.awaitingStart, isTrue, reason: 'ni chrono ni validation avant Commencer');
+    expect(r.answers, 0);
+    await _tap(tester, 'partyPingStart');
+    expect(r.awaitingStart, isFalse);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('partyCountdown')), findsOneWidget);
     await table.dispose(tester);
   });
 

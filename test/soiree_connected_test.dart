@@ -260,6 +260,8 @@ void main() {
       await room.go(); // manche 2 vide
       expect(room.host.e.stage, PartyStage.round3);
       await room.go(); // carton de la manche 3
+      room.host.e.gmReady(); // « Commencer » : le premier chrono part
+      await settle();
       room.wait(4500);
       for (final p in room.phones) {
         expect((p.e.pingPongRound.remainingMs(p.e.now) / 1000).ceil(), 6, reason: p.name);
@@ -364,6 +366,8 @@ void main() {
       await room.go(); // manche 1 vide
       await room.go(); // manche 2 vide
       await room.go(); // manche 3
+      room.host.e.gmReady(); // « Commencer »
+      await settle();
       expect(room.host.e.stage, PartyStage.round3);
       final r = room.host.e.pingPongRound;
       expect(r.currentTeam, 0);
@@ -523,7 +527,7 @@ void main() {
   });
 
   group('Finale aux dés en connecté', () {
-    test('chaque équipe lance ses dés sur son téléphone ; la première bonne proposition gagne', () async {
+    test('un seul lancer pour la table (par l hôte) ; la première bonne proposition gagne', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);
       await room.start(_plan(pitches: 1, choices: 0, themes: 0));
@@ -544,24 +548,31 @@ void main() {
       await room.go(); // carton de la finale
       final blue = room.guests[0];
       final red = room.guests[1];
-      // Chaque équipe lance ses dés, sur un téléphone de l'équipe.
-      red.e.rollDice(red.team, math.Random(3));
+      // Un seul lancer pour toute la table, par l'hôte (sans MJ dédié) : le
+      // lancer d'un joueur d'équipe est refusé par l'hôte.
+      red.e.rollDice(math.Random(3));
       await settle();
-      room.host.e.rollDice(room.host.team, math.Random(4)); // déjà lancé pour les Rouges : ignoré
-      blue.e.rollDice(blue.team, math.Random(2));
+      expect((room.host.e.finaleRound as DiceFinal).step, DiceStep.rolling, reason: 'un joueur d\'équipe ne lance pas');
+      room.host.e.rollDice(math.Random(4));
+      await settle();
+      room.host.e.rollDice(math.Random(5)); // déjà lancé : ignoré
       await settle();
       final f = room.host.e.finaleRound as DiceFinal;
       expect(f.step, DiceStep.racing);
-      expect(room.host.t.applied.whereType<RollDiceAction>(), hasLength(3));
-      final redRoll = f.rolls[0]!;
-      expect(f.headStarts[0], PartyRules.headStartLetters(score: 3, diceTotal: redRoll.$1 + redRoll.$2, letterCount: f.letterCount));
-      expect(f.headStarts[1], 0);
-      // Compte à rebours, puis 2,5 s de course : une lettre par seconde.
+      expect(room.host.t.applied.whereType<RollDiceAction>().length, lessThanOrEqualTo(2));
+      for (final p in room.phones) {
+        expect((p.e.finaleRound as DiceFinal).roll, f.roll, reason: '${p.name} : mêmes dés partout');
+      }
+      final total = f.diceTotal;
+      expect(f.headStarts[0], PartyRules.headStartChars(score: 3, diceTotal: total, charCount: f.clueLength));
+      expect(f.headStarts[1], 0, reason: 'zéro point : zéro caractère');
+      // Compte à rebours, puis 2,5 s de course : un caractère par seconde.
       room.wait(PartyRules.diceCountdownMs + 2500);
       for (final p in room.phones) {
         final pf = p.e.finaleRound as DiceFinal;
         expect(pf.revealedFor(1, p.e.now), 2, reason: p.name);
-        expect(pf.revealedFor(0, p.e.now), f.headStarts[0] + 2, reason: p.name);
+        expect(pf.revealedFor(0, p.e.now), math.min(pf.clueLength, f.headStarts[0] + 2), reason: p.name);
+        expect(pf.pitchFor(1, p.e.now), f.pitchFor(1, room.host.e.now), reason: p.name);
         expect(pf.maskFor(1, p.e.now), f.maskFor(1, room.host.e.now), reason: p.name);
       }
       // Les Rouges se trompent : bloqués 3 s. Les Bleus trouvent, sans article.
@@ -593,8 +604,7 @@ void main() {
       }
       final blue = room.guests[0];
       final red = room.guests[1];
-      blue.e.rollDice(blue.team, math.Random(1));
-      red.e.rollDice(red.team, math.Random(2));
+      room.host.e.rollDice(math.Random(1));
       await settle();
       room.wait(PartyRules.diceCountdownMs + 1500);
       // Les Bleus et les Rouges appuient sur PAUSE presque ensemble : une
