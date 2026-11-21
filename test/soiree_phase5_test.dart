@@ -236,7 +236,9 @@ void main() {
   });
 
   group('écran de fin : répliques', () {
-    test('listes vides tant que Cowork n\'a rien fourni ; chaque entrée exige film, année, source', () {
+    test('chaque réplique exige film, année, source ; 11 de victoire et 11 de défaite (Cowork)', () {
+      expect(kSoireeWinQuotes, hasLength(11));
+      expect(kSoireeLoseQuotes, hasLength(11));
       for (final q in [...kSoireeWinQuotes, ...kSoireeLoseQuotes]) {
         expect(q.text, isNotEmpty);
         expect(q.film, isNotEmpty, reason: q.text);
@@ -244,8 +246,7 @@ void main() {
         expect(q.source, isNotEmpty, reason: q.text);
         expect(['fr', 'en'], contains(q.lang), reason: q.text);
       }
-      expect(pickEndQuote(kSoireeWinQuotes, seed: 1, team: 0, family: true, locale: 'fr'), isNull,
-          reason: 'liste vide : seulement le titre');
+      expect(pickEndQuote(const [], seed: 1, team: 0, family: true, locale: 'fr'), isNull, reason: 'liste vide : seulement le titre');
     });
 
     test('tirage déterministe (graine + équipe), langue et public respectés', () {

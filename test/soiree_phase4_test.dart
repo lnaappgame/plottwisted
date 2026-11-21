@@ -132,10 +132,11 @@ void main() {
     test('l\'anecdote vient du contenu de Cowork ; sans anecdote, pas de carte', () {
       final withNote = kChoiceBank.where((c) => c.anecdote.isNotEmpty).toList();
       expect(withNote, isNotEmpty);
-      expect(kChoiceBank.firstWhere((c) => c.id == 'm2-01').anecdote, isEmpty);
+      // Lot 3 bis : chaque question de manche 2 porte son anecdote « Le saviez-vous ? ».
+      expect(withNote, hasLength(kChoiceBank.length));
+      expect(kChoiceBankNoel.every((c) => c.anecdote.isNotEmpty), isTrue);
       final item = resolveChoice(kChoiceBank.firstWhere((c) => c.id == 'm2-07'), 'fr', seed: 3);
-      expect(item.anecdote, contains('Stirb'));
-      expect(resolveChoice(kChoiceBank.firstWhere((c) => c.id == 'm2-01'), 'fr', seed: 3).anecdote, isEmpty);
+      expect(item.anecdote, contains('Hans'));
     });
 
     test('suggestion : accent québécois pour un titre québécois, sinon tirée de la graine, la même partout', () {
@@ -170,12 +171,13 @@ void main() {
       expect(answers.toSet().length, answers.length, reason: 'jamais la même énigme d\'une soirée à l\'autre');
     });
 
-    test('Noël : NF-1 et NF-2 gardées (longueur signalée à Cowork)', () {
+    test('Noël : NF-1 à NF-5 de Cowork, 160 à 200 caractères', () {
       final noel = kSoirees.last;
       final lengths = {for (final e in noel.finalEnigmas) e.id: e.text.length};
-      // ignore: avoid_print
-      print('Longueurs NF : $lengths');
-      expect(lengths.keys, ['nf-1', 'nf-2']);
+      expect(lengths.keys, ['nf-1', 'nf-2', 'nf-3', 'nf-4', 'nf-5']);
+      for (final e in lengths.entries) {
+        expect(e.value, inInclusiveRange(160, 200), reason: e.key);
+      }
     });
   });
 

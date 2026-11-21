@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../data/enigmes_data.dart';
 import '../data/puzzles_data.dart';
+import '../data/soiree_fake_ads_data.dart';
 import '../models/puzzle.dart';
 import 'party_config.dart';
 import 'party_rules.dart';
@@ -19,7 +20,56 @@ class PitchRef {
   final int world;
   final String title;
   final bool family;
-  const PitchRef(this.world, this.title, {required this.family});
+
+  /// Pitch écrit à part (pack de Noël), sans passer par la base de PT.
+  final CustomPitch? custom;
+  const PitchRef(this.world, this.title, {required this.family}) : custom = null;
+  const PitchRef.custom(CustomPitch this.custom)
+      : world = 0,
+        title = '',
+        family = false;
+
+  /// Convient à ce public ? (Un pitch propre « Amis » porte un nom rouge
+  /// sans vrai nom connu : jamais proposé en mode Famille.)
+  bool get isFamily => custom?.family ?? family;
+  String get label => custom?.answer ?? title;
+}
+
+/// Pitch écrit et sourcé à part (Cowork). Le nom rouge est entouré de `**`
+/// dans [text] ; [redFilm] est le film d'où il vient, [redActor] l'acteur.
+class CustomPitch {
+  final String id;
+  final String answer;
+  final String year;
+  final String text;
+  final bool family;
+  final String redActor;
+  final String redFilm;
+  final String source;
+  const CustomPitch({
+    required this.id,
+    required this.answer,
+    required this.year,
+    required this.text,
+    required this.family,
+    this.redActor = '',
+    this.redFilm = '',
+    required this.source,
+  });
+}
+
+/// Fausse pub humoristique entre deux manches : produit inventé, slogan et
+/// « spot » lu à voix haute par le maître du jeu. Ce n'est PAS une pub AdMob.
+class FakeAd {
+  final String id;
+  final String product;
+  final String slogan;
+  final String spot;
+  final bool family;
+  const FakeAd({required this.id, required this.product, required this.slogan, required this.spot, required this.family});
+
+  /// Les lignes du spot (une par phrase), pour la lecture à voix haute.
+  List<String> get lines => spot.split(RegExp(r'(?<=[.!?…])\s+')).where((l) => l.isNotEmpty).toList();
 }
 
 /// Manche 2, « Choix absurde » : une question, 4 réponses, une seule juste.
@@ -33,6 +83,10 @@ class ChoiceQuestion {
   /// Index de la bonne réponse : 0 = A … 3 = D.
   final int correct;
   final bool family;
+
+  /// Film (ou licence) dont parle la question : deux questions sur le même
+  /// film ne tombent jamais le même soir.
+  final String film;
 
   /// Question provisoire, à remplacer par le contenu écrit et sourcé à part
   /// (titres québécois, traductions étrangères, faits incongrus).
@@ -55,6 +109,7 @@ class ChoiceQuestion {
     required this.correct,
     required this.family,
     required this.source,
+    this.film = '',
     this.aRemplacer = false,
     this.anecdote = '',
     this.anecdoteUs = '',
@@ -162,6 +217,10 @@ class SoireeContent {
   /// Manche 1 (« Le Pitch »).
   final List<PitchRef> pitches;
 
+  /// Pitchs de complément (base de PT, tous publics) quand ceux de la soirée
+  /// ne suffisent pas à 2 × équipes + 2 (Noël : 5 pitchs Famille propres).
+  final List<PitchRef> extraPitches;
+
   /// Manche 2 (« Choix absurde »).
   final List<ChoiceQuestion> choices;
 
@@ -183,6 +242,7 @@ class SoireeContent {
   const SoireeContent({
     required this.id,
     required this.pitches,
+    this.extraPitches = const [],
     required this.choices,
     required this.themes,
     this.extraThemes = const [],
@@ -282,6 +342,7 @@ class ChoiceItem {
 
   /// « Le saviez-vous ? » (vide : pas de carte).
   final String anecdote;
+  final String film;
   const ChoiceItem({
     required this.id,
     required this.question,
@@ -290,6 +351,7 @@ class ChoiceItem {
     required this.family,
     required this.aRemplacer,
     this.anecdote = '',
+    this.film = '',
   });
 }
 
@@ -320,7 +382,12 @@ class PartyPlan {
   final List<ThemeItem> themes;
   final List<PitchQuestion> finals;
 
-  const PartyPlan({required this.pitches, required this.choices, required this.themes, required this.finals});
+  /// Fausses pubs humoristiques : une par transition entre deux manches (3),
+  /// sans répétition. Vide : pas de page de pub (langue sans pubs écrites).
+  final List<FakeAd> fakeAds;
+
+  const PartyPlan(
+      {required this.pitches, required this.choices, required this.themes, required this.finals, this.fakeAds = const []});
 
   /// Tirage déterministe : la même graine donne la même partie, sur tous
   /// les téléphones d'un salon (phase 2).
@@ -332,41 +399,62 @@ class PartyPlan {
     math.Random rng(int salt) => math.Random(config.seed * 31 + salt);
     bool preferred(bool family) => family == config.family;
 
-    final pitches = _pick(content.pitches, (p) => preferred(p.family), PartyRules.pitchCount(teams), rng(1))
-        .map((r) => resolvePitch(r, locale: locale, realNames: config.family))
-        .toList();
+    // Un pitch écrit à part avec un nom rouge (Amis) n'a pas de vrai nom : en
+    // Famille on ne le propose pas.
+    bool allowedPitch(PitchRef r) => !(config.family && r.custom != null && !r.custom!.family);
+    final pitchCount = PartyRules.pitchCount(teams);
+    final ownPitches =
+        _pick([for (final r in content.pitches) if (allowedPitch(r)) r], (p) => preferred(p.isFamily), pitchCount, rng(1));
+    final pitchRefs = ownPitches.length >= pitchCount
+        ? ownPitches
+        : [
+            ...ownPitches,
+            ..._pick([for (final r in content.extraPitches) if (allowedPitch(r)) r], (p) => preferred(p.isFamily),
+                pitchCount - ownPitches.length, rng(11)),
+          ];
+    final pitches = pitchRefs.map((r) => resolvePitch(r, locale: locale, realNames: config.family)).toList();
     // Manche 2 : 3 questions par équipe, sans répétition dans la soirée. En
     // Amis, les questions Amis d'abord, complétées par des questions Famille ;
     // en Famille, jamais de question Amis (la manche est alors plus courte si
     // le stock manque, arrondie à un nombre rond de questions par équipe).
     final choicePool = config.family ? content.choices.where((c) => c.family).toList() : content.choices;
-    var chosen = _pick(choicePool, (c) => preferred(c.family), PartyRules.choiceCount(teams), rng(2));
+    var chosen = _pickDistinctFilms(choicePool, (c) => preferred(c.family), PartyRules.choiceCount(teams), rng(2));
     final even = chosen.length - chosen.length % teams;
     if (even > 0) chosen = chosen.take(even).toList();
     final choices = chosen.map((c) => resolveChoice(c, locale, seed: config.seed)).toList();
     // Manche 3 : 3 thèmes par équipe, sans répétition dans la soirée. Les
-    // thèmes de la soirée d'abord, complétés au besoin par ceux du fonds
-    // commun (un thème peut alors revenir d'une soirée à l'autre). Les thèmes
-    // dont la liste de référence est sûre passent avant ceux qui restent à
-    // compléter. En famille, les thèmes qui révèlent une fin ne sont jamais
-    // proposés.
+    // thèmes du public d'abord (ceux de la soirée, puis le fonds commun : un
+    // thème peut alors revenir d'une soirée à l'autre), puis, en Amis
+    // seulement, les thèmes Famille. En Famille : jamais un thème Amis ni un
+    // thème qui révèle une fin. Les thèmes dont la liste de référence est sûre
+    // passent avant ceux qui restent à compléter.
     final themeCount = PartyRules.themeCount(teams);
-    List<PingPongTheme> pickThemes(List<PingPongTheme> source, int count, int salt) {
-      final allowed = source.where((t) => !(config.family && t.adultsOnly)).toList();
-      final complete = allowed.where((t) => !t.aCompleter).toList();
-      final toComplete = allowed.where((t) => t.aCompleter).toList();
-      return [
-        ..._pick(complete, (t) => preferred(t.family), count, rng(salt)),
-        ..._pick(toComplete, (t) => preferred(t.family), math.max(0, count - complete.length), rng(salt + 1)),
-      ].take(count).toList();
+    final ownIds = {for (final t in content.themes) t.id};
+    final themePool = [
+      for (final t in [...content.themes, ...content.extraThemes.where((t) => !ownIds.contains(t.id))])
+        if (!(config.family && (t.adultsOnly || !t.family))) t,
+    ];
+    final pickedThemes = <PingPongTheme>[];
+    void takeThemes(List<PingPongTheme> source, int salt) {
+      final room = themeCount - pickedThemes.length;
+      if (room <= 0) return;
+      final complete = source.where((t) => !t.aCompleter).toList();
+      final toComplete = source.where((t) => t.aCompleter).toList();
+      pickedThemes.addAll([
+        ..._pick(complete, (t) => preferred(t.family), room, rng(salt)),
+        ..._pick(toComplete, (t) => preferred(t.family), math.max(0, room - complete.length), rng(salt + 1)),
+      ].take(room));
     }
 
-    final own = pickThemes(content.themes, themeCount, 3);
-    final ownIds = {for (final t in content.themes) t.id};
-    final extra = themeCount > own.length
-        ? pickThemes([for (final t in content.extraThemes) if (!ownIds.contains(t.id)) t], themeCount - own.length, 8)
-        : <PingPongTheme>[];
-    final themes = ([...own, ...extra]..shuffle(rng(10))).map((t) => resolveTheme(t, locale)).toList();
+    bool isOwn(PingPongTheme t) => ownIds.contains(t.id);
+    for (final wanted in [true, false]) {
+      // « true » : le public choisi ; « false » : l'autre (Amis seulement).
+      final group = [for (final t in themePool) if (preferred(t.family) == wanted) t];
+      if (!wanted && config.family) break;
+      takeThemes([for (final t in group) if (isOwn(t)) t], wanted ? 3 : 4);
+      takeThemes([for (final t in group) if (!isOwn(t)) t], wanted ? 8 : 9);
+    }
+    final themes = (pickedThemes..shuffle(rng(10))).map((t) => resolveTheme(t, locale)).toList();
     // Finale aux dés (mode connecté) : le MJ choisit parmi 4 énigmes de la
     // semaine propres à la soirée et au public (Noël : NF-1 et NF-2) ; sans
     // énigme écrite pour la soirée, le premier pitch piégé.
@@ -384,7 +472,33 @@ class PartyPlan {
             // Le twist reste pour la finale, même en famille : noms piégés.
             .map((r) => resolvePitch(r, locale: locale, realNames: false))
             .toList();
-    return PartyPlan(pitches: pitches, choices: choices, themes: themes, finals: finals);
+    // Fausses pubs : une par transition (3 entre les 4 manches), tirées avec
+    // la graine, jamais deux fois la même ; en Famille, jamais une pub Amis.
+    // Écrites en français : pas de page de pub pour les autres langues.
+    final fakeAds = locale == 'fr' ? pickFakeAds(config.seed, family: config.family) : const <FakeAd>[];
+    return PartyPlan(pitches: pitches, choices: choices, themes: themes, finals: finals, fakeAds: fakeAds);
+  }
+
+  /// Comme [_pick], mais deux questions sur le même film ne sont retenues
+  /// ensemble que si le stock ne permet pas de faire autrement.
+  static List<ChoiceQuestion> _pickDistinctFilms(
+      List<ChoiceQuestion> pool, bool Function(ChoiceQuestion) isPreferred, int count, math.Random rng) {
+    final first = pool.where(isPreferred).toList()..shuffle(rng);
+    final rest = pool.where((e) => !isPreferred(e)).toList()..shuffle(rng);
+    final ordered = [...first, ...rest];
+    final picked = <ChoiceQuestion>[];
+    final films = <String>{};
+    for (final c in ordered) {
+      if (picked.length >= count) break;
+      if (c.film.isNotEmpty && films.contains(c.film)) continue;
+      picked.add(c);
+      films.add(c.film);
+    }
+    for (final c in ordered) {
+      if (picked.length >= count) break;
+      if (!picked.contains(c)) picked.add(c);
+    }
+    return picked..shuffle(rng);
   }
 
   /// [count] éléments : d'abord ceux qui conviennent au public choisi,
@@ -394,6 +508,15 @@ class PartyPlan {
     final rest = pool.where((e) => !isPreferred(e)).toList()..shuffle(rng);
     return [...first, ...rest].take(count).toList()..shuffle(rng);
   }
+}
+
+/// Les fausses pubs d'une partie : 3, déterministes (graine), sans
+/// répétition, jamais une pub Amis en mode Famille ; en Amis, les pubs Amis
+/// d'abord puis les pubs Famille (comme pour les questions).
+List<FakeAd> pickFakeAds(int seed, {required bool family, List<FakeAd>? bank, int count = 3}) {
+  final all = bank ?? kFakeAds;
+  final pool = family ? all.where((a) => a.family).toList() : all;
+  return PartyPlan._pick(pool, (a) => a.family == family, count, math.Random(seed * 31 + 21));
 }
 
 // ─── Résolution ───
@@ -415,6 +538,7 @@ String _loc(String locale, String fr, String us) => locale == 'en' && us.isNotEm
 /// Pitch prêt à jouer. [realNames] : vrais noms (mode Famille, manches 1 à
 /// 3) ; sinon les noms piégés de l'énigme, avec leur couleur.
 PitchQuestion resolvePitch(PitchRef ref, {required String locale, required bool realNames}) {
+  if (ref.custom != null) return _resolveCustomPitch(ref.custom!);
   final p = findPuzzle(ref);
   if (p == null) throw StateError('Énigme introuvable : monde ${ref.world}, ${ref.title}');
   final template = _loc(locale, p.pitchTemplate, p.pitchTemplateUs);
@@ -458,6 +582,37 @@ PitchQuestion resolvePitch(PitchRef ref, {required String locale, required bool 
     redActor: redActor,
     redFilm: redFilm,
     redIsTitle: redFilm != null && namesOverlap(redName ?? '', redFilm),
+  );
+}
+
+/// Pitch écrit à part : le nom rouge (`**Max**`) devient un nom rouge avec
+/// son film et son acteur pour le bonus ; sans `**`, un pitch sans nom
+/// coloré (vrais noms).
+PitchQuestion _resolveCustomPitch(CustomPitch c) {
+  final tokens = <PitchToken>[];
+  String? redName;
+  final marked = RegExp(r'^(.*?)\*\*(.+?)\*\*(.*)$');
+  for (final chunk in c.text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty)) {
+    final m = marked.firstMatch(chunk);
+    if (m == null) {
+      tokens.add(PitchToken(chunk));
+    } else {
+      redName ??= m.group(2)!;
+      tokens.add(PitchToken(m.group(2)!, color: NameColor.red, prefix: m.group(1)!, suffix: m.group(3)!));
+    }
+  }
+  final name = redName;
+  final hasRed = name != null && c.redFilm.isNotEmpty;
+  return PitchQuestion(
+    id: 'C:${c.id}',
+    tokens: tokens,
+    answer: c.answer,
+    year: c.year,
+    family: c.family,
+    redName: hasRed ? name : null,
+    redActor: hasRed ? c.redActor : null,
+    redFilm: hasRed ? c.redFilm : null,
+    redIsTitle: hasRed && namesOverlap(name, c.redFilm),
   );
 }
 
@@ -506,6 +661,7 @@ ChoiceItem resolveChoice(ChoiceQuestion c, String locale, {int? seed}) {
     correct: order.indexOf(c.correct),
     family: c.family,
     aRemplacer: c.aRemplacer,
+    film: c.film,
     anecdote: en && c.anecdoteUs.isNotEmpty ? c.anecdoteUs : c.anecdote,
   );
 }

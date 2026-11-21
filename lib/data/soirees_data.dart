@@ -6,10 +6,12 @@
 //   publics, vrais noms. Mode Amis : mondes 31 à 35, un nom rouge avec le
 //   film d'où il vient (bonus +1). Chaque soirée a 10 pitchs par public,
 //   de quoi jouer à 4 équipes (2 × 4 + 2 = 10).
-// - Manche 2 et 3 : contenu sourcé de Cowork (soiree_banks_data.dart), 10
-//   questions et 5 thèmes par soirée.
+// - Manche 2 et 3 : contenu sourcé de Cowork (soiree_banks_data.dart), 20
+//   questions (12 Famille + 8 Amis, un film jamais deux fois) et 11 à 13 thèmes
+//   par soirée, plus le fonds commun de thèmes ; Noël : 12 questions, 12 thèmes,
+//   10 pitchs et 5 finales (soiree_noel_data.dart).
 // - Finale aux dés : une énigme de la base de PT (énigmes de la semaine) par
-//   public ; Noël : NF-1 et NF-2 de Cowork. Finale « Double twist » (un seul
+//   public ; Noël : NF-1 à NF-5 de Cowork. Finale « Double twist » (un seul
 //   téléphone) : pitchs piégés des mondes 31 à 35.
 // - Aucune question ne se répète d'une soirée à l'autre (un test le vérifie).
 //
@@ -18,6 +20,7 @@
 
 import '../soiree/party_content.dart';
 import 'soiree_banks_data.dart';
+import 'soiree_noel_data.dart';
 import 'soiree_data.dart';
 
 /// Pour les tests (et un déverrouillage manuel de PT prime) : tout est
@@ -80,8 +83,8 @@ final SoireeContent _soiree1 = SoireeContent(
     PitchRef(33, 'DUNE', family: false),
     PitchRef(31, 'GILBERT GRAPE', family: false),
   ],
-  choices: _choices(kChoiceBank, [2, 3, 6, 12, 16, 1, 5, 13, 19, 26]),
-  themes: _themes([1, 2, 4, 5, 9]),
+  choices: _choices(kChoiceBank, [1, 4, 8, 14, 18, 19, 21, 24, 27, 32, 33, 36, 39, 42, 47, 48, 51, 54, 57, 61]),
+  themes: _themes([2, 9, 13, 18, 21, 24, 27, 1, 7, 14, 30, 33, 36]),
   finals: [
     PitchRef(31, 'E.T.', family: true),
     PitchRef(31, 'HUGO CABRET', family: true),
@@ -132,8 +135,8 @@ final SoireeContent _soiree2 = SoireeContent(
     PitchRef(32, 'SISTER ACT', family: false),
     PitchRef(31, 'PANIC ROOM', family: false),
   ],
-  choices: _choices(kChoiceBank, [4, 8, 10, 17, 22, 7, 9, 14, 20, 27]),
-  themes: _themes([3, 6, 7, 11, 12]),
+  choices: _choices(kChoiceBank, [3, 7, 10, 13, 16, 20, 23, 26, 29, 30, 34, 35, 38, 41, 44, 46, 52, 56, 58, 59]),
+  themes: _themes([3, 11, 16, 19, 22, 25, 28, 5, 8, 15, 31, 34, 37]),
   finals: [
     PitchRef(35, 'WONKA', family: true),
     PitchRef(35, 'AVATAR : LA VOIE DE L\'EAU', family: true),
@@ -184,8 +187,8 @@ final SoireeContent _soiree3 = SoireeContent(
     PitchRef(35, 'DEADPOOL & WOLVERINE', family: false),
     PitchRef(34, 'ENTRE DEUX RIVES', family: false),
   ],
-  choices: _choices(kChoiceBank, [11, 18, 23, 24, 25, 29, 15, 21, 28, 30]),
-  themes: _themes([8, 10, 13, 14, 15]),
+  choices: _choices(kChoiceBank, [2, 5, 9, 11, 12, 15, 22, 25, 28, 31, 37, 40, 43, 45, 49, 50, 53, 55, 60, 62]),
+  themes: _themes([4, 12, 17, 20, 23, 26, 6, 10, 29, 32, 35]),
   finals: [
     PitchRef(31, 'LA FAMILLE ADDAMS', family: true),
     PitchRef(34, 'JUST MARRIED (OU PRESQUE)', family: false),
@@ -216,7 +219,10 @@ final SoireeContent _noel = SoireeContent(
   unlockAt: DateTime(2026, 12, 18),
   unlockLabel: 'le 18 décembre',
   unlockLabelUs: 'on December 18',
-  pitches: [
+  // Les 10 pitchs de Noël de Cowork (5 Famille, 5 Amis) ; les anciens pitchs de la
+  // base de PT ne servent plus que de complément (Famille, quand 5 ne suffisent pas).
+  pitches: kNoelPitches,
+  extraPitches: [
     PitchRef(27, 'LE TOUR DU MONDE EN 80 JOURS', family: true),
     PitchRef(27, 'BENJAMIN GATES', family: true),
     PitchRef(27, 'LA MOMIE', family: true),
@@ -235,18 +241,5 @@ final SoireeContent _noel = SoireeContent(
     PitchRef(33, 'LES GARDIENS DE LA GALAXIE', family: true),
     PitchRef(31, 'ENOLA HOLMES', family: true),
   ],
-  finalEnigmas: [
-    FinalEnigma.text(
-      id: 'nf-1',
-      answer: "MAMAN, J'AI RATÉ L'AVION !",
-      text: 'Sa famille s\'envole pour Paris fêter Noël et l\'oublie à la maison. À 8 ans, il défend seul la maison contre deux cambrioleurs, le soir du réveillon.',
-      source: 'https://fr.wikipedia.org/wiki/Maman,_j%27ai_rat%C3%A9_l%27avion_!',
-    ),
-    FinalEnigma.text(
-      id: 'nf-2',
-      answer: 'LE GRINCH',
-      text: 'Il vit dans une grotte au-dessus de Chouville. Déguisé en Père Noël, avec son chien déguisé en renne, il vole les cadeaux de tout le village. Une petite fille de six ans l\'invite pourtant à la fête du village.',
-      source: 'https://fr.wikipedia.org/wiki/Le_Grinch_(film,_2000)',
-    ),
-  ],
+  finalEnigmas: kNoelFinals,
 );

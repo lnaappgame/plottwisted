@@ -26,7 +26,8 @@ void main() {
       expect(kSoirees.map((s) => s.id), ['soiree-1', 'soiree-2', 'soiree-3', 'noel']);
       for (final s in kSoirees) {
         for (final ref in [...s.pitches, ...s.finals]) {
-          expect(findPuzzle(ref), isNotNull, reason: '${s.id} : monde ${ref.world} ${ref.title}');
+          // Les pitchs écrits à part (Noël) ne passent pas par la base de PT.
+          if (ref.custom == null) expect(findPuzzle(ref), isNotNull, reason: '${s.id} : monde ${ref.world} ${ref.title}');
         }
         expect(s.finalEnigmas, isNotEmpty, reason: s.id);
         for (final e in s.finalEnigmas) {
@@ -51,8 +52,8 @@ void main() {
       final themes = <String>[];
       final enigmas = <String>[];
       for (final s in kSoirees) {
-        pitches.addAll([for (final r in [...s.pitches, ...s.finals]) '${r.world}:${r.title}']);
-        answers.addAll([for (final r in [...s.pitches, ...s.finals]) r.title]);
+        pitches.addAll([for (final r in [...s.pitches, ...s.finals]) '${r.world}:${r.label}']);
+        answers.addAll([for (final r in [...s.pitches, ...s.finals]) r.label]);
         choices.addAll(s.choices.map((c) => c.id));
         themes.addAll(s.themes.map((t) => t.id));
         enigmas.addAll([for (final e in s.finalEnigmas) resolveFinalEnigma(e, 'fr').answer]);
@@ -65,8 +66,8 @@ void main() {
       }
       // La réponse d'une énigme de finale n'est pas non plus un pitch.
       expect(answers.toSet().intersection(enigmas.toSet()), isEmpty);
-      expect(choices.length, 40, reason: '3 × 10 + 10 de Noël');
-      expect(themes.length, 20, reason: '3 × 5 + 5 de Noël (les thèmes propres de chaque soirée)');
+      expect(choices.length, 72, reason: '3 × 20 + 12 de Noël');
+      expect(themes.length, 49, reason: '13 + 13 + 11 + 12 de Noël (les thèmes propres de chaque soirée)');
       for (final s in kSoirees) {
         for (var teams = 2; teams <= 4; teams++) {
           for (final family in [true, false]) {
@@ -85,9 +86,10 @@ void main() {
           // 3 questions par équipe quand le stock du public suffit ; en Famille, jamais de
           // question Amis (manche plus courte, par équipes entières si le stock manque).
           expect(plan.choices.length, lessThanOrEqualTo(PartyRules.choiceCount(4)), reason: '${s.id} famille=$family');
-          expect(plan.choices.length % 4, 0);
-          expect(plan.themes, hasLength(s.id == 'noel' ? 5 : PartyRules.themeCount(4)), reason: '${s.id} famille=$family');
-          expect(plan.finals, hasLength(s.id == 'noel' ? 2 : 4), reason: 'finale aux dés : le MJ choisit parmi 4 énigmes');
+          expect(plan.choices, hasLength(PartyRules.choiceCount(4)), reason: '3 questions par équipe : ${s.id} famille=$family');
+          // Noël : 11 thèmes Famille (N3-10 est un thème Amis, jamais proposé en Famille).
+          expect(plan.themes, hasLength(s.id == 'noel' && family ? 11 : PartyRules.themeCount(4)), reason: '${s.id} famille=$family');
+          expect(plan.finals, hasLength(4), reason: 'finale aux dés : le MJ choisit parmi 4 énigmes');
           expect(plan.pitches.map((p) => p.id).toSet(), hasLength(plan.pitches.length));
           // En mode connecté ou non, Double twist : 3 pitchs.
           final single = PartyPlan.build(s, _config(4, family: family, connected: false));
@@ -118,7 +120,7 @@ void main() {
 
     test('les thèmes qui révèlent une fin ne passent jamais en Famille', () {
       final adults = [for (final t in [...kThemeBank, ...kThemeBankNoel]) if (t.adultsOnly) t.id];
-      expect(adults, ['m3-05', 'm3-06']);
+      expect(adults, ['m3-05', 'm3-06', 'n3-10'], reason: 'n3-10 : thème Amis (Cowork)');
       for (final s in kSoirees) {
         for (var seed = 0; seed < 25; seed++) {
           final plan = PartyPlan.build(s, _config(4, family: true, seed: seed));
@@ -167,16 +169,17 @@ void main() {
   });
 
   group('manche 3', () {
-    test('listes de référence : au moins 8 réponses, sources, « acteurs » pour le Père Noël', () {
+    test('listes de référence : au moins 7 réponses, sources, « acteurs » pour le Père Noël', () {
       for (final t in [...kThemeBank, ...kThemeBankNoel]) {
-        expect(t.reference.length, greaterThanOrEqualTo(8), reason: t.id);
+        expect(t.reference.length, greaterThanOrEqualTo(7), reason: t.id);
         expect(t.source, isNotEmpty, reason: t.id);
-        expect(t.aCompleter, isFalse, reason: t.id);
+        // M3-37 (Gérard Jugnot) n'a que 7 films dans la liste de Cowork.
+        expect(t.aCompleter, t.id == 'm3-37', reason: t.id);
       }
-      expect(kThemeBank, hasLength(15));
-      expect(kThemeBankNoel, hasLength(5));
-      expect(kChoiceBank, hasLength(30));
-      expect(kChoiceBankNoel, hasLength(10));
+      expect(kThemeBank, hasLength(37));
+      expect(kThemeBankNoel, hasLength(12));
+      expect(kChoiceBank, hasLength(60));
+      expect(kChoiceBankNoel, hasLength(12));
       final santa = kThemeBankNoel.firstWhere((t) => t.id == 'n3-05');
       expect(santa.byActor, isTrue);
       expect(kThemeBank.where((t) => t.byActor), isEmpty);
@@ -193,7 +196,7 @@ void main() {
       expect(n301.source, isNot(contains('pathe.fr')), reason: 'la fiche Pathé est remplacée');
       final noel = kSoirees.last;
       final nf2 = noel.finalEnigmas.firstWhere((e) => e.id == 'nf-2');
-      expect(nf2.text, contains('l\'invite pourtant à la fête du village'));
+      expect(nf2.text, contains('l\'invite pourtant à la fête'));
       expect(nf2.text, isNot(contains('ouvrir le cœur')));
       final m303 = kThemeBank.firstWhere((t) => t.id == 'm3-03');
       expect(m303.source, contains('petit rôle'));
@@ -224,18 +227,18 @@ void main() {
       expect(isSoireeUnlocked(noel, now: DateTime(2026, 11, 21)), isTrue);
     });
 
-    test('Noël : 10 questions, 5 thèmes, finale NF-1 ou NF-2, tout en famille', () {
+    test('Noël : 12 questions, 12 thèmes, 5 finales NF-1 à NF-5 (le MJ en voit 4), questions en famille', () {
       final noel = kSoirees.last;
-      expect(noel.choices, hasLength(10));
-      expect(noel.themes, hasLength(5));
+      expect(noel.choices, hasLength(12));
+      expect(noel.themes, hasLength(12));
       expect(noel.choices.every((c) => c.family), isTrue);
-      expect(noel.themes.every((t) => t.family), isTrue);
+      expect(noel.themes.where((t) => !t.family).map((t) => t.id), ['n3-10']);
       final answers = <String>{};
       for (var seed = 0; seed < 30; seed++) {
         final plan = PartyPlan.build(noel, _config(2, family: true, seed: seed));
         answers.addAll(plan.finals.map((q) => q.answer));
       }
-      expect(answers, {'MAMAN, J\'AI RATÉ L\'AVION !', 'LE GRINCH'});
+      expect(answers, {'MAMAN, J\'AI RATÉ L\'AVION !', 'LE GRINCH', 'LE PÔLE EXPRESS', 'SUPER NOËL', 'MISSION : NOËL'});
       // Ponctuation et espaces donnés d'office, tolérance sur l'article.
       expect(PartyRules.answerMatches('maman j ai rate l avion', 'MAMAN, J\'AI RATÉ L\'AVION !'), isTrue);
       expect(PartyRules.answerMatches('grinch', 'LE GRINCH'), isTrue);

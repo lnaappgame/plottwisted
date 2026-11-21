@@ -149,7 +149,7 @@ void main() {
       expect(f.answer, 'FILM 0');
     });
 
-    test('4 énigmes propres à la soirée et au public, 160 à 200 caractères, Noël : NF-1 et NF-2', () {
+    test('4 énigmes propres à la soirée et au public, 160 à 200 caractères, Noël : 4 parmi NF-1 à NF-5', () {
       final seen = <String>{};
       for (final s in kSoirees.where((s) => s.id != 'noel')) {
         for (final family in [true, false]) {
@@ -162,7 +162,11 @@ void main() {
         }
       }
       final noel = PartyPlan.build(kSoirees.last, _config(2, family: true)).finals;
-      expect(noel.map((q) => q.answer), unorderedEquals(['MAMAN, J\'AI RATÉ L\'AVION !', 'LE GRINCH']));
+      expect(noel, hasLength(4));
+      expect({for (final q in noel) q.answer}, hasLength(4));
+      for (final q in noel) {
+        expect(q.text.length, inInclusiveRange(160, 200), reason: q.answer);
+      }
     });
 
     test('le choix passe par le journal : action « choose » du MJ, mêmes champs qu\'avant', () {

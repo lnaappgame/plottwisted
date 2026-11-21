@@ -129,9 +129,10 @@ class PartyEngine {
   // ─── Application des actions reçues ───
 
   /// Transition entre deux manches (mode connecté) : 0 = aucune, 1 = « Fin
-  /// de la manche N », 2 = récapitulatif des scores. Ensuite vient l'annonce
-  /// de la manche suivante ([intro]). Le MJ passe d'un écran à l'autre avec
-  /// « suivant ».
+  /// de la manche N », 2 = récapitulatif des scores, 3 = page de pub pour
+  /// rire (si la partie a des fausses pubs, voir [fakeAd]). Ensuite vient
+  /// l'annonce de la manche suivante ([intro]). Le MJ passe d'un écran à
+  /// l'autre avec « suivant ».
   int outro = 0;
 
   /// Entre deux manches, ou carton d'annonce : rien n'est en jeu.
@@ -178,7 +179,7 @@ class PartyEngine {
     } else if (outro > 0) {
       if (action is NextAction) {
         outro++;
-        if (outro > 2) {
+        if (outro > (plan.fakeAds.isEmpty ? 2 : 3)) {
           outro = 0;
           intro = true;
         }
@@ -234,6 +235,14 @@ class PartyEngine {
 
   /// Numéro de la manche qui vient de finir (pendant la transition).
   int get finishedRoundNumber => _roundIndex >= 1 ? rounds[_roundIndex - 1].number : 0;
+
+  /// La fausse pub de la transition en cours (une par transition, tirée avec
+  /// la graine), ou null : hors page de pub, ou partie sans fausses pubs.
+  FakeAd? get fakeAd {
+    if (outro != 3) return null;
+    final i = finishedRoundNumber - 1;
+    return i >= 0 && i < plan.fakeAds.length ? plan.fakeAds[i] : null;
+  }
 
   static int _seconds(int fromMs, int toMs) => math.max(0, toMs - fromMs) ~/ 1000;
 

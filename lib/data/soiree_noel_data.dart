@@ -1,0 +1,131 @@
+// GÉNÉRÉ depuis notes/pt-banc-essai/cowork-soiree-contenu.md (Cowork, 21/11/2026,
+// section Noël) : 10 pitchs de la manche 1 (5 Famille, 5 Amis avec nom rouge
+// et film d'où il vient) et 5 énigmes de finale (160 à 200 caractères).
+
+import '../soiree/party_content.dart';
+
+const List<PitchRef> kNoelPitches = [
+  PitchRef.custom(CustomPitch(
+    id: 'np-01',
+    answer: 'Les Cinq Légendes',
+    year: '2012',
+    text: 'Choisi par l\'Homme de la Lune, Jack Frost, l\'esprit de l\'hiver, doit faire équipe avec Nord, Bunny, la Fée des dents et le Marchand de sable. Ensemble, ils défendent les rêves des enfants contre Pitch, le Croquemitaine, qui veut qu\'on ait de nouveau peur de lui.',
+    family: true,
+    source: 'https://fr.wikipedia.org/wiki/Les_Cinq_Légendes',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-02',
+    answer: 'Les Chroniques de Noël',
+    year: '2018',
+    text: 'Le soir du réveillon, Teddy et sa petite sœur Kate filment leur salon pour piéger le célèbre visiteur à barbe blanche. Cachés dans son traîneau, ils finissent avec lui en panne à Chicago : les rennes s\'éparpillent, et le vieil homme perd son bonnet et un sac de cadeaux.',
+    family: true,
+    source: 'https://fr.wikipedia.org/wiki/Les_Chroniques_de_Noël',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-03',
+    answer: 'Maman, j\'ai encore raté l\'avion !',
+    year: '1992',
+    text: 'Sa famille s\'envole de Chicago pour Miami, mais Kevin McCallister se trompe de vol et atterrit seul à New York. Avec la carte de crédit de son père, il s\'offre une chambre au Plaza, avant de retomber sur Harry et Marv, deux cambrioleurs qui ne l\'ont pas oublié.',
+    family: true,
+    source: 'https://en.wikipedia.org/wiki/Home_Alone_2:_Lost_in_New_York ; titre FR : https://fr.wikipedia.org/wiki/Macaulay_Culkin (filmographie)',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-04',
+    answer: 'Santa et Cie',
+    year: '2017',
+    text: 'Juste avant le réveillon, les 92 000 lutins tombent malades en pleine préparation des cadeaux. Leur patron doit descendre sur Terre, à Paris, pour rapporter autant de comprimés de vitamine C qu\'il y a de lutins. Thomas et Amélie, un couple parisien, vont l\'aider.',
+    family: true,
+    source: 'https://fr.wikipedia.org/wiki/Santa_et_Cie',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-05',
+    answer: 'Le Père Noël',
+    year: '2014',
+    text: 'Le soir du 24 décembre, Antoine, six ans, rêve d\'un tour en traîneau dans le ciel. Quand un homme à barbe blanche tombe sur son balcon, il ne voit pas que c\'est un cambrioleur déguisé, qui vole les bijoux des beaux quartiers. Ils passent la nuit de toit en toit dans Paris.',
+    family: true,
+    source: 'https://www.unifrance.org/film/37660 · https://www.ugc.fr/film.html?id=10325 · https://en.wikipedia.org/wiki/Le_P%C3%A8re_No%C3%ABl',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-06',
+    answer: 'L\'Arme fatale',
+    year: '1987',
+    text: 'À Los Angeles, en pleine période de Noël, un policier qui va fêter ses 50 ans hérite d\'un nouveau coéquipier : **Max**, un ancien des forces spéciales qui ne se remet pas de la mort de sa femme et n\'a plus peur de rien. Ensemble, ils remontent une filière de trafiquants de drogue.',
+    family: false,
+    redActor: 'Mel Gibson',
+    redFilm: 'Mad Max',
+    source: 'https://en.wikipedia.org/wiki/Lethal_Weapon · https://fr.wikipedia.org/wiki/Mel_Gibson',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-07',
+    answer: 'Un fauteuil pour deux',
+    year: '1983',
+    text: 'Sur un pari d\'un dollar, les frères Duke, vieux milliardaires de Philadelphie, échangent la vie de leur courtier vedette avec celle d\'**Axel**, un arnaqueur de rue. À Noël, leurs victimes découvrent le coup et se vengent à la Bourse, sur le jus d\'orange.',
+    family: false,
+    redActor: 'Eddie Murphy',
+    redFilm: 'Le Flic de Beverly Hills',
+    source: 'https://fr.wikipedia.org/wiki/Un_fauteuil_pour_deux · https://fr.wikipedia.org/wiki/Eddie_Murphy',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-08',
+    answer: 'Fantômes en fête',
+    year: '1988',
+    text: 'Patron cynique d\'une chaîne de télé, **Peter** prépare pour le réveillon une adaptation en direct du conte de Dickens, et renvoie l\'employé qui ose la critiquer. Dans la nuit, trois esprits viennent le voir, dont un chauffeur de taxi et une fée qui cogne.',
+    family: false,
+    redActor: 'Bill Murray',
+    redFilm: 'SOS Fantômes',
+    source: 'https://en.wikipedia.org/wiki/Scrooged · https://fr.wikipedia.org/wiki/Bill_Murray',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-09',
+    answer: '58 minutes pour vivre',
+    year: '1990',
+    text: 'Pendant la semaine de Noël, le policier **Korben** attend l\'avion de sa femme à l\'aéroport de Washington-Dulles. D\'anciens militaires prennent le contrôle du trafic aérien afin de faire atterrir un général trafiquant, et les avions en approche tournent en rond, à court de carburant.',
+    family: false,
+    redActor: 'Bruce Willis',
+    redFilm: 'Le Cinquième Élément',
+    source: 'https://en.wikipedia.org/wiki/Die_Hard_2 · https://fr.wikipedia.org/wiki/Bruce_Willis (titre FR) · https://en.wikipedia.org/wiki/The_Fifth_Element',
+  )),
+  PitchRef.custom(CustomPitch(
+    id: 'np-10',
+    answer: 'Le Père Noël est une ordure',
+    year: '1982',
+    text: 'Le soir du réveillon, **Popeye** et Thérèse tiennent la permanence téléphonique de SOS Détresse Amitié, à Paris. Débarque Josette, poursuivie par Félix, un clochard en houppelande et barbe blanche qui distribue des prospectus. Les catastrophes s\'enchaînent.',
+    family: false,
+    redActor: 'Thierry Lhermitte',
+    redFilm: 'Les Bronzés',
+    source: 'https://www.unifrance.org/film/501/le-pere-noel-est-une-ordure · https://www.offi.fr/cinema/evenement/le-pere-noel-est-une-ordure-20423.html (Lhermitte = Pierre Mortez) · https://fr.wikipedia.org/wiki/Thierry_Lhermitte',
+  )),
+];
+
+const List<FinalEnigma> kNoelFinals = [
+  FinalEnigma.text(
+    id: 'nf-1',
+    answer: 'MAMAN, J\'AI RATÉ L\'AVION !',
+    text: 'Sa famille s\'envole pour Paris pour les fêtes et oublie Richie à la maison, près de Chicago. À 8 ans, il défend seul la maison contre deux cambrioleurs, à coups de pièges, le soir du réveillon.',
+    source: 'https://fr.wikipedia.org/wiki/Maman,_j%27ai_rat%C3%A9_l%27avion_! · https://fr.wikipedia.org/wiki/Macaulay_Culkin',
+  ),
+  FinalEnigma.text(
+    id: 'nf-2',
+    answer: 'LE GRINCH',
+    text: 'Ace, une créature verte, vit dans une grotte au-dessus de Chouville. Déguisé en Père Noël, avec son chien Max en renne, il vole les cadeaux du village. Cindy Lou, six ans, l\'invite pourtant à la fête.',
+    source: 'https://fr.wikipedia.org/wiki/Le_Grinch_(film,_2000) · https://fr.wikipedia.org/wiki/Jim_Carrey',
+  ),
+  FinalEnigma.text(
+    id: 'nf-3',
+    answer: 'LE PÔLE EXPRESS',
+    text: 'La veille de Noël, un train à vapeur s\'arrête chez un garçon qui doute du Père Noël. Le chef de train, Woody, l\'emmène jusqu\'à son village, où il reçoit un grelot que seuls les croyants entendent.',
+    source: 'https://en.wikipedia.org/wiki/The_Polar_Express_(film) · https://fr.wikipedia.org/wiki/Tom_Hanks',
+  ),
+  FinalEnigma.text(
+    id: 'nf-4',
+    answer: 'SUPER NOËL',
+    text: 'Un soir de réveillon, Buzz, un père divorcé, fait tomber de son toit le vieux monsieur en rouge. En enfilant son costume, il doit le remplacer : il grossit, et sa barbe repousse dès qu\'il la rase.',
+    source: 'https://en.wikipedia.org/wiki/The_Santa_Clause · https://fr.wikipedia.org/wiki/Tim_Allen',
+  ),
+  FinalEnigma.text(
+    id: 'nf-5',
+    answer: 'MISSION : NOËL',
+    text: 'Un cadeau est oublié : le vélo d\'une petite Anglaise. Pendant que son frère aîné pilote un vaisseau high-tech, Arthur part le livrer avant l\'aube avec Davy Jones, son grand-père, en vieux traîneau.',
+    source: 'https://en.wikipedia.org/wiki/Arthur_Christmas · https://fr.wikipedia.org/wiki/Bill_Nighy',
+  ),
+];
