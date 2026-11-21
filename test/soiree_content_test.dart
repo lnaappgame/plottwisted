@@ -45,6 +45,22 @@ void main() {
       }
     });
 
+    test('aucun film à la fois en pitch de manche 1 (ou finale twist) et en finale, toutes soirées confondues, Noël compris', () {
+      final pitchFilms = <String>{};
+      final finalFilms = <String>{};
+      for (final s in kSoirees) {
+        for (final r in [...s.pitches, ...s.extraPitches, ...s.finals]) {
+          pitchFilms.add(r.label.toUpperCase());
+        }
+        finalFilms.addAll([for (final e in s.finalEnigmas) resolveFinalEnigma(e, 'fr').answer.toUpperCase()]);
+      }
+      expect(pitchFilms.intersection(finalFilms), isEmpty);
+      // Noël, seul.
+      final noel = kSoirees.last;
+      expect({for (final r in [...noel.pitches, ...noel.finals]) r.label.toUpperCase()}
+          .intersection({for (final e in noel.finalEnigmas) e.answer.toUpperCase()}), isEmpty);
+    });
+
     test('aucune question ne se répète d\'une soirée à l\'autre', () {
       final pitches = <String>[];
       final answers = <String>[];
@@ -65,12 +81,7 @@ void main() {
         expect(list.toSet().length, list.length, reason: 'doublon dans $list');
       }
       // La réponse d'une énigme de finale n'est pas non plus un pitch.
-      // Écart connu des finales de Cowork (21/11) : 7 films sont aussi des pitchs de la
-      // manche 1 (base de PT). Ils sont listés ici pour que tout NOUVEAU doublon fasse échouer
-      // le test ; à résoudre en remplaçant le pitch (ou la finale) côté contenu.
-      expect(answers.toSet().intersection(enigmas.toSet()), {
-        'TOY STORY', 'LE ROI LION', 'JUMANJI', 'LA NUIT AU MUSÉE', 'FORREST GUMP', 'MADAME DOUBTFIRE', 'LE CINQUIÈME ÉLÉMENT',
-      });
+      expect(answers.toSet().intersection(enigmas.toSet()), isEmpty);
       expect(choices.length, 72, reason: '3 × 20 + 12 de Noël');
       expect(themes.length, 49, reason: '13 + 13 + 11 + 12 de Noël (les thèmes propres de chaque soirée)');
       for (final s in kSoirees) {
@@ -119,7 +130,7 @@ void main() {
         familyAnimation += s.pitches.where((r) => r.family && animation.contains(r.title)).length;
         friendsAnimation += s.pitches.where((r) => !r.family && animation.contains(r.title)).length;
       }
-      expect(familyAnimation, 10);
+      expect(familyAnimation, 8, reason: 'Toy Story et Le Roi lion sont des finales de Cowork (soirée 1)');
       expect(friendsAnimation, 0);
     });
 

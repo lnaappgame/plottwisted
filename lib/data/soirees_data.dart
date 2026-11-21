@@ -63,19 +63,19 @@ final SoireeContent _soiree1 = SoireeContent(
   blurbUs: 'Pitches, mangled translated titles and movie ping-pong, with family or friends.',
   pitches: [
     // Famille
-    PitchRef(24, 'TOY STORY', family: true),
+    PitchRef(7, 'PIRATES DES CARAÏBES', family: true),
     PitchRef(24, 'LA REINE DES NEIGES', family: true),
     PitchRef(24, 'ZOOTOPIE', family: true),
-    PitchRef(24, 'LE ROI LION', family: true),
+    PitchRef(12, 'THE TRUMAN SHOW', family: true),
     PitchRef(7, 'HARRY POTTER', family: true),
-    PitchRef(27, 'JUMANJI', family: true),
+    PitchRef(27, 'UNCHARTED', family: true),
     PitchRef(2, 'IRON MAN', family: true),
-    PitchRef(12, 'LA NUIT AU MUSÉE', family: true),
+    PitchRef(12, 'MISS DÉTECTIVE', family: true),
     PitchRef(22, 'LE MAGICIEN D\'OZ', family: true),
     PitchRef(27, 'LES GOONIES', family: true),
     // Amis
     PitchRef(31, 'LÉON', family: false),
-    PitchRef(32, 'FORREST GUMP', family: false),
+    PitchRef(32, 'LE PARRAIN', family: false),
     PitchRef(33, 'KILL BILL', family: false),
     PitchRef(35, 'TOP GUN : MAVERICK', family: false),
     PitchRef(32, 'GHOST', family: false),
@@ -114,7 +114,7 @@ final SoireeContent _soiree2 = SoireeContent(
     PitchRef(22, 'CHARLIE ET LA CHOCOLATERIE', family: true),
     PitchRef(27, 'LE MASQUE DE ZORRO', family: true),
     PitchRef(2, 'BLACK PANTHER', family: true),
-    PitchRef(12, 'MADAME DOUBTFIRE', family: true),
+    PitchRef(22, 'BIG FISH', family: true),
     PitchRef(7, 'LES ANIMAUX FANTASTIQUES', family: true),
     PitchRef(22, 'HOOK', family: true),
     // Amis
@@ -163,7 +163,7 @@ final SoireeContent _soiree3 = SoireeContent(
     PitchRef(22, 'STARDUST', family: true),
     // Amis
     PitchRef(31, 'L\'EMPIRE DU SOLEIL', family: false),
-    PitchRef(32, 'LE CINQUIÈME ÉLÉMENT', family: false),
+    PitchRef(35, 'BARBIE', family: false),
     PitchRef(33, 'BATMAN', family: false),
     PitchRef(33, 'AVENGERS : INFINITY WAR', family: false),
     PitchRef(33, 'ROBIN DES BOIS, PRINCE DES VOLEURS', family: false),
