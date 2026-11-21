@@ -3,9 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/soirees_data.dart';
 import '../l10n/app_localizations.dart';
 import '../services/app_settings.dart';
 import '../soiree/party_config.dart';
+import '../soiree/party_content.dart';
 import '../soiree/party_room.dart';
 import '../soiree/party_room_firestore.dart';
 import '../soiree/party_room_session.dart';
@@ -23,7 +25,11 @@ class SoireeSetupScreen extends StatefulWidget {
   /// Connexion au salon en ligne ; Firestore par défaut.
   final PartyBackendConnector? connect;
 
-  const SoireeSetupScreen({super.key, this.connect});
+  /// Date locale du jour (tests) ; l'horloge du téléphone par défaut. Sert au
+  /// verrouillage de la soirée de Noël jusqu'au 18 décembre.
+  final DateTime Function()? now;
+
+  const SoireeSetupScreen({super.key, this.connect, this.now});
 
   @override
   State<SoireeSetupScreen> createState() => _SoireeSetupScreenState();
@@ -34,6 +40,9 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
   /// secours.
   PartyLink _link = PartyLink.connected;
   PartyMode _mode = PartyMode.family;
+
+  /// Soirée choisie (contenu) : tous les téléphones du salon jouent la même.
+  SoireeContent _content = kSoirees.first;
   int _players = 4;
   int _teamCount = 2;
 
@@ -69,13 +78,15 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
 
   bool get _connected => _link == PartyLink.connected;
 
+  bool _unlocked(SoireeContent s) => isSoireeUnlocked(s, now: widget.now?.call());
+
   List<PartyTeam> get _teams => [for (var t = 0; t < _teamCount; t++) PartyTeam(_names![t].text.trim(), t)];
 
   Future<void> _create() async {
     final t = AppLocalizations.of(context);
     final locale = context.read<AppSettings>().locale;
     final name = _hostName!.text.trim();
-    if (name.isEmpty || _teams.any((team) => team.name.isEmpty)) return;
+    if (name.isEmpty || _teams.any((team) => team.name.isEmpty) || !_unlocked(_content)) return;
     setState(() {
       _busy = true;
       _connectError = null;
@@ -96,6 +107,7 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
         mode: _mode,
         teams: _teams,
         locale: locale,
+        content: _content.id,
       );
       if (!mounted) {
         await session.dispose();
@@ -128,8 +140,8 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
 
   void _start() {
     final config = _config(context.read<AppSettings>().locale);
-    if (!config.isValid) return;
-    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => SoireePartyScreen(config: config)));
+    if (!config.isValid || !_unlocked(_content)) return;
+    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => SoireePartyScreen(config: config, content: _content)));
   }
 
   @override
@@ -237,6 +249,19 @@ class _SoireeSetupScreenState extends State<SoireeSetupScreen> {
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                   ),
                 ),
+              ],
+              section(t.partySoireeSection),
+              for (final s in kSoirees) ...[
+                _SoireeCard(
+                  key: ValueKey('partyContent:${s.id}'),
+                  soiree: s,
+                  locale: settings.locale,
+                  selected: _content.id == s.id,
+                  lockedLabel: _unlocked(s) ? null : t.partySoireeLocked(s.unlockLabelFor(settings.locale)),
+                  colors: colors,
+                  onTap: () => setState(() => _content = s),
+                ),
+                const SizedBox(height: 8),
               ],
               section(t.partyAudience),
               Row(
@@ -462,6 +487,71 @@ class _RoundIcon extends StatelessWidget {
           border: Border.all(color: AppColors.gold.withValues(alpha: onTap == null ? 0.15 : 0.6)),
         ),
         child: Icon(icon, color: onTap == null ? colors.muted : AppColors.goldBright),
+      ),
+    );
+  }
+}
+
+/// Une soirée au choix : son nom, une phrase, et « Disponible le 18
+/// décembre » tant qu'elle est verrouillée (elle reste visible, sans
+/// pouvoir être choisie).
+class _SoireeCard extends StatelessWidget {
+  final SoireeContent soiree;
+  final String locale;
+  final bool selected;
+  final String? lockedLabel;
+  final AppColors colors;
+  final VoidCallback onTap;
+  const _SoireeCard({
+    super.key,
+    required this.soiree,
+    required this.locale,
+    required this.selected,
+    required this.lockedLabel,
+    required this.colors,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final locked = lockedLabel != null;
+    return Opacity(
+      opacity: locked ? 0.6 : 1,
+      child: InkWell(
+        onTap: locked ? null : onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected && !locked ? AppColors.crimson : colors.bgPanel,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+                color: selected && !locked ? AppColors.goldBright : AppColors.gold.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              if (locked) const Padding(
+                padding: EdgeInsets.only(right: 10),
+                child: Icon(Icons.lock_outline, size: 18, color: AppColors.goldBright),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(soiree.titleFor(locale),
+                        style: AppTextStyles.body(
+                            size: 14,
+                            weight: FontWeight.w800,
+                            color: selected && !locked ? Colors.white : AppColors.goldBright)),
+                    Text(lockedLabel ?? soiree.blurbFor(locale),
+                        key: locked ? ValueKey('partyContentLocked:${soiree.id}') : null,
+                        style: AppTextStyles.body(size: 12, color: selected && !locked ? Colors.white70 : colors.muted)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

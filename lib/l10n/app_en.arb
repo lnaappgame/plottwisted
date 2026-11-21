@@ -590,5 +590,9 @@
   "partyHostLate": "The host isn't responding… Waiting.",
   "partyRulesJudging": "Answers are judged by the game master (or the other team): when in doubt, their call is final.",
   "partyJudgeCall": "When in doubt, the game master (or the other team) has the final say.",
-  "partyReferenceIndicative": "Reference list only: the game master (or the other team) has the final say."
+  "partyReferenceIndicative": "Reference list only: the game master (or the other team) has the final say.",
+  "partyCiteActor": "Your turn! Name an actor!",
+  "partySoireeSection": "THE EVENING",
+  "partySoireeLocked": "Available {when}",
+  "@partySoireeLocked": {"placeholders": {"when": {"type": "String"}}}
 }

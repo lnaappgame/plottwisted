@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../data/soiree_data.dart';
+import '../data/soirees_data.dart';
 import '../data/soiree_pause_messages.dart';
 import '../l10n/app_localizations.dart';
 import '../services/analytics_service.dart';
@@ -24,6 +24,7 @@ import '../soiree/party_rounds.dart';
 import '../soiree/party_rules.dart';
 import '../theme/app_theme.dart';
 import '../widgets/scifi_background.dart';
+import '../widgets/party_dice.dart';
 import '../widgets/soiree_widgets.dart';
 
 const _kLetters = ['A', 'B', 'C', 'D'];
@@ -36,9 +37,12 @@ const _kLetters = ['A', 'B', 'C', 'D'];
 /// Aucune pub dans ce mode : l'écran n'appelle jamais AdService.
 class SoireeRoomScreen extends StatefulWidget {
   final PartyRoomSession session;
-  final SoireeContent content;
 
-  const SoireeRoomScreen({super.key, required this.session, this.content = kSoireeEssai});
+  /// Soirée jouée ; par défaut celle du salon (champ `content`), la même
+  /// sur tous les téléphones.
+  final SoireeContent? content;
+
+  const SoireeRoomScreen({super.key, required this.session, this.content});
 
   @override
   State<SoireeRoomScreen> createState() => _SoireeRoomScreenState();
@@ -98,7 +102,7 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     if (session.ended || room.status != RoomStatus.playing || room.game == _engineGame) return;
     _closeGame();
     final transport = session.openGame();
-    final engine = PartyEngine.fromContent(widget.content, room.config, transport);
+    final engine = PartyEngine.fromContent(widget.content ?? soireeForRoom(room.content), room.config, transport);
     transport.attach(engine);
     transport.onError = (_) => _errorUntil = DateTime.now().millisecondsSinceEpoch + 5000;
     _engine = engine;
@@ -486,9 +490,9 @@ class _RoomView {
 
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
-          Text('${q.answer} (${q.year})', textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
+          Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
           if (q.redName != null && actor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
-          if (q.redName != null) body(t.partyRedNameFrom(q.redName!, q.redFilm ?? ''), size: 13),
+          if (q.redName != null && q.redFilm != null) body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
         ],
       );
 
@@ -1019,7 +1023,7 @@ class _RoomView {
           decoration: BoxDecoration(color: partyTeamColor(team), borderRadius: BorderRadius.circular(16)),
           child: Column(
             children: [
-              Text(myTeam == r.currentTeam ? t.partyCiteFilm : t.partyTurnOf(team.name),
+              Text(myTeam == r.currentTeam ? (theme.byActor ? t.partyCiteActor : t.partyCiteFilm) : t.partyTurnOf(team.name),
                   key: myTeam == r.currentTeam ? const ValueKey('partyYourTurn') : null,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.body(size: 17, weight: FontWeight.w800, color: partyTeamInk(team))),
@@ -1108,8 +1112,19 @@ class _RoomView {
               for (var i = 0; i < teams.length; i++)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: body('🎲 ${rollText(i)}',
-                      size: 15, weight: FontWeight.w700, color: f.rolls[i] == null ? colors.muted : partyTeamColor(teams[i])),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      PartyDice(d1: f.rolls[i]?.$1, d2: f.rolls[i]?.$2, color: partyTeamColor(teams[i]), size: 30),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: body(rollText(i),
+                            size: 15,
+                            weight: FontWeight.w700,
+                            color: f.rolls[i] == null ? colors.muted : partyTeamColor(teams[i])),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           )),

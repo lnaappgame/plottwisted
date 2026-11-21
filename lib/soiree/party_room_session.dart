@@ -96,6 +96,7 @@ class PartyRoomSession {
     required PartyMode mode,
     required List<PartyTeam> teams,
     required String locale,
+    String content = 'essai',
     int Function()? localNowMs,
     math.Random? rng,
   }) async {
@@ -118,6 +119,7 @@ class PartyRoomSession {
           link: PartyLink.connected,
           locale: locale,
         ),
+        content: content,
       );
       if (!await backend.createRoom(room)) continue;
       final session = PartyRoomSession._(

@@ -29,13 +29,14 @@ const _kLetters = ['A', 'B', 'C', 'D'];
 /// Aucune pub pendant la partie.
 class SoireePartyScreen extends StatefulWidget {
   final PartyConfig config;
-  final SoireeContent content;
+  /// Soirée jouée (la soirée d'essai par défaut ; l'écran de choix passe la soirée choisie).
+  final SoireeContent? content;
 
   /// Horloge de la partie (tests) ; l'heure du téléphone par défaut.
   @visibleForTesting
   final PartyClock? clock;
 
-  const SoireePartyScreen({super.key, required this.config, this.content = kSoireeEssai, this.clock});
+  const SoireePartyScreen({super.key, required this.config, this.content, this.clock});
 
   @override
   State<SoireePartyScreen> createState() => _SoireePartyScreenState();
@@ -67,7 +68,7 @@ class _SoireePartyScreenState extends State<SoireePartyScreen> {
   }
 
   void _startEngine() {
-    _engine = PartyEngine.fromContent(widget.content, _config, LocalPartyTransport(clock: widget.clock));
+    _engine = PartyEngine.fromContent(widget.content ?? kSoireeEssai, _config, LocalPartyTransport(clock: widget.clock));
     _engine.onRoundEnd = (round, seconds) => _analytics.logPartyRound(round: round, seconds: seconds);
     _engine.onPartyEnd = (seconds) => _partySeconds = seconds;
     _partySeconds = null;
@@ -344,9 +345,9 @@ class _PartyView {
 
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
-          Text('${q.answer} (${q.year})', textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
+          Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
           if (q.redName != null && actor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
-          if (q.redName != null) body(t.partyRedNameFrom(q.redName!, q.redFilm ?? ''), size: 13),
+          if (q.redName != null && q.redFilm != null) body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
         ],
       );
 
@@ -780,11 +781,11 @@ class _PartyView {
             hint: t.partyHoldToSee,
             colors: colors,
             revealed: f.step == TwistStep.title
-                ? Text('${q.answer} (${q.year})', textAlign: TextAlign.center, style: AppTextStyles.display(size: 22))
+                ? Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22))
                 : Column(
                     children: [
                       body(t.partyRedNameActor(q.redName ?? '', q.redActor ?? ''), weight: FontWeight.w800),
-                      body(t.partyRedNameFrom(q.redName ?? '', q.redFilm ?? ''), weight: FontWeight.w800),
+                      if (q.redFilm != null) body(t.partyRedNameFrom(q.redName ?? '', q.redFilm!), weight: FontWeight.w800),
                     ],
                   ),
           ),

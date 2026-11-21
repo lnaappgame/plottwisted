@@ -1887,4 +1887,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get partyReferenceIndicative =>
       'Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.';
+
+  @override
+  String get partyCiteActor => 'À vous ! Citez un acteur !';
+
+  @override
+  String get partySoireeSection => 'LA SOIRÉE';
+
+  @override
+  String partySoireeLocked(String when) {
+    return 'Disponible $when';
+  }
 }

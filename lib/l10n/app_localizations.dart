@@ -3216,6 +3216,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.'**
   String get partyReferenceIndicative;
+
+  /// No description provided for @partyCiteActor.
+  ///
+  /// In fr, this message translates to:
+  /// **'À vous ! Citez un acteur !'**
+  String get partyCiteActor;
+
+  /// No description provided for @partySoireeSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'LA SOIRÉE'**
+  String get partySoireeSection;
+
+  /// Soirée verrouillée (Noël) : « Disponible le 18 décembre ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible {when}'**
+  String partySoireeLocked(String when);
 }
 
 class _AppLocalizationsDelegate

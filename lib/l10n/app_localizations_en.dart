@@ -1875,4 +1875,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get partyReferenceIndicative =>
       'Reference list only: the game master (or the other team) has the final say.';
+
+  @override
+  String get partyCiteActor => 'Your turn! Name an actor!';
+
+  @override
+  String get partySoireeSection => 'THE EVENING';
+
+  @override
+  String partySoireeLocked(String when) {
+    return 'Available $when';
+  }
 }

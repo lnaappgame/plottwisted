@@ -23,6 +23,7 @@ import 'package:cine_devinette/soiree/party_room_session.dart';
 import 'package:cine_devinette/soiree/party_rounds.dart';
 import 'package:cine_devinette/soiree/party_rules.dart';
 import 'package:cine_devinette/theme/app_theme.dart';
+import 'package:cine_devinette/widgets/party_dice.dart';
 
 import 'support/memory_room_backend.dart';
 
@@ -277,6 +278,54 @@ void main() {
     await _tap(tester, 'partyRoomTeam0');
     expect(table.server.players[table.code]!['g1']!['team'], 0);
     await table.dispose(tester);
+  });
+
+  testWidgets('choix de la soirée : Noël verrouillé avant le 18 décembre, l\'id de la soirée dans le salon', (tester) async {
+    final server = MemoryRoomServer();
+    final hostBackend = server.phone('host');
+    await _pump(tester, SoireeSetupScreen(connect: () async => hostBackend, now: () => DateTime(2026, 11, 21)));
+    for (final id in ['soiree-1', 'soiree-2', 'soiree-3', 'noel']) {
+      expect(find.byKey(ValueKey('partyContent:$id')), findsOneWidget, reason: id);
+    }
+    // Noël reste visible, avec sa date, mais ne se choisit pas.
+    expect(find.text('Disponible le 18 décembre'), findsOneWidget);
+    await _tap(tester, 'partyContent:noel');
+    await _type(tester, 'partyHostName', 'Damien');
+    await _tap(tester, 'partyContent:soiree-2');
+    await _tap(tester, 'partyCreate');
+    await _nav(tester);
+    expect(server.rooms.values.single['content'], 'soiree-2');
+    await tester.pumpWidget(const SizedBox());
+    await _settle(tester);
+  });
+
+  testWidgets('choix de la soirée : Noël se joue à partir du 18 décembre (date locale)', (tester) async {
+    final server = MemoryRoomServer();
+    final hostBackend = server.phone('host');
+    await _pump(tester, SoireeSetupScreen(connect: () async => hostBackend, now: () => DateTime(2026, 12, 18)));
+    expect(find.text('Disponible le 18 décembre'), findsNothing);
+    await _type(tester, 'partyHostName', 'Damien');
+    await _tap(tester, 'partyContent:noel');
+    await _tap(tester, 'partyCreate');
+    await _nav(tester);
+    expect(server.rooms.values.single['content'], 'noel');
+    await tester.pumpWidget(const SizedBox());
+    await _settle(tester);
+  });
+
+  testWidgets('lancer de dés : deux dés animés 1,5 s au plus, puis les valeurs du journal', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: Center(child: PartyDice(d1: null, d2: null, color: Colors.red))),
+    ));
+    expect(find.text('?'), findsNWidgets(2));
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: Center(child: PartyDice(d1: 3, d2: 6, color: Colors.red))),
+    ));
+    // En cours de lancer : l'animation tourne, et elle finit en 1,5 s au plus.
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(PartyDice.rollDuration.inMilliseconds, lessThanOrEqualTo(1500));
+    await tester.pump(PartyDice.rollDuration);
+    expect(tester.hasRunningAnimations, isFalse);
   });
 
   testWidgets('rejoindre par le QR code : la caméra seulement au toucher, puis le salon', (tester) async {

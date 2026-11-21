@@ -637,5 +637,9 @@
   "partyJudgeCall": "En cas de doute, le maître du jeu (ou l'équipe adverse) tranche.",
   "@partyJudgeCall": {"description": "Sous les boutons ✓ ✗ des réponses à voix haute (manches 1 et 3, Double twist)."},
   "partyReferenceIndicative": "Liste indicative : c'est le maître du jeu (ou l'équipe adverse) qui tranche.",
-  "@partyReferenceIndicative": {"description": "En tête de la liste de référence du ping-pong (manche 3)."}
+  "@partyReferenceIndicative": {"description": "En tête de la liste de référence du ping-pong (manche 3)."},
+  "partyCiteActor": "À vous ! Citez un acteur !",
+  "partySoireeSection": "LA SOIRÉE",
+  "partySoireeLocked": "Disponible {when}",
+  "@partySoireeLocked": {"description": "Soirée verrouillée (Noël) : « Disponible le 18 décembre ».", "placeholders": {"when": {"type": "String"}}}
 }
