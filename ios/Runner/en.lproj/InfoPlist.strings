@@ -1,2 +1,5 @@
 /* Texte de la demande de suivi publicitaire (App Tracking Transparency). */
 "NSUserTrackingUsageDescription" = "This lets us show you more relevant ads and keep the game free.";
+
+/* Accès à la caméra : scan du QR code d'une soirée (mode Soirée). */
+"NSCameraUsageDescription" = "The camera is only used to scan a party's QR code in Party Mode. No pictures are saved.";

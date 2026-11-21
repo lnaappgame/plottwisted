@@ -2887,6 +2887,42 @@ abstract class AppLocalizations {
   /// **'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.'**
   String get partyRoomCodeHelp;
 
+  /// No description provided for @partyRoomQrHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ou scanne ce QR code depuis « Rejoindre une soirée ». Pas encore le jeu ? L\'appareil photo du téléphone mène à son téléchargement gratuit.'**
+  String get partyRoomQrHelp;
+
+  /// No description provided for @partyJoinScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'SCANNER LE QR CODE'**
+  String get partyJoinScan;
+
+  /// No description provided for @partyScanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'SCANNER LE QR CODE'**
+  String get partyScanTitle;
+
+  /// No description provided for @partyScanHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vise le QR code affiché sur le téléphone de l\'hôte.'**
+  String get partyScanHint;
+
+  /// No description provided for @partyScanDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas d\'accès à la caméra. Reviens en arrière et tape le code.'**
+  String get partyScanDenied;
+
+  /// No description provided for @partyScanError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caméra indisponible. Reviens en arrière et tape le code.'**
+  String get partyScanError;
+
   /// No description provided for @partyRoomPlayers.
   ///
   /// In fr, this message translates to:

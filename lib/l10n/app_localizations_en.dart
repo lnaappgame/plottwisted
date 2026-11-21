@@ -1657,6 +1657,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'The other players open Plot Twisted, then Party Mode, “Join a party”, and type this code.';
 
   @override
+  String get partyRoomQrHelp =>
+      'Or scan this QR code from “Join a party”. Don\'t have the game yet? The phone\'s camera leads to the free download.';
+
+  @override
+  String get partyJoinScan => 'SCAN THE QR CODE';
+
+  @override
+  String get partyScanTitle => 'SCAN THE QR CODE';
+
+  @override
+  String get partyScanHint =>
+      'Point the camera at the QR code on the host\'s phone.';
+
+  @override
+  String get partyScanDenied => 'No camera access. Go back and type the code.';
+
+  @override
+  String get partyScanError => 'Camera unavailable. Go back and type the code.';
+
+  @override
   String partyRoomPlayers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

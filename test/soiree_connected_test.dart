@@ -172,6 +172,17 @@ void main() {
       expect(PartyRoomCode.isValid('KOTR'), isFalse);
     });
 
+    test('QR code : le lien porte le code ; le scan le retrouve', () {
+      const link = 'https://lnaappgame.github.io/plottwisted/go/?s=p-soiree';
+      final payload = PartyRoomCode.qrPayload('KXTR', storeLink: link);
+      expect(payload, '$link&salon=KXTR');
+      expect(PartyRoomCode.fromScan(payload), 'KXTR');
+      expect(PartyRoomCode.fromScan(' kxtr '), 'KXTR');
+      expect(PartyRoomCode.fromScan('https://example.com/?salon=KOTR'), isNull, reason: 'O exclu');
+      expect(PartyRoomCode.fromScan('https://example.com/menu'), isNull);
+      expect(PartyRoomCode.fromScan('Bonjour'), isNull);
+    });
+
     test('les règles Firestore acceptent exactement ces codes', () {
       final rules = File('firestore.rules').readAsStringSync();
       expect(rules, contains('match /soiree_rooms/{code}'));

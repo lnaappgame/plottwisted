@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../data/soiree_data.dart';
 import '../data/soiree_pause_messages.dart';
@@ -578,7 +579,7 @@ class _RoomView {
         ),
       ),
       body(t.partyRoomCodeHelp, size: 12, color: colors.muted),
-      _RoomQrSlot(code: room.code),
+      Center(child: _RoomQrCode(code: room.code, caption: t.partyRoomQrHelp, captionColor: colors.muted)),
       const SizedBox(height: 14),
       Row(
         children: [
@@ -1379,18 +1380,36 @@ class _RoomView {
   }
 }
 
-/// Emplacement du QR code du salon, sous le code.
-///
-/// TODO(QR, phase 3, accord de Damien pour le paquet) : afficher ici un QR
-/// code du lien `https://lnaappgame.github.io/plottwisted/go/?salon=CODE`
-/// (qr_flutter, environ 180 px, fond blanc), et côté « Rejoindre » un
-/// lecteur (mobile_scanner : nouvelle dépendance et autorisation caméra) ou
-/// un lien profond qui ouvre SoireeJoinScreen(initialCode: CODE). Mesure :
-/// `party_join` {via: 'qr'}. Aucun paquet n'est ajouté pour l'instant.
-class _RoomQrSlot extends StatelessWidget {
+/// Le QR code du salon, sous le code (qr_flutter, accord de Damien du
+/// 21/11). Il contient le lien de la page de téléchargement avec le code
+/// (voir PartyRoomCode.qrPayload) : « Rejoindre une soirée », puis
+/// « Scanner le QR code » le lit dans le jeu (`party_join` {via: 'qr'}) ;
+/// l'appareil photo de quelqu'un qui n'a pas le jeu mène au store.
+class _RoomQrCode extends StatelessWidget {
   final String code;
-  const _RoomQrSlot({required this.code});
+  final String caption;
+  final Color captionColor;
+  const _RoomQrCode({required this.code, required this.caption, required this.captionColor});
 
   @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+  Widget build(BuildContext context) => Column(
+        children: [
+          const SizedBox(height: 10),
+          Container(
+            key: const ValueKey('partyRoomQr'),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+            child: QrImageView(
+              data: PartyRoomCode.qrPayload(code, storeLink: ShareService.link(ShareService.sourceParty)),
+              size: 170,
+              backgroundColor: Colors.white,
+              padding: EdgeInsets.zero,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(caption,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(size: 12, color: captionColor).copyWith(height: 1.35)),
+        ],
+      );
 }

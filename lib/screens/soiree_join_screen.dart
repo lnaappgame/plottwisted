@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import '../widgets/scifi_background.dart';
 import '../widgets/soiree_widgets.dart';
 import 'soiree_room_screen.dart';
+import 'soiree_scan_screen.dart';
 
 /// Prénom proposé par défaut : le pseudo du joueur s'il l'a choisi, rien
 /// sinon (« Cinéphile » n'est pas un prénom).
@@ -29,10 +30,14 @@ String _lastCode = '';
 class SoireeJoinScreen extends StatefulWidget {
   final PartyBackendConnector? connect;
 
-  /// Code déjà connu (lien ou QR code, plus tard).
+  /// Code déjà connu (lien vers la soirée).
   final String? initialCode;
 
-  const SoireeJoinScreen({super.key, this.connect, this.initialCode});
+  /// Scan du QR code : renvoie le code du salon, ou null. La caméra par
+  /// défaut (SoireeScanScreen) ; remplaçable dans les tests.
+  final Future<String?> Function(BuildContext context)? scan;
+
+  const SoireeJoinScreen({super.key, this.connect, this.initialCode, this.scan});
 
   @override
   State<SoireeJoinScreen> createState() => _SoireeJoinScreenState();
@@ -44,6 +49,9 @@ class _SoireeJoinScreenState extends State<SoireeJoinScreen> {
   TextEditingController? _name;
   bool _busy = false;
   String? _error;
+
+  /// Comment le code est arrivé, pour `party_join` : 'code' (tapé) ou 'qr'.
+  String _via = 'code';
 
   @override
   void didChangeDependencies() {
@@ -59,6 +67,20 @@ class _SoireeJoinScreenState extends State<SoireeJoinScreen> {
   }
 
   bool get _ready => PartyRoomCode.isValid(_code.text) && _name!.text.trim().isNotEmpty;
+
+  /// Scanner le QR code affiché chez l'hôte. La caméra n'est demandée qu'à
+  /// ce moment-là ; la saisie du code reste possible.
+  Future<void> _scan() async {
+    if (_busy) return;
+    final code = await (widget.scan ?? SoireeScanScreen.open)(context);
+    if (code == null || !mounted) return;
+    setState(() {
+      _code.text = code;
+      _via = 'qr';
+      _error = null;
+    });
+    if (_ready) await _join();
+  }
 
   Future<void> _join() async {
     if (!_ready || _busy) return;
@@ -97,7 +119,7 @@ class _SoireeJoinScreenState extends State<SoireeJoinScreen> {
       return;
     }
     _lastCode = session.code;
-    if (session.isNewMember) analytics.logPartyJoin(via: 'code');
+    if (session.isNewMember) analytics.logPartyJoin(via: _via);
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => SoireeRoomScreen(session: session)));
   }
 
@@ -158,13 +180,25 @@ class _SoireeJoinScreenState extends State<SoireeJoinScreen> {
                 autocorrect: false,
                 enableSuggestions: false,
                 inputFormatters: [_CodeFormatter()],
-                onChanged: (_) => setState(() {}),
+                onChanged: (_) => setState(() => _via = 'code'),
                 style: AppTextStyles.display(size: 44, color: AppColors.goldBright).copyWith(letterSpacing: 14),
                 decoration: decoration('• • • •'),
               ),
               const SizedBox(height: 6),
               Text(t.partyJoinCodeHelp,
                   textAlign: TextAlign.center, style: AppTextStyles.body(size: 12, color: colors.muted)),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                key: const ValueKey('partyJoinScan'),
+                onPressed: _busy ? null : _scan,
+                icon: const Icon(Icons.qr_code_scanner, color: AppColors.goldBright),
+                label: Text(t.partyJoinScan, style: AppTextStyles.display(size: 17, color: AppColors.goldBright)),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  side: const BorderSide(color: AppColors.gold, width: 1.5),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+              ),
               section(t.partyYourName),
               TextField(
                 key: const ValueKey('partyJoinName'),

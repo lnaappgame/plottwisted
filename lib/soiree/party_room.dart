@@ -46,6 +46,28 @@ class PartyRoomCode {
     final kept = upper.split('').where(alphabet.contains).join();
     return kept.length > length ? kept.substring(0, length) : kept;
   }
+
+  /// Contenu du QR code du salon : le lien de la page de téléchargement
+  /// ([storeLink], qui ignore le paramètre en plus) avec le code en
+  /// paramètre `salon`. Scanné depuis « Rejoindre une soirée », il donne le
+  /// code ; scanné avec l'appareil photo par quelqu'un qui n'a pas le jeu,
+  /// il mène au store.
+  static String qrPayload(String code, {required String storeLink}) =>
+      '$storeLink${storeLink.contains('?') ? '&' : '?'}salon=$code';
+
+  /// Le code d'un QR scanné : le paramètre `salon` d'un lien, ou un code de
+  /// 4 lettres tout seul. Null si ce n'est pas un QR de soirée.
+  static String? fromScan(String raw) {
+    final text = raw.trim();
+    final uri = Uri.tryParse(text);
+    final param = uri?.queryParameters['salon'];
+    if (param != null) {
+      final code = param.toUpperCase();
+      return isValid(code) ? code : null;
+    }
+    final code = text.toUpperCase();
+    return isValid(code) ? code : null;
+  }
 }
 
 /// Durées et bornes du salon.

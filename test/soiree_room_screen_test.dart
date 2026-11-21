@@ -10,6 +10,7 @@ import 'package:cine_devinette/screens/soiree_join_screen.dart';
 import 'package:cine_devinette/screens/soiree_room_screen.dart';
 import 'package:cine_devinette/screens/soiree_setup_screen.dart';
 import 'package:cine_devinette/services/ad_service.dart';
+import 'package:cine_devinette/services/analytics_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
 import 'package:cine_devinette/services/game_state.dart';
 import 'package:cine_devinette/services/save_service.dart';
@@ -25,8 +26,20 @@ import 'package:cine_devinette/theme/app_theme.dart';
 
 import 'support/memory_room_backend.dart';
 
+/// Garde les évènements de mesure du mode Soirée.
+class _Analytics extends AnalyticsService {
+  final List<String> events = [];
+
+  @override
+  Future<void> logPartyStart({required String mode, required int teams, required int players, required bool family}) async =>
+      events.add('party_start mode=$mode teams=$teams players=$players');
+
+  @override
+  Future<void> logPartyJoin({required String via}) async => events.add('party_join via=$via');
+}
+
 /// Petit téléphone (360 × 640) et texte agrandi : rien ne doit déborder.
-Future<void> _pump(WidgetTester tester, Widget home) async {
+Future<void> _pump(WidgetTester tester, Widget home, {AnalyticsService? analytics}) async {
   await tester.binding.setSurfaceSize(const Size(360, 640));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final saveService = SaveService();
@@ -34,7 +47,7 @@ Future<void> _pump(WidgetTester tester, Widget home) async {
     ..locale = 'fr'
     ..sfxOn = false
     ..vibrationsOn = false;
-  final game = GameState(adService: AdService(), saveService: saveService, settings: settings);
+  final game = GameState(adService: AdService(), saveService: saveService, settings: settings, analytics: analytics);
   await tester.pumpWidget(
     MultiProvider(
       providers: [
@@ -186,7 +199,8 @@ void main() {
   testWidgets('créer une soirée : le code en grand, les joueurs qui arrivent, puis le buzzer', (tester) async {
     final server = MemoryRoomServer();
     final hostBackend = server.phone('host');
-    await _pump(tester, SoireeSetupScreen(connect: () async => hostBackend));
+    final analytics = _Analytics();
+    await _pump(tester, SoireeSetupScreen(connect: () async => hostBackend), analytics: analytics);
     expect(find.byKey(const ValueKey('partyCreate')), findsOneWidget);
     await _type(tester, 'partyHostName', 'Damien');
     await _tap(tester, 'partyMode:friends');
@@ -198,6 +212,7 @@ void main() {
     expect(find.text('Damien (toi)'), findsOneWidget);
     expect(find.text('1 joueur'), findsOneWidget);
     expect(find.byKey(const ValueKey('partyRulesJudging')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyRoomQr')), findsOneWidget, reason: 'QR code du salon');
 
     // Deux joueurs arrivent avec le code.
     final table = _Table(server);
@@ -215,6 +230,7 @@ void main() {
     // Lancement : le carton de la manche 1, puis le pitch et le buzzer.
     await _tap(tester, 'partyRoomStart');
     expect(find.text('LE PITCH'), findsOneWidget);
+    expect(analytics.events, ['party_start mode=connected teams=2 players=3']);
     for (final p in table.phones) {
       p.open();
     }
@@ -240,7 +256,8 @@ void main() {
   testWidgets('rejoindre : code inconnu, puis le bon code et le choix de l\'équipe', (tester) async {
     final table = await _Table.create(tester);
     final guest = table.server.phone('g1');
-    await _pump(tester, SoireeJoinScreen(connect: () async => guest));
+    final analytics = _Analytics();
+    await _pump(tester, SoireeJoinScreen(connect: () async => guest), analytics: analytics);
     await _type(tester, 'partyJoinName', 'Lina');
     await _type(tester, 'partyJoinCode', 'zzzz');
     await _settle(tester);
@@ -254,10 +271,38 @@ void main() {
     expect(find.text(table.code), findsOneWidget);
     expect(find.text('Lina (toi)'), findsOneWidget);
     expect(find.text('En attente du lancement par Damien…'), findsOneWidget);
+    expect(analytics.events, ['party_join via=code']);
     // Lina arrive chez Les Bleus (l'équipe la moins remplie), puis change.
     expect(table.server.players[table.code]!['g1']!['team'], 1);
     await _tap(tester, 'partyRoomTeam0');
     expect(table.server.players[table.code]!['g1']!['team'], 0);
+    await table.dispose(tester);
+  });
+
+  testWidgets('rejoindre par le QR code : la caméra seulement au toucher, puis le salon', (tester) async {
+    final table = await _Table.create(tester);
+    final guest = table.server.phone('g1');
+    final analytics = _Analytics();
+    var scans = 0;
+    await _pump(
+      tester,
+      SoireeJoinScreen(
+        connect: () async => guest,
+        scan: (_) async {
+          scans++;
+          return PartyRoomCode.fromScan('https://lnaappgame.github.io/plottwisted/go/?s=p-soiree&salon=${table.code}');
+        },
+      ),
+      analytics: analytics,
+    );
+    expect(scans, 0, reason: 'pas de caméra avant le toucher');
+    await _type(tester, 'partyJoinName', 'Lina');
+    await _tap(tester, 'partyJoinScan');
+    await _nav(tester);
+    expect(scans, 1);
+    expect(find.text(table.code), findsOneWidget);
+    expect(find.text('Lina (toi)'), findsOneWidget);
+    expect(analytics.events, ['party_join via=qr']);
     await table.dispose(tester);
   });
 

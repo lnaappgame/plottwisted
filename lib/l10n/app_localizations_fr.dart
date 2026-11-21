@@ -1665,6 +1665,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.';
 
   @override
+  String get partyRoomQrHelp =>
+      'Ou scanne ce QR code depuis « Rejoindre une soirée ». Pas encore le jeu ? L\'appareil photo du téléphone mène à son téléchargement gratuit.';
+
+  @override
+  String get partyJoinScan => 'SCANNER LE QR CODE';
+
+  @override
+  String get partyScanTitle => 'SCANNER LE QR CODE';
+
+  @override
+  String get partyScanHint =>
+      'Vise le QR code affiché sur le téléphone de l\'hôte.';
+
+  @override
+  String get partyScanDenied =>
+      'Pas d\'accès à la caméra. Reviens en arrière et tape le code.';
+
+  @override
+  String get partyScanError =>
+      'Caméra indisponible. Reviens en arrière et tape le code.';
+
+  @override
   String partyRoomPlayers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
