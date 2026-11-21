@@ -346,8 +346,11 @@ class _PartyView {
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
           Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
-          if (q.redName != null && actor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
-          if (q.redName != null && q.redFilm != null) body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
+          if (q.redName != null && actor && !q.bonusIsActor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
+          if (q.redName != null && q.bonusIsActor)
+            body(t.partyRedNameActorBonus(q.redName!, q.redActor!), size: 13)
+          else if (q.redName != null && q.redFilm != null)
+            body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
         ],
       );
 
@@ -467,7 +470,7 @@ class _PartyView {
               contentPadding: EdgeInsets.zero,
               activeColor: AppColors.gold,
               onChanged: (v) => s._setBonus(v ?? false),
-              title: Text(t.partyBonusCheck, style: AppTextStyles.body(size: 13, color: colors.cream)),
+              title: Text(q.bonusIsActor ? t.partyBonusCheckActor : t.partyBonusCheck, style: AppTextStyles.body(size: 13, color: colors.cream)),
             ),
           const SizedBox(height: 6),
           judgeButtons(),

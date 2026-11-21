@@ -29,7 +29,13 @@ class AnalyticsService {
   Future<void> logMultiplayerMatchResult({required String result, required int eloApres}) =>
       _log('multiplayer_match_result', {'result': result, 'elo_apres': eloApres});
 
-  Future<void> logAdWatched({required String type}) => _log('ad_watched', {'type': type});
+  Future<void> logAdWatched({required String type, String? placement}) =>
+      _log('ad_watched', {'type': type, if (placement != null) 'placement': placement});
+
+  /// Mode Soirée : issue de la pub d'une manche (shown, closed, failed,
+  /// skipped, timeout).
+  Future<void> logPartyAd({required int round, required String result}) =>
+      _log('party_ad', {'round': round, 'result': result});
 
   /// Le joueur vient de terminer le tout dernier niveau du tout dernier
   /// monde disponible (Jeu principal) — pas de nouveau contenu à proposer

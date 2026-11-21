@@ -2350,7 +2350,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyNoAds.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune pub pendant la partie.'**
+  /// **''**
   String get partyNoAds;
 
   /// No description provided for @partyRoundLabel.
@@ -2380,7 +2380,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyRound1Bonus.
   ///
   /// In fr, this message translates to:
-  /// **'Bonus : +1 si l\'équipe dit aussi de quel film vient le nom rouge.'**
+  /// **'Bonus : +1 si l\'équipe donne aussi l\'origine du nom rouge (le film ou, si le nom est un titre de film, l\'acteur du rôle).'**
   String get partyRound1Bonus;
 
   /// No description provided for @partyRound2Name.
@@ -3498,6 +3498,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le maître du jeu est celui qui tient le téléphone : il lit les questions et dit Juste ou Faux.'**
   String get partyGmAlways;
+
+  /// No description provided for @partyBonusCheckActor.
+  ///
+  /// In fr, this message translates to:
+  /// **'+1 : l\'acteur du rôle rouge aussi'**
+  String get partyBonusCheckActor;
+
+  /// No description provided for @partyRedNameActorBonus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonus : « {name} » est joué par {actor}'**
+  String partyRedNameActorBonus(String name, String actor);
+
+  /// No description provided for @partyDicePick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le film'**
+  String get partyDicePick;
+
+  /// No description provided for @partyDicePickHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre est visible pour vous seul. Touchez le film à faire deviner.'**
+  String get partyDicePickHelp;
+
+  /// No description provided for @partyDiceWaitPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le maître du jeu choisit le film…'**
+  String get partyDiceWaitPick;
+
+  /// No description provided for @partyAdSorry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petite pause pub de temps en temps : désolés ! Elles financent le jeu, et nous ne sommes qu\'un tout petit studio. Merci ❤️'**
+  String get partyAdSorry;
+
+  /// No description provided for @partyAdWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Pub en cours chez 1 joueur…} other{Pub en cours chez {count} joueurs…}}'**
+  String partyAdWaiting(int count);
+
+  /// No description provided for @partyAdTestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'PUB (test)'**
+  String get partyAdTestTitle;
+
+  /// No description provided for @partyAdTestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fausse pub pour tester le déroulé : sur le web, AdMob n\'existe pas.'**
+  String get partyAdTestBody;
+
+  /// No description provided for @partyAdClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get partyAdClose;
 }
 
 class _AppLocalizationsDelegate

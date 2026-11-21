@@ -89,9 +89,16 @@ final SoireeContent _soiree1 = SoireeContent(
     PitchRef(34, 'STARSKY ET HUTCH', family: false),
     PitchRef(34, 'MURDER MYSTERY', family: false),
   ],
+  extraThemes: kThemeBank,
   finalEnigmas: [
     FinalEnigma.base('JACK SPARROW', family: true),
+    FinalEnigma.base('JENNIFER LAWRENCE', family: true),
+    FinalEnigma.base('MORGAN FREEMAN', family: true),
+    FinalEnigma.base('JOHNNY DEPP', family: true),
     FinalEnigma.base('LES DENTS DE LA MER', family: false),
+    FinalEnigma.base('LE TERMINATOR', family: false),
+    FinalEnigma.base('ROCKY', family: false),
+    FinalEnigma.base('CHARLIZE THERON', family: false),
   ],
 );
 
@@ -134,9 +141,16 @@ final SoireeContent _soiree2 = SoireeContent(
     PitchRef(34, 'DOGMA', family: false),
     PitchRef(34, 'FAMILLE RECOMPOSÉE', family: false),
   ],
+  extraThemes: kThemeBank,
   finalEnigmas: [
     FinalEnigma.base('BARBIE', family: true),
+    FinalEnigma.base('NATALIE PORTMAN', family: true),
+    FinalEnigma.base('CHRIS HEMSWORTH', family: true),
+    FinalEnigma.base('LEONARDO DICAPRIO', family: true),
     FinalEnigma.base('APOCALYPSE NOW', family: false),
+    FinalEnigma.base('LE PARRAIN', family: false),
+    FinalEnigma.base('JASON VOORHEES', family: false),
+    FinalEnigma.base('ANA DE ARMAS', family: false),
   ],
 );
 
@@ -178,9 +192,18 @@ final SoireeContent _soiree3 = SoireeContent(
     PitchRef(34, 'VOUS AVEZ UN MESS@GE', family: false),
     PitchRef(34, 'LES NOCES REBELLES', family: false),
   ],
+  extraThemes: kThemeBank,
+  // Le MJ choisit parmi 4 énigmes de la semaine par public (160 à 200
+  // caractères), propres à la soirée.
   finalEnigmas: [
     FinalEnigma.base('KATNISS EVERDEEN', family: true),
+    FinalEnigma.base('THANOS', family: true),
+    FinalEnigma.base('SAMUEL L. JACKSON', family: true),
+    FinalEnigma.base('NICOLE KIDMAN', family: true),
     FinalEnigma.base('SUEURS FROIDES', family: false),
+    FinalEnigma.base('LE PROTECTEUR', family: false),
+    FinalEnigma.base('CHRISTIAN BALE', family: false),
+    FinalEnigma.base('FLORENCE PUGH', family: false),
   ],
 );
 

@@ -1323,7 +1323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyStart => 'START THE PARTY';
 
   @override
-  String get partyNoAds => 'No ads during the game.';
+  String get partyNoAds => '';
 
   @override
   String partyRoundLabel(int n) {
@@ -1342,7 +1342,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyRound1Bonus =>
-      'Bonus: +1 if the team also names the movie the red name comes from.';
+      'Bonus: +1 if the team also gives the origin of the red name (the movie or, if the name is a movie title, the actor who played the role).';
 
   @override
   String get partyRound2Name => 'Absurd Choice';
@@ -2053,4 +2053,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get partyGmAlways =>
       'The game master is whoever holds the phone: they read the questions and say Right or Wrong.';
+
+  @override
+  String get partyBonusCheckActor => '+1: the actor of the red role too';
+
+  @override
+  String partyRedNameActorBonus(String name, String actor) {
+    return 'Bonus: “$name” is played by $actor';
+  }
+
+  @override
+  String get partyDicePick => 'Pick the movie';
+
+  @override
+  String get partyDicePickHelp =>
+      'Only you can see the title. Tap the movie to make them guess.';
+
+  @override
+  String get partyDiceWaitPick => 'The game master is picking the movie…';
+
+  @override
+  String get partyAdSorry =>
+      'An ad break now and then: sorry! They fund the game, and we are just a tiny studio. Thank you ❤️';
+
+  @override
+  String partyAdWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ad playing for $count players…',
+      one: 'Ad playing for 1 player…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyAdTestTitle => 'AD (test)';
+
+  @override
+  String get partyAdTestBody =>
+      'Fake ad to test the flow: AdMob does not exist on the web.';
+
+  @override
+  String get partyAdClose => 'Close';
 }

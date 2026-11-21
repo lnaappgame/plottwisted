@@ -44,11 +44,22 @@ class PartyRules {
   /// Manche 1 : 6, 8 ou 10 pitchs pour 2, 3 ou 4 équipes.
   static int pitchCount(int teams) => 2 * teams + 2;
 
-  /// Manche 2 : deux questions par équipe.
-  static int choiceCount(int teams) => 2 * teams;
+  /// Manche 2 : trois questions par équipe.
+  static const int choicesPerTeam = 3;
 
-  /// Manche 3 : un thème par équipe (chaque équipe ouvre un thème).
-  static int themeCount(int teams) => teams;
+  /// Manche 3 : trois thèmes par équipe (l'équipe qui commence change à chaque thème).
+  static const int themesPerTeam = 3;
+
+  /// Pubs de la manche 2 : au plus 3 par téléphone pendant la manche, et le
+  /// MJ n'attend jamais plus de 45 s les joueurs qui regardent une pub.
+  static const int partyAdsPerPhone = 3;
+  static const int partyAdTimeoutMs = 45000;
+
+  /// Manche 2 : trois questions par équipe.
+  static int choiceCount(int teams) => choicesPerTeam * teams;
+
+  /// Manche 3 : trois thèmes par équipe.
+  static int themeCount(int teams) => themesPerTeam * teams;
 
   /// Finale « Double twist ».
   static const int twistCount = 3;

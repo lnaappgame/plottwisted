@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +27,7 @@ import '../soiree/party_rules.dart';
 import '../theme/app_theme.dart';
 import '../widgets/scifi_background.dart';
 import '../widgets/party_dice.dart';
+import '../widgets/party_fake_ad.dart';
 import '../widgets/soiree_anim.dart';
 import '../widgets/soiree_widgets.dart';
 
@@ -37,6 +39,10 @@ const _kLetters = ['A', 'B', 'C', 'D'];
 /// validation ✓ ✗, dés et lettres de la finale), et la fin.
 ///
 /// Aucune pub dans ce mode : l'écran n'appelle jamais AdService.
+/// Joue la pub d'une question de la manche 2 et renvoie son issue : `shown`,
+/// `closed`, `failed` ou `skipped`. Remplaçable dans les tests.
+typedef PartyAdRunner = Future<String> Function(BuildContext context);
+
 class SoireeRoomScreen extends StatefulWidget {
   final PartyRoomSession session;
 
@@ -44,7 +50,11 @@ class SoireeRoomScreen extends StatefulWidget {
   /// sur tous les téléphones.
   final SoireeContent? content;
 
-  const SoireeRoomScreen({super.key, required this.session, this.content});
+  /// Lance la pub de la manche 2 (par défaut : la vraie interstitielle, ou une
+  /// fausse pub de test sur le web).
+  final PartyAdRunner? adRunner;
+
+  const SoireeRoomScreen({super.key, required this.session, this.content, this.adRunner});
 
   @override
   State<SoireeRoomScreen> createState() => _SoireeRoomScreenState();
@@ -103,7 +113,8 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     if (session.ended || room.status != RoomStatus.playing || room.game == _engineGame) return;
     _closeGame();
     final transport = session.openGame();
-    final engine = PartyEngine.fromContent(widget.content ?? soireeForRoom(room.content), room.config, transport);
+    final engine = PartyEngine.fromContent(widget.content ?? soireeForRoom(room.content), room.config, transport,
+        teamSizes: [for (var t = 0; t < room.config.teamCount; t++) session.membersOfTeam(t).length]);
     transport.attach(engine);
     transport.onError = (_) => _errorUntil = DateTime.now().millisecondsSinceEpoch + 5000;
     _engine = engine;
@@ -116,6 +127,8 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
     _timeoutSentFor = null;
 
     _revealSoundFor = null;
+    _adFor = null;
+    _adsShown = 0;
     if (session.isHost) {
       // Mesure : une seule fois par partie, par l'hôte.
       engine.onRoundEnd = (round, seconds) => _analytics.logPartyRound(round: round, seconds: seconds);
@@ -146,6 +159,7 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
 
   void _onEngine() {
     _soundOnReveal();
+    _maybeShowAd();
     if (mounted) setState(() {});
   }
 
@@ -184,6 +198,9 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
           _timeoutSentFor = r.turnStartMs;
           e.timeout(r.currentTeam);
         }
+      case PartyStage.round2:
+        final c = e.choiceRound;
+        if (c.adsEnabled && c.step == ChoiceStep.reading && e.now < c.adStartMs + PartyRules.partyAdTimeoutMs + 1200) setState(() {});
       case PartyStage.finale:
         final f = e.finaleRound;
         if (f is DiceFinal && f.step == DiceStep.racing) setState(() {});
@@ -193,6 +210,54 @@ class _SoireeRoomScreenState extends State<SoireeRoomScreen> {
   }
 
   // ─── Actions ───
+
+  // ─── Pubs de la manche 2 ───
+
+  int? _adFor;
+  int _adsShown = 0;
+
+  Future<String> _defaultAd(BuildContext context) async {
+    if (kIsWeb) {
+      // Sur le web, AdMob n'existe pas : une fausse pub pour tester le déroulé.
+      final t = AppLocalizations.of(context);
+      await Navigator.of(context).push(MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => PartyFakeAd(title: t.partyAdTestTitle, body: t.partyAdTestBody, closeLabel: t.partyAdClose),
+      ));
+      return 'closed';
+    }
+    return context.read<GameState>().adService.showPartyAd();
+  }
+
+  /// À chaque question de la manche 2, les joueurs des équipes non interrogées
+  /// voient une pub (3 au plus par téléphone) ; chaque téléphone signale
+  /// « pub terminée » dans tous les cas (échec, refus, délai de 45 s compris).
+  void _maybeShowAd() {
+    final e = _engine;
+    final team = session.me?.gm ?? true ? null : session.me?.team;
+    if (!mounted || e == null || team == null || e.stage != PartyStage.round2 || e.between || e.held) return;
+    final r = e.choiceRound;
+    if (!r.adsEnabled || r.step != ChoiceStep.reading || r.targetTeam == team || _adFor == r.index) return;
+    _adFor = r.index;
+    unawaited(_runAd(e, r.index, team));
+  }
+
+  Future<void> _runAd(PartyEngine e, int question, int team) async {
+    var result = 'skipped';
+    if (_adsShown < PartyRules.partyAdsPerPhone) {
+      _adsShown++;
+      try {
+        result = await (widget.adRunner ?? _defaultAd)(context)
+            .timeout(Duration(milliseconds: PartyRules.partyAdTimeoutMs), onTimeout: () => 'timeout');
+      } catch (_) {
+        result = 'failed';
+      }
+    }
+    _analytics.logPartyAd(round: 2, result: result);
+    if (!mounted) return;
+    // Une pub refusée, absente ou en échec compte comme terminée tout de suite.
+    if (_engine == e && e.stage == PartyStage.round2) e.adDone(team);
+  }
 
   // ─── Manche 2 : confirmation du choix ───
 
@@ -591,8 +656,11 @@ class _RoomView {
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
           Text(q.answerLine, textAlign: TextAlign.center, style: AppTextStyles.display(size: 22)),
-          if (q.redName != null && actor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
-          if (q.redName != null && q.redFilm != null) body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
+          if (q.redName != null && actor && !q.bonusIsActor) body(t.partyRedNameActor(q.redName!, q.redActor ?? ''), size: 13),
+          if (q.redName != null && q.bonusIsActor)
+            body(t.partyRedNameActorBonus(q.redName!, q.redActor!), size: 13)
+          else if (q.redName != null && q.redFilm != null)
+            body(t.partyRedNameFrom(q.redName!, q.redFilm!), size: 13),
         ],
       );
 
@@ -734,8 +802,6 @@ class _RoomView {
         ),
       ] else
         body(t.partyRoomWaitHost(room.hostName), key: const ValueKey('partyRoomWait'), size: 14, weight: FontWeight.w700),
-      const SizedBox(height: 8),
-      body(t.partyNoAds, size: 11, color: colors.muted),
     ]);
   }
 
@@ -1072,6 +1138,10 @@ class _RoomView {
           ],
         )),
       ),
+      if (number == 1) ...[
+        const SizedBox(height: 12),
+        body(t.partyAdSorry, key: const ValueKey('partyAdSorry'), size: 12, color: colors.muted),
+      ],
       const SizedBox(height: 18),
       if (canPilot)
         PartyButton(buttonKey: const ValueKey('partyGo'), label: t.partyGo, onPressed: e.startRound)
@@ -1146,7 +1216,7 @@ class _RoomView {
               contentPadding: EdgeInsets.zero,
               activeColor: AppColors.gold,
               onChanged: (v) => s._setBonus(v ?? false),
-              title: Text(t.partyBonusCheck, style: AppTextStyles.body(size: 16, color: colors.cream)),
+              title: Text(q.bonusIsActor ? t.partyBonusCheckActor : t.partyBonusCheck, style: AppTextStyles.body(size: 16, color: colors.cream)),
             ),
           const SizedBox(height: 6),
           judgeButtons(),
@@ -1279,6 +1349,23 @@ class _RoomView {
       if (team == target) {
         // L'équipe interrogée voit tout de suite le pavé A B C D.
         children.addAll(choicePad(r, target, targetColor));
+      } else if (referee.isReader(me) && r.adBlocking(e.now)) {
+        // Le MJ ne lit la question qu'une fois les pubs des autres équipes finies.
+        children.addAll([
+          Text(t.partyQuestionFor(teamName(target)),
+              textAlign: TextAlign.center, style: AppTextStyles.display(size: 26, color: targetColor)),
+          const SizedBox(height: 14),
+          PartyEntry(
+            child: panel(Column(
+              key: const ValueKey('partyAdWaiting'),
+              children: [
+                const SizedBox(height: 28, width: 28, child: CircularProgressIndicator(strokeWidth: 3)),
+                const SizedBox(height: 10),
+                body(t.partyAdWaiting(r.adPending), size: 16, weight: FontWeight.w800, color: AppColors.goldBright),
+              ],
+            )),
+          ),
+        ]);
       } else if (referee.isReader(me)) {
         children.addAll([
           if (q.aRemplacer)
@@ -1512,6 +1599,50 @@ class _RoomView {
     final roll = f.roll;
 
     switch (f.step) {
+      case DiceStep.picking:
+        // Le MJ choisit le film (titre visible pour lui seul) ; les autres
+        // attendent, avec une petite animation.
+        if (isGm) {
+          children.addAll([
+            body(t.partyDicePick, size: 18, weight: FontWeight.w800, color: AppColors.goldBright),
+            body(t.partyDicePickHelp, size: 12, color: colors.muted),
+            const SizedBox(height: 10),
+            for (var i = 0; i < f.candidates.length; i++)
+              PartyEntry(
+                delay: Duration(milliseconds: 120 * i),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: InkWell(
+                    key: ValueKey('partyPickFilm$i'),
+                    onTap: () => e.choose(0, i),
+                    borderRadius: BorderRadius.circular(14),
+                    child: panel(Column(
+                      children: [
+                        Text(f.candidates[i].answer,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.display(size: 22, color: AppColors.greenBright)),
+                        const SizedBox(height: 4),
+                        body(f.candidates[i].text, size: 11, color: colors.muted),
+                      ],
+                    )),
+                  ),
+                ),
+              ),
+          ]);
+        } else {
+          children.addAll([
+            const SizedBox(height: 30),
+            const Center(child: SizedBox(height: 44, width: 44, child: CircularProgressIndicator(strokeWidth: 4))),
+            const SizedBox(height: 18),
+            PartyPulse(
+              value: now ~/ 1000,
+              child: Text(t.partyDiceWaitPick,
+                  key: const ValueKey('partyDiceWaitPick'),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.display(size: 26, color: AppColors.goldBright)),
+            ),
+          ]);
+        }
       case DiceStep.rolling:
         // Un seul lancer pour toute la table, par le MJ.
         children.addAll([

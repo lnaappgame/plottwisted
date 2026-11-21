@@ -223,8 +223,6 @@ class _SoireeJoinScreenState extends State<SoireeJoinScreen> {
                 label: _busy ? t.partyConnecting : t.partyJoinGo,
                 onPressed: _ready && !_busy ? _join : null,
               ),
-              const SizedBox(height: 8),
-              Text(t.partyNoAds, textAlign: TextAlign.center, style: AppTextStyles.body(size: 11, color: colors.muted)),
             ],
           ),
         ),

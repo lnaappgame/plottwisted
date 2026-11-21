@@ -20,18 +20,17 @@ enum PartyStage { setup, round1, round2, round3, finale, end }
 /// téléphone, elles reviennent aussitôt ; en phase 2, elles reviendront du
 /// salon Firestore, dans le même ordre pour tout le monde.
 class PartyEngine {
-  PartyEngine({required this.config, required this.plan, required this.transport})
+  PartyEngine({required this.config, required this.plan, required this.transport, List<int> teamSizes = const []})
       : scores = List.filled(config.teamCount, 0),
         roundPoints = List.generate(4, (_) => List.filled(config.teamCount, 0)) {
     final teams = config.teamCount;
     rounds = [
       PitchRound(teams, plan.pitches, requireResume: config.link == PartyLink.connected),
-      ChoiceRound(teams, plan.choices, dedicatedGm: config.hasDedicatedGm),
+      ChoiceRound(teams, plan.choices, dedicatedGm: config.hasDedicatedGm, adTeamSizes: teamSizes),
       PingPongRound(teams, plan.themes, announce: config.link == PartyLink.connected),
       if (config.finale == FinaleKind.dice && plan.finals.isNotEmpty)
         DiceFinal(teams,
-            answer: plan.finals.first.answer,
-            clue: plan.finals.first.text,
+            candidates: plan.finals,
             seed: config.seed,
             scores: () => List.unmodifiable(scores))
       else
@@ -40,8 +39,9 @@ class PartyEngine {
     _subscription = transport.actions.listen(_apply);
   }
 
-  factory PartyEngine.fromContent(SoireeContent content, PartyConfig config, PartyTransport transport) =>
-      PartyEngine(config: config, plan: PartyPlan.build(content, config), transport: transport);
+  factory PartyEngine.fromContent(SoireeContent content, PartyConfig config, PartyTransport transport,
+          {List<int> teamSizes = const []}) =>
+      PartyEngine(config: config, plan: PartyPlan.build(content, config), transport: transport, teamSizes: teamSizes);
 
   final PartyConfig config;
   final PartyPlan plan;
@@ -120,6 +120,9 @@ class PartyEngine {
   void hold(bool on) => _send(HoldAction(_stamp, on: on));
   void adjustScore(int team, int delta) => _send(AdjustAction(_stamp, team, delta));
   void endRound() => _send(EndRoundAction(_stamp));
+
+  /// La pub de la manche 2 est terminée sur ce téléphone (équipe [team]).
+  void adDone(int team) => _send(AdDoneAction(_stamp, team));
 
   void _send(PartyAction action) => transport.send(action);
 

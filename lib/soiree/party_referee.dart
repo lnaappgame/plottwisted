@@ -31,6 +31,7 @@ class PartyReferee {
       action is GmReadyAction ||
       action is ChooseAction ||
       action is EndRoundAction ||
+      action is AdDoneAction ||
       action is TurnTimeoutAction;
 
   /// Résumé de l'état de la partie : étape, transition, carton d'annonce,
@@ -129,7 +130,12 @@ class PartyReferee {
       EndRoundAction() =>
         m.gm,
       JudgeAction() => canJudge(m),
-      BuzzAction(:final team) || ChooseAction(:final team) || PauseAction(:final team) => m.team == team,
+      ChooseAction() when engine.round is DiceFinal => m.gm,
+      BuzzAction(:final team) ||
+      ChooseAction(:final team) ||
+      PauseAction(:final team) ||
+      AdDoneAction(:final team) =>
+        m.team == team,
     };
   }
 

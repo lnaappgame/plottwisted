@@ -222,10 +222,33 @@ enum ChoiceStep { reading, answering, revealed }
 /// réponse ; l'équipe interrogée ne voit que A, B, C et D. 2 points par
 /// bonne réponse.
 class ChoiceRound extends PartyRound {
-  ChoiceRound(super.teamCount, this.questions, {required this.dedicatedGm});
+  ChoiceRound(super.teamCount, this.questions, {required this.dedicatedGm, this.adTeamSizes = const []});
 
   final List<ChoiceItem> questions;
   final bool dedicatedGm;
+
+  /// Joueurs par équipe quand les pubs de la manche 2 sont actives (vide :
+  /// pas de pub, comme à un seul téléphone). À chaque question, les joueurs
+  /// des équipes NON interrogées voient une pub ; le MJ ne peut lire la
+  /// question qu'une fois qu'ils ont tous signalé « pub terminée » (action
+  /// `adDone`), ou après 45 s.
+  final List<int> adTeamSizes;
+  bool get adsEnabled => adTeamSizes.isNotEmpty;
+  final Set<String> adDoneBy = {};
+  int adStartMs = 0;
+
+  /// Joueurs qui doivent voir (et fermer) une pub pour la question en cours.
+  int get adExpected => adsEnabled ? [for (var t = 0; t < teamCount; t++) if (t != targetTeam) adTeamSizes[t]].fold(0, (a, b) => a + b) : 0;
+
+  /// Joueurs dont la pub n'est pas encore terminée.
+  int get adPending => math.max(0, adExpected - adDoneBy.length);
+
+  /// Le MJ attend-il encore des pubs à [now] ? (jamais plus de 45 s)
+  bool adBlocking(int now) =>
+      adsEnabled && step == ChoiceStep.reading && adPending > 0 && now < adStartMs + PartyRules.partyAdTimeoutMs;
+
+  @override
+  void shift(int d) => adStartMs += d;
 
   @override
   int get number => 2;
@@ -252,11 +275,16 @@ class ChoiceRound extends PartyRound {
   void startQuestion(int atMs) {
     step = ChoiceStep.reading;
     chosen = null;
+    adDoneBy.clear();
+    adStartMs = atMs;
   }
 
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
     switch (action) {
+      case AdDoneAction(:final team, :final by):
+        if (!adsEnabled || step != ChoiceStep.reading || team == targetTeam || !validTeam(team)) return false;
+        return adDoneBy.add(by);
       case GmReadyAction():
         if (step != ChoiceStep.reading) return false;
         step = ChoiceStep.answering;
@@ -529,7 +557,7 @@ class TwistFinal extends PartyRound {
 // Finale aux dés (mode connecté)
 // ─────────────────────────────────────────────────────────────────────────
 
-enum DiceStep { rolling, racing, won }
+enum DiceStep { picking, rolling, racing, won }
 
 /// Un seul lancer de 2 dés pour toute la table (le MJ, ou l'hôte) : le total
 /// (2 à 12) vaut pour toutes les équipes. Ce qui se révèle, c'est le PITCH
@@ -554,19 +582,37 @@ enum DiceStep { rolling, racing, won }
 /// voient la page drôle. Jamais deux pauses en même temps, ni pendant un
 /// buzz. Tout se calcule sur l'horodatage (horloge commune).
 class DiceFinal extends PartyRound {
-  DiceFinal(super.teamCount, {required this.answer, required this.clue, required int seed, required this.scores})
-      : revealOrder = PartyRules.revealOrder(answer, seed),
-        letterCount = PartyRules.letterCount(answer),
-        clueLength = PartyRules.charCount(clue);
+  /// [candidates] : les énigmes proposées au MJ (4 ; Noël : 2). Avec une seule
+  /// énigme, elle est choisie d'office ; sinon le MJ choisit avant le lancer
+  /// (action `choose`, passée par le journal).
+  DiceFinal(super.teamCount, {required this.candidates, required this.seed, required this.scores});
 
-  /// Titre à trouver.
-  final String answer;
+  final List<PitchQuestion> candidates;
+  final int seed;
+
+  /// Énigme choisie (index dans [candidates]), null tant que le MJ n'a pas
+  /// choisi.
+  int? picked;
+
+  /// Titre à trouver (vide tant que le film n'est pas choisi).
+  String answer = '';
 
   /// Pitch de l'énigme, révélé caractère par caractère.
-  final String clue;
-  final int clueLength;
-  final List<int> revealOrder;
-  final int letterCount;
+  String clue = '';
+  int clueLength = 0;
+  List<int> revealOrder = const [];
+  int letterCount = 0;
+
+  void _pick(int i) {
+    picked = i;
+    final q = candidates[i];
+    answer = q.answer;
+    clue = q.text;
+    clueLength = PartyRules.charCount(clue);
+    revealOrder = PartyRules.revealOrder(answer, seed);
+    letterCount = PartyRules.letterCount(answer);
+    step = DiceStep.rolling;
+  }
 
   /// Scores de la partie au moment du lancer.
   final List<int> Function() scores;
@@ -576,7 +622,7 @@ class DiceFinal extends PartyRound {
   @override
   int get length => 1;
 
-  DiceStep step = DiceStep.rolling;
+  DiceStep step = DiceStep.picking;
 
   /// Le lancer commun, null tant que personne n'a lancé.
   (int, int)? roll;
@@ -606,7 +652,14 @@ class DiceFinal extends PartyRound {
 
   @override
   void startQuestion(int atMs) {
-    step = DiceStep.rolling;
+    step = DiceStep.picking;
+    picked = null;
+    answer = '';
+    clue = '';
+    clueLength = 0;
+    letterCount = 0;
+    revealOrder = const [];
+    if (candidates.length == 1) _pick(0);
     roll = null;
     headStarts = const [];
     winner = null;
@@ -731,6 +784,11 @@ class DiceFinal extends PartyRound {
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
     switch (action) {
+      case ChooseAction(:final choice):
+        // Le MJ choisit le film avant le lancer.
+        if (step != DiceStep.picking || choice < 0 || choice >= candidates.length) return false;
+        _pick(choice);
+        return true;
       case RollDiceAction(:final d1, :final d2, :final atMs):
         if (step != DiceStep.rolling || roll != null) return false;
         if (!PartyRules.isDieValue(d1) || !PartyRules.isDieValue(d2)) return false;

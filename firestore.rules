@@ -146,7 +146,7 @@ service cloud.firestore {
         return a is map
           && a.keys().hasOnly(['type', 'at', 'by', 'team', 'correct', 'bonus', 'choice', 'd1', 'd2', 'text', 'delta'])
           && a.type in ['startParty', 'startRound', 'next', 'buzz', 'judge', 'skip', 'gmReady',
-                        'choose', 'timeout', 'roll', 'propose', 'pause', 'hold', 'adjust', 'endRound']
+                        'choose', 'timeout', 'roll', 'propose', 'pause', 'hold', 'adjust', 'endRound', 'adDone']
           && a.at is int
           && shortString(a.by, 128)
           && (!('team' in a) || (a.team is int && a.team >= 0 && a.team <= 3))

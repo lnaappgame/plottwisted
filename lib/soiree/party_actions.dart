@@ -43,6 +43,7 @@ sealed class PartyAction {
       'hold' => HoldAction(at, on: json['correct'] as bool, by: by),
       'adjust' => AdjustAction(at, i('team'), i('delta'), by: by),
       'endRound' => EndRoundAction(at, by: by),
+      'adDone' => AdDoneAction(at, i('team'), by: by),
       final other => throw FormatException('Action inconnue : $other'),
     };
   }
@@ -193,4 +194,16 @@ class EndRoundAction extends PartyAction {
   const EndRoundAction(super.atMs, {super.by});
   @override
   String get type => 'endRound';
+}
+
+/// Manche 2 : la pub de la question en cours est terminée (fermée, refusée,
+/// absente ou en échec) sur le téléphone d'un joueur de l'équipe [team]. Le
+/// moteur compte les joueurs (champ `by`) pour libérer le MJ.
+class AdDoneAction extends PartyAction {
+  final int team;
+  const AdDoneAction(super.atMs, this.team, {super.by});
+  @override
+  String get type => 'adDone';
+  @override
+  Map<String, Object?> get fields => {'team': team};
 }

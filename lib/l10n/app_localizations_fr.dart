@@ -1329,7 +1329,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get partyStart => 'LANCER LA SOIRÉE';
 
   @override
-  String get partyNoAds => 'Aucune pub pendant la partie.';
+  String get partyNoAds => '';
 
   @override
   String partyRoundLabel(int n) {
@@ -1348,7 +1348,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyRound1Bonus =>
-      'Bonus : +1 si l\'équipe dit aussi de quel film vient le nom rouge.';
+      'Bonus : +1 si l\'équipe donne aussi l\'origine du nom rouge (le film ou, si le nom est un titre de film, l\'acteur du rôle).';
 
   @override
   String get partyRound2Name => 'Choix absurde';
@@ -2065,4 +2065,47 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get partyGmAlways =>
       'Le maître du jeu est celui qui tient le téléphone : il lit les questions et dit Juste ou Faux.';
+
+  @override
+  String get partyBonusCheckActor => '+1 : l\'acteur du rôle rouge aussi';
+
+  @override
+  String partyRedNameActorBonus(String name, String actor) {
+    return 'Bonus : « $name » est joué par $actor';
+  }
+
+  @override
+  String get partyDicePick => 'Choisissez le film';
+
+  @override
+  String get partyDicePickHelp =>
+      'Le titre est visible pour vous seul. Touchez le film à faire deviner.';
+
+  @override
+  String get partyDiceWaitPick => 'Le maître du jeu choisit le film…';
+
+  @override
+  String get partyAdSorry =>
+      'Petite pause pub de temps en temps : désolés ! Elles financent le jeu, et nous ne sommes qu\'un tout petit studio. Merci ❤️';
+
+  @override
+  String partyAdWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pub en cours chez $count joueurs…',
+      one: 'Pub en cours chez 1 joueur…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyAdTestTitle => 'PUB (test)';
+
+  @override
+  String get partyAdTestBody =>
+      'Fausse pub pour tester le déroulé : sur le web, AdMob n\'existe pas.';
+
+  @override
+  String get partyAdClose => 'Fermer';
 }

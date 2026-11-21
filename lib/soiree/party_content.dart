@@ -168,6 +168,10 @@ class SoireeContent {
   /// Manche 3 (« Ping-pong »).
   final List<PingPongTheme> themes;
 
+  /// Fonds commun de thèmes pour compléter la manche 3 quand ceux de la
+  /// soirée ne suffisent pas (3 thèmes par équipe).
+  final List<PingPongTheme> extraThemes;
+
   /// Finale « Double twist » (un seul téléphone) : pitchs piégés (nom rouge
   /// et film d'où il vient).
   final List<PitchRef> finals;
@@ -181,6 +185,7 @@ class SoireeContent {
     required this.pitches,
     required this.choices,
     required this.themes,
+    this.extraThemes = const [],
     required this.finals,
     this.finalEnigmas = const [],
     this.title = '',
@@ -244,9 +249,20 @@ class PitchQuestion {
     this.redName,
     this.redActor,
     this.redFilm,
+    this.redIsTitle = false,
   });
 
-  /// Manche 1 : bonus possible (+1) si l'équipe donne le film du nom rouge.
+  /// Le nom rouge est aussi un titre de film (Joker, Beetlejuice…) : demander
+  /// « de quel film vient ce nom » n'a aucun sens, le bonus devient « quel
+  /// acteur a joué ce rôle ? » (l'acteur est [redActor], le même que celui
+  /// du nom bleu : le rôle rouge vient d'un autre film du même acteur).
+  final bool redIsTitle;
+
+  /// Bonus « acteur » à la place du bonus « film ».
+  bool get bonusIsActor => redFilm != null && redIsTitle && (redActor ?? '').isNotEmpty;
+
+  /// Manche 1 : bonus possible (+1) si l'équipe donne le film du nom rouge
+  /// (ou l'acteur du rôle, voir [bonusIsActor]).
   bool get hasBonus => redFilm != null;
 
   String get text => tokens.map((t) => t.display).join(' ');
@@ -319,26 +335,51 @@ class PartyPlan {
     final pitches = _pick(content.pitches, (p) => preferred(p.family), PartyRules.pitchCount(teams), rng(1))
         .map((r) => resolvePitch(r, locale: locale, realNames: config.family))
         .toList();
-    final choices = _pick(content.choices, (c) => preferred(c.family), PartyRules.choiceCount(teams), rng(2))
-        .map((c) => resolveChoice(c, locale, seed: config.seed))
-        .toList();
-    // Les thèmes dont la liste de référence est sûre passent avant ceux
-    // qui restent à compléter.
-    // En famille, les thèmes qui révèlent une fin ne sont jamais proposés.
-    final allowed = content.themes.where((t) => !(config.family && t.adultsOnly)).toList();
-    final complete = allowed.where((t) => !t.aCompleter).toList();
-    final toComplete = allowed.where((t) => t.aCompleter).toList();
+    // Manche 2 : 3 questions par équipe, sans répétition dans la soirée. En
+    // Amis, les questions Amis d'abord, complétées par des questions Famille ;
+    // en Famille, jamais de question Amis (la manche est alors plus courte si
+    // le stock manque, arrondie à un nombre rond de questions par équipe).
+    final choicePool = config.family ? content.choices.where((c) => c.family).toList() : content.choices;
+    var chosen = _pick(choicePool, (c) => preferred(c.family), PartyRules.choiceCount(teams), rng(2));
+    final even = chosen.length - chosen.length % teams;
+    if (even > 0) chosen = chosen.take(even).toList();
+    final choices = chosen.map((c) => resolveChoice(c, locale, seed: config.seed)).toList();
+    // Manche 3 : 3 thèmes par équipe, sans répétition dans la soirée. Les
+    // thèmes de la soirée d'abord, complétés au besoin par ceux du fonds
+    // commun (un thème peut alors revenir d'une soirée à l'autre). Les thèmes
+    // dont la liste de référence est sûre passent avant ceux qui restent à
+    // compléter. En famille, les thèmes qui révèlent une fin ne sont jamais
+    // proposés.
     final themeCount = PartyRules.themeCount(teams);
-    final themes = [
-      ..._pick(complete, (t) => preferred(t.family), themeCount, rng(3)),
-      ..._pick(toComplete, (t) => preferred(t.family), math.max(0, themeCount - complete.length), rng(4)),
-    ].take(themeCount).map((t) => resolveTheme(t, locale)).toList();
-    // Finale aux dés (mode connecté) : une énigme de type « énigme de la
-    // semaine » ; sans énigme écrite pour la soirée, le premier pitch piégé.
+    List<PingPongTheme> pickThemes(List<PingPongTheme> source, int count, int salt) {
+      final allowed = source.where((t) => !(config.family && t.adultsOnly)).toList();
+      final complete = allowed.where((t) => !t.aCompleter).toList();
+      final toComplete = allowed.where((t) => t.aCompleter).toList();
+      return [
+        ..._pick(complete, (t) => preferred(t.family), count, rng(salt)),
+        ..._pick(toComplete, (t) => preferred(t.family), math.max(0, count - complete.length), rng(salt + 1)),
+      ].take(count).toList();
+    }
+
+    final own = pickThemes(content.themes, themeCount, 3);
+    final ownIds = {for (final t in content.themes) t.id};
+    final extra = themeCount > own.length
+        ? pickThemes([for (final t in content.extraThemes) if (!ownIds.contains(t.id)) t], themeCount - own.length, 8)
+        : <PingPongTheme>[];
+    final themes = ([...own, ...extra]..shuffle(rng(10))).map((t) => resolveTheme(t, locale)).toList();
+    // Finale aux dés (mode connecté) : le MJ choisit parmi 4 énigmes de la
+    // semaine propres à la soirée et au public (Noël : NF-1 et NF-2) ; sans
+    // énigme écrite pour la soirée, le premier pitch piégé.
     // Finale « Double twist » (un seul téléphone) : trois pitchs piégés.
     final dice = config.finale == FinaleKind.dice && content.finalEnigmas.isNotEmpty;
     final finals = dice
-        ? _pick(content.finalEnigmas, (e) => preferred(e.family), 1, rng(6)).map((e) => resolveFinalEnigma(e, locale)).toList()
+        ? ((content.finalEnigmas.any((e) => e.family == config.family)
+                    ? content.finalEnigmas.where((e) => e.family == config.family).toList()
+                    : List.of(content.finalEnigmas))
+                  ..shuffle(rng(6)))
+            .take(4)
+            .map((e) => resolveFinalEnigma(e, locale))
+            .toList()
         : _pick(content.finals, (p) => preferred(p.family), PartyRules.twistCount, rng(5))
             // Le twist reste pour la finale, même en famille : noms piégés.
             .map((r) => resolvePitch(r, locale: locale, realNames: false))
@@ -416,6 +457,7 @@ PitchQuestion resolvePitch(PitchRef ref, {required String locale, required bool 
     redName: redName,
     redActor: redActor,
     redFilm: redFilm,
+    redIsTitle: redFilm != null && namesOverlap(redName ?? '', redFilm),
   );
 }
 
@@ -533,4 +575,22 @@ String readingTip({required int seed, required String id, required String questi
       ? kQuebecReadingTip
       : kReadingTips[answerOrder(seed, 'tip:$id', kReadingTips.length).first];
   return locale == 'en' ? tip.$2 : tip.$1;
+}
+
+// ─── Bonus du nom rouge ───
+
+const Set<String> _bonusArticles = {'LE', 'LA', 'LES', 'L', 'UN', 'UNE', 'DES', 'THE', 'A', 'AN'};
+
+String _normTitle(String s) => PartyRules.stripAccents(s)
+    .split(RegExp(r'[^A-Z0-9]+'))
+    .where((w) => w.isNotEmpty && !_bonusArticles.contains(w))
+    .join(' ');
+
+/// Le titre normalisé de [a] contient celui de [b], ou l'inverse (accents,
+/// articles et casse ignorés) : « Joker » et « Joker », « Sherlock Holmes »
+/// et « Sherlock Holmes : Jeu d'ombres », mais pas « Max » et « Maximum ».
+bool namesOverlap(String a, String b) {
+  final x = _normTitle(a), y = _normTitle(b);
+  if (x.isEmpty || y.isEmpty) return false;
+  return ' $x '.contains(' $y ') || ' $y '.contains(' $x ');
 }
