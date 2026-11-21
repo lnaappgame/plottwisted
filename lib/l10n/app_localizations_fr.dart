@@ -1268,7 +1268,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyIntro =>
-      'Un jeu de plateau ciné, entre amis ou en famille : un seul téléphone posé entre les équipes, 3 manches et une finale, environ 25 minutes.';
+      'Un jeu de plateau ciné, entre amis ou en famille : chacun sur son téléphone, ou un seul téléphone posé entre les équipes. 3 manches et une finale, environ 25 minutes.';
 
   @override
   String get partyAudience => 'POUR QUI ?';
@@ -1590,4 +1590,263 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyScores => 'SCORES';
+
+  @override
+  String get partyHowToPlay => 'COMMENT JOUER ?';
+
+  @override
+  String get partyLinkConnected => '📱 Chacun son téléphone';
+
+  @override
+  String get partyLinkSingle => '🎲 Un seul téléphone';
+
+  @override
+  String get partyLinkConnectedHelp =>
+      'Chaque joueur ouvre Plot Twisted sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !';
+
+  @override
+  String get partyLinkSingleHelp =>
+      'Un seul téléphone posé entre les équipes, sans internet. Finale « Double twist ».';
+
+  @override
+  String get partyJoinOpen => '📲 REJOINDRE UNE SOIRÉE';
+
+  @override
+  String get partyYourName => 'TON PRÉNOM';
+
+  @override
+  String get partyYourNameHint => 'Prénom';
+
+  @override
+  String get partyConnectedRolesHelp =>
+      'Les joueurs rejoignent la soirée avec son code et choisissent leur équipe. Le maître du jeu se décide dans le salon.';
+
+  @override
+  String get partyCreate => 'CRÉER LA SOIRÉE';
+
+  @override
+  String get partyErrorName => 'Il faut un prénom.';
+
+  @override
+  String get partyConnecting => 'Connexion…';
+
+  @override
+  String get partyErrorUnavailable =>
+      'Le mode connecté n\'est pas disponible sur cet appareil. Jouez sur un seul téléphone.';
+
+  @override
+  String get partyErrorNetwork =>
+      'Connexion impossible. Vérifie ton réseau et réessaie.';
+
+  @override
+  String get partyJoinTitle => 'REJOINDRE UNE SOIRÉE';
+
+  @override
+  String get partyCodeLabel => 'CODE DE LA SOIRÉE';
+
+  @override
+  String get partyJoinCodeHelp =>
+      '4 lettres, affichées sur le téléphone de l\'hôte.';
+
+  @override
+  String get partyJoinGo => 'REJOINDRE';
+
+  @override
+  String get partyErrorNotFound => 'Aucune soirée avec ce code.';
+
+  @override
+  String get partyErrorExpired => 'Cette soirée date de plus de 24 heures.';
+
+  @override
+  String get partyErrorEnded => 'Cette soirée est terminée.';
+
+  @override
+  String get partyRoomCodeHelp =>
+      'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.';
+
+  @override
+  String partyRoomPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count joueurs',
+      one: '1 joueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyRoomTapTeam => 'Touche une équipe pour la rejoindre.';
+
+  @override
+  String partyRoomYou(String name) {
+    return '$name (toi)';
+  }
+
+  @override
+  String get partyRoomGmCard => '🎙 Maître du jeu';
+
+  @override
+  String get partyRoomGmHelp =>
+      'Nombre de joueurs impair : un joueur peut être maître du jeu. Il n\'est dans aucune équipe, lit les questions et valide les réponses. Sinon, le rôle tourne.';
+
+  @override
+  String get partyRoomGmFree => 'Libre : touche pour être maître du jeu';
+
+  @override
+  String get partyRoomEmptyTeam => 'Personne pour l\'instant';
+
+  @override
+  String partyRoomWaitHost(String name) {
+    return 'En attente du lancement par $name…';
+  }
+
+  @override
+  String partyRoomProblemTeam(String team) {
+    return 'Il faut au moins un joueur dans « $team ».';
+  }
+
+  @override
+  String get partyRoomProblemPlayers => 'Il faut au moins 2 joueurs.';
+
+  @override
+  String get partyRoomProblemTooMany => '30 joueurs au plus.';
+
+  @override
+  String get partyRoomProblemNoTeam => 'Chaque joueur doit choisir une équipe.';
+
+  @override
+  String get partyRoomQuitHostBody =>
+      'La soirée se terminera pour tous les joueurs.';
+
+  @override
+  String get partyRoomQuitGuestBody => 'Tu pourras revenir avec le même code.';
+
+  @override
+  String partyMeTeam(String name, String team) {
+    return 'Toi : $name · $team';
+  }
+
+  @override
+  String partyMeGm(String name) {
+    return 'Toi : $name · maître du jeu';
+  }
+
+  @override
+  String partyWaitPilot(String name) {
+    return 'En attente de $name…';
+  }
+
+  @override
+  String get partyYourTurnAnswer => 'À vous ! Répondez à voix haute.';
+
+  @override
+  String get partyLocked => '✗ BLOQUÉS';
+
+  @override
+  String partyListen(String team) {
+    return '$team : écoutez la question !';
+  }
+
+  @override
+  String partyChoosing(String team) {
+    return '$team choisit…';
+  }
+
+  @override
+  String partyReadBy(String team, String reader) {
+    return 'Question pour $team, lue par $reader';
+  }
+
+  @override
+  String get partyTheGm => 'le maître du jeu';
+
+  @override
+  String get partyCiteFilm => 'À vous ! Citez un film !';
+
+  @override
+  String get partyDiceName => 'Finale aux dés';
+
+  @override
+  String get partyDiceRules =>
+      'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score !';
+
+  @override
+  String get partyDiceRoll => '🎲 LANCER LES DÉS';
+
+  @override
+  String partyDiceRolled(String team, int d1, int d2, int total) {
+    return '$team : $d1 + $d2 = $total';
+  }
+
+  @override
+  String get partyDiceWaiting => 'Les équipes lancent leurs dés…';
+
+  @override
+  String partyDiceHeadStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lettres d\'avance',
+      one: '1 lettre d\'avance',
+      zero: 'Aucune lettre d\'avance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyDiceGetReady => 'Prêts ?';
+
+  @override
+  String get partyDiceClue => 'L\'ÉNIGME';
+
+  @override
+  String get partyDiceHint =>
+      'Une lettre de plus chaque seconde. Tapez le titre !';
+
+  @override
+  String get partyProposalHint => 'Le titre du film';
+
+  @override
+  String get partyPropose => 'PROPOSER';
+
+  @override
+  String partyBlocked(int seconds) {
+    return 'Raté ! Bloqués $seconds s';
+  }
+
+  @override
+  String partyDiceWinner(String team, String title) {
+    return '$team trouve « $title » et gagne la soirée !';
+  }
+
+  @override
+  String partyDiceNobody(String title) {
+    return 'Personne n\'a trouvé : c\'était « $title ».';
+  }
+
+  @override
+  String get partyRematchWait => 'L\'hôte peut lancer une revanche.';
+
+  @override
+  String get partyEndedHostLeft => 'L\'hôte a quitté la soirée.';
+
+  @override
+  String get partyEndedHostGone =>
+      'L\'hôte ne répond plus : la soirée est terminée.';
+
+  @override
+  String get partyHostLate => 'L\'hôte ne répond plus… On l\'attend.';
+
+  @override
+  String get partyRulesJudging =>
+      'Les réponses sont validées par le maître du jeu (ou l\'équipe adverse) : en cas de doute, sa décision l\'emporte.';
+
+  @override
+  String get partyJudgeCall =>
+      'En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.';
+
+  @override
+  String get partyReferenceIndicative =>
+      'Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.';
 }

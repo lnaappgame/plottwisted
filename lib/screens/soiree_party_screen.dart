@@ -283,8 +283,10 @@ class _PartyView {
         child: child,
       );
 
-  Text body(String text, {double size = 14, Color? color, FontWeight weight = FontWeight.w400, TextAlign? align}) =>
+  Text body(String text,
+          {double size = 14, Color? color, FontWeight weight = FontWeight.w400, TextAlign? align, Key? key}) =>
       Text(text,
+          key: key,
           textAlign: align ?? TextAlign.center,
           style: AppTextStyles.body(size: size, weight: weight, color: color ?? colors.cream).copyWith(height: 1.35));
 
@@ -315,6 +317,9 @@ class _PartyView {
 
   String get judgeHint => config.hasDedicatedGm ? t.partyJudgeGm : t.partyJudgeOthers;
 
+  /// « En cas de doute, le maître du jeu (ou l'équipe adverse) tranche. »
+  Widget judgeCall() => body(t.partyJudgeCall, size: 11, color: colors.muted);
+
   Widget skipButton(String label, {Key key = const ValueKey('partySkip')}) => Center(
         child: TextButton(
           key: key,
@@ -324,35 +329,18 @@ class _PartyView {
       );
 
   /// Le pitch, avec ses [shown] premiers mots ; les noms en couleur.
-  Widget pitchCard(PitchQuestion q, int shown) {
-    final spans = <InlineSpan>[];
-    for (var i = 0; i < shown && i < q.tokens.length; i++) {
-      final token = q.tokens[i];
-      if (i > 0) spans.add(const TextSpan(text: ' '));
-      if (token.isName) {
-        final c = token.color!;
-        spans.add(TextSpan(text: token.prefix));
-        spans.add(TextSpan(
-          text: settings.colorblindMode ? '${token.text} ${AppColors.symbolForNameColor(c)}' : token.text,
-          style: TextStyle(color: colors.forNameColor(c), fontWeight: FontWeight.w800),
-        ));
-        spans.add(TextSpan(text: token.suffix));
-      } else {
-        spans.add(TextSpan(text: token.display));
-      }
-    }
-    return panel(
-      ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 90),
-        child: Text.rich(
-          TextSpan(children: spans),
-          key: const ValueKey('partyPitch'),
-          textAlign: TextAlign.center,
-          style: AppTextStyles.body(size: 18, weight: FontWeight.w600, color: colors.cream).copyWith(height: 1.4),
+  Widget pitchCard(PitchQuestion q, int shown) => panel(
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 90),
+          child: PartyPitchText(
+            key: const ValueKey('partyPitch'),
+            question: q,
+            shown: shown,
+            colors: colors,
+            colorblind: settings.colorblindMode,
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget answerBlock(PitchQuestion q, {bool actor = false}) => Column(
         children: [
@@ -482,6 +470,8 @@ class _PartyView {
             ),
           const SizedBox(height: 6),
           judgeButtons(),
+          const SizedBox(height: 4),
+          judgeCall(),
         ] else ...[
           body(t.partyPointsInPlay(r.pointsAt(now)), size: 13, color: AppColors.goldBright, weight: FontWeight.w700),
           if (r.locked.isNotEmpty) body(t.partyHandPasses, size: 12, color: colors.muted),
@@ -697,6 +687,8 @@ class _PartyView {
         body(judgeHint, size: 12, color: colors.muted),
         const SizedBox(height: 6),
         judgeButtons(),
+        const SizedBox(height: 4),
+        judgeCall(),
         skipButton(t.partyStopTheme, key: const ValueKey('partyStopTheme')),
       ]);
     } else {
@@ -711,6 +703,8 @@ class _PartyView {
         panel(Column(
           children: [
             body(t.partyReferenceList, size: 12, weight: FontWeight.w800, color: AppColors.gold),
+            body(t.partyReferenceIndicative,
+                key: const ValueKey('partyReferenceIndicative'), size: 11, color: colors.muted),
             const SizedBox(height: 8),
             if (theme.reference.isEmpty)
               body(t.partyReferenceToComplete, size: 13, color: colors.muted)
@@ -796,6 +790,8 @@ class _PartyView {
           ),
           const SizedBox(height: 8),
           judgeButtons(),
+          const SizedBox(height: 4),
+          judgeCall(),
         ]);
       } else {
         if (f.locked.isNotEmpty) children.add(body(t.partyHandPasses, size: 12, color: colors.muted));

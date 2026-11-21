@@ -2242,7 +2242,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Un jeu de plateau ciné, entre amis ou en famille : un seul téléphone posé entre les équipes, 3 manches et une finale, environ 25 minutes.'**
+  /// **'Un jeu de plateau ciné, entre amis ou en famille : chacun sur son téléphone, ou un seul téléphone posé entre les équipes. 3 manches et une finale, environ 25 minutes.'**
   String get partyIntro;
 
   /// No description provided for @partyAudience.
@@ -2754,6 +2754,408 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'SCORES'**
   String get partyScores;
+
+  /// No description provided for @partyHowToPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'COMMENT JOUER ?'**
+  String get partyHowToPlay;
+
+  /// No description provided for @partyLinkConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'📱 Chacun son téléphone'**
+  String get partyLinkConnected;
+
+  /// No description provided for @partyLinkSingle.
+  ///
+  /// In fr, this message translates to:
+  /// **'🎲 Un seul téléphone'**
+  String get partyLinkSingle;
+
+  /// No description provided for @partyLinkConnectedHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque joueur ouvre Plot Twisted sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !'**
+  String get partyLinkConnectedHelp;
+
+  /// No description provided for @partyLinkSingleHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul téléphone posé entre les équipes, sans internet. Finale « Double twist ».'**
+  String get partyLinkSingleHelp;
+
+  /// No description provided for @partyJoinOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'📲 REJOINDRE UNE SOIRÉE'**
+  String get partyJoinOpen;
+
+  /// No description provided for @partyYourName.
+  ///
+  /// In fr, this message translates to:
+  /// **'TON PRÉNOM'**
+  String get partyYourName;
+
+  /// No description provided for @partyYourNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get partyYourNameHint;
+
+  /// No description provided for @partyConnectedRolesHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les joueurs rejoignent la soirée avec son code et choisissent leur équipe. Le maître du jeu se décide dans le salon.'**
+  String get partyConnectedRolesHelp;
+
+  /// No description provided for @partyCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'CRÉER LA SOIRÉE'**
+  String get partyCreate;
+
+  /// No description provided for @partyErrorName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faut un prénom.'**
+  String get partyErrorName;
+
+  /// No description provided for @partyConnecting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion…'**
+  String get partyConnecting;
+
+  /// No description provided for @partyErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mode connecté n\'est pas disponible sur cet appareil. Jouez sur un seul téléphone.'**
+  String get partyErrorUnavailable;
+
+  /// No description provided for @partyErrorNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Vérifie ton réseau et réessaie.'**
+  String get partyErrorNetwork;
+
+  /// No description provided for @partyJoinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'REJOINDRE UNE SOIRÉE'**
+  String get partyJoinTitle;
+
+  /// No description provided for @partyCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'CODE DE LA SOIRÉE'**
+  String get partyCodeLabel;
+
+  /// No description provided for @partyJoinCodeHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'4 lettres, affichées sur le téléphone de l\'hôte.'**
+  String get partyJoinCodeHelp;
+
+  /// No description provided for @partyJoinGo.
+  ///
+  /// In fr, this message translates to:
+  /// **'REJOINDRE'**
+  String get partyJoinGo;
+
+  /// No description provided for @partyErrorNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune soirée avec ce code.'**
+  String get partyErrorNotFound;
+
+  /// No description provided for @partyErrorExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette soirée date de plus de 24 heures.'**
+  String get partyErrorExpired;
+
+  /// No description provided for @partyErrorEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette soirée est terminée.'**
+  String get partyErrorEnded;
+
+  /// No description provided for @partyRoomCodeHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.'**
+  String get partyRoomCodeHelp;
+
+  /// No description provided for @partyRoomPlayers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 joueur} other{{count} joueurs}}'**
+  String partyRoomPlayers(int count);
+
+  /// No description provided for @partyRoomTapTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche une équipe pour la rejoindre.'**
+  String get partyRoomTapTeam;
+
+  /// No description provided for @partyRoomYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} (toi)'**
+  String partyRoomYou(String name);
+
+  /// No description provided for @partyRoomGmCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'🎙 Maître du jeu'**
+  String get partyRoomGmCard;
+
+  /// No description provided for @partyRoomGmHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de joueurs impair : un joueur peut être maître du jeu. Il n\'est dans aucune équipe, lit les questions et valide les réponses. Sinon, le rôle tourne.'**
+  String get partyRoomGmHelp;
+
+  /// No description provided for @partyRoomGmFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libre : touche pour être maître du jeu'**
+  String get partyRoomGmFree;
+
+  /// No description provided for @partyRoomEmptyTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne pour l\'instant'**
+  String get partyRoomEmptyTeam;
+
+  /// No description provided for @partyRoomWaitHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente du lancement par {name}…'**
+  String partyRoomWaitHost(String name);
+
+  /// No description provided for @partyRoomProblemTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faut au moins un joueur dans « {team} ».'**
+  String partyRoomProblemTeam(String team);
+
+  /// No description provided for @partyRoomProblemPlayers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faut au moins 2 joueurs.'**
+  String get partyRoomProblemPlayers;
+
+  /// No description provided for @partyRoomProblemTooMany.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 joueurs au plus.'**
+  String get partyRoomProblemTooMany;
+
+  /// No description provided for @partyRoomProblemNoTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque joueur doit choisir une équipe.'**
+  String get partyRoomProblemNoTeam;
+
+  /// No description provided for @partyRoomQuitHostBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La soirée se terminera pour tous les joueurs.'**
+  String get partyRoomQuitHostBody;
+
+  /// No description provided for @partyRoomQuitGuestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu pourras revenir avec le même code.'**
+  String get partyRoomQuitGuestBody;
+
+  /// No description provided for @partyMeTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi : {name} · {team}'**
+  String partyMeTeam(String name, String team);
+
+  /// No description provided for @partyMeGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi : {name} · maître du jeu'**
+  String partyMeGm(String name);
+
+  /// No description provided for @partyWaitPilot.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de {name}…'**
+  String partyWaitPilot(String name);
+
+  /// No description provided for @partyYourTurnAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'À vous ! Répondez à voix haute.'**
+  String get partyYourTurnAnswer;
+
+  /// No description provided for @partyLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'✗ BLOQUÉS'**
+  String get partyLocked;
+
+  /// No description provided for @partyListen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} : écoutez la question !'**
+  String partyListen(String team);
+
+  /// No description provided for @partyChoosing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} choisit…'**
+  String partyChoosing(String team);
+
+  /// No description provided for @partyReadBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question pour {team}, lue par {reader}'**
+  String partyReadBy(String team, String reader);
+
+  /// No description provided for @partyTheGm.
+  ///
+  /// In fr, this message translates to:
+  /// **'le maître du jeu'**
+  String get partyTheGm;
+
+  /// No description provided for @partyCiteFilm.
+  ///
+  /// In fr, this message translates to:
+  /// **'À vous ! Citez un film !'**
+  String get partyCiteFilm;
+
+  /// No description provided for @partyDiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finale aux dés'**
+  String get partyDiceName;
+
+  /// No description provided for @partyDiceRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score !'**
+  String get partyDiceRules;
+
+  /// No description provided for @partyDiceRoll.
+  ///
+  /// In fr, this message translates to:
+  /// **'🎲 LANCER LES DÉS'**
+  String get partyDiceRoll;
+
+  /// No description provided for @partyDiceRolled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} : {d1} + {d2} = {total}'**
+  String partyDiceRolled(String team, int d1, int d2, int total);
+
+  /// No description provided for @partyDiceWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les équipes lancent leurs dés…'**
+  String get partyDiceWaiting;
+
+  /// No description provided for @partyDiceHeadStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune lettre d\'avance} =1{1 lettre d\'avance} other{{count} lettres d\'avance}}'**
+  String partyDiceHeadStart(int count);
+
+  /// No description provided for @partyDiceGetReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêts ?'**
+  String get partyDiceGetReady;
+
+  /// No description provided for @partyDiceClue.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'ÉNIGME'**
+  String get partyDiceClue;
+
+  /// No description provided for @partyDiceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une lettre de plus chaque seconde. Tapez le titre !'**
+  String get partyDiceHint;
+
+  /// No description provided for @partyProposalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre du film'**
+  String get partyProposalHint;
+
+  /// No description provided for @partyPropose.
+  ///
+  /// In fr, this message translates to:
+  /// **'PROPOSER'**
+  String get partyPropose;
+
+  /// No description provided for @partyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raté ! Bloqués {seconds} s'**
+  String partyBlocked(int seconds);
+
+  /// No description provided for @partyDiceWinner.
+  ///
+  /// In fr, this message translates to:
+  /// **'{team} trouve « {title} » et gagne la soirée !'**
+  String partyDiceWinner(String team, String title);
+
+  /// No description provided for @partyDiceNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne n\'a trouvé : c\'était « {title} ».'**
+  String partyDiceNobody(String title);
+
+  /// No description provided for @partyRematchWait.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'hôte peut lancer une revanche.'**
+  String get partyRematchWait;
+
+  /// No description provided for @partyEndedHostLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'hôte a quitté la soirée.'**
+  String get partyEndedHostLeft;
+
+  /// No description provided for @partyEndedHostGone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'hôte ne répond plus : la soirée est terminée.'**
+  String get partyEndedHostGone;
+
+  /// No description provided for @partyHostLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'hôte ne répond plus… On l\'attend.'**
+  String get partyHostLate;
+
+  /// Règle du jeu, à la configuration et dans le salon. Juste avec ou sans maître du jeu dédié.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réponses sont validées par le maître du jeu (ou l\'équipe adverse) : en cas de doute, sa décision l\'emporte.'**
+  String get partyRulesJudging;
+
+  /// Sous les boutons ✓ ✗ des réponses à voix haute (manches 1 et 3, Double twist).
+  ///
+  /// In fr, this message translates to:
+  /// **'En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'**
+  String get partyJudgeCall;
+
+  /// En tête de la liste de référence du ping-pong (manche 3).
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.'**
+  String get partyReferenceIndicative;
 }
 
 class _AppLocalizationsDelegate

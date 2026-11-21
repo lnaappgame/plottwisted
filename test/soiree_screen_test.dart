@@ -80,6 +80,11 @@ void main() {
   testWidgets('configuration : MJ proposé si le nombre de joueurs est impair, puis lancement', (tester) async {
     await _pump(tester, const SoireeSetupScreen());
     expect(find.text('POUR QUI ?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyRulesJudging')), findsOneWidget, reason: 'règle de validation annoncée');
+    // Par défaut : chacun son téléphone (joueurs et MJ décidés dans le salon).
+    expect(find.byKey(const ValueKey('partyCreate')), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyPlayersPlus')), findsNothing);
+    await _tap(tester, 'partyLink:single');
     expect(find.byKey(const ValueKey('partyGm:dedicated')), findsNothing, reason: '4 joueurs : le rôle tourne');
     await _tap(tester, 'partyPlayersPlus');
     expect(find.byKey(const ValueKey('partyGm:dedicated')), findsOneWidget, reason: '5 joueurs : MJ proposé');
@@ -107,6 +112,7 @@ void main() {
     expect(find.byKey(const ValueKey('partyBuzzer1')), findsOneWidget);
     await _tap(tester, 'partyBuzzer0');
     expect(find.text('🔔 À Les Rouges de répondre !'), findsOneWidget);
+    expect(find.text('En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'), findsOneWidget);
     // La réponse n'apparaît que tant que le MJ garde le doigt appuyé.
     final answer = '${plan.pitches.first.answer} (${plan.pitches.first.year})';
     expect(find.text(answer), findsNothing);
@@ -144,6 +150,7 @@ void main() {
     await _tap(tester, 'partyWrong'); // Les Bleus sèchent
     expect(find.text('Point pour Les Rouges ! +3'), findsOneWidget);
     expect(find.text('LISTE DE RÉFÉRENCE'), findsOneWidget);
+    expect(find.text('Liste indicative : c\'est le maître du jeu (ou l\'équipe adverse) qui tranche.'), findsOneWidget);
     await _tap(tester, 'partyNext');
     await _tap(tester, 'partyStopTheme');
     await _tap(tester, 'partyNext');
@@ -152,6 +159,7 @@ void main() {
     expect(find.text('DOUBLE TWIST'), findsOneWidget);
     await _tap(tester, 'partyGo');
     await _tap(tester, 'partyBuzzer1');
+    expect(find.text('En cas de doute, le maître du jeu (ou l\'équipe adverse) tranche.'), findsOneWidget);
     await _tap(tester, 'partyRight');
     expect(find.textContaining('Qui se cache derrière'), findsOneWidget);
     await _tap(tester, 'partyRight');

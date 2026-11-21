@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../soiree/party_config.dart';
+import '../soiree/party_content.dart';
 import '../theme/app_theme.dart';
 
 /// Couleurs des équipes du mode Soirée : rouge, bleu, vert, jaune.
@@ -192,6 +193,50 @@ class _HoldToRevealState extends State<HoldToReveal> {
             : Text(widget.hint,
                 textAlign: TextAlign.center, style: AppTextStyles.body(size: 13, color: widget.colors.muted)),
       ),
+    );
+  }
+}
+
+/// Le pitch avec ses [shown] premiers mots ; les noms de personnages en
+/// couleur (avec leur symbole en mode daltonien).
+class PartyPitchText extends StatelessWidget {
+  final PitchQuestion question;
+  final int shown;
+  final AppColors colors;
+  final bool colorblind;
+  final double size;
+
+  const PartyPitchText({
+    super.key,
+    required this.question,
+    required this.shown,
+    required this.colors,
+    required this.colorblind,
+    this.size = 18,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final spans = <InlineSpan>[];
+    for (var i = 0; i < shown && i < question.tokens.length; i++) {
+      final token = question.tokens[i];
+      if (i > 0) spans.add(const TextSpan(text: ' '));
+      if (token.isName) {
+        final c = token.color!;
+        spans.add(TextSpan(text: token.prefix));
+        spans.add(TextSpan(
+          text: colorblind ? '${token.text} ${AppColors.symbolForNameColor(c)}' : token.text,
+          style: TextStyle(color: colors.forNameColor(c), fontWeight: FontWeight.w800),
+        ));
+        spans.add(TextSpan(text: token.suffix));
+      } else {
+        spans.add(TextSpan(text: token.display));
+      }
+    }
+    return Text.rich(
+      TextSpan(children: spans),
+      textAlign: TextAlign.center,
+      style: AppTextStyles.body(size: size, weight: FontWeight.w600, color: colors.cream).copyWith(height: 1.4),
     );
   }
 }

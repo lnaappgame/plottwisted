@@ -1262,7 +1262,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyIntro =>
-      'A movie board game for friends or family: one phone set between the teams, 3 rounds and a final, about 25 minutes.';
+      'A movie board game for friends or family: everyone on their own phone, or one phone set between the teams. 3 rounds and a final, about 25 minutes.';
 
   @override
   String get partyAudience => 'WHO\'S PLAYING?';
@@ -1583,4 +1583,260 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyScores => 'SCORES';
+
+  @override
+  String get partyHowToPlay => 'HOW DO YOU PLAY?';
+
+  @override
+  String get partyLinkConnected => '📱 Everyone on their phone';
+
+  @override
+  String get partyLinkSingle => '🎲 One phone';
+
+  @override
+  String get partyLinkConnectedHelp =>
+      'Each player opens Plot Twisted on their own phone and joins the party with a code. Needs internet (Wi-Fi or mobile data). Dice final!';
+
+  @override
+  String get partyLinkSingleHelp =>
+      'One phone set between the teams, no internet needed. “Double twist” final.';
+
+  @override
+  String get partyJoinOpen => '📲 JOIN A PARTY';
+
+  @override
+  String get partyYourName => 'YOUR FIRST NAME';
+
+  @override
+  String get partyYourNameHint => 'First name';
+
+  @override
+  String get partyConnectedRolesHelp =>
+      'Players join the party with its code and pick their team. The game master is decided in the lobby.';
+
+  @override
+  String get partyCreate => 'CREATE THE PARTY';
+
+  @override
+  String get partyErrorName => 'Please enter a first name.';
+
+  @override
+  String get partyConnecting => 'Connecting…';
+
+  @override
+  String get partyErrorUnavailable =>
+      'Connected mode isn\'t available on this device. Play on one phone instead.';
+
+  @override
+  String get partyErrorNetwork =>
+      'Couldn\'t connect. Check your network and try again.';
+
+  @override
+  String get partyJoinTitle => 'JOIN A PARTY';
+
+  @override
+  String get partyCodeLabel => 'PARTY CODE';
+
+  @override
+  String get partyJoinCodeHelp => '4 letters, shown on the host\'s phone.';
+
+  @override
+  String get partyJoinGo => 'JOIN';
+
+  @override
+  String get partyErrorNotFound => 'No party with this code.';
+
+  @override
+  String get partyErrorExpired => 'This party is more than 24 hours old.';
+
+  @override
+  String get partyErrorEnded => 'This party is over.';
+
+  @override
+  String get partyRoomCodeHelp =>
+      'The other players open Plot Twisted, then Party Mode, “Join a party”, and type this code.';
+
+  @override
+  String partyRoomPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players',
+      one: '1 player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyRoomTapTeam => 'Tap a team to join it.';
+
+  @override
+  String partyRoomYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get partyRoomGmCard => '🎙 Game master';
+
+  @override
+  String get partyRoomGmHelp =>
+      'Odd number of players: one player can be the game master. They join no team, read the questions and judge the answers. Otherwise, the role rotates.';
+
+  @override
+  String get partyRoomGmFree => 'Free: tap to be the game master';
+
+  @override
+  String get partyRoomEmptyTeam => 'Nobody yet';
+
+  @override
+  String partyRoomWaitHost(String name) {
+    return 'Waiting for $name to start…';
+  }
+
+  @override
+  String partyRoomProblemTeam(String team) {
+    return '“$team” needs at least one player.';
+  }
+
+  @override
+  String get partyRoomProblemPlayers => 'You need at least 2 players.';
+
+  @override
+  String get partyRoomProblemTooMany => '30 players at most.';
+
+  @override
+  String get partyRoomProblemNoTeam => 'Every player must pick a team.';
+
+  @override
+  String get partyRoomQuitHostBody => 'The party will end for all players.';
+
+  @override
+  String get partyRoomQuitGuestBody => 'You can come back with the same code.';
+
+  @override
+  String partyMeTeam(String name, String team) {
+    return 'You: $name · $team';
+  }
+
+  @override
+  String partyMeGm(String name) {
+    return 'You: $name · game master';
+  }
+
+  @override
+  String partyWaitPilot(String name) {
+    return 'Waiting for $name…';
+  }
+
+  @override
+  String get partyYourTurnAnswer => 'Your turn! Answer out loud.';
+
+  @override
+  String get partyLocked => '✗ LOCKED';
+
+  @override
+  String partyListen(String team) {
+    return '$team: listen to the question!';
+  }
+
+  @override
+  String partyChoosing(String team) {
+    return '$team is choosing…';
+  }
+
+  @override
+  String partyReadBy(String team, String reader) {
+    return 'Question for $team, read by $reader';
+  }
+
+  @override
+  String get partyTheGm => 'the game master';
+
+  @override
+  String get partyCiteFilm => 'Your turn! Name a film!';
+
+  @override
+  String get partyDiceName => 'Dice final';
+
+  @override
+  String get partyDiceRules =>
+      'Each team rolls 2 dice. Its score times the dice gives it a head start: letters of the title shown in advance. Then one more letter appears every second, for everyone. The first team to type the right title wins the party, whatever its score!';
+
+  @override
+  String get partyDiceRoll => '🎲 ROLL THE DICE';
+
+  @override
+  String partyDiceRolled(String team, int d1, int d2, int total) {
+    return '$team: $d1 + $d2 = $total';
+  }
+
+  @override
+  String get partyDiceWaiting => 'The teams are rolling their dice…';
+
+  @override
+  String partyDiceHeadStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letters head start',
+      one: '1 letter head start',
+      zero: 'No head start',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get partyDiceGetReady => 'Ready?';
+
+  @override
+  String get partyDiceClue => 'THE RIDDLE';
+
+  @override
+  String get partyDiceHint => 'One more letter every second. Type the title!';
+
+  @override
+  String get partyProposalHint => 'The film\'s title';
+
+  @override
+  String get partyPropose => 'GUESS';
+
+  @override
+  String partyBlocked(int seconds) {
+    return 'Wrong! Locked for $seconds s';
+  }
+
+  @override
+  String partyDiceWinner(String team, String title) {
+    return '$team finds “$title” and wins the party!';
+  }
+
+  @override
+  String partyDiceNobody(String title) {
+    return 'Nobody found it: it was “$title”.';
+  }
+
+  @override
+  String get partyRematchWait => 'The host can start a rematch.';
+
+  @override
+  String get partyEndedHostLeft => 'The host left the party.';
+
+  @override
+  String get partyEndedHostGone =>
+      'The host isn\'t responding: the party is over.';
+
+  @override
+  String get partyHostLate => 'The host isn\'t responding… Waiting.';
+
+  @override
+  String get partyRulesJudging =>
+      'Answers are judged by the game master (or the other team): when in doubt, their call is final.';
+
+  @override
+  String get partyJudgeCall =>
+      'When in doubt, the game master (or the other team) has the final say.';
+
+  @override
+  String get partyReferenceIndicative =>
+      'Reference list only: the game master (or the other team) has the final say.';
 }
