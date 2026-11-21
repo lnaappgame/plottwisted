@@ -1741,7 +1741,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String partyChoosing(String team) {
-    return '$team is choosing…';
+    return '$team: answering…';
   }
 
   @override
@@ -1760,7 +1760,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyDiceRules =>
-      'Each team rolls 2 dice. Its score times the dice gives it a head start: letters of the title shown in advance. Then one more letter appears every second, for everyone. The first team to type the right title wins the party, whatever its score!';
+      'Each team rolls 2 dice. Its score times the dice gives it a head start: letters of the title shown in advance. Then one more letter appears every second, for everyone. The first team to type the right title wins the party, whatever its score! Once per final, each team can hit PAUSE for 10 s: no new letters, and the other teams can no longer see the letters.';
+
+  @override
+  String get partyPauseButton => '⏸ PAUSE 10 S';
+
+  @override
+  String get partyPauseUsed => '⏸ Pause used';
+
+  @override
+  String partyPauseOther(String team, int seconds) {
+    return '⏸ $team: pause! Letters hidden for $seconds s';
+  }
+
+  @override
+  String partyPauseMine(int seconds) {
+    return '⏸ Your pause: $seconds s left';
+  }
 
   @override
   String get partyDiceRoll => '🎲 ROLL THE DICE';
@@ -1807,7 +1823,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String partyDiceWinner(String team, String title) {
-    return '$team finds “$title” and wins the party!';
+    return '“$title”! Victory for $team!';
   }
 
   @override

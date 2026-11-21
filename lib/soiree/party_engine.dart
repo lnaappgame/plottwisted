@@ -108,6 +108,9 @@ class PartyEngine {
 
   void proposeTitle(int team, String text) => _send(ProposeTitleAction(now, team, text));
 
+  /// Finale aux dés : « PAUSE 10 s » de l'équipe [team].
+  void pause(int team) => _send(PauseAction(now, team));
+
   void _send(PartyAction action) => transport.send(action);
 
   // ─── Application des actions reçues ───

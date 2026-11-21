@@ -39,6 +39,7 @@ sealed class PartyAction {
       'timeout' => TurnTimeoutAction(at, i('team'), by: by),
       'roll' => RollDiceAction(at, i('team'), i('d1'), i('d2'), by: by),
       'propose' => ProposeTitleAction(at, i('team'), json['text'] as String, by: by),
+      'pause' => PauseAction(at, i('team'), by: by),
       final other => throw FormatException('Action inconnue : $other'),
     };
   }
@@ -136,6 +137,18 @@ class RollDiceAction extends PartyAction {
   String get type => 'roll';
   @override
   Map<String, Object?> get fields => {'team': team, 'd1': d1, 'd2': d2};
+}
+
+/// Finale aux dés : l'équipe [team] met « PAUSE 10 s » (une fois par
+/// finale). Plus aucune lettre ne s'ajoute, et les autres équipes ne voient
+/// plus les lettres pendant 10 s (décision de Damien, 21/11).
+class PauseAction extends PartyAction {
+  final int team;
+  const PauseAction(super.atMs, this.team, {super.by});
+  @override
+  String get type => 'pause';
+  @override
+  Map<String, Object?> get fields => {'team': team};
 }
 
 /// Finale aux dés : proposition de titre tapée au clavier.

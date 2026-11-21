@@ -513,6 +513,117 @@ void main() {
       expect(h.engine.winners, [1]);
     });
 
+    group('PAUSE 10 s', () {
+      /// Finale aux dés à 3 équipes, scores à 0 (aucune lettre d'avance),
+      /// tout le monde a lancé : la course commence après le compte à rebours.
+      (_Harness, DiceFinal) racing() {
+        final plan = PartyPlan(
+          pitches: const [],
+          choices: const [],
+          themes: const [],
+          finals: [_pitch(10, bonus: true, answer: 'MISSION : IMPOSSIBLE')],
+        );
+        final h = _Harness(3, plan: plan, link: PartyLink.connected);
+        h.engine.startParty();
+        for (var r = 0; r < 4; r++) {
+          h.engine.startRound();
+        }
+        final f = h.engine.finaleRound as DiceFinal;
+        for (var t = 0; t < 3; t++) {
+          h.transport.send(RollDiceAction(h.engine.now, t, 1, 1));
+        }
+        expect(f.step, DiceStep.racing);
+        return (h, f);
+      }
+
+      test('pas de pause pendant le compte à rebours', () {
+        final (h, f) = racing();
+        expect(f.canPause(0, h.engine.now), isFalse);
+        h.engine.pause(0);
+        expect(f.pauses, isEmpty);
+        h.wait(PartyRules.diceCountdownMs);
+        expect(f.canPause(0, h.engine.now), isTrue);
+      });
+
+      test('la révélation s\'arrête 10 s pour tout le monde, puis reprend', () {
+        final (h, f) = racing();
+        h.wait(PartyRules.diceCountdownMs + 2500);
+        expect(f.revealedFor(1, h.engine.now), 2);
+        h.engine.pause(0);
+        expect(f.pauseAt(h.engine.now)?.team, 0);
+        h.wait(6000);
+        expect(f.revealedFor(0, h.engine.now), 2, reason: 'figé pendant la pause');
+        expect(f.revealedFor(1, h.engine.now), 2);
+        expect(f.pauseRemainingMs(h.engine.now), 4000);
+        h.wait(4000);
+        expect(f.pauseAt(h.engine.now), isNull, reason: '10 s plus tard');
+        expect(f.revealedFor(1, h.engine.now), 2);
+        h.wait(1000);
+        expect(f.revealedFor(1, h.engine.now), 3, reason: 'la révélation reprend');
+      });
+
+      test('seule l\'équipe qui a mis pause voit encore les lettres', () {
+        final (h, f) = racing();
+        h.wait(PartyRules.diceCountdownMs + 4200);
+        final before = f.maskFor(2, h.engine.now);
+        h.engine.pause(2);
+        expect(f.hiddenFor(2, h.engine.now), isFalse);
+        expect(f.maskFor(2, h.engine.now), before);
+        for (final other in [0, 1]) {
+          expect(f.hiddenFor(other, h.engine.now), isTrue);
+          expect(f.maskFor(other, h.engine.now), '??????? : ??????????');
+        }
+        h.wait(PartyRules.dicePauseMs);
+        expect(f.hiddenFor(0, h.engine.now), isFalse);
+        expect(f.maskFor(0, h.engine.now).contains('?'), isFalse);
+      });
+
+      test('une pause par équipe, jamais deux en même temps', () {
+        final (h, f) = racing();
+        h.wait(PartyRules.diceCountdownMs);
+        h.engine.pause(0);
+        h.wait(3000);
+        expect(f.canPause(1, h.engine.now), isFalse, reason: 'bouton grisé pendant la pause des autres');
+        h.engine.pause(1);
+        expect(f.pauses, hasLength(1));
+        h.wait(PartyRules.dicePauseMs);
+        h.engine.pause(0);
+        expect(f.pauses, hasLength(1), reason: 'déjà utilisée');
+        expect(f.canPause(0, h.engine.now), isFalse);
+        h.engine.pause(1);
+        expect(f.pauses.map((p) => p.team), [0, 1]);
+        // Deux pauses presque simultanées (horloges des téléphones) : la
+        // seconde, même horodatée un peu plus tôt, est refusée.
+        h.wait(PartyRules.dicePauseMs);
+        h.transport.send(PauseAction(h.engine.now, 2));
+        expect(f.pauses, hasLength(3));
+        final (h2, f2) = racing();
+        h2.wait(PartyRules.diceCountdownMs + 1000);
+        h2.transport.send(PauseAction(h2.engine.now, 0));
+        h2.transport.send(PauseAction(h2.engine.now - 300, 1));
+        expect(f2.pauses.map((p) => p.team), [0]);
+      });
+
+      test('pendant la pause, tout le monde peut proposer un titre', () {
+        final (h, f) = racing();
+        h.wait(PartyRules.diceCountdownMs + 1000);
+        h.engine.pause(0);
+        h.wait(2000);
+        h.engine.proposeTitle(1, 'Mission impossible');
+        expect(f.step, DiceStep.won);
+        expect(f.winner, 1, reason: 'de mémoire, malgré les lettres cachées');
+        expect(f.pauseAt(h.engine.now), isNull, reason: 'finale terminée');
+      });
+
+      test('l\'action voyage en JSON', () {
+        final a = PartyAction.fromJson(const PauseAction(1234, 2, by: 'uid').toJson());
+        expect(a, isA<PauseAction>());
+        expect((a as PauseAction).team, 2);
+        expect(a.atMs, 1234);
+        expect(a.by, 'uid');
+      });
+    });
+
     test('ordre des lettres : le même pour tous (graine), toutes les lettres une seule fois', () {
       final a = PartyRules.revealOrder('MISSION : IMPOSSIBLE', 42);
       expect(a, PartyRules.revealOrder('MISSION : IMPOSSIBLE', 42));

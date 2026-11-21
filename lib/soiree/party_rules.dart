@@ -22,6 +22,9 @@ class PartyRules {
   /// Finale aux dés : une mauvaise proposition bloque l'équipe 3 s.
   static const int wrongGuessBlockMs = 3000;
 
+  /// Finale aux dés : durée de la « PAUSE 10 s » (une par équipe).
+  static const int dicePauseMs = 10000;
+
   // ─── Points ───
   static const int pitchBonusPoints = 1;
   static const int choicePoints = 2;
@@ -107,6 +110,10 @@ class PartyRules {
       for (var i = 0; i < chars.length; i++) !isLetterOrDigit(chars[i]) || shown.contains(i) ? chars[i] : '_',
     ].join();
   }
+
+  /// Le titre caché pendant la pause d'une autre équipe : chaque lettre
+  /// devient « ? », espaces et ponctuation restent.
+  static String hiddenMask(String title) => title.split('').map((c) => isLetterOrDigit(c) ? '?' : c).join();
 
   // ─── Tolérance de saisie ───
   static const Map<String, String> _accents = {

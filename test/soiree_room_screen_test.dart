@@ -295,7 +295,7 @@ void main() {
     expect(find.text(q.question), findsOneWidget);
     await _tap(tester, 'partyShowKeys');
     expect(r.step, ChoiceStep.answering);
-    expect(find.text('Les Rouges choisit…'), findsOneWidget);
+    expect(find.text('Les Rouges : réponse en cours…'), findsOneWidget);
     host.choose(0, q.correct);
     await _settle(tester);
     expect(find.text('Bonne réponse ! +2'), findsOneWidget);
@@ -358,6 +358,29 @@ void main() {
     table.server.clock.advance(PartyRules.diceCountdownMs + 500);
     await tester.pump(const Duration(milliseconds: 150));
     expect(find.byKey(const ValueKey('partyDiceMask')), findsOneWidget);
+
+    // Les Rouges mettent PAUSE : chez Lina, lettres cachées, compte à
+    // rebours, message pour rire, et son bouton de pause grisé.
+    host.pause(0);
+    await _settle(tester);
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.byKey(const ValueKey('partyPauseBanner')), findsOneWidget);
+    expect(find.text('⏸ Les Rouges : pause ! Lettres cachées 10 s'), findsOneWidget);
+    expect(find.byKey(const ValueKey('partyPauseMessage')), findsOneWidget);
+    final hidden = tester.widget<Text>(find.byKey(const ValueKey('partyDiceMask'))).data!;
+    expect(hidden, PartyRules.hiddenMask(f.answer));
+    expect(tester.widget<OutlinedButton>(find.byKey(const ValueKey('partyPause'))).onPressed, isNull);
+    // 10 s plus tard, Lina met pause à son tour.
+    table.server.clock.advance(PartyRules.dicePauseMs + 100);
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.byKey(const ValueKey('partyPauseBanner')), findsNothing);
+    await _tap(tester, 'partyPause');
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(f.pauses.map((p) => p.team), [0, 1]);
+    expect(find.textContaining('Votre pause'), findsOneWidget);
+    expect(find.text('⏸ Pause utilisée'), findsOneWidget);
+
+    // Pendant sa pause, Lina propose : raté, bloquée 3 s, puis le bon titre.
     await _type(tester, 'partyProposal', 'Le Roi Scorpion');
     await _tap(tester, 'partyPropose');
     expect(find.byKey(const ValueKey('partyBlocked')), findsOneWidget);

@@ -444,6 +444,13 @@ enum DiceStep { rolling, racing, won }
 /// un compte à rebours, une lettre de plus se révèle chaque seconde pour
 /// tout le monde. La première équipe qui tape le bon titre gagne la
 /// partie, quel que soit le score ; une mauvaise proposition la bloque 3 s.
+///
+/// « PAUSE 10 s » (décision de Damien, 21/11) : une fois dans la finale,
+/// chaque équipe peut arrêter la révélation des lettres pendant 10 s, pour
+/// tout le monde. Pendant ce temps, seule cette équipe voit encore les
+/// lettres ; les autres les voient masquées, mais tout le monde peut
+/// proposer un titre. Jamais deux pauses en même temps. Tout se calcule sur
+/// l'horodatage de la pause (horloge commune), comme la révélation.
 class DiceFinal extends PartyRound {
   DiceFinal(super.teamCount, {required this.answer, required this.clue, required int seed, required this.scores})
       : revealOrder = PartyRules.revealOrder(answer, seed),
@@ -472,6 +479,9 @@ class DiceFinal extends PartyRound {
   final Map<int, int> _blockedUntil = {};
   int? winner;
 
+  /// Pauses de la finale, dans l'ordre : une par équipe au plus.
+  final List<({int team, int startMs})> pauses = [];
+
   @override
   bool get resolved => step == DiceStep.won;
 
@@ -482,19 +492,68 @@ class DiceFinal extends PartyRound {
     headStarts = const [];
     _blockedUntil.clear();
     winner = null;
+    pauses.clear();
   }
 
-  /// Lettres visibles par l'équipe [team] à l'instant [now].
+  /// Temps de course écoulé à [now], pauses déduites.
+  int raceElapsedMs(int now) {
+    var elapsed = math.max(0, now - raceStartMs);
+    for (final p in pauses) {
+      final start = math.max(p.startMs, raceStartMs);
+      final end = math.min(p.startMs + PartyRules.dicePauseMs, now);
+      if (end > start) elapsed -= end - start;
+    }
+    return math.max(0, elapsed);
+  }
+
+  /// Lettres révélées pour l'équipe [team] à l'instant [now] (avance + une
+  /// par seconde de course, hors pauses).
   int revealedFor(int team, int now) {
     if (step == DiceStep.rolling || headStarts.isEmpty) return 0;
     if (step == DiceStep.won) return letterCount;
-    final elapsed = math.max(0, now - raceStartMs) ~/ PartyRules.diceRevealEveryMs;
+    final elapsed = raceElapsedMs(now) ~/ PartyRules.diceRevealEveryMs;
     return math.min(letterCount, headStarts[team] + elapsed);
   }
 
-  String maskFor(int team, int now) => PartyRules.mask(answer, revealOrder, revealedFor(team, now));
+  /// Ce que l'équipe [team] voit du titre : ses lettres révélées, ou des
+  /// « ? » pendant la pause d'une autre équipe.
+  String maskFor(int team, int now) => hiddenFor(team, now)
+      ? PartyRules.hiddenMask(answer)
+      : PartyRules.mask(answer, revealOrder, revealedFor(team, now));
 
   bool isBlocked(int team, int now) => now < (_blockedUntil[team] ?? 0);
+
+  /// La pause en cours à l'instant [now], ou null.
+  ({int team, int startMs})? pauseAt(int now) {
+    if (step != DiceStep.racing) return null;
+    for (final p in pauses) {
+      if (now >= p.startMs && now < p.startMs + PartyRules.dicePauseMs) return p;
+    }
+    return null;
+  }
+
+  /// Millisecondes de pause restantes à [now] (0 sans pause).
+  int pauseRemainingMs(int now) {
+    final p = pauseAt(now);
+    return p == null ? 0 : p.startMs + PartyRules.dicePauseMs - now;
+  }
+
+  bool hasPaused(int team) => pauses.any((p) => p.team == team);
+
+  /// Une pause qui commencerait à [atMs] chevaucherait-elle une autre ?
+  bool _overlapsPause(int atMs) => pauses.any((p) => (atMs - p.startMs).abs() < PartyRules.dicePauseMs);
+
+  /// L'équipe [team] peut-elle mettre pause à [now] ? Pendant la course
+  /// (après le compte à rebours), une seule fois, et pas pendant la pause
+  /// d'une autre équipe.
+  bool canPause(int team, int now) =>
+      step == DiceStep.racing && validTeam(team) && now >= raceStartMs && !hasPaused(team) && !_overlapsPause(now);
+
+  /// Lettres masquées pour l'équipe [team] : une autre équipe a mis pause.
+  bool hiddenFor(int team, int now) {
+    final p = pauseAt(now);
+    return p != null && p.team != team;
+  }
 
   @override
   bool applyInQuestion(PartyAction action, PartyAward award) {
@@ -522,6 +581,10 @@ class DiceFinal extends PartyRound {
         } else {
           _blockedUntil[team] = atMs + PartyRules.wrongGuessBlockMs;
         }
+        return true;
+      case PauseAction(:final team, :final atMs):
+        if (!canPause(team, atMs)) return false;
+        pauses.add((team: team, startMs: atMs));
         return true;
       case SkipAction():
         if (step == DiceStep.won) return false;

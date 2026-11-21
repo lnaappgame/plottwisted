@@ -1750,7 +1750,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String partyChoosing(String team) {
-    return '$team choisit…';
+    return '$team : réponse en cours…';
   }
 
   @override
@@ -1769,7 +1769,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyDiceRules =>
-      'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score !';
+      'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus aucune lettre ne s\'ajoute, et les autres équipes ne voient plus les lettres.';
+
+  @override
+  String get partyPauseButton => '⏸ PAUSE 10 S';
+
+  @override
+  String get partyPauseUsed => '⏸ Pause utilisée';
+
+  @override
+  String partyPauseOther(String team, int seconds) {
+    return '⏸ $team : pause ! Lettres cachées $seconds s';
+  }
+
+  @override
+  String partyPauseMine(int seconds) {
+    return '⏸ Votre pause : encore $seconds s';
+  }
 
   @override
   String get partyDiceRoll => '🎲 LANCER LES DÉS';
@@ -1817,7 +1833,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String partyDiceWinner(String team, String title) {
-    return '$team trouve « $title » et gagne la soirée !';
+    return '« $title » ! Victoire : $team !';
   }
 
   @override

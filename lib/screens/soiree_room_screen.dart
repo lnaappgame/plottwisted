@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../data/soiree_data.dart';
+import '../data/soiree_pause_messages.dart';
 import '../l10n/app_localizations.dart';
 import '../services/analytics_service.dart';
 import '../services/app_settings.dart';
@@ -1137,6 +1138,7 @@ class _RoomView {
                 textAlign: TextAlign.center,
                 style: AppTextStyles.display(size: 72, color: AppColors.goldBright)),
           ] else ...[
+            if (pauseBanner(f, team, now) case final banner?) ...[banner, const SizedBox(height: 10)],
             body(t.partyDiceClue, size: 12, weight: FontWeight.w800, color: AppColors.gold),
             const SizedBox(height: 4),
             panel(PartyPitchText(
@@ -1184,6 +1186,59 @@ class _RoomView {
         ),
       );
 
+  /// « PAUSE 10 s » en cours : qui l'a mise, compte à rebours, et un message
+  /// pour rire (voir lib/data/soiree_pause_messages.dart), différent pour
+  /// l'équipe qui a mis pause et pour les autres.
+  Widget? pauseBanner(DiceFinal f, int? team, int now) {
+    final p = f.pauseAt(now);
+    if (p == null) return null;
+    final seconds = (f.pauseRemainingMs(now) / 1000).ceil();
+    final mine = team == p.team;
+    final pauser = teams[p.team];
+    final message = pickPauseMessage(
+      audience: mine ? PauseAudience.mine : PauseAudience.others,
+      family: e.config.family,
+      seed: p.startMs ~/ 1000 + (team ?? teams.length),
+    );
+    final credit = message.credit(settings.locale);
+    final text = message.text(settings.locale, team: pauser.name);
+    final shown = !message.isQuote
+        ? text
+        : settings.locale == 'en'
+            ? '“$text”'
+            : '« $text »';
+    return Container(
+      key: const ValueKey('partyPauseBanner'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: partyTeamColor(pauser).withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.goldBright, width: 2),
+      ),
+      child: Column(
+        children: [
+          Text(mine ? t.partyPauseMine(seconds) : t.partyPauseOther(pauser.name, seconds),
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(size: 14, weight: FontWeight.w800, color: partyTeamInk(pauser))),
+          Text('$seconds',
+              key: const ValueKey('partyPauseCountdown'),
+              style: AppTextStyles.display(size: 56, color: partyTeamInk(pauser))),
+          Text(
+            shown,
+            key: const ValueKey('partyPauseMessage'),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.body(size: 16, weight: FontWeight.w700, color: partyTeamInk(pauser))
+                .copyWith(fontStyle: message.isQuote ? FontStyle.italic : null),
+          ),
+          if (credit != null)
+            Text(credit,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.body(size: 11, color: partyTeamInk(pauser).withValues(alpha: 0.8))),
+        ],
+      ),
+    );
+  }
+
   /// La course de mon équipe : le titre avec mes lettres, la saisie.
   List<Widget> myRace(DiceFinal f, int team, int now) {
     final blockedMs = f.isBlocked(team, now) ? PartyRules.wrongGuessBlockMs : 0;
@@ -1221,6 +1276,19 @@ class _RoomView {
         color: partyTeamColor(teams[team]),
         textColor: partyTeamInk(teams[team]),
         onPressed: blocked ? null : () => s._propose(team),
+      ),
+      const SizedBox(height: 8),
+      // Une pause par équipe ; grisée pendant celle d'une autre équipe.
+      OutlinedButton(
+        key: const ValueKey('partyPause'),
+        onPressed: f.canPause(team, now) ? () => e.pause(team) : null,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          side: BorderSide(color: f.canPause(team, now) ? AppColors.goldBright : colors.muted),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: Text(f.hasPaused(team) ? t.partyPauseUsed : t.partyPauseButton,
+            style: AppTextStyles.display(size: 18, color: f.canPause(team, now) ? AppColors.goldBright : colors.muted)),
       ),
     ];
   }

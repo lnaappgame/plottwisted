@@ -3010,7 +3010,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyChoosing.
   ///
   /// In fr, this message translates to:
-  /// **'{team} choisit…'**
+  /// **'{team} : réponse en cours…'**
   String partyChoosing(String team);
 
   /// No description provided for @partyReadBy.
@@ -3040,8 +3040,32 @@ abstract class AppLocalizations {
   /// No description provided for @partyDiceRules.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score !'**
+  /// **'Chaque équipe lance 2 dés. Son score multiplié par les dés lui donne des lettres du titre d\'avance. Puis une lettre de plus s\'affiche chaque seconde, pour tout le monde. La première équipe qui tape le bon titre gagne la soirée, quel que soit son score ! Une fois dans la finale, chaque équipe peut mettre PAUSE 10 s : plus aucune lettre ne s\'ajoute, et les autres équipes ne voient plus les lettres.'**
   String get partyDiceRules;
+
+  /// No description provided for @partyPauseButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'⏸ PAUSE 10 S'**
+  String get partyPauseButton;
+
+  /// No description provided for @partyPauseUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'⏸ Pause utilisée'**
+  String get partyPauseUsed;
+
+  /// No description provided for @partyPauseOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'⏸ {team} : pause ! Lettres cachées {seconds} s'**
+  String partyPauseOther(String team, int seconds);
+
+  /// No description provided for @partyPauseMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'⏸ Votre pause : encore {seconds} s'**
+  String partyPauseMine(int seconds);
 
   /// No description provided for @partyDiceRoll.
   ///
@@ -3106,7 +3130,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyDiceWinner.
   ///
   /// In fr, this message translates to:
-  /// **'{team} trouve « {title} » et gagne la soirée !'**
+  /// **'« {title} » ! Victoire : {team} !'**
   String partyDiceWinner(String team, String title);
 
   /// No description provided for @partyDiceNobody.

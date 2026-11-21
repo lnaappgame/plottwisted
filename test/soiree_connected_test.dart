@@ -573,6 +573,48 @@ void main() {
       room.expectSameState();
     });
 
+    test('PAUSE 10 s en connecté : lettres cachées chez les autres, une pause à la fois', () async {
+      final room = await _Room.create();
+      addTearDown(room.dispose);
+      await room.start(_plan(pitches: 0, choices: 0, themes: 0));
+      for (var i = 0; i < 4; i++) {
+        await room.go(); // trois manches vides, puis la finale
+      }
+      final blue = room.guests[0];
+      final red = room.guests[1];
+      blue.e.rollDice(blue.team, math.Random(1));
+      red.e.rollDice(red.team, math.Random(2));
+      await settle();
+      room.wait(PartyRules.diceCountdownMs + 1500);
+      // Les Bleus et les Rouges appuient sur PAUSE presque ensemble : une
+      // seule pause passe, celle qui arrive la première au journal.
+      blue.e.pause(blue.team);
+      red.e.pause(red.team);
+      await settle();
+      for (final p in room.phones) {
+        final f = p.e.finaleRound as DiceFinal;
+        expect(f.pauses.map((x) => x.team), [blue.team], reason: p.name);
+        expect(f.hiddenFor(red.team, p.e.now), isTrue, reason: p.name);
+        expect(f.maskFor(red.team, p.e.now), PartyRules.hiddenMask(f.answer), reason: p.name);
+        expect(f.hiddenFor(blue.team, p.e.now), isFalse, reason: p.name);
+        expect(f.canPause(red.team, p.e.now), isFalse, reason: '${p.name} : bouton grisé');
+      }
+      // Les Rouges proposent quand même, de mémoire.
+      red.e.proposeTitle(red.team, 'Titanic');
+      await settle();
+      expect((room.host.e.finaleRound as DiceFinal).isBlocked(red.team, room.host.e.now), isTrue);
+      // 10 s plus tard : la révélation reprend, et les Rouges peuvent mettre pause.
+      room.wait(PartyRules.dicePauseMs + 200);
+      final f = room.host.e.finaleRound as DiceFinal;
+      expect(f.hiddenFor(red.team, room.host.e.now), isFalse);
+      expect(f.revealedFor(red.team, room.host.e.now), 1, reason: '1,7 s de course hors pause');
+      red.e.pause(red.team);
+      await settle();
+      expect(f.pauses.map((x) => x.team), [blue.team, red.team]);
+      expect(f.hiddenFor(blue.team, room.host.e.now), isTrue);
+      room.expectSameState();
+    });
+
     test('revanche : nouvelle partie dans le même salon, nouvelle graine', () async {
       final room = await _Room.create();
       addTearDown(room.dispose);

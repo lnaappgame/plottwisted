@@ -120,7 +120,11 @@ class PartyReferee {
       StartRoundAction() || NextAction() || SkipAction() => m.gm,
       GmReadyAction() => isReader(m),
       JudgeAction() => canJudge(m),
-      BuzzAction(:final team) || ChooseAction(:final team) || RollDiceAction(:final team) => m.team == team,
+      BuzzAction(:final team) ||
+      ChooseAction(:final team) ||
+      RollDiceAction(:final team) ||
+      PauseAction(:final team) =>
+        m.team == team,
       ProposeTitleAction(:final team, :final text) =>
         m.team == team && text.length <= PartyRoomLimits.maxProposalLength,
     };
