@@ -16,7 +16,7 @@ import '../theme/app_theme.dart';
 import '../widgets/ask_friend_link.dart';
 import '../widgets/joker_style.dart';
 import '../widgets/letter_keyboard.dart';
-import '../widgets/scifi_background.dart';
+import '../widgets/blurred_backdrop.dart';
 
 String _formatCountdown(Duration d) {
   final minutes = d.inMinutes;
@@ -196,7 +196,10 @@ class _JokerChip extends StatelessWidget {
 }
 
 class EnigmeScreen extends StatefulWidget {
-  const EnigmeScreen({super.key});
+  /// Fond de la page : gros plan flouté d'une région (PT 2 — Continent),
+  /// sinon le fond animé de la v1.
+  final ImageProvider? background;
+  const EnigmeScreen({super.key, this.background});
 
   @override
   State<EnigmeScreen> createState() => _EnigmeScreenState();
@@ -486,7 +489,8 @@ class _EnigmeScreenState extends State<EnigmeScreen> {
 
     final countdown = enigmeState.tempsAvantProchaineLettre;
 
-    return SciFiScaffold(
+    return AdaptiveBackdropScaffold(
+      image: widget.background,
       baseColor: colors.bgDeep,
       body: SafeArea(
         child: SingleChildScrollView(

@@ -426,6 +426,9 @@ class _Sprockets extends StatelessWidget {
   }
 }
 
+/// Ouvre le profil (avatar, pseudo) : aussi utilisé par la carte du Continent (PT 2).
+void showProfileDialog(BuildContext context) => showDialog(context: context, builder: (_) => const _ProfilDialog());
+
 class _ProfilDialog extends StatefulWidget {
   const _ProfilDialog();
 

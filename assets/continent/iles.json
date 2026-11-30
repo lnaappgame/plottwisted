@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "_doc": "Lieux spéciaux autour du continent. fx, fy = position en fraction de continent.jpg (0-1), en mer autour du continent : les îles sont des points de la carte (elles suivent glissement et zoom ; hors champ, une flèche au bord de l écran les signale). id = action câblée dans le code (defi, enigme, roue, arene, evenements, frise) ; un id inconnu s'affiche « bientôt ».",
+  "iles": [
+    {"id": "defi", "nom": "Phare du Défi", "nomUs": "Challenge Lighthouse", "sym": "🎯", "fx": 0.068, "fy": 0.19, "c1": "#E9E4DA", "c2": "#9B2B2B"},
+    {"id": "enigme", "nom": "Île de l'Énigme", "nomUs": "Riddle Island", "sym": "🔎", "fx": 0.92, "fy": 0.07, "c1": "#3B5BA8", "c2": "#0B1233"},
+    {"id": "roue", "nom": "Bobine du jour", "nomUs": "Daily Reel", "sym": "🎞️", "fx": 0.92, "fy": 0.925, "c1": "#F0CF7A", "c2": "#7A5A1F"},
+    {"id": "arene", "nom": "Arène", "nomUs": "Arena", "sym": "VS", "fx": 0.08, "fy": 0.935, "c1": "#B3242F", "c2": "#3A0C12"},
+    {"id": "evenements", "nom": "Archipel des événements", "nomUs": "Events Archipelago", "sym": "🎉", "fx": 0.9, "fy": 0.745, "c1": "#5B3A8C", "c2": "#1B1033"},
+    {"id": "frise", "nom": "Îles de la Frise", "nomUs": "Timeline Isles", "sym": "1930", "fx": 0.27, "fy": 0.95, "c1": "#444444", "c2": "#111111"}
+  ]
+}

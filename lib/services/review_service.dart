@@ -1,4 +1,5 @@
 import 'package:in_app_review/in_app_review.dart';
+import 'internal_build.dart';
 
 /// Demande d'avis via l'API native du store (Google Play / App Store) : une
 /// popup système standard (étoiles), affichée ou non selon le quota/la
@@ -10,6 +11,7 @@ class ReviewService {
   ReviewService({InAppReview? inAppReview}) : _inAppReview = inAppReview ?? InAppReview.instance;
 
   Future<void> requestReview() async {
+    if (kInternalBuild) return; // APK interne : jamais de demande d'avis au store
     try {
       if (await _inAppReview.isAvailable()) {
         await _inAppReview.requestReview();

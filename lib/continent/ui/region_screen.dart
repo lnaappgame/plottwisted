@@ -1,0 +1,523 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:provider/provider.dart';
+
+import '../../services/app_settings.dart';
+import '../../services/game_state.dart';
+import '../../theme/app_theme.dart';
+import '../data/continent_data.dart';
+import '../data/continent_map.dart';
+import '../logic/ad_policy.dart';
+import '../logic/continent_rules.dart';
+import '../logic/map_progress.dart';
+import 'common.dart';
+import 'indicators.dart';
+import 'map_layers.dart';
+import 'map_view.dart';
+import 'riddle_runner.dart';
+import 'zone_sheet.dart';
+
+/// Gros plan d'une région, avec navigation libre sur tout le continent : on
+/// glisse au-delà du cadre vers les régions voisines (le continent est peint
+/// dessous, le gros plan de la région au centre de l'écran par-dessus), on
+/// touche une zone d'une autre région pour l'ouvrir directement (le gros plan
+/// change de région sans repasser par le continent), et on revient sur la
+/// zone précédente pour la finir.
+class RegionScreen extends StatefulWidget {
+  final int regionId;
+  const RegionScreen({super.key, required this.regionId});
+
+  /// Fond flouté des pages d'énigme de cette région (petite version du gros plan).
+  static ImageProvider backgroundFor(int regionId) => regionBackdrop(regionId);
+
+  @override
+  State<RegionScreen> createState() => _RegionScreenState();
+}
+
+class _RegionScreenState extends State<RegionScreen> {
+  late final MapProgress _progress = context.read<MapProgress>();
+  late final MapLayers _continent = MapLayers.continentOf(_map);
+  final MapViewController _controller = MapViewController();
+
+  /// Région dont le gros plan est affiché (change pendant la navigation).
+  late int _regionId = widget.regionId;
+  MapLayers? _close; // gros plan affiché
+  int _switchToken = 0;
+
+  /// Zone touchée avant d'aller dans une autre région (« ↩ » pour y revenir).
+  int? _previousZone;
+  bool _busy = false;
+
+  /// Zone qui joue son animation de conquête (une fois).
+  int? _celebrate;
+
+  ContinentGame get _game => context.read<ContinentGame>();
+  ContinentMap get _map => _game.data.map;
+  MapRegion get _region => _map.regionById[_regionId]!;
+
+  @override
+  void initState() {
+    super.initState();
+    _progress.addListener(_onProgress);
+    // Reprise au prochain lancement : on reviendra sur ce gros plan.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _progress.setLastRegion(_regionId));
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _progress.removeListener(_onProgress);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final close = MapLayers.regionOf(_region);
+    await Future.wait([_continent.load(rootBundle), close.load(rootBundle)]);
+    _close = close;
+    await _refreshOverlays();
+    if (mounted) setState(() {});
+  }
+
+  void _onProgress() => _refreshOverlays();
+
+  Future<void> _refreshOverlays() async {
+    final rules = _game.rules, fresh = _progress.newZones;
+    final a = _continent.ready && await _continent.refresh(_map, rules, fresh);
+    final close = _close;
+    final b = close != null && close.ready && await close.refresh(_map, rules, fresh);
+    if ((a || b) && mounted) setState(() {});
+  }
+
+  /// Passe au gros plan d'une autre région (sans bouger la vue). L'ancien
+  /// gros plan reste affiché jusqu'à ce que le nouveau soit prêt.
+  Future<void> _switchRegion(int regionId) async {
+    if (regionId == _regionId) return;
+    final r = _map.regionById[regionId];
+    if (r == null || r.reserve || r.frame == null) return;
+    final token = ++_switchToken;
+    setState(() => _regionId = regionId); // titre et étoiles tout de suite
+    _progress.setLastRegion(regionId);
+    final close = MapLayers.regionOf(r);
+    await close.load(rootBundle);
+    await close.refresh(_map, _game.rules, _progress.newZones);
+    if (!mounted || token != _switchToken) return;
+    setState(() => _close = close);
+  }
+
+  /// Fin d'un glissement : le gros plan suit la région au centre de l'écran.
+  void _onViewSettled(Offset center) {
+    final z = _map.zoneById[_continent.zoneAt(center)];
+    if (z == null || z.isReserve) return;
+    _switchRegion(z.regionId);
+  }
+
+  /// Arrivée : la dernière zone jouée si elle est dans cette région (reprise),
+  /// sinon les zones jouables de la région au centre de l'écran.
+  Offset? _initialFocus() {
+    final rules = _game.rules;
+    final last = _map.zoneById[_progress.lastZoneId ?? -1];
+    if (last != null && last.regionId == widget.regionId) return last.label;
+    final open = _map.zonesOf(widget.regionId).where((z) => rules.openZones.contains(z.id)).toList();
+    if (open.isEmpty) return null;
+    return Offset(open.fold(0.0, (a, z) => a + z.label.dx) / open.length,
+        open.fold(0.0, (a, z) => a + z.label.dy) / open.length);
+  }
+
+  void _onZoneTap(MapZone z) {
+    final rules = _game.rules;
+    final en = isEn(context);
+    if (z.isReserve) {
+      showMapToast(context, tr(context, 'Terres inconnues', 'Unknown lands'),
+          tr(context, "Le continent s'agrandira ici plus tard.", 'The continent will grow here later.'));
+      return;
+    }
+    final region = _map.regionById[z.regionId]!;
+    if (!rules.regionOpen(z.regionId)) {
+      final t = _map.thresholdFor(z.regionId);
+      showMapToast(
+          context,
+          '🔒 ${region.nameFor(en ? 'en' : 'fr')}',
+          tr(context, 'Région verrouillée : il te faut $t ★ au total, tu en as ${rules.stars}.',
+              'Locked region: you need $t ★ in total, you have ${rules.stars}.'));
+      return;
+    }
+    if (_game.data.isComingSoon(z)) {
+      showMapToast(context, tr(context, '🎞️ Bientôt', '🎞️ Coming soon'),
+          tr(context, 'Les images de cette zone arrivent avec la prochaine série.',
+              'The pictures for this zone are coming with the next batch.'));
+      return;
+    }
+    if (!rules.zoneAccessible(z.id)) {
+      showMapToast(context, tr(context, 'Terre dans la brume', 'Land in the mist'),
+          tr(context, 'Conquiers une zone voisine pour la découvrir.', 'Conquer a neighbouring zone to discover it.'));
+      return;
+    }
+    if (z.regionId != _regionId) {
+      // Zone d'une autre région : on y passe directement, en gardant de quoi
+      // revenir sur la zone d'avant.
+      _previousZone = _progress.lastZoneId;
+      _switchRegion(z.regionId);
+    }
+    _openZone(z);
+  }
+
+  Future<void> _backToPrevious() async {
+    final z = _map.zoneById[_previousZone ?? -1];
+    if (z == null) return;
+    setState(() => _previousZone = null);
+    await _controller.panTo(z.label);
+    if (!mounted) return;
+    await _switchRegion(z.regionId);
+  }
+
+  Future<void> _openZone(MapZone z) async {
+    if (_busy) return;
+    _busy = true;
+    _progress.clearNewZone(z.id);
+    final index = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => ZoneSheet(zoneId: z.id),
+    );
+    if (!mounted) return;
+    if (index != null) {
+      _game.justConquered = null;
+      await RiddleRunner.open(context, zone: z, index: index, background: RegionScreen.backgroundFor(z.regionId));
+      if (!mounted) return;
+      final conquered = _game.justConquered;
+      if (conquered != null) {
+        // Animation de conquête : la carte va jusqu'à la zone, qui se colore
+        // de la teinte de la région et brille, puis le message de récompense.
+        _game.justConquered = null;
+        // Pub forcée au retour sur la carte après une zone conquise (seul
+        // réglage : ContinentAdPolicy ; sans effet dans la version interne).
+        if (ContinentAdPolicy.shouldShowAfterConquest(
+          now: DateTime.now(),
+          firstLaunchDay: context.read<AppSettings>().firstLaunchDay,
+          riddlesFoundSinceLastAd: _progress.riddlesSinceAd,
+        )) {
+          await context.read<GameState>().adService.showForcedAd();
+          _progress.markForcedAdShown();
+          if (!mounted) return;
+        }
+        final zone = _map.zoneById[conquered];
+        if (zone != null) {
+          await _controller.panTo(zone.label);
+          if (!mounted) return;
+          setState(() => _celebrate = conquered);
+          await Future<void>.delayed(const Duration(milliseconds: 1600));
+          if (!mounted) return;
+          setState(() => _celebrate = null); // animation jouée une fois
+        }
+      }
+      await showPendingMapEvents(context, _game);
+      if (!mounted) return;
+      if (_game.regionCelebrations.isNotEmpty) {
+        // Région terminée à 100 % : la fête a lieu sur le continent.
+        _busy = false;
+        Navigator.of(context).maybePop();
+        return;
+      }
+    }
+    _busy = false;
+  }
+
+  void _onMapTap(Offset point) {
+    // Dans le cadre du gros plan, son masque (plus fin) ; ailleurs, celui du continent.
+    var id = _close?.zoneAt(point) ?? 0;
+    if (id == 0) id = _continent.zoneAt(point);
+    final z = _map.zoneById[id];
+    if (z != null) _onZoneTap(z);
+  }
+
+  List<MapMarker> _markers(ContinentRules rules, MapProgress progress) {
+    final data = _game.data;
+    final out = <MapMarker>[];
+    final recommended = rules.recommendedZone(lastZoneId: progress.lastZoneId, inRegion: _regionId) ??
+        rules.recommendedZone(lastZoneId: progress.lastZoneId);
+    // Ordre de pose (les suivantes s'écartent des précédentes) : zones jouables
+    // de la région affichée, ses autres zones, puis celles des autres régions.
+    int rank(MapZone z) => (z.regionId == _regionId ? 0 : 2) + (rules.zoneAccessible(z.id) ? 0 : 1);
+    final zones = data.map.zones.where((z) => !z.isReserve).toList()..sort((a, b) => rank(a).compareTo(rank(b)));
+    for (final z in zones) {
+      final state = rules.stateOf(z.id, fresh: progress.newZones);
+      if (state == ZoneState.reserve || state == ZoneState.regionLocked) continue;
+      final label = _ZoneLabel(zone: z, state: state, onTap: () => _onZoneTap(z));
+      out.add(MapMarker(
+        key: ValueKey('zone-label-${z.id}'),
+        at: z.label,
+        avoidOverlap: true,
+        // Près du bord : décalée vers l'intérieur, jamais coupée.
+        keepOnScreen: true,
+        // Hors de la région affichée, une étiquette sans place est masquée.
+        optional: z.regionId != _regionId,
+        edgeHint: z.id == recommended?.id ? const EdgeHint(symbol: '★', alert: true) : null,
+        child: z.id == _celebrate
+            ? ConquestBurst(
+                key: ValueKey('conquest-${z.id}'),
+                color: data.map.regionById[z.regionId]!.color,
+                child: label,
+              )
+            : label,
+      ));
+    }
+    // Régions fermées : leur nom et le seuil d'étoiles, à leur place.
+    for (final r in data.map.regions) {
+      if (r.reserve || rules.regionOpen(r.id)) continue;
+      out.add(MapMarker(
+        key: ValueKey('region-lock-${r.id}'),
+        at: r.label,
+        avoidOverlap: true,
+        keepOnScreen: true,
+        optional: true,
+        child: _LockedRegionLabel(region: r, threshold: data.map.thresholdFor(r.id) ?? 0),
+      ));
+    }
+    if (recommended != null) {
+      // Flèche vers la zone conseillée : suit son étiquette, peinte par-dessus ;
+      // passe sous l'étiquette si le dessus est occupé.
+      out.add(MapMarker(
+        key: const ValueKey('zone-arrow'),
+        at: recommended.label,
+        attachTo: ValueKey('zone-label-${recommended.id}'),
+        child: BouncingArrow(label: tr(context, 'JOUE ICI', 'PLAY HERE')),
+        childBelow: BouncingArrow(label: tr(context, 'JOUE ICI', 'PLAY HERE'), pointUp: true),
+      ));
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = context.watch<MapProgress>();
+    final game = context.watch<GameState>();
+    final rules = _game.rules;
+    final region = _region;
+    final en = isEn(context);
+    final base = _continent.layer();
+    final close = _close?.layer(feather: true);
+    final previous = _map.zoneById[_previousZone ?? -1];
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF11315D),
+      body: Stack(
+        children: [
+          if (base == null || close == null)
+            const Center(child: CircularProgressIndicator(color: AppColors.goldBright))
+          else
+            Positioned.fill(
+              child: MapView(
+                contentSize: Size(_map.repereW, _map.repereH),
+                layers: [base, close],
+                tiltDeg: _map.tilt,
+                coverRect: _map.regionById[widget.regionId]!.frame,
+                initialFocus: _initialFocus(),
+                controller: _controller,
+                zoomButtons: true,
+                // Barre du haut (+ puce « ↩ zone précédente » quand elle est là).
+                topInset: MediaQuery.paddingOf(context).top + (previous != null ? 80 : 56),
+                bottomInset: 56,
+                onTap: _onMapTap,
+                onViewSettled: _onViewSettled,
+                markers: _markers(rules, progress),
+              ),
+            ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: TopFade(
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          HudIconButton(
+                            buttonKey: const ValueKey('regionBack'),
+                            icon: Icons.arrow_back,
+                            tooltip: tr(context, 'Retour au continent', 'Back to the continent'),
+                            onTap: () => Navigator.of(context).maybePop(),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 250),
+                              child: Text(region.nameFor(en ? 'en' : 'fr').toUpperCase(),
+                                  key: ValueKey('title-$_regionId'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.display(size: 22, color: AppColors.goldBright)
+                                      .copyWith(shadows: const [Shadow(color: Colors.black, blurRadius: 6)])),
+                            ),
+                          ),
+                          HudChip(
+                              leading: '★',
+                              text: '${rules.regionStars(region.id)} / ${rules.regionTotalStars(region.id)}'),
+                          const SizedBox(width: 5),
+                          HudChip(
+                            leading: '🃏',
+                            text: '${totalJokers(game)}',
+                            onTap: () => showDialog(context: context, builder: (_) => const JokersDialog()),
+                          ),
+                        ],
+                      ),
+                      if (previous != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6, left: 44),
+                          child: HudChip(
+                            chipKey: const ValueKey('previousZone'),
+                            leading: '↩',
+                            text: _game.data.zoneName(previous, en ? 'en' : 'fr'),
+                            onTap: _backToPrevious,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: SafeArea(
+              top: false,
+              child: IgnorePointer(
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: const Color(0xD9120D09),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+                    ),
+                    child: Text(
+                        tr(context, 'Touche une zone · glisse vers les régions voisines',
+                            'Tap a zone · drag to the neighbouring regions'),
+                        style: AppTextStyles.body(size: 11.5, weight: FontWeight.w600, color: const Color(0xFFECE3D2))),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Région fermée vue depuis un gros plan voisin : son nom et le seuil.
+class _LockedRegionLabel extends StatelessWidget {
+  final MapRegion region;
+  final int threshold;
+  const _LockedRegionLabel({required this.region, required this.threshold});
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(8, 3, 8, 4),
+        decoration: BoxDecoration(
+          color: const Color(0xB3120D09),
+          borderRadius: BorderRadius.circular(9),
+          border: Border.all(color: const Color(0x66C9A24B)),
+        ),
+        child: Text(
+          '🔒 ${region.nameFor(isEn(context) ? 'en' : 'fr').toUpperCase()} · ${tr(context, 'à', 'at')} $threshold ★',
+          style: AppTextStyles.display(size: 13, color: const Color(0xFFCFC3AE)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Étiquette d'une zone dans le gros plan.
+class _ZoneLabel extends StatelessWidget {
+  final MapZone zone;
+  final ZoneState state;
+  final VoidCallback onTap;
+  const _ZoneLabel({required this.zone, required this.state, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final game = context.read<ContinentGame>();
+    final rules = game.rules;
+    final progress = context.read<MapProgress>();
+    if (state == ZoneState.locked || state == ZoneState.soon) {
+      final soon = state == ZoneState.soon;
+      return GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          // Pas d'« alignment » ici : sous les contraintes lâches de la carte,
+          // un Container aligné prend toute la largeur de l'écran.
+          child: Container(
+            padding: soon ? const EdgeInsets.symmetric(horizontal: 8, vertical: 5) : const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: const Color(0xB3120D09),
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: const Color(0x66C9A24B)),
+            ),
+            child: soon
+                ? Text(tr(context, '🎞️ Bientôt', '🎞️ Soon'),
+                    style: AppTextStyles.body(size: 10.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE)))
+                : const Icon(Icons.lock, size: 14, color: Color(0xFFCFC3AE)),
+          ),
+        ),
+      );
+    }
+    final conquered = state == ZoneState.conquered;
+    final stars = rules.starsIn(zone.id), n = rules.riddleCount(zone.id);
+    final bonus = game.data.riddlesOf(zone.id).where((r) => progress.bonusOf(r.key) == true).length;
+    final regionColor = game.data.map.regionById[zone.regionId]!.color;
+    final name = game.data.zoneName(zone, isEn(context) ? 'en' : 'fr');
+    final label = Container(
+      padding: const EdgeInsets.fromLTRB(8, 3, 8, 4),
+      constraints: const BoxConstraints(maxWidth: 150),
+      decoration: BoxDecoration(
+        color: conquered ? Color.lerp(regionColor, Colors.black, 0.35)!.withValues(alpha: 0.92) : const Color(0xE0120D09),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(
+            color: state == ZoneState.fresh ? AppColors.goldBright : AppColors.gold.withValues(alpha: 0.7),
+            width: state == ZoneState.fresh ? 2 : 1),
+        boxShadow: const [BoxShadow(color: Color(0x77000000), blurRadius: 4, offset: Offset(0, 2))],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text((zone.isPictos ? '🎞️ ' : '') + name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: AppTextStyles.body(size: 11, weight: FontWeight.w800, color: AppColors.goldBright)
+                  .copyWith(height: 1.1)),
+          Text(conquered ? '👑 ★ $stars/$n' : '★ $stars/$n${bonus > 0 ? '  🎀$bonus' : ''}',
+              style: AppTextStyles.body(size: 10, weight: FontWeight.w700, color: const Color(0xFFECE3D2))),
+        ],
+      ),
+    );
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        // Le ruban NOUVELLE déborde du cadre : la marge du haut le contient.
+        padding: const EdgeInsets.fromLTRB(6, 10, 6, 6),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            label,
+            if (state == ZoneState.fresh)
+              Positioned(top: -9, left: -4, child: Ribbon(text: tr(context, 'NOUVELLE', 'NEW'))),
+          ],
+        ),
+      ),
+    );
+  }
+}

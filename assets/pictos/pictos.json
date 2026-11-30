@@ -1,0 +1,1412 @@
+[
+ {
+  "film": "agedeglace",
+  "pid": "agedeglace-H40",
+  "fmt": "H4",
+  "titre": "L'Âge de glace",
+  "titreUs": "Ice Age",
+  "texte": "un écureuil à dents de sabre qui court après un gland sur la glace → un mammouth, un paresseux et un tigre à dents de sabre en file dans la neige → un bébé emmailloté porté par une trompe → un mur de glacier qui se fissure",
+  "texteUs": "a saber-toothed squirrel chasing an acorn across the ice → a mammoth, a sloth and a saber-toothed tiger walking in single file through the snow → a swaddled baby carried by a trunk → a glacier wall that cracks",
+  "image": "agedeglace.jpg"
+ },
+ {
+  "film": "aladdin",
+  "pid": "aladdin-H40",
+  "fmt": "H4",
+  "titre": "Aladdin",
+  "titreUs": "Aladdin",
+  "texte": "une lampe à huile dorée dans une grotte au trésor → une ville de dômes blancs et de minarets sous la lune → un génie bleu qui sort de la lampe en fumée → un singe coiffé d'un fez",
+  "texteUs": "a golden oil lamp in a treasure cave → a city of white domes and minarets under the moon → a blue genie coming out of the lamp in smoke → a monkey wearing a fez",
+  "image": "aladdin.jpg"
+ },
+ {
+  "film": "alien",
+  "pid": "alien-H40",
+  "fmt": "H4",
+  "titre": "Alien",
+  "titreUs": "Alien",
+  "texte": "un œuf géant qui s'ouvre dans une cave brumeuse → une créature à longues pattes agrippée à un casque → un chat roux dans une caisse de transport → une créature noire au long crâne courbé",
+  "texteUs": "a giant egg opening in a misty cave → a long-legged creature clamped onto a helmet → an orange cat in a carrier → a black creature with a long curved skull",
+  "image": "alien.jpg"
+ },
+ {
+  "film": "amelie",
+  "pid": "amelie-H40",
+  "fmt": "H4",
+  "titre": "Le Fabuleux Destin d'Amélie Poulain",
+  "titreUs": "Amélie",
+  "texte": "un nain de jardin devant les pyramides → une crème brûlée craquée à la cuillère → une bande de photomaton déchirée → Montmartre et le Sacré-Cœur",
+  "texteUs": "a garden gnome in front of the pyramids → a crème brûlée being cracked with a spoon → a torn photo booth strip → Montmartre and the Sacré-Cœur",
+  "image": "amelie.jpg"
+ },
+ {
+  "film": "apollo13",
+  "pid": "apollo13-H40",
+  "fmt": "H4",
+  "titre": "Apollo 13",
+  "titreUs": "Apollo 13",
+  "texte": "une fusée géante au décollage → une explosion sur le flanc du vaisseau → la Lune frôlée de près → la capsule qui redescend sous ses parachutes",
+  "texteUs": "a giant rocket at liftoff → an explosion on the side of the spacecraft → the Moon passing close by → the capsule coming back down under its parachutes",
+  "image": "apollo13.jpg"
+ },
+ {
+  "film": "armageddon",
+  "pid": "armageddon-H40",
+  "fmt": "H4",
+  "titre": "Armageddon",
+  "titreUs": "Armageddon",
+  "texte": "une plateforme de forage pétrolier en pleine mer → deux navettes spatiales qui décollent côte à côte → une foreuse blindée sur un astéroïde gris → un astronaute seul sur l'astéroïde, un détonateur rouge à la main, la Terre au loin",
+  "texteUs": "an oil drilling platform out at sea → two space shuttles lifting off side by side → an armored drill on a gray asteroid → a lone astronaut on the asteroid, a red detonator in his hand, Earth in the distance",
+  "image": "armageddon.jpg"
+ },
+ {
+  "film": "arretemoi",
+  "pid": "arretemoi-H40",
+  "fmt": "H4",
+  "titre": "Arrête-moi si tu peux",
+  "titreUs": "Catch Me If You Can",
+  "texte": "une casquette de pilote de ligne aux ailes dorées → des chèques, un tampon et une maquette d'avion sur un bureau → un jeune pilote qui traverse un aéroport entouré d'hôtesses de l'air → un homme qui s'échappe par une trappe sous un avion cerné par la police",
+  "texteUs": "an airline pilot's cap with golden wings → checks, a stamp and a model plane on a desk → a young pilot walking through an airport surrounded by flight attendants → a man escaping through a hatch under a plane surrounded by police",
+  "image": "arretemoi.jpg"
+ },
+ {
+  "film": "asterix",
+  "pid": "asterix-H40",
+  "fmt": "H4",
+  "titre": "Astérix et Obélix",
+  "titreUs": "Asterix & Obelix",
+  "texte": "un menhir porté sur le dos → un chaudron de potion qui fume → un sanglier rôti à la broche → un casque à ailes posé sur une table",
+  "texteUs": "a menhir carried on someone's back → a steaming potion cauldron → a wild boar roasting on a spit → a winged helmet sitting on a table",
+  "image": "asterix.jpg"
+ },
+ {
+  "film": "avatar",
+  "pid": "avatar-H40",
+  "fmt": "H4",
+  "titre": "Avatar",
+  "titreUs": "AVATAR",
+  "texte": "un fauteuil roulant → des montagnes qui flottent dans le ciel → un corps bleu géant qui se réveille → l'arbre géant qui brûle",
+  "texteUs": "a wheelchair → mountains floating in the sky → a giant blue body waking up → the giant tree burning",
+  "image": "avatar.jpg"
+ },
+ {
+  "film": "avengers",
+  "pid": "avengers-H40",
+  "fmt": "H4",
+  "titre": "Avengers",
+  "titreUs": "The Avengers",
+  "texte": "un gant doré serti de six pierres de couleur → un réacteur rond lumineux dans une poitrine d'armure → un bouclier rond à étoile → un marteau court à large tête",
+  "texteUs": "a golden gauntlet set with six colored stones → a glowing round reactor in an armor's chest → a round shield with a star → a short hammer with a wide head",
+  "image": "avengers.jpg"
+ },
+ {
+  "film": "bambi",
+  "pid": "bambi-H40",
+  "fmt": "H4",
+  "titre": "Bambi",
+  "titreUs": "Bambi",
+  "texte": "un faon tacheté qui glisse sur un étang gelé, un lapin à côté → un putois au milieu des fleurs → une prairie enneigée, la fumée d'un coup de fusil entre les arbres → un grand cerf sur un rocher qui domine la forêt",
+  "texteUs": "a spotted fawn slipping on a frozen pond, a rabbit beside him → a skunk among the flowers → a snowy meadow, the smoke of a gunshot between the trees → a big stag on a rock overlooking the forest",
+  "image": "bambi.jpg"
+ },
+ {
+  "film": "barbie",
+  "pid": "barbie-H40",
+  "fmt": "H4",
+  "titre": "Barbie",
+  "titreUs": "Barbie",
+  "texte": "une décapotable rose vif → une maison de rêve rose à étages sans murs → des patins à roulettes fluo → une tenue de cow-boy rose",
+  "texteUs": "a bright pink convertible → a pink multi-story dream house with no walls → neon roller skates → a pink cowboy outfit",
+  "image": "barbie.jpg"
+ },
+ {
+  "film": "batman",
+  "pid": "batman-H40",
+  "fmt": "H4",
+  "titre": "Batman : The Dark Knight",
+  "titreUs": "The Dark Knight",
+  "texte": "un signal lumineux en forme de chauve-souris dans les nuages → un véhicule blindé noir anguleux → une pièce de monnaie à moitié brûlée → une carte à jouer, le joker",
+  "texteUs": "a bat-shaped light signal in the clouds → an angular black armored vehicle → a half-burned coin → a playing card, the joker",
+  "image": "batman.jpg"
+ },
+ {
+  "film": "beetlejuice",
+  "pid": "beetlejuice-H40",
+  "fmt": "H4",
+  "titre": "Beetlejuice",
+  "titreUs": "Beetlejuice",
+  "texte": "une voiture qui passe à travers la rambarde d'un pont couvert → la maquette d'une petite ville dans un grenier → un ver des sables géant rayé noir et blanc → un costume rayé noir et blanc sur un cintre",
+  "texteUs": "a car crashing through the railing of a covered bridge → a model of a small town in an attic → a giant black-and-white striped sandworm → a black-and-white striped suit on a hanger",
+  "image": "beetlejuice.jpg"
+ },
+ {
+  "film": "belleetbete",
+  "pid": "belleetbete-H40",
+  "fmt": "H4",
+  "titre": "La Belle et la Bête",
+  "titreUs": "Beauty and the Beast",
+  "texte": "une rose rouge sous une cloche de verre → un chandelier doré et une pendule → une immense bibliothèque à échelles → deux silhouettes qui dansent dans une salle de bal",
+  "texteUs": "a red rose under a glass dome → a golden candelabra and a mantel clock → a huge library with ladders → two silhouettes dancing in a ballroom",
+  "image": "belleetbete.jpg"
+ },
+ {
+  "film": "billyelliot",
+  "pid": "billyelliot-H40",
+  "fmt": "H4",
+  "titre": "Billy Elliot",
+  "titreUs": "Billy Elliot",
+  "texte": "des gants de boxe à côté de chaussons de danse → la tour d'un puits de mine et une rangée de policiers → un garçon qui saute de joie dans une rue de maisons de briques → un danseur qui s'envole sur une grande scène, en cygne",
+  "texteUs": "boxing gloves next to ballet slippers → a mine shaft tower and a row of police officers → a boy jumping for joy in a street of brick houses → a dancer soaring on a big stage, like a swan",
+  "image": "billyelliot.jpg"
+ },
+ {
+  "film": "blancheneige",
+  "pid": "blancheneige-H40",
+  "fmt": "H4",
+  "titre": "Blanche-Neige",
+  "titreUs": "Snow White",
+  "texte": "une pomme rouge croquée tendue par une main → un miroir ornementé qui parle → sept petits lits en rang → un cercueil de verre dans la forêt",
+  "texteUs": "a bitten red apple held out by a hand → an ornate mirror that talks → seven little beds in a row → a glass coffin in the forest",
+  "image": "blancheneige.jpg"
+ },
+ {
+  "film": "bond",
+  "pid": "bond-H40",
+  "fmt": "H4",
+  "titre": "James Bond",
+  "titreUs": "James Bond",
+  "texte": "une silhouette en smoking vue à travers un canon de pistolet → un verre de martini et un shaker → une voiture de sport argentée des années 60 → une table de roulette avec des jetons",
+  "texteUs": "a silhouette in a tuxedo seen through a pistol barrel → a martini glass and a shaker → a silver 1960s sports car → a roulette table with chips",
+  "image": "bond.jpg"
+ },
+ {
+  "film": "braveheart",
+  "pid": "braveheart-H40",
+  "fmt": "H4",
+  "titre": "Braveheart",
+  "titreUs": "Braveheart",
+  "texte": "un chardon offert par une petite fille → un homme en kilt au visage peint de bleu → une armée de piques dressées contre une charge de cavalerie → une épée plantée dans la terre d'un champ de bataille",
+  "texteUs": "a thistle given by a little girl → a man in a kilt with a blue-painted face → an army of raised pikes against a cavalry charge → a sword stuck in the earth of a battlefield",
+  "image": "braveheart.jpg"
+ },
+ {
+  "film": "breaking",
+  "pid": "breaking-H40",
+  "fmt": "H4",
+  "titre": "Breaking Bad",
+  "titreUs": "BREAKING BAD",
+  "texte": "un prof de chimie devant son tableau → un camping-car dans le désert → des cristaux bleus → des billets dans un baril enterré",
+  "texteUs": "a chemistry teacher in front of his blackboard → an RV in the desert → blue crystals → bills in a buried barrel",
+  "image": "breaking.jpg"
+ },
+ {
+  "film": "bridget",
+  "pid": "bridget-H40",
+  "fmt": "H4",
+  "titre": "Le Journal de Bridget Jones",
+  "titreUs": "Bridget Jones's Diary",
+  "texte": "un journal intime ouvert, un stylo et un verre de vin → un pull de Noël avec un renne → une jeune femme en costume de lapin à une fête chic → deux hommes qui se battent maladroitement dans la rue devant un restaurant grec",
+  "texteUs": "an open diary, a pen and a glass of wine → a Christmas sweater with a reindeer → a young woman in a bunny costume at a fancy party → two men fighting clumsily in the street in front of a Greek restaurant",
+  "image": "bridget.jpg"
+ },
+ {
+  "film": "bttf",
+  "pid": "bttf-H40",
+  "fmt": "H4",
+  "titre": "Retour vers le futur",
+  "titreUs": "BACK TO THE FUTURE",
+  "texte": "la voiture aux portes papillon → l'éclair sur l'horloge de la mairie → deux traînées de feu sur la route → les baskets à laçage automatique qui s'allument",
+  "texteUs": "the car with gull-wing doors → lightning striking the town hall clock → two trails of fire on the road → self-lacing sneakers that light up",
+  "image": "bttf.jpg"
+ },
+ {
+  "film": "ca",
+  "pid": "ca-H40",
+  "fmt": "H4",
+  "titre": "Ça",
+  "titreUs": "It",
+  "texte": "un petit bateau en papier qui file dans le caniveau sous la pluie → un ballon rouge qui flotte devant une bouche d'égout → un clown aux cheveux roux qui sourit dans l'égout → une bande d'enfants à vélo vers une maison en ruine",
+  "texteUs": "a little paper boat racing down the gutter in the rain → a red balloon floating in front of a storm drain → a red-haired clown smiling in the sewer → a group of kids on bikes heading to a run-down house",
+  "image": "ca.jpg"
+ },
+ {
+  "film": "casa",
+  "pid": "casa-H40",
+  "fmt": "H4",
+  "titre": "La Casa de Papel",
+  "titreUs": "Money Heist",
+  "texte": "un homme à lunettes qui recrute dans un café → des masques moustachus → une imprimerie à billets → des billets qui pleuvent sur la ville",
+  "texteUs": "a man with glasses recruiting in a café → mustached masks → a bill-printing factory → bills raining down on the city",
+  "image": "casa.jpg"
+ },
+ {
+  "film": "castaway",
+  "pid": "castaway-H40",
+  "fmt": "H4",
+  "titre": "Seul au monde",
+  "titreUs": "Cast Away",
+  "texte": "un avion cargo qui s'abîme en mer la nuit → un feu de camp sur une île déserte → un ballon de volley avec un visage peint en rouge → un radeau de troncs avec une voile de fortune",
+  "texteUs": "a cargo plane crashing into the sea at night → a campfire on a deserted island → a volleyball with a face painted in red → a log raft with a makeshift sail",
+  "image": "castaway.jpg"
+ },
+ {
+  "film": "cendrillon",
+  "pid": "cendrillon-H40",
+  "fmt": "H4",
+  "titre": "Cendrillon",
+  "titreUs": "Cinderella",
+  "texte": "une pantoufle de verre sur un coussin → une citrouille changée en carrosse doré → une horloge qui sonne minuit → une robe de bal bleue scintillante",
+  "texteUs": "a glass slipper on a cushion → a pumpkin turned into a golden carriage → a clock striking midnight → a sparkling blue ball gown",
+  "image": "cendrillon.jpg"
+ },
+ {
+  "film": "chantons",
+  "pid": "chantons-H40",
+  "fmt": "H4",
+  "titre": "Chantons sous la pluie",
+  "titreUs": "Singin' in the Rain",
+  "texte": "une vieille caméra de cinéma muet sur un plateau → un micro caché dans un bouquet de fleurs → un homme qui danse sous la pluie, accroché à un lampadaire, parapluie à la main → des claquettes qui éclaboussent une flaque",
+  "texteUs": "an old silent-film camera on a set → a microphone hidden in a bouquet of flowers → a man dancing in the rain, hanging from a lamppost, umbrella in hand → tap shoes splashing a puddle",
+  "image": "chantons.jpg"
+ },
+ {
+  "film": "charlie",
+  "pid": "charlie-H40",
+  "fmt": "H4",
+  "titre": "Charlie et la chocolaterie",
+  "titreUs": "Charlie and the Chocolate Factory",
+  "texte": "un ticket doré trouvé dans une tablette de chocolat → une rivière de chocolat avec une cascade → de petits ouvriers orange aux cheveux verts qui chantent en rang → un ascenseur de verre qui crève le toit de l'usine",
+  "texteUs": "a golden ticket found in a chocolate bar → a chocolate river with a waterfall → little orange workers with green hair singing in a line → a glass elevator bursting through the factory roof",
+  "image": "charlie.jpg"
+ },
+ {
+  "film": "chernobyl",
+  "pid": "chernobyl-H40",
+  "fmt": "H4",
+  "titre": "Chernobyl",
+  "titreUs": "Chernobyl",
+  "texte": "une centrale nucléaire la nuit, le toit éventré, un faisceau de lumière bleue vers le ciel → un compteur Geiger à aiguille → une grande roue jaune abandonnée → trois plongeurs à la lampe torche dans un sous-sol inondé",
+  "texteUs": "a nuclear power plant at night, its roof torn open, a beam of blue light shooting to the sky → a Geiger counter with a needle → an abandoned yellow Ferris wheel → three divers with flashlights in a flooded basement",
+  "image": "chernobyl.jpg"
+ },
+ {
+  "film": "choristes",
+  "pid": "choristes-H40",
+  "fmt": "H4",
+  "titre": "Les Choristes",
+  "titreUs": "The Chorus",
+  "texte": "la grille d'un pensionnat sévère de l'après-guerre → un surveillant chauve avec une sacoche de partitions → une chorale de garçons en blouse grise → des avions en papier qui s'envolent par une fenêtre",
+  "texteUs": "the gate of a strict postwar boarding school → a bald supervisor with a bag of sheet music → a boys' choir in gray smocks → paper planes flying out of a window",
+  "image": "choristes.jpg"
+ },
+ {
+  "film": "cinquieme",
+  "pid": "cinquieme-H40",
+  "fmt": "H4",
+  "titre": "Le Cinquième Élément",
+  "titreUs": "The Fifth Element",
+  "texte": "une diva extraterrestre bleue qui chante sur scène → un taxi volant jaune → une jeune femme aux cheveux orange en bandelettes blanches → un mercenaire extraterrestre au museau de chien",
+  "texteUs": "a blue alien diva singing on stage → a yellow flying taxi → a young woman with orange hair wrapped in white bandages → an alien mercenary with a dog's snout",
+  "image": "cinquieme.jpg"
+ },
+ {
+  "film": "dalmatiens",
+  "pid": "dalmatiens-H40",
+  "fmt": "H4",
+  "titre": "Les 101 Dalmatiens",
+  "titreUs": "101 Dalmatians",
+  "texte": "deux dalmatiens qui se croisent au parc, laisses emmêlées → une femme aux cheveux moitié noirs moitié blancs dans un manteau de fourrure → une portée de chiots à taches → des chiots couverts de suie qui se font passer pour des labradors noirs",
+  "texteUs": "two dalmatians crossing paths in the park, leashes tangled → a woman with half-black, half-white hair in a fur coat → a litter of spotted puppies → soot-covered puppies pretending to be black Labradors",
+  "image": "dalmatiens.jpg"
+ },
+ {
+  "film": "diehard",
+  "pid": "diehard-H40",
+  "fmt": "H4",
+  "titre": "Piège de cristal",
+  "titreUs": "Die Hard",
+  "texte": "une tour de bureaux la nuit, une limousine et une voiture de police au pied → des pieds nus sur du verre brisé → un talkie-walkie et un rouleau de ruban adhésif → un homme en costume qui tombe en arrière du haut de la tour",
+  "texteUs": "an office tower at night, a limousine and a police car at its foot → bare feet on broken glass → a walkie-talkie and a roll of tape → a man in a suit falling backward from the top of the tower",
+  "image": "diehard.jpg"
+ },
+ {
+  "film": "drhouse",
+  "pid": "drhouse-H40",
+  "fmt": "H4",
+  "titre": "Dr House",
+  "titreUs": "House",
+  "texte": "un médecin mal rasé, en baskets, appuyé sur une canne ornée de flammes → un flacon de pilules orange renversé → trois jeunes médecins autour d'une table de verre, devant un tableau blanc → une petite balle en mousse rouge et grise dans la paume d'une main",
+  "texteUs": "an unshaven doctor in sneakers leaning on a cane decorated with flames → a spilled orange pill bottle → three young doctors around a glass table, in front of a whiteboard → a small red and grey foam ball in the palm of a hand",
+  "image": "drhouse.jpg"
+ },
+ {
+  "film": "dumbdumber",
+  "pid": "dumbdumber-H40",
+  "fmt": "H4",
+  "titre": "Dumb et Dumber",
+  "titreUs": "Dumb and Dumber",
+  "texte": "une perruche avec du ruban adhésif enroulé autour du cou → une mallette noire oubliée dans un aéroport → deux hommes sur une minuscule mobylette dans la tempête de neige → deux smokings, un orange et un bleu ciel, avec leurs hauts-de-forme",
+  "texteUs": "a parakeet with duct tape wrapped around its neck → a black briefcase left behind in an airport → two men on a tiny moped in a snowstorm → two tuxedos, one orange and one sky blue, with their top hats",
+  "image": "dumbdumber.jpg"
+ },
+ {
+  "film": "dumbo",
+  "pid": "dumbo-H40",
+  "fmt": "H4",
+  "titre": "Dumbo",
+  "titreUs": "Dumbo",
+  "texte": "une cigogne qui livre un bébé dans un baluchon → un bébé éléphant qui trébuche sur ses oreilles immenses → une plume noire tenue au bout d'une trompe → un bébé éléphant qui vole au-dessus d'un chapiteau de cirque",
+  "texteUs": "a stork delivering a baby in a bundle → a baby elephant tripping over his huge ears → a black feather held at the tip of a trunk → a baby elephant flying over a circus tent",
+  "image": "dumbo.jpg"
+ },
+ {
+  "film": "dune",
+  "pid": "dune-H40",
+  "fmt": "H4",
+  "titre": "Dune",
+  "titreUs": "Dune",
+  "texte": "une petite silhouette encapuchonnée sur une dune immense → un ver des sables géant → de la poudre orange lumineuse dans des mains → des yeux entièrement bleus dans une capuche",
+  "texteUs": "a small hooded figure on a huge dune → a giant sandworm → glowing orange powder in hands → completely blue eyes inside a hood",
+  "image": "dune.jpg"
+ },
+ {
+  "film": "et",
+  "pid": "et-EQ1",
+  "fmt": "EQ",
+  "titre": "E.T.",
+  "titreUs": "E.T.",
+  "texte": "vélo + lune = ?",
+  "texteUs": "bicycle + moon = ?",
+  "image": "et.jpg"
+ },
+ {
+  "film": "fastfurious",
+  "pid": "fastfurious-H40",
+  "fmt": "H4",
+  "titre": "Fast & Furious",
+  "titreUs": "The Fast and the Furious",
+  "texte": "deux voitures tunées au départ d'une course de nuit → un bouton rouge de nitro sur un volant → une voiture qui saute d'un gratte-ciel à l'autre → une croix argentée au bout d'une chaîne",
+  "texteUs": "two tuned cars at the start of a night race → a red nitro button on a steering wheel → a car jumping from one skyscraper to another → a silver cross on the end of a chain",
+  "image": "fastfurious.jpg"
+ },
+ {
+  "film": "fievre",
+  "pid": "fievre-H40",
+  "fmt": "H4",
+  "titre": "La Fièvre du samedi soir",
+  "titreUs": "Saturday Night Fever",
+  "texte": "un jeune homme en chemise rouge et blouson de cuir qui se pavane, un pot de peinture à la main → une boule à facettes au-dessus d'une piste de danse lumineuse → un homme en costume blanc, un doigt pointé vers le ciel → un grand pont suspendu illuminé la nuit",
+  "texteUs": "a young man in a red shirt and leather jacket strutting along, a can of paint in his hand → a mirror ball above a glowing dance floor → a man in a white suit, one finger pointed at the sky → a big suspension bridge lit up at night",
+  "image": "fievre.jpg"
+ },
+ {
+  "film": "fightclub",
+  "pid": "fightclub-H40",
+  "fmt": "H4",
+  "titre": "Fight Club",
+  "titreUs": "Fight Club",
+  "texte": "un pain de savon rose → deux hommes qui se battent à mains nues dans une cave, entourés d'un cercle d'hommes → un appartement qui explose, les meubles projetés par les fenêtres → des gratte-ciel qui s'effondrent la nuit, vus derrière une grande baie vitrée",
+  "texteUs": "a bar of pink soap → two men fighting bare-knuckle in a basement, surrounded by a circle of men → an apartment exploding, furniture flying out the windows → skyscrapers collapsing at night, seen through a large window",
+  "image": "fightclub.jpg"
+ },
+ {
+  "film": "forrest",
+  "pid": "forrest-H40",
+  "fmt": "H4",
+  "titre": "Forrest Gump",
+  "titreUs": "FORREST GUMP",
+  "texte": "un bus scolaire jaune → une raquette de ping-pong → un coureur à longue barbe suivi d'une foule → une plume sur un banc",
+  "texteUs": "a yellow school bus → a ping-pong paddle → a long-bearded runner followed by a crowd → a feather on a bench",
+  "image": "forrest.jpg"
+ },
+ {
+  "film": "friends",
+  "pid": "friends-EQ1",
+  "fmt": "EQ",
+  "titre": "Friends",
+  "titreUs": "FRIENDS",
+  "texte": "un canapé orange dans un café + des parapluies autour d'une fontaine = ?",
+  "texteUs": "an orange couch in a café + umbrellas around a fountain = ?",
+  "image": "friends.jpg"
+ },
+ {
+  "film": "frozen",
+  "pid": "frozen-H40",
+  "fmt": "H4",
+  "titre": "La Reine des neiges",
+  "titreUs": "FROZEN",
+  "texte": "deux petites sœurs font un bonhomme de neige → un palais de glace → un bonhomme à nez de carotte qui parle → un cœur gelé qui dégèle",
+  "texteUs": "two little sisters building a snowman → an ice palace → a carrot-nosed snowman who talks → a frozen heart that thaws",
+  "image": "frozen.jpg"
+ },
+ {
+  "film": "ghost",
+  "pid": "ghost-H40",
+  "fmt": "H4",
+  "titre": "Ghost",
+  "titreUs": "Ghost",
+  "texte": "un tour de potier avec deux paires de mains dans l'argile → une pièce de monnaie qui glisse seule le long d'une porte → une rame de métro qui traverse une silhouette → une lumière blanche au bout d'un couloir",
+  "texteUs": "a potter's wheel with two pairs of hands in the clay → a coin sliding by itself along a door → a subway train passing through a silhouette → a white light at the end of a hallway",
+  "image": "ghost.jpg"
+ },
+ {
+  "film": "ghostbusters",
+  "pid": "ghostbusters-H40",
+  "fmt": "H4",
+  "titre": "SOS Fantômes",
+  "titreUs": "Ghostbusters",
+  "texte": "une vieille ambulance blanche à gyrophare → un sac à dos à protons qui tire un rayon crépitant → un fantôme vert gluant qui dévore des hot-dogs → un géant de guimauve blanc en costume de marin dominant les gratte-ciel",
+  "texteUs": "an old white ambulance with a siren light → a proton pack firing a crackling beam → a slimy green ghost devouring hot dogs → a giant white marshmallow man in a sailor outfit towering over skyscrapers",
+  "image": "ghostbusters.jpg"
+ },
+ {
+  "film": "gladiator",
+  "pid": "gladiator-H40",
+  "fmt": "H4",
+  "titre": "Gladiator",
+  "titreUs": "GLADIATOR",
+  "texte": "un général dans un champ de blé → vendu comme esclave → l'arène, pouce baissé → une main qui frôle les blés",
+  "texteUs": "a general in a wheat field → sold as a slave → the arena, thumb down → a hand brushing the wheat",
+  "image": "gladiator.jpg"
+ },
+ {
+  "film": "godzilla",
+  "pid": "godzilla-EQ1",
+  "fmt": "EQ",
+  "titre": "Godzilla",
+  "titreUs": "Godzilla",
+  "texte": "un lézard + le signe radioactif = ?",
+  "texteUs": "a lizard + the radioactive sign = ?",
+  "image": "godzilla.jpg"
+ },
+ {
+  "film": "goonies",
+  "pid": "goonies-H40",
+  "fmt": "H4",
+  "titre": "Les Goonies",
+  "titreUs": "The Goonies",
+  "texte": "une vieille carte au trésor en parchemin et un doublon → un bateau pirate dans une grotte marine → une bande de gamins à vélo sur la route de la côte → une bourse de velours pleine de pierres précieuses",
+  "texteUs": "an old parchment treasure map and a doubloon → a pirate ship in a sea cave → a gang of kids on bikes on the coast road → a velvet pouch full of gems",
+  "image": "goonies.jpg"
+ },
+ {
+  "film": "got",
+  "pid": "got-EQ1",
+  "fmt": "EQ",
+  "titre": "Game of Thrones",
+  "titreUs": "GAME OF THRONES",
+  "texte": "trône d'épées + dragon = ?",
+  "texteUs": "throne of swords + dragon = ?",
+  "image": "got.jpg"
+ },
+ {
+  "film": "grandbleu",
+  "pid": "grandbleu-H40",
+  "fmt": "H4",
+  "titre": "Le Grand Bleu",
+  "titreUs": "The Big Blue",
+  "texte": "deux garçons qui plongent dans une crique grecque → un dauphin et un plongeur en apnée dans l'eau bleue → un chronomètre devant un câble qui plonge dans le bleu profond → une main lâchée pour rejoindre le bleu",
+  "texteUs": "two boys diving into a Greek cove → a dolphin and a freediver in the blue water → a stopwatch in front of a cable plunging into the deep blue → a hand let go to reach the blue",
+  "image": "grandbleu.jpg"
+ },
+ {
+  "film": "grease",
+  "pid": "grease-H40",
+  "fmt": "H4",
+  "titre": "Grease",
+  "titreUs": "Grease",
+  "texte": "un blouson de cuir noir et un peigne sur une chaise → des gradins de lycée avec des pompons de cheerleaders → une décapotable blanche et rouge qui s'envole → des vestes de satin rose suspendues",
+  "texteUs": "a black leather jacket and a comb on a chair → high school bleachers with cheerleader pom-poms → a white and red convertible taking off into the sky → pink satin jackets hanging up",
+  "image": "grease.jpg"
+ },
+ {
+  "film": "guerremondes",
+  "pid": "guerremondes-H40",
+  "fmt": "H4",
+  "titre": "La Guerre des mondes",
+  "titreUs": "War of the Worlds",
+  "texte": "des éclairs qui frappent sans arrêt le même carrefour → une machine extraterrestre géante à trois pattes qui sort de la chaussée → un ferry bondé qui fuit, la machine qui surgit de la rivière → des plantes rouges qui recouvrent la campagne",
+  "texteUs": "lightning striking the same intersection again and again → a giant three-legged alien machine bursting out of the pavement → a packed ferry fleeing, the machine rising from the river → red plants covering the countryside",
+  "image": "guerremondes.jpg"
+ },
+ {
+  "film": "harry",
+  "pid": "harry-H40",
+  "fmt": "H4",
+  "titre": "Harry Potter",
+  "titreUs": "HARRY POTTER AND THE SORCERER'S STONE",
+  "texte": "une lettre portée par un hibou → un train rouge sur un viaduc → une baguette qui s'allume → le château au bord du lac",
+  "texteUs": "a letter carried by an owl → a red train on a viaduct → a wand lighting up → the castle by the lake",
+  "image": "harry.jpg"
+ },
+ {
+  "film": "himym",
+  "pid": "himym-H40",
+  "fmt": "H4",
+  "titre": "How I Met Your Mother",
+  "titreUs": "How I Met Your Mother",
+  "texte": "un cor d'harmonie bleu accroché au mur d'un appartement → un parapluie jaune au milieu des parapluies noirs → un ananas sur une table de nuit → un box de pub new-yorkais avec cinq bières",
+  "texteUs": "a blue French horn hanging on an apartment wall → a yellow umbrella among black umbrellas → a pineapple on a nightstand → a New York pub booth with five beers",
+  "image": "himym.jpg"
+ },
+ {
+  "film": "hobbit",
+  "pid": "hobbit-H40",
+  "fmt": "H4",
+  "titre": "Le Hobbit",
+  "titreUs": "The Hobbit",
+  "texte": "une porte ronde verte dans une colline → un bouton d'or sur la porte, une marque gravée → un dragon couché sur une montagne d'or → un anneau trouvé dans une grotte sombre",
+  "texteUs": "a round green door in a hill → a gold button on the door, a carved mark → a dragon lying on a mountain of gold → a ring found in a dark cave",
+  "image": "hobbit.jpg"
+ },
+ {
+  "film": "hungergames",
+  "pid": "hungergames-H40",
+  "fmt": "H4",
+  "titre": "Hunger Games",
+  "titreUs": "The Hunger Games",
+  "texte": "une broche dorée en forme d'oiseau dans un cercle → un arc et une flèche → une miche de pain lancée sous la pluie → une robe qui prend feu",
+  "texteUs": "a golden bird-shaped pin inside a circle → a bow and an arrow → a loaf of bread thrown in the rain → a dress catching fire",
+  "image": "hungergames.jpg"
+ },
+ {
+  "film": "inception",
+  "pid": "inception-H40",
+  "fmt": "H4",
+  "titre": "Inception",
+  "titreUs": "INCEPTION",
+  "texte": "des dormeurs reliés à une mallette → un train de marchandises lancé en pleine rue → une camionnette qui bascule d'un pont, figée en l'air → une toupie",
+  "texteUs": "sleepers linked to a briefcase → a freight train barreling down a city street → a van tipping off a bridge, frozen in midair → a spinning top",
+  "image": "inception.jpg"
+ },
+ {
+  "film": "independenceday",
+  "pid": "independenceday-H40",
+  "fmt": "H4",
+  "titre": "Independence Day",
+  "titreUs": "Independence Day",
+  "texte": "des soucoupes géantes qui s'arrêtent au-dessus des villes → la Maison Blanche détruite par un rayon → un avion de chasse qui traîne un parachute dans le désert → un ordinateur portable branché sur un vaisseau extraterrestre",
+  "texteUs": "giant saucers stopping above cities → the White House destroyed by a beam → a fighter jet dragging a parachute in the desert → a laptop plugged into an alien ship",
+  "image": "independenceday.jpg"
+ },
+ {
+  "film": "indiana",
+  "pid": "indiana-OC3",
+  "fmt": "OC",
+  "titre": "Indiana Jones",
+  "titreUs": "INDIANA JONES",
+  "texte": "un homme au chapeau et au fouet qui court devant un rocher géant",
+  "texteUs": "a man in a hat with a whip running in front of a giant boulder",
+  "image": "indiana.jpg"
+ },
+ {
+  "film": "interstellar",
+  "pid": "interstellar-H40",
+  "fmt": "H4",
+  "titre": "Interstellar",
+  "titreUs": "Interstellar",
+  "texte": "une ferme dans les champs de maïs et la poussière → une vague haute comme une montagne sur une planète d'eau → un trou noir au disque lumineux → une montre à trotteuse sur une étagère de livres",
+  "texteUs": "a farm in cornfields and dust → a mountain-high wave on a water planet → a black hole with a glowing disk → a watch with a second hand on a bookshelf",
+  "image": "interstellar.jpg"
+ },
+ {
+  "film": "jaws",
+  "pid": "jaws-EQ2",
+  "fmt": "EQ",
+  "titre": "Les Dents de la mer",
+  "titreUs": "Jaws",
+  "texte": "aileron + plage bondée = ?",
+  "texteUs": "fin + crowded beach = ?",
+  "image": "jaws.jpg"
+ },
+ {
+  "film": "johnwick",
+  "pid": "johnwick-H40",
+  "fmt": "H4",
+  "titre": "John Wick",
+  "titreUs": "John Wick",
+  "texte": "un chiot beagle offert par une femme disparue → une voiture de sport ancienne volée la nuit → un crayon planté dans une table → une pièce d'or posée sur un comptoir d'hôtel",
+  "texteUs": "a beagle puppy given by a woman who is gone → a classic sports car stolen at night → a pencil stuck in a table → a gold coin placed on a hotel counter",
+  "image": "johnwick.jpg"
+ },
+ {
+  "film": "joker",
+  "pid": "joker-H40",
+  "fmt": "H4",
+  "titre": "Joker",
+  "titreUs": "Joker",
+  "texte": "un clown de rue avec une pancarte vierge → un homme qui descend un long escalier de ville en dansant, costume rouge, cheveux verts → un masque de clown abandonné dans le métro → un plateau de télévision avec un rideau bleu",
+  "texteUs": "a street clown with a blank sign → a man dancing down a long city staircase, red suit, green hair → an abandoned clown mask in the subway → a TV set with a blue curtain",
+  "image": "joker.jpg"
+ },
+ {
+  "film": "jourdapres",
+  "pid": "jourdapres-H40",
+  "fmt": "H4",
+  "titre": "Le Jour d'après",
+  "titreUs": "The Day After Tomorrow",
+  "texte": "la Terre vue de l'espace, couverte de cyclones géants → un pétrolier qui dérive entre les immeubles → la statue de la Liberté prise dans la neige et la glace → des livres qui brûlent dans la cheminée d'une bibliothèque",
+  "texteUs": "planet Earth seen from space, covered in giant hurricanes → an oil tanker drifting between buildings → the Statue of Liberty caught in snow and ice → books burning in a library fireplace",
+  "image": "jourdapres.jpg"
+ },
+ {
+  "film": "joursansfin",
+  "pid": "joursansfin-H40",
+  "fmt": "H4",
+  "titre": "Un jour sans fin",
+  "titreUs": "Groundhog Day",
+  "texte": "une marmotte qui sort de son terrier dans la neige → un radio-réveil à volets qui affiche 6:00 → une petite place enneigée avec un kiosque et une foule en manteaux → une marmotte au volant d'une camionnette",
+  "texteUs": "a groundhog coming out of its burrow in the snow → a clock radio with flip digits showing 6:00 → a small snowy square with a gazebo and a crowd in coats → a groundhog driving a pickup truck",
+  "image": "joursansfin.jpg"
+ },
+ {
+  "film": "jumanji",
+  "pid": "jumanji-H40",
+  "fmt": "H4",
+  "titre": "Jumanji",
+  "titreUs": "Jumanji",
+  "texte": "un simple plateau de jeu en bois, style jeu de l'oie → une ruée de rhinocéros et d'éléphants à travers un mur de maison → des singes qui saccagent une cuisine → la boîte du jeu enterrée sur une plage",
+  "texteUs": "a plain wooden board game, like a goose game → a stampede of rhinos and elephants through a house wall → monkeys trashing a kitchen → the game box buried on a beach",
+  "image": "jumanji.jpg"
+ },
+ {
+  "film": "jurassic",
+  "pid": "jurassic-H40",
+  "fmt": "H4",
+  "titre": "Jurassic Park",
+  "titreUs": "JURASSIC PARK",
+  "texte": "moustique dans l'ambre → double hélice d'ADN → l'œuf qui éclot → le T-rex derrière la clôture électrique",
+  "texteUs": "a mosquito in amber → a DNA double helix → the egg hatching → the T. rex behind the electric fence",
+  "image": "jurassic.jpg"
+ },
+ {
+  "film": "killbill",
+  "pid": "killbill-H40",
+  "fmt": "H4",
+  "titre": "Kill Bill",
+  "titreUs": "Kill Bill",
+  "texte": "une mariée dans une chapelle en plein désert → une moto jaune → un sabre japonais sur son support et une combinaison jaune à bandes noires → un poing qui jaillit de la terre d'une tombe",
+  "texteUs": "a bride in a chapel in the middle of the desert → a yellow motorcycle → a Japanese sword on its stand and a yellow jumpsuit with black stripes → a fist bursting out of the earth of a grave",
+  "image": "killbill.jpg"
+ },
+ {
+  "film": "kingkong",
+  "pid": "kingkong-H40",
+  "fmt": "H4",
+  "titre": "King Kong",
+  "titreUs": "King Kong",
+  "texte": "un navire devant une île au mur de bois géant → un gorille géant avec une jeune femme blonde dans la main → une scène de théâtre avec des chaînes brisées → un gorille au sommet du plus haut gratte-ciel attaqué par des avions",
+  "texteUs": "a ship in front of an island with a giant wooden wall → a giant gorilla holding a young blonde woman in his hand → a theater stage with broken chains → a gorilla atop the tallest skyscraper attacked by planes",
+  "image": "kingkong.jpg"
+ },
+ {
+  "film": "kungfupanda",
+  "pid": "kungfupanda-H40",
+  "fmt": "H4",
+  "titre": "Kung Fu Panda",
+  "titreUs": "Kung Fu Panda",
+  "texte": "un gros panda en position de kung-fu, de dos → un bol de nouilles et des baguettes → un parchemin doré déroulé qui ne montre qu'un reflet → un léopard des neiges derrière des barreaux",
+  "texteUs": "a big panda in a kung fu pose, seen from behind → a bowl of noodles and chopsticks → an unrolled golden scroll showing only a reflection → a snow leopard behind bars",
+  "image": "kungfupanda.jpg"
+ },
+ {
+  "film": "lahaut",
+  "pid": "lahaut-H40",
+  "fmt": "H4",
+  "titre": "Là-haut",
+  "titreUs": "Up",
+  "texte": "une petite maison soulevée par des milliers de ballons → une écharpe de scout couverte de badges et une capsule de soda → un grand oiseau coloré et un chien à collier → la maison posée au bord d'une cascade",
+  "texteUs": "a little house lifted by thousands of balloons → a scout sash covered in badges and a soda cap → a big colorful bird and a dog with a collar → the house resting at the edge of a waterfall",
+  "image": "lahaut.jpg"
+ },
+ {
+  "film": "lalaland",
+  "pid": "lalaland-H40",
+  "fmt": "H4",
+  "titre": "La La Land",
+  "titreUs": "La La Land",
+  "texte": "un embouteillage sur une bretelle d'autoroute au couchant, des gens qui dansent sur les toits des voitures → une robe jaune et des chaussures de claquettes sur un banc au-dessus de la ville → un dôme de planétarium où deux silhouettes flottent parmi les étoiles → un piano à queue dans un club de jazz bleu",
+  "texteUs": "a traffic jam on a highway ramp at sunset, people dancing on the car roofs → a yellow dress and tap shoes on a bench above the city → a planetarium dome where two silhouettes float among the stars → a grand piano in a blue jazz club",
+  "image": "lalaland.jpg"
+ },
+ {
+  "film": "leon",
+  "pid": "leon-H40",
+  "fmt": "H4",
+  "titre": "Léon",
+  "titreUs": "Léon: The Professional",
+  "texte": "une plante en pot portée à deux mains → un verre de lait → des lunettes rondes noires et un bonnet → un homme en long manteau et une fillette qui marchent dans la rue",
+  "texteUs": "a potted plant carried in both hands → a glass of milk → round black sunglasses and a beanie → a man in a long coat and a little girl walking down the street",
+  "image": "leon.jpg"
+ },
+ {
+  "film": "livrejungle",
+  "pid": "livrejungle-H40",
+  "fmt": "H4",
+  "titre": "Le Livre de la jungle",
+  "titreUs": "The Jungle Book",
+  "texte": "un bébé dans un panier trouvé par des loups → un ours qui flotte sur le dos en mangeant du miel → un serpent aux yeux hypnotiques → un tigre au pelage rayé face à une torche de feu",
+  "texteUs": "a baby in a basket found by wolves → a bear floating on his back eating honey → a snake with hypnotic eyes → a striped tiger facing a flaming torch",
+  "image": "livrejungle.jpg"
+ },
+ {
+  "film": "lost",
+  "pid": "lost-H40",
+  "fmt": "H4",
+  "titre": "Lost",
+  "titreUs": "Lost",
+  "texte": "un avion de ligne brisé sur une plage tropicale → un ours polaire dans la jungle → une trappe en métal avec un hublot au milieu de la jungle → un monstre de fumée noire entre les arbres",
+  "texteUs": "a broken airliner on a tropical beach → a polar bear in the jungle → a metal hatch with a window in the middle of the jungle → a black smoke monster among the trees",
+  "image": "lost.jpg"
+ },
+ {
+  "film": "lotr",
+  "pid": "lotr-EQ1",
+  "fmt": "EQ",
+  "titre": "Le Seigneur des anneaux",
+  "titreUs": "THE LORD OF THE RINGS",
+  "texte": "anneau + volcan = ?",
+  "texteUs": "ring + volcano = ?",
+  "image": "lotr.jpg"
+ },
+ {
+  "film": "loupwallstreet",
+  "pid": "loupwallstreet-H40",
+  "fmt": "H4",
+  "titre": "Le Loup de Wall Street",
+  "titreUs": "The Wolf of Wall Street",
+  "texte": "un simple stylo à bille (« vends-moi ce stylo ») → une salle de courtiers survoltés pendus au téléphone, des billets qui volent → un yacht de luxe qui coule dans la tempête → une voiture de sport blanche toute cabossée",
+  "texteUs": "a plain ballpoint pen (“sell me this pen”) → a room of wired brokers hanging on the phone, bills flying → a luxury yacht sinking in the storm → a white sports car all dented up",
+  "image": "loupwallstreet.jpg"
+ },
+ {
+  "film": "madagascar",
+  "pid": "madagascar-H40",
+  "fmt": "H4",
+  "titre": "Madagascar",
+  "titreUs": "Madagascar",
+  "texte": "quatre caisses de zoo échouées sur une plage : lion, zèbre, girafe, hippopotame → des pingouins à la barre d'un cargo → un lémurien couronné de feuilles → un lion qui s'endort sur un steak",
+  "texteUs": "four zoo crates washed up on a beach: lion, zebra, giraffe, hippo → penguins at the helm of a cargo ship → a lemur crowned with leaves → a lion falling asleep on a steak",
+  "image": "madagascar.jpg"
+ },
+ {
+  "film": "madmax",
+  "pid": "madmax-H40",
+  "fmt": "H4",
+  "titre": "Mad Max : Fury Road",
+  "titreUs": "Mad Max: Fury Road",
+  "texte": "une voiture de course rouillée à compresseur dans le désert → un camion-citerne de guerre → une guitare lance-flammes sur un mur d'enceintes → un mur de tempête de sable",
+  "texteUs": "a rusty supercharged race car in the desert → a war tanker truck → a flamethrower guitar on a wall of speakers → a wall of sandstorm",
+  "image": "madmax.jpg"
+ },
+ {
+  "film": "magiciendoz",
+  "pid": "magiciendoz-H40",
+  "fmt": "H4",
+  "titre": "Le Magicien d'Oz",
+  "titreUs": "The Wizard of Oz",
+  "texte": "une ferme emportée par une tornade → une route de briques jaunes vers une cité verte → un épouvantail, un homme de fer-blanc et un lion → des souliers rouges à paillettes",
+  "texteUs": "a farm swept away by a tornado → a yellow brick road to a green city → a scarecrow, a tin man and a lion → sparkly red shoes",
+  "image": "magiciendoz.jpg"
+ },
+ {
+  "film": "mamanjairate",
+  "pid": "mamanjairate-H40",
+  "fmt": "H4",
+  "titre": "Maman, j'ai raté l'avion !",
+  "titreUs": "Home Alone",
+  "texte": "une pile de valises et un lit vide sous les combles → un pot de peinture qui se balance au bout d'une corde dans l'escalier → un garçon qui crie, les mains sur les joues → une maison décorée de Noël avec une boîte de pizza sur le perron",
+  "texteUs": "a pile of suitcases and an empty bed in the attic → a paint can swinging on a rope down the stairs → a boy screaming, hands on his cheeks → a Christmas-decorated house with a pizza box on the porch",
+  "image": "mamanjairate.jpg"
+ },
+ {
+  "film": "mammamia",
+  "pid": "mammamia-H40",
+  "fmt": "H4",
+  "titre": "Mamma Mia !",
+  "titreUs": "Mamma Mia!",
+  "texte": "une île grecque aux maisons blanches, une petite chapelle perchée sur un rocher → trois hommes qui débarquent sur un ponton avec leurs valises → des combinaisons à paillettes et des bottes à plateformes des années 70 → une mariée qui court vers la chapelle au coucher du soleil",
+  "texteUs": "a Greek island with white houses, a little chapel perched on a rock → three men arriving on a pier with their suitcases → sequined jumpsuits and 1970s platform boots → a bride running to the chapel at sunset",
+  "image": "mammamia.jpg"
+ },
+ {
+  "film": "matrix",
+  "pid": "matrix-H40",
+  "fmt": "H4",
+  "titre": "Matrix",
+  "titreUs": "THE MATRIX",
+  "texte": "pilule rouge, pilule bleue → pluie de code vert → une cabine téléphonique → une foule en costumes noirs et une femme en robe rouge",
+  "texteUs": "red pill, blue pill → rain of green code → a phone booth → a crowd in black suits and a woman in a red dress",
+  "image": "matrix.jpg"
+ },
+ {
+  "film": "meninblack",
+  "pid": "meninblack-H40",
+  "fmt": "H4",
+  "titre": "Men in Black",
+  "titreUs": "Men in Black",
+  "texte": "un costume noir et des lunettes noires → un petit cylindre argenté qui émet un flash → un carlin en costume → un cafard géant",
+  "texteUs": "a black suit and black sunglasses → a small silver cylinder that emits a flash → a pug in a suit → a giant cockroach",
+  "image": "meninblack.jpg"
+ },
+ {
+  "film": "moimoche",
+  "pid": "moimoche-H40",
+  "fmt": "H4",
+  "titre": "Moi, moche et méchant",
+  "titreUs": "Despicable Me",
+  "texte": "un rayon rétrécissant qui réduit la Lune → une bande de petits bonshommes jaunes à lunettes en salopette → une peluche licorne blanche toute douce → trois petits lits et un livre d'histoires sur trois chatons",
+  "texteUs": "a shrink ray shrinking the Moon → a gang of little yellow guys in glasses and overalls → a soft white unicorn plush → three little beds and a storybook about three kittens",
+  "image": "moimoche.jpg"
+ },
+ {
+  "film": "momie",
+  "pid": "momie-H40",
+  "fmt": "H4",
+  "titre": "La Momie",
+  "titreUs": "The Mummy",
+  "texte": "un livre noir cadenassé et une clé en forme de boîte → des scarabées qui courent sous la peau → une momie en bandelettes qui se relève du sable → une tempête de sable avec un visage géant qui poursuit un avion",
+  "texteUs": "a padlocked black book and a box-shaped key → scarabs crawling under the skin → a bandaged mummy rising from the sand → a sandstorm with a giant face chasing a plane",
+  "image": "momie.jpg"
+ },
+ {
+  "film": "monstres",
+  "pid": "monstres-H40",
+  "fmt": "H4",
+  "titre": "Monstres & Cie",
+  "titreUs": "Monsters, Inc.",
+  "texte": "une porte de placard entrouverte dans une chambre d'enfant la nuit → un grand monstre bleu à poils et à cornes → une bonbonne jaune pleine d'un cri lumineux → une petite porte blanche à fleurs",
+  "texteUs": "a closet door ajar in a child's bedroom at night → a tall blue horned furry monster → a yellow canister full of a glowing scream → a little white door with flowers",
+  "image": "monstres.jpg"
+ },
+ {
+  "film": "mrbean",
+  "pid": "mrbean-H40",
+  "fmt": "H4",
+  "titre": "Mr. Bean",
+  "titreUs": "Mr. Bean",
+  "texte": "une petite Mini vert pomme avec un cadenas sur la portière → un ours en peluche marron aux yeux-boutons → un homme avec une dinde coincée sur la tête → une Mini avec un fauteuil attaché sur le toit",
+  "texteUs": "a tiny apple-green Mini with a padlock on the door → a brown teddy bear with button eyes → a man with a turkey stuck on his head → a Mini with an armchair tied to the roof",
+  "image": "mrbean.jpg"
+ },
+ {
+  "film": "mulan",
+  "pid": "mulan-H40",
+  "fmt": "H4",
+  "titre": "Mulan",
+  "titreUs": "Mulan",
+  "texte": "une longue chevelure coupée au sabre devant un miroir → un petit dragon rouge et un grillon porte-bonheur → une avalanche déclenchée par une fusée de feu d'artifice sur une armée → un peigne à fleur posé sur un sabre",
+  "texteUs": "long hair cut off with a sword in front of a mirror → a little red dragon and a lucky cricket → an avalanche triggered by a firework rocket on an army → a flower comb resting on a sword",
+  "image": "mulan.jpg"
+ },
+ {
+  "film": "narnia",
+  "pid": "narnia-H40",
+  "fmt": "H4",
+  "titre": "Le Monde de Narnia",
+  "titreUs": "The Chronicles of Narnia",
+  "texte": "une armoire pleine de manteaux de fourrure → un lampadaire allumé au milieu d'une forêt enneigée → une boîte de loukoums → un lion sur une table de pierre",
+  "texteUs": "a wardrobe full of fur coats → a lit lamppost in the middle of a snowy forest → a box of Turkish delight → a lion on a stone table",
+  "image": "narnia.jpg"
+ },
+ {
+  "film": "nemo",
+  "pid": "nemo-H40",
+  "fmt": "H4",
+  "titre": "Le Monde de Nemo",
+  "titreUs": "Finding Nemo",
+  "texte": "Dory, le poisson bleu à la nageoire jaune → un poisson-clown à la petite nageoire avec un poisson bleu → un masque de plongée coincé dans un récif → un aquarium de dentiste avec un pélican à la fenêtre",
+  "texteUs": "Dory, the blue fish with a yellow tail → a clownfish with a small fin next to a blue fish → a diving mask stuck in a reef → a dentist's aquarium with a pelican at the window",
+  "image": "nemo.jpg"
+ },
+ {
+  "film": "nuitmusee",
+  "pid": "nuitmusee-H40",
+  "fmt": "H4",
+  "titre": "La Nuit au musée",
+  "titreUs": "Night at the Museum",
+  "texte": "le squelette d'un tyrannosaure qui court après un os comme un chien → une tête géante de l'île de Pâques qui fait une bulle de chewing-gum → des petits cow-boys et des légionnaires romains miniatures face à face → la lampe torche d'un gardien de nuit dans un grand hall de musée",
+  "texteUs": "the skeleton of a T. rex chasing a bone like a dog → a giant Easter Island head blowing a bubble of chewing gum → tiny cowboys and miniature Roman legionnaires face to face → a night guard's flashlight in a big museum hall",
+  "image": "nuitmusee.jpg"
+ },
+ {
+  "film": "oceans",
+  "pid": "oceans-H40",
+  "fmt": "H4",
+  "titre": "Ocean's Eleven",
+  "titreUs": "Ocean's Eleven",
+  "texte": "onze hommes en costume qui marchent de front → la porte blindée ronde d'un coffre de casino → les lumières de Las Vegas qui s'éteignent d'un coup → des fontaines qui dansent la nuit devant un grand hôtel-casino",
+  "texteUs": "eleven men in suits walking side by side → the round steel door of a casino vault → the lights of Las Vegas going out all at once → dancing fountains at night in front of a big hotel-casino",
+  "image": "oceans.jpg"
+ },
+ {
+  "film": "odysseepi",
+  "pid": "odysseepi-H40",
+  "fmt": "H4",
+  "titre": "L'Odyssée de Pi",
+  "titreUs": "Life of Pi",
+  "texte": "un cargo qui coule dans la tempête avec des animaux de zoo → un canot de sauvetage avec un tigre du Bengale → un ciel étoilé reflété dans un océan immobile → une île flottante de suricates",
+  "texteUs": "a cargo ship sinking in the storm with zoo animals → a lifeboat with a Bengal tiger → a starry sky reflected in a still ocean → a floating island of meerkats",
+  "image": "odysseepi.jpg"
+ },
+ {
+  "film": "oiseaux",
+  "pid": "oiseaux-H40",
+  "fmt": "H4",
+  "titre": "Les Oiseaux",
+  "titreUs": "The Birds",
+  "texte": "deux perruches dans une cage sur le siège d'une décapotable → des corbeaux qui envahissent les barreaux d'une aire de jeux d'école → des mouettes qui attaquent une cabine téléphonique → une maison aux fenêtres condamnées, des oiseaux partout sur le toit",
+  "texteUs": "two lovebirds in a cage on a convertible's seat → crows swarming the bars of a school playground → seagulls attacking a phone booth → a house with boarded-up windows, birds all over the roof",
+  "image": "oiseaux.jpg"
+ },
+ {
+  "film": "oppenheimer",
+  "pid": "oppenheimer-H40",
+  "fmt": "H4",
+  "titre": "Oppenheimer",
+  "titreUs": "Oppenheimer",
+  "texte": "une petite ville de baraques en bois au milieu du désert → une grosse bombe ronde hissée en haut d'une tour d'acier → une boule de feu géante qui s'élève dans le désert à l'aube → un chapeau et une pipe posés sur un bureau",
+  "texteUs": "a small town of wooden huts in the middle of the desert → a big round bomb hoisted to the top of a steel tower → a giant fireball rising over the desert at dawn → a hat and a pipe on a desk",
+  "image": "oppenheimer.jpg"
+ },
+ {
+  "film": "peaky",
+  "pid": "peaky-H40",
+  "fmt": "H4",
+  "titre": "Peaky Blinders",
+  "titreUs": "Peaky Blinders",
+  "texte": "une rue industrielle de Birmingham entre flammes et cheminées → des hommes en casquette et long manteau qui marchent de front → une casquette plate avec des lames de rasoir cousues dans la visière → un cheval noir dans un pré brumeux",
+  "texteUs": "an industrial street in Birmingham between flames and chimneys → men in flat caps and long coats walking side by side → a flat cap with razor blades sewn into the visor → a black horse in a misty field",
+  "image": "peaky.jpg"
+ },
+ {
+  "film": "petitesirene",
+  "pid": "petitesirene-H40",
+  "fmt": "H4",
+  "titre": "La Petite Sirène",
+  "titreUs": "The Little Mermaid",
+  "texte": "une queue de sirène verte sur un rocher face au château → une fourchette plantée dans des cheveux roux comme un peigne → un crabe rouge sur un rocher → des tentacules violets qui sortent de l'ombre",
+  "texteUs": "a green mermaid tail on a rock facing the castle → a fork stuck in red hair like a comb → a red crab on a rock → purple tentacles coming out of the shadows",
+  "image": "petitesirene.jpg"
+ },
+ {
+  "film": "pinocchio",
+  "pid": "pinocchio-H40",
+  "fmt": "H4",
+  "titre": "Pinocchio",
+  "titreUs": "Pinocchio",
+  "texte": "une marionnette de bois dont le nez s'allonge → un grillon en haut-de-forme avec un parapluie → deux oreilles d'âne qui poussent → une baleine géante qui avale un bateau",
+  "texteUs": "a wooden puppet whose nose grows → a cricket in a top hat with an umbrella → two donkey ears sprouting → a giant whale swallowing a boat",
+  "image": "pinocchio.jpg"
+ },
+ {
+  "film": "pirates",
+  "pid": "pirates-H40",
+  "fmt": "H4",
+  "titre": "Pirates des Caraïbes",
+  "titreUs": "PIRATES OF THE CARIBBEAN",
+  "texte": "un pirate qui accoste debout sur un bateau qui coule → un compas qui ne montre pas le nord → un équipage squelette au clair de lune → le kraken",
+  "texteUs": "a pirate arriving at the dock standing on a sinking boat → a compass that doesn't point north → a skeleton crew in the moonlight → the kraken",
+  "image": "pirates.jpg"
+ },
+ {
+  "film": "planetesinges",
+  "pid": "planetesinges-H40",
+  "fmt": "H4",
+  "titre": "La Planète des singes",
+  "titreUs": "Planet of the Apes",
+  "texte": "un vaisseau spatial qui sombre dans un lac au milieu du désert → des gorilles armés à cheval → un homme enfermé dans une cage → la statue de la Liberté à moitié enterrée sur une plage",
+  "texteUs": "a spaceship sinking into a lake in the middle of the desert → armed gorillas on horseback → a man locked in a cage → the Statue of Liberty half buried on a beach",
+  "image": "planetesinges.jpg"
+ },
+ {
+  "film": "predator",
+  "pid": "predator-H40",
+  "fmt": "H4",
+  "titre": "Predator",
+  "titreUs": "Predator",
+  "texte": "un hélicoptère qui dépose des commandos dans la jungle → la jungle vue en vision thermique → trois points laser rouges en triangle sur un tronc d'arbre → un homme couvert de boue, caché au bord d'une rivière",
+  "texteUs": "a helicopter dropping commandos in the jungle → the jungle seen in thermal vision → three red laser dots in a triangle on a tree trunk → a mud-covered man hiding at the edge of a river",
+  "image": "predator.jpg"
+ },
+ {
+  "film": "prettywoman",
+  "pid": "prettywoman-H40",
+  "fmt": "H4",
+  "titre": "Pretty Woman",
+  "titreUs": "Pretty Woman",
+  "texte": "une jeune femme en perruque blonde, mini-robe et cuissardes noires sur Hollywood Boulevard → une robe de soirée rouge et de longs gants blancs → un écrin de velours qui se referme sur des doigts, un collier de rubis → un homme qui grimpe à un escalier de secours avec des roses, une limousine blanche en bas",
+  "texteUs": "a young woman in a blonde wig, mini dress and black thigh-high boots on Hollywood Boulevard → a red evening gown and long white gloves → a velvet jewelry box snapping shut on fingers, a ruby necklace → a man climbing a fire escape with roses, a white limousine below",
+  "image": "prettywoman.jpg"
+ },
+ {
+  "film": "prisonbreak",
+  "pid": "prisonbreak-H40",
+  "fmt": "H4",
+  "titre": "Prison Break",
+  "titreUs": "Prison Break",
+  "texte": "un dos d'homme couvert d'un immense tatouage en forme de labyrinthe → un oiseau en origami → un trou creusé dans le mur derrière les toilettes d'une cellule → des prisonniers qui s'enfuient à travers champs, loin du grillage",
+  "texteUs": "a man's back covered with a huge maze tattoo → an origami bird → a hole dug in the wall behind a cell's toilet → prisoners running away across the fields, far from the fence",
+  "image": "prisonbreak.jpg"
+ },
+ {
+  "film": "raiponce",
+  "pid": "raiponce-H40",
+  "fmt": "H4",
+  "titre": "Raiponce",
+  "titreUs": "Tangled",
+  "texte": "une haute tour isolée dans une forêt → une jeune femme aux très longs cheveux blonds à la fenêtre → une poêle à frire brandie → un ciel rempli de lanternes",
+  "texteUs": "a tall tower isolated in a forest → a young woman with very long blonde hair at the window → a frying pan raised high → a sky full of lanterns",
+  "image": "raiponce.jpg"
+ },
+ {
+  "film": "rambo",
+  "pid": "rambo-H40",
+  "fmt": "H4",
+  "titre": "Rambo",
+  "titreUs": "First Blood",
+  "texte": "un bandeau rouge noué sur un front → un grand couteau de survie à boussole dans le manche → une voiture de shérif renversée dans la forêt → un arc et des flèches",
+  "texteUs": "a red headband tied around a forehead → a big survival knife with a compass in the handle → an overturned sheriff's car in the forest → a bow and arrows",
+  "image": "rambo.jpg"
+ },
+ {
+  "film": "rastarockett",
+  "pid": "rastarockett-H40",
+  "fmt": "H4",
+  "titre": "Rasta Rockett",
+  "titreUs": "Cool Runnings",
+  "texte": "quatre hommes assis dans une baignoire sur une plage tropicale → un bobsleigh vert, jaune et noir → le bob qui se renverse sur la piste glacée → quatre hommes qui portent leur bob sur les épaules jusqu'à l'arrivée",
+  "texteUs": "four men sitting in a bathtub on a tropical beach → a green, yellow and black bobsled → the sled tipping over on the icy track → four men carrying their sled on their shoulders to the finish",
+  "image": "rastarockett.jpg"
+ },
+ {
+  "film": "ratatouille",
+  "pid": "ratatouille-H40",
+  "fmt": "H4",
+  "titre": "Ratatouille",
+  "titreUs": "RATATOUILLE",
+  "texte": "un rat qui hume une herbe → une toque trop grande → une casserole de légumes en spirale → un critique qui lâche sa fourchette",
+  "texteUs": "a rat sniffing an herb → a chef's hat that's too big → a pot of vegetables arranged in a spiral → a critic dropping his fork",
+  "image": "ratatouille.jpg"
+ },
+ {
+  "film": "rocky",
+  "pid": "rocky-OC1",
+  "fmt": "OC",
+  "titre": "Rocky",
+  "titreUs": "ROCKY",
+  "texte": "une silhouette bras levés en haut d'un grand escalier, l'aube",
+  "texteUs": "a silhouette with arms raised at the top of a big staircase, dawn",
+  "image": "rocky.jpg"
+ },
+ {
+  "film": "roilion",
+  "pid": "roilion-H40",
+  "fmt": "H4",
+  "titre": "Le Roi Lion",
+  "titreUs": "THE LION KING",
+  "texte": "le lionceau présenté au sommet du rocher → la ruée des gnous dans la gorge → le phacochère et le suricate → le lion adulte qui rugit au sommet",
+  "texteUs": "the lion cub held up at the top of the rock → the wildebeest stampede in the gorge → the warthog and the meerkat → the adult lion roaring at the summit",
+  "image": "roilion.jpg"
+ },
+ {
+  "film": "ryan",
+  "pid": "ryan-H40",
+  "fmt": "H4",
+  "titre": "Il faut sauver le soldat Ryan",
+  "titreUs": "Saving Private Ryan",
+  "texte": "des barges de débarquement face à une plage hérissée d'obstacles d'acier → une ferme isolée au milieu des blés, une voiture militaire qui arrive → un fusil de tireur d'élite dans le clocher d'une église en ruine → un cimetière militaire de croix blanches au-dessus de la mer",
+  "texteUs": "landing craft facing a beach bristling with steel obstacles → an isolated farm in the middle of wheat fields, a military car arriving → a sniper rifle in the bell tower of a ruined church → a military cemetery of white crosses above the sea",
+  "image": "ryan.jpg"
+ },
+ {
+  "film": "servante",
+  "pid": "servante-H40",
+  "fmt": "H4",
+  "titre": "La Servante écarlate",
+  "titreUs": "The Handmaid's Tale",
+  "texte": "un bonnet blanc à larges ailes → deux femmes en long manteau rouge qui marchent côte à côte dans la neige → une grande maison blanche à colonnes et ses tulipes rouges → une camionnette noire aux vitres teintées et des gardes en noir",
+  "texteUs": "a white bonnet with wide wings → two women in long red coats walking side by side in the snow → a big white house with columns and its red tulips → a black van with tinted windows and guards in black",
+  "image": "servante.jpg"
+ },
+ {
+  "film": "seulsurmars",
+  "pid": "seulsurmars-H40",
+  "fmt": "H4",
+  "titre": "Seul sur Mars",
+  "titreUs": "The Martian",
+  "texte": "une tempête de sable rouge qui fait fuir une fusée → un astronaute blessé par une antenne, seul sur une planète rouge → des plants de pommes de terre cultivés sous une tente → un rover qui traverse le désert rouge",
+  "texteUs": "a red sandstorm making a rocket flee → an astronaut hit by an antenna, alone on a red planet → potato plants growing under a tent → a rover crossing the red desert",
+  "image": "seulsurmars.jpg"
+ },
+ {
+  "film": "shining",
+  "pid": "shining-H40",
+  "fmt": "H4",
+  "titre": "Shining",
+  "titreUs": "The Shining",
+  "texte": "une coccinelle jaune sur la route de montagne vers un grand hôtel → un tricycle dans un couloir au tapis hexagonal → une hache plantée dans une porte → un labyrinthe de haies sous la neige",
+  "texteUs": "a yellow Beetle on the mountain road toward a big hotel → a tricycle in a hallway with a hexagon-patterned carpet → an axe stuck in a door → a hedge maze under the snow",
+  "image": "shining.jpg"
+ },
+ {
+  "film": "shrek",
+  "pid": "shrek-H40",
+  "fmt": "H4",
+  "titre": "Shrek",
+  "titreUs": "SHREK",
+  "texte": "un ogre vert dans son marais → un âne qui parle → une dragonne rose amoureuse → une princesse qui devient ogresse",
+  "texteUs": "a green ogre in his swamp → a talking donkey → a pink dragon in love → a princess who becomes an ogress",
+  "image": "shrek.jpg"
+ },
+ {
+  "film": "silence",
+  "pid": "silence-H40",
+  "fmt": "H4",
+  "titre": "Le Silence des agneaux",
+  "titreUs": "The Silence of the Lambs",
+  "texte": "une cellule fermée par une paroi de verre au bout d'un couloir de prison → un masque-muselière en cuir → un papillon de nuit avec une tête de mort sur le dos → un agneau seul dans la nuit",
+  "texteUs": "a cell closed by a glass wall at the end of a prison corridor → a leather muzzle mask → a moth with a skull on its back → a lone lamb in the night",
+  "image": "silence.jpg"
+ },
+ {
+  "film": "simpsons",
+  "pid": "simpsons-H40",
+  "fmt": "H4",
+  "titre": "Les Simpson",
+  "titreUs": "The Simpsons",
+  "texte": "une centrale nucléaire à deux cheminées → un donut rose à paillettes → un skateboard rouge et un lance-pierre → un canapé marron sous un tableau de voilier, devant la télé",
+  "texteUs": "a nuclear power plant with two smokestacks → a pink donut with sprinkles → a red skateboard and a slingshot → a brown couch under a sailboat painting, in front of the TV",
+  "image": "simpsons.jpg"
+ },
+ {
+  "film": "sisteract",
+  "pid": "sisteract-H40",
+  "fmt": "H4",
+  "titre": "Sister Act",
+  "titreUs": "Sister Act",
+  "texte": "une robe de scène violette à paillettes → un habit de religieuse noir et blanc → une chorale de religieuses qui chante et danse dans une église → des religieuses qui courent dans un casino",
+  "texteUs": "a purple sequined stage dress → a black and white nun's habit → a choir of nuns singing and dancing in a church → nuns running through a casino",
+  "image": "sisteract.jpg"
+ },
+ {
+  "film": "speed",
+  "pid": "speed-H40",
+  "fmt": "H4",
+  "titre": "Speed",
+  "titreUs": "Speed",
+  "texte": "un compteur de vitesse, l'aiguille sur 55 mph → un bus de ville lancé à toute vitesse → le même bus qui saute un tronçon manquant d'autoroute → une rame de métro qui défonce le bout du tunnel",
+  "texteUs": "a speedometer, needle on 55 mph → a city bus going full speed → the same bus jumping a missing stretch of highway → a subway train smashing through the end of the tunnel",
+  "image": "speed.jpg"
+ },
+ {
+  "film": "spiderman",
+  "pid": "spiderman-H40",
+  "fmt": "H4",
+  "titre": "Spider-Man",
+  "titreUs": "Spider-Man",
+  "texte": "une araignée sur une main → une toile tendue entre des gratte-ciel → une silhouette suspendue la tête en bas sous la pluie → un appareil photo argentique",
+  "texteUs": "a spider on a hand → a web stretched between skyscrapers → a silhouette hanging upside down in the rain → a film camera",
+  "image": "spiderman.jpg"
+ },
+ {
+  "film": "squid",
+  "pid": "squid-AA5",
+  "fmt": "AA",
+  "titre": "Squid Game",
+  "titreUs": "Squid Game",
+  "texte": "un terrain de jeux d'enfants vide → le même avec des gardes en rose",
+  "texteUs": "an empty children's playground → the same one with guards in pink",
+  "image": "squid.jpg"
+ },
+ {
+  "film": "starwars",
+  "pid": "starwars-H40",
+  "fmt": "H4",
+  "titre": "Star Wars",
+  "titreUs": "Star Wars",
+  "texte": "deux soleils couchants sur le désert → un petit robot bleu et blanc qui projette un hologramme → un grand guerrier extraterrestre tout poilu, une bandoulière en travers du torse → une station sphérique qui explose",
+  "texteUs": "two setting suns over the desert → a small blue and white robot projecting a hologram → a tall hairy alien warrior with a bandolier across his chest → a spherical station exploding",
+  "image": "starwars.jpg"
+ },
+ {
+  "film": "stranger",
+  "pid": "stranger-H40",
+  "fmt": "H4",
+  "titre": "Stranger Things",
+  "titreUs": "STRANGER THINGS",
+  "texte": "quatre gamins à vélo la nuit → des guirlandes qui clignotent sur un mur → un monstre dont la tête s'ouvre comme une fleur → la même chambre envahie de lianes noires et de cendres",
+  "texteUs": "four kids on bikes at night → string lights blinking on a wall → a monster whose head opens like a flower → the same bedroom overrun with black vines and ash",
+  "image": "stranger.jpg"
+ },
+ {
+  "film": "superman",
+  "pid": "superman-H40",
+  "fmt": "H4",
+  "titre": "Superman",
+  "titreUs": "Superman",
+  "texte": "une cabine téléphonique rouge et bleue dans une rue → une cape rouge qui flotte au vent → une paire de lunettes et une chemise entrouverte → un cristal vert qui brille",
+  "texteUs": "a red and blue phone booth on a street → a red cape flapping in the wind → a pair of glasses and a half-open shirt → a glowing green crystal",
+  "image": "superman.jpg"
+ },
+ {
+  "film": "terminator",
+  "pid": "terminator-H40",
+  "fmt": "H4",
+  "titre": "Terminator",
+  "titreUs": "The Terminator",
+  "texte": "une silhouette accroupie dans une sphère d'éclairs → un crâne de robot chromé aux yeux rouges → blouson de cuir, lunettes noires et fusil à pompe → un pouce levé qui s'enfonce dans l'acier en fusion",
+  "texteUs": "a crouching silhouette in a sphere of lightning → a chrome robot skull with red eyes → leather jacket, dark sunglasses and shotgun → a thumb up sinking into molten steel",
+  "image": "terminator.jpg"
+ },
+ {
+  "film": "themask",
+  "pid": "themask-H40",
+  "fmt": "H4",
+  "titre": "The Mask",
+  "titreUs": "The Mask",
+  "texte": "un vieux masque de bois vert repêché dans une rivière → un homme au visage vert en costume jaune et chapeau → un cœur qui jaillit de la poitrine devant une chanteuse → un petit chien qui porte le masque",
+  "texteUs": "an old green wooden mask fished out of a river → a man with a green face in a yellow suit and hat → a heart bursting out of a chest in front of a singer → a little dog wearing the mask",
+  "image": "themask.jpg"
+ },
+ {
+  "film": "titanic",
+  "pid": "titanic-EQ2",
+  "fmt": "EQ",
+  "titre": "Titanic",
+  "titreUs": "TITANIC",
+  "texte": "paquebot à 4 cheminées + iceberg = ?",
+  "texteUs": "four-funnel ocean liner + iceberg = ?",
+  "image": "titanic.jpg"
+ },
+ {
+  "film": "topgun",
+  "pid": "topgun-H40",
+  "fmt": "H4",
+  "titre": "Top Gun",
+  "titreUs": "Top Gun",
+  "texte": "un chasseur qui décolle d'un porte-avions au couchant → des lunettes d'aviateur et un casque de pilote → un filet de beach-volley avec des jets au loin → un jet volant sur le dos au-dessus d'un autre",
+  "texteUs": "a fighter taking off from an aircraft carrier at sunset → aviator sunglasses and a pilot's helmet → a beach volleyball net with jets in the distance → a jet flying upside down above another",
+  "image": "topgun.jpg"
+ },
+ {
+  "film": "tour80",
+  "pid": "tour80-H40",
+  "fmt": "H4",
+  "titre": "Le Tour du monde en 80 jours",
+  "titreUs": "Around the World in 80 Days",
+  "texte": "une montre à gousset en or sur une vieille carte → une montgolfière au-dessus des nuages → un éléphant qui porte des voyageurs à travers la jungle de l'Inde → un train à vapeur qui franchit un pont de bois dans le Far West",
+  "texteUs": "a gold pocket watch on an old map → a hot-air balloon above the clouds → an elephant carrying travelers through the jungle of India → a steam train crossing a wooden bridge in the Wild West",
+  "image": "tour80.jpg"
+ },
+ {
+  "film": "toystory",
+  "pid": "toystory-H40",
+  "fmt": "H4",
+  "titre": "Toy Story",
+  "titreUs": "TOY STORY",
+  "texte": "un cow-boy de chiffon → un ranger de l'espace déballé → un monsieur Patate → un chien à ressort",
+  "texteUs": "a rag-doll cowboy → a space ranger fresh out of the box → a Mr. Potato Head → a spring-bodied dog",
+  "image": "toystory.jpg"
+ },
+ {
+  "film": "troie",
+  "pid": "troie-H40",
+  "fmt": "H4",
+  "titre": "Troie",
+  "titreUs": "Troy",
+  "texte": "une immense flotte de navires grecs sur la mer → un duel de guerriers devant les remparts d'une cité → un gigantesque cheval de bois devant les portes de la ville → la cité qui brûle dans la nuit",
+  "texteUs": "a huge fleet of Greek ships at sea → a duel of warriors in front of a city's walls → a gigantic wooden horse in front of the city gates → the city burning at night",
+  "image": "troie.jpg"
+ },
+ {
+  "film": "troiscents",
+  "pid": "troiscents-H40",
+  "fmt": "H4",
+  "titre": "300",
+  "titreUs": "300",
+  "texte": "un guerrier spartiate musclé et barbu, à la cape rouge → un messager poussé d'un coup de pied dans un puits sans fond → une pluie de flèches qui cache le soleil au-dessus d'un mur de boucliers → un étroit défilé entre la falaise et la mer, tenu par une phalange",
+  "texteUs": "a muscular bearded Spartan warrior with a red cape → a messenger kicked into a bottomless pit → a rain of arrows blotting out the sun above a wall of shields → a narrow pass between cliff and sea, held by a phalanx",
+  "image": "troiscents.jpg"
+ },
+ {
+  "film": "truman",
+  "pid": "truman-H40",
+  "fmt": "H4",
+  "titre": "The Truman Show",
+  "titreUs": "The Truman Show",
+  "texte": "une ville sous un dôme géant → un projecteur qui tombe du ciel dans la rue → un voilier qui heurte un ciel peint → un petit escalier au bord de l'eau qui monte vers une porte ouverte dans le ciel peint",
+  "texteUs": "a town under a giant dome → a stage light falling from the sky onto the street → a sailboat hitting a painted sky → a little staircase at the water's edge leading up to an open door in the painted sky",
+  "image": "truman.jpg"
+ },
+ {
+  "film": "twilight",
+  "pid": "twilight-H40",
+  "fmt": "H4",
+  "titre": "Twilight",
+  "titreUs": "Twilight",
+  "texte": "deux mains très pâles qui tiennent une pomme rouge → une vieille camionnette rouge devant une maison en bois, sous la pluie → un jeune homme pâle dont la peau scintille comme des diamants au soleil → un loup roux géant dans une forêt de pins brumeuse",
+  "texteUs": "two very pale hands holding a red apple → an old red pickup truck in front of a wooden house, in the rain → a pale young man whose skin sparkles like diamonds in the sun → a giant russet wolf in a misty pine forest",
+  "image": "twilight.jpg"
+ },
+ {
+  "film": "twister",
+  "pid": "twister-H40",
+  "fmt": "H4",
+  "titre": "Twister",
+  "titreUs": "Twister",
+  "texte": "une tornade noire sur la plaine → une vache emportée dans les airs → un pick-up avec un baril de petites boules métalliques → une grange arrachée",
+  "texteUs": "a black tornado on the plain → a cow swept into the air → a pickup truck with a barrel of small metal balls → a barn ripped away",
+  "image": "twister.jpg"
+ },
+ {
+  "film": "verybadtrip",
+  "pid": "verybadtrip-H40",
+  "fmt": "H4",
+  "titre": "Very Bad Trip",
+  "titreUs": "The Hangover",
+  "texte": "une suite d'hôtel saccagée à Las Vegas, une poule qui s'y promène → un tigre dans la salle de bain → un bébé dans un porte-bébé → un homme brûlé par le soleil, assis seul sur le toit de l'hôtel",
+  "texteUs": "a trashed hotel suite in Las Vegas, a chicken wandering around → a tiger in the bathroom → a baby in a baby carrier → a sunburned man sitting alone on the hotel roof",
+  "image": "verybadtrip.jpg"
+ },
+ {
+  "film": "walkingdead",
+  "pid": "walkingdead-H40",
+  "fmt": "H4",
+  "titre": "The Walking Dead",
+  "titreUs": "The Walking Dead",
+  "texte": "un chapeau de shérif adjoint sur le lit d'un hôpital abandonné → un homme à cheval sur une autoroute déserte vers une ville → des mains de morts-vivants qui passent à travers un grillage → une prison et ses miradors",
+  "texteUs": "a deputy's hat on a bed in an abandoned hospital → a man on horseback on an empty highway toward a city → zombie hands reaching through a chain-link fence → a prison and its watchtowers",
+  "image": "walkingdead.jpg"
+ },
+ {
+  "film": "walle",
+  "pid": "walle-H40",
+  "fmt": "H4",
+  "titre": "WALL-E",
+  "titreUs": "WALL-E",
+  "texte": "un petit robot rouillé à chenilles qui compacte des déchets → une pousse verte dans une vieille botte → un robot blanc ovoïde qui vole → les deux robots se tenant la main devant les étoiles",
+  "texteUs": "a small rusty tracked robot compacting trash → a green sprout in an old boot → a white egg-shaped robot that flies → the two robots holding hands in front of the stars",
+  "image": "walle.jpg"
+ },
+ {
+  "film": "willy",
+  "pid": "willy-H40",
+  "fmt": "H4",
+  "titre": "Sauvez Willy",
+  "titreUs": "Free Willy",
+  "texte": "une orque à l'étroit dans le bassin d'un vieux parc aquatique → un garçon qui joue de l'harmonica au bord du bassin → une orque transportée de nuit dans un camion-citerne → une orque qui saute par-dessus une jetée de rochers",
+  "texteUs": "an orca cramped in the pool of an old marine park → a boy playing the harmonica at the edge of the pool → an orca transported at night in a tanker truck → an orca jumping over a jetty of rocks",
+  "image": "willy.jpg"
+ },
+ {
+  "film": "zootopie",
+  "pid": "zootopie-H40",
+  "fmt": "H4",
+  "titre": "Zootopie",
+  "titreUs": "Zootopia",
+  "texte": "un lapin en uniforme de police → un renard roux avec une glace à l'eau géante → un paresseux derrière un guichet → une ville de gratte-ciel peuplée d'animaux",
+  "texteUs": "a rabbit in a police uniform → a red fox with a giant popsicle → a sloth behind a counter → a city of skyscrapers full of animals",
+  "image": "zootopie.jpg"
+ }
+]

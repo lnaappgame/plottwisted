@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'data_retention.dart';
+import 'internal_build.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform, debugPrint;
 
 /// Identifiant de semaine stable (YYYY-MM-DD, correspondant au lundi 00h00
@@ -22,7 +23,8 @@ class LeaderboardResult {
 /// confort, jamais bloquante pour jouer.
 class LeaderboardService {
   FirebaseFirestore? _db;
-  bool get _supported =>
+  // Version interne : jamais de lecture ni d'écriture dans le Firestore de la vraie PT.
+  bool get _supported => !kInternalBuild &&
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   Future<void> _ensureReady() async {

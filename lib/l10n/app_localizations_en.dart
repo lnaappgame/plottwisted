@@ -647,7 +647,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardDone =>
-      'Tutorial complete! World 1 is unlocked.\n\nA new challenge awaits you every day: come back tomorrow!';
+      'Tutorial complete! The movie map is yours.\n\nA new challenge awaits you every day: come back tomorrow!';
 
   @override
   String get onboardContinue => 'CONTINUE';

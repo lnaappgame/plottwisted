@@ -440,8 +440,61 @@ class GameState extends ChangeNotifier implements TitleGrid {
   String get difficultyLabel => inTutorial ? 'Tutoriel' : (kDifficultyPattern[currentLevelNumber] ?? '');
   String difficultyLabelFor(String loc) =>
       loc == 'en' ? (inTutorial ? 'Tutorial' : (kDifficultyPatternUs[currentLevelNumber] ?? '')) : difficultyLabel;
-  String get levelTitle => 'Monde ${currentWorld.number}-$currentLevelNumber';
-  String levelTitleFor(String loc) => loc == 'en' ? 'World ${currentWorld.number}-$currentLevelNumber' : levelTitle;
+  String get levelTitle =>
+      singleMode && singleTitle != null ? singleTitle! : 'Monde ${currentWorld.number}-$currentLevelNumber';
+  String levelTitleFor(String loc) {
+    if (singleMode && singleTitle != null) return loc == 'en' ? (singleTitleUs ?? singleTitle!) : singleTitle!;
+    return loc == 'en' ? 'World ${currentWorld.number}-$currentLevelNumber' : levelTitle;
+  }
+
+  // ─── Mode « énigme seule » (Plot Twisted 2 — Continent) ───
+  // La carte lance une énigme précise (monde, niveau) sans passer par le
+  // parcours de mondes de la v1 : ni enterWorld(), ni choix du monde suivant,
+  // ni advanceAfterSolve(). Jokers, pubs récompensées et révélation restent
+  // ceux de la v1. Non sauvegardé : au lancement, l'app repart de la carte.
+  bool singleMode = false;
+  String? singleTitle;
+  String? singleTitleUs;
+
+  /// Charge l'énigme [level] du monde [world] en mode énigme seule. Si
+  /// [alreadySolved], l'écran de jeu rouvre directement sa révélation
+  /// (relecture d'une énigme déjà trouvée).
+  void startSingle(int world, int level, {String? title, String? titleUs, bool alreadySolved = false}) {
+    stashSingle();
+    singleMode = true;
+    singleTitle = title;
+    singleTitleUs = titleUs;
+    gameStarted = true;
+    worldIndex = world;
+    // Même fréquence de pub forcée que la v1 : elle dépend du nombre de mondes joués.
+    if (world != 0) worldsPlayedHistory.add(world);
+    currentLevelNumber = level;
+    remainingLevels = [level];
+    _solvedPendingKey = alreadySolved ? '$world-$level' : null;
+    loadPuzzle();
+  }
+
+  /// Garde l'état de l'énigme seule en cours (lettres posées, noms recolorés,
+  /// indice) pour le lui rendre si le joueur y revient.
+  void stashSingle() {
+    if (!singleMode || !puzzleLoaded) return;
+    final state = _levelJson();
+    if (state != null) _postponedLevels[state['key'] as String] = state;
+  }
+
+  /// Révélation quittée (« Énigme suivante » ou « Retour à la carte ») : la
+  /// révélation n'est plus en attente.
+  void finishSingle() {
+    _solvedPendingKey = null;
+    notifyListeners();
+  }
+
+  /// Retour à la carte : l'énigme en cours est mise de côté.
+  void leaveSingle() {
+    stashSingle();
+    singleMode = false;
+    notifyListeners();
+  }
 
   // ─── Grille de réponse ───
   List<AnswerSlot> slots = [];

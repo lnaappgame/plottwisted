@@ -10,7 +10,11 @@ import '../theme/app_theme.dart';
 
 class ResultOverlay extends StatelessWidget {
   final VoidCallback onNext;
-  const ResultOverlay({super.key, required this.onNext});
+
+  /// Libellé du bouton principal (mode énigme seule du Continent : « ÉNIGME
+  /// SUIVANTE » ou « RETOUR À LA CARTE ») ; par défaut « FILM SUIVANT ».
+  final String? nextLabel;
+  const ResultOverlay({super.key, required this.onNext, this.nextLabel});
 
   List<InlineSpan> _personRevealSpans(BuildContext context, NameColor initial, PersonRef person, AppColors colors, bool colorblindMode, String locale) {
     String parenText;
@@ -196,7 +200,7 @@ class ResultOverlay extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                   onPressed: onNext,
-                  child: Text(t.resultNextFilm, style: AppTextStyles.display(size: 16, color: colors.cream)),
+                  child: Text(nextLabel ?? t.resultNextFilm, style: AppTextStyles.display(size: 16, color: colors.cream)),
                 ),
               ),
             ],

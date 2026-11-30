@@ -9,12 +9,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'continent/data/continent_data.dart';
+import 'continent/logic/map_progress.dart';
+import 'continent/ui/common.dart' show regionBackdrop;
+import 'continent/ui/continent_screen.dart';
 import 'l10n/app_localizations.dart';
-import 'screens/game_screen.dart';
-import 'screens/home_screen.dart';
 import 'screens/intro_teaser_screen.dart';
 import 'services/ad_service.dart';
+import 'screens/game_screen.dart';
 import 'services/advent_calendar.dart';
+import 'services/internal_build.dart';
+import 'services/no_ad_service.dart';
 import 'services/analytics_service.dart';
 import 'services/app_settings.dart';
 import 'services/tcf_consent.dart';
@@ -35,6 +40,7 @@ import 'services/save_service.dart';
 import 'services/sound_service.dart';
 import 'services/streak_state.dart';
 import 'theme/app_theme.dart';
+import 'widgets/blurred_backdrop.dart';
 import 'widgets/tablet_scale.dart';
 
 Future<void> main() async {
@@ -57,7 +63,9 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
   final analytics = AnalyticsService();
-  final adService = AdService(analytics: analytics);
+  // Version interne (--dart-define=INTERNAL_BUILD=true) : aucune pub réelle,
+  // une pub récompensée est accordée tout de suite (voir NoAdService).
+  final adService = kInternalBuild ? NoAdService(analytics: analytics) : AdService(analytics: analytics);
   final saveService = SaveService();
   final appSettings = AppSettings(saveService: saveService);
   // Toute première ouverture du jeu sur cet appareil (1.0.16, B1) : aucune
@@ -168,6 +176,17 @@ Future<void> main() async {
   gameState.advent.onSolvedOnTime = notificationService.cancelAdventReminder;
   final cloudSyncService = CloudSyncService();
 
+  // Plot Twisted 2 — Continent : progression sur la carte (sauvegarde à part)
+  // et données de la carte (quelques dizaines de Ko de JSON, lus une fois).
+  final mapProgress = MapProgress();
+  await mapProgress.restore();
+  ContinentData? continentData;
+  try {
+    continentData = await ContinentData.load(rootBundle);
+  } catch (_) {
+    // Rechargées par l'écran de la carte (qui affichera l'erreur s'il y en a une).
+  }
+
   final purchaseService = PurchaseService();
   purchaseService.onPurchaseComplete = (item) {
     if (item.jokers.total > 0) {
@@ -222,6 +241,8 @@ Future<void> main() async {
     saveService: saveService,
     cloudSyncService: cloudSyncService,
     progressLeaderboard: progressLeaderboard,
+    mapProgress: mapProgress,
+    continentData: continentData,
   ));
 
   // Tout ce qui suit touche le réseau (RGPD/pubs, Firebase, permission de
@@ -355,6 +376,11 @@ class CineDevinetteApp extends StatelessWidget {
 
   /// Classement sur l'avancée (facultatif : absent, son entrée n'existe pas).
   final ProgressLeaderboard? progressLeaderboard;
+
+  /// Progression et données du Continent. Facultatives : à défaut (tests), une
+  /// progression vide est créée et la carte charge ses données.
+  final MapProgress? mapProgress;
+  final ContinentData? continentData;
   const CineDevinetteApp({
     super.key,
     required this.adService,
@@ -370,6 +396,8 @@ class CineDevinetteApp extends StatelessWidget {
     required this.saveService,
     required this.cloudSyncService,
     this.progressLeaderboard,
+    this.mapProgress,
+    this.continentData,
   });
 
   @override
@@ -389,11 +417,16 @@ class CineDevinetteApp extends StatelessWidget {
         Provider.value(value: saveService),
         Provider.value(value: cloudSyncService),
         if (progressLeaderboard != null) ChangeNotifierProvider<ProgressLeaderboard>.value(value: progressLeaderboard!),
+        ChangeNotifierProvider<MapProgress>(create: (_) => mapProgress ?? MapProgress()),
+        ProxyProvider<MapProgress, ContinentGame>(
+          update: (_, progress, previous) => previous ?? ContinentGame(progress, data: continentData),
+        ),
       ],
       child: Consumer<AppSettings>(
         builder: (context, settings, _) {
           AppTextStyles.useDyslexicFont = settings.dyslexicMode;
           return MaterialApp(
+            // Décision de Damien (30/11) : « Plot Twisted 2 » n'apparaît nulle part.
             title: 'Plot Twist(ed)',
             debugShowCheckedModeBanner: false,
             locale: Locale(settings.locale),
@@ -423,7 +456,10 @@ class CineDevinetteApp extends StatelessWidget {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 520),
-                          child: child!,
+                          // Continent : tous les écrans de la v1 encore
+                          // accessibles prennent le gros plan flouté d'une région
+                          // (le Cœur par défaut ; les îles choisissent le leur).
+                          child: BackdropScope(image: regionBackdrop(0), child: child!),
                         ),
                       ),
                     ),
@@ -439,7 +475,12 @@ class CineDevinetteApp extends StatelessWidget {
   }
 }
 
-enum _Screen { intro, home, game }
+// Continent : après la vidéo d'intro, l'accueil est la carte (le parcours de
+// mondes de la v1 n'est plus proposé ; ses énigmes sont jouées zone par zone
+// depuis la carte, voir RiddleRunner). Seul le premier lancement d'un nouveau
+// joueur (1.0.16, B1) passe d'abord par le tutoriel de 4 énigmes, puis arrive
+// sur la carte (choix par défaut D9 de la version de test).
+enum _Screen { intro, tutorial, continent }
 
 class _RootNavigator extends StatefulWidget {
   const _RootNavigator();
@@ -454,12 +495,12 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Premier lancement (1.0.16, B1) : ni animation, ni écran JOUER, ni choix
-    // du tutoriel — directement l'énigme 0-1. Un joueur existant garde
-    // l'intro et l'accueil habituels.
+    // Premier lancement (1.0.16, B1) : ni animation, ni carte, ni choix du
+    // tutoriel — directement l'énigme 0-1. Un joueur existant garde l'intro
+    // et arrive sur la carte.
     final settings = context.read<AppSettings>();
     if (settings.onboardingActive) {
-      _screen = _Screen.game;
+      _screen = _Screen.tutorial;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _startBackgroundServices();
       });
@@ -498,6 +539,7 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
       context.read<EnigmeState>().flushSave();
       context.read<DefiState>().flushSave();
       context.read<MultiplayerState>().flushSave();
+      context.read<MapProgress>().flushSave();
       // Sauvegarde cloud automatique, seulement si un compte est lié — un
       // joueur qui n'a jamais lié de compte ne doit jamais déclencher de
       // trafic réseau supplémentaire pour ça.
@@ -508,80 +550,33 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
     }
   }
 
-  Future<void> _startGame() async {
-    final game = context.read<GameState>();
-    if (!game.gameStarted) {
-      final skipTutorial = await _askSkipTutorial();
-      if (!mounted) return;
-      game.enterWorld(skipTutorial ? 1 : 0);
-    }
-    setState(() => _screen = _Screen.game);
-  }
-
-  Future<bool> _askSkipTutorial() async {
-    final settings = context.read<AppSettings>();
-    final colors = AppColors(settings.isLightTheme);
-    final result = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => Dialog(
-        backgroundColor: colors.bgPanel2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('🎬 LE RÉALISATEUR',
-                  style: AppTextStyles.body(size: 11, weight: FontWeight.w700, color: AppColors.gold)),
-              const SizedBox(height: 10),
-              Text(
-                'Première fois sur les planches ? Le tutoriel te montre les bases '
-                'en douceur — ou tu peux passer directement au Monde 1 si tu connais déjà le jeu.',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.body(size: 14, color: colors.cream).copyWith(height: 1.5),
-              ),
-              const SizedBox(height: 18),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.crimson),
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text('FAIRE LE TUTORIEL', style: AppTextStyles.display(size: 15, color: colors.cream)),
-                ),
-              ),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: Text('PASSER AU MONDE 1',
-                      style: AppTextStyles.body(size: 13, weight: FontWeight.w700, color: AppColors.gold)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    return result ?? false;
-  }
-
-  void _backToMenu() => setState(() => _screen = _Screen.home);
-
   bool _backgroundServicesStarted = false;
 
   /// Déclenché une seule fois, à la toute fin de l'intro (voir le
   /// commentaire dans main() sur pourquoi ce n'est pas lancé plus tôt).
   void _onIntroComplete() {
     if (!mounted) return;
-    setState(() => _screen = _Screen.home);
+    setState(() => _screen = _Screen.continent);
     _startBackgroundServices();
+  }
+
+  /// Fin du tutoriel du premier lancement (terminé, « J'ai déjà joué » ou
+  /// menu) : la carte remplace le monde 1 de la v1.
+  void _tutorialToContinent() {
+    if (!mounted) return;
+    final game = context.read<GameState>();
+    // Quitter par le menu vaut « J'ai déjà joué » : sans ça, le premier
+    // lancement resterait ouvert et les pubs bloquées pour toujours.
+    if (context.read<AppSettings>().onboardingActive) game.skipOnboarding();
+    setState(() => _screen = _Screen.continent);
   }
 
   void _startBackgroundServices() {
     if (_backgroundServicesStarted) return;
     _backgroundServicesStarted = true;
+    // Version interne : ni Firebase, ni consentement, ni pubs, ni
+    // notifications (le backend est celui de la vraie Plot Twist(ed)).
+    if (kInternalBuild) return;
     final adsSupported =
         !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
     final game = context.read<GameState>();
@@ -602,18 +597,18 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
     switch (_screen) {
       case _Screen.intro:
         return IntroTeaserScreen(onComplete: _onIntroComplete);
-      case _Screen.home:
-        return HomeScreen(onPlay: _startGame);
-      case _Screen.game:
-        // Le jeu principal n'est pas une route poussée (contrairement aux
-        // autres modes) : sans ça, le bouton retour d'Android fermerait l'app.
+      case _Screen.tutorial:
+        // Le tutoriel n'est pas une route poussée : sans ça, le bouton retour
+        // d'Android fermerait l'app.
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) _backToMenu();
+            if (!didPop) _tutorialToContinent();
           },
-          child: GameScreen(onBackToMenu: _backToMenu),
+          child: GameScreen(onBackToMenu: _tutorialToContinent, onTutorialDone: _tutorialToContinent),
         );
+      case _Screen.continent:
+        return const ContinentHome();
     }
   }
 }

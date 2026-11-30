@@ -1187,7 +1187,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardDone.
   ///
   /// In fr, this message translates to:
-  /// **'Tutoriel terminé ! Le monde 1 est débloqué.\n\nUn nouveau défi t\'attend chaque jour : reviens demain !'**
+  /// **'Tutoriel terminé ! La carte du cinéma est à toi.\n\nUn nouveau défi t\'attend chaque jour : reviens demain !'**
   String get onboardDone;
 
   /// No description provided for @onboardContinue.

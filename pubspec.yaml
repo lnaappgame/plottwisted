@@ -51,6 +51,9 @@ flutter:
     - assets/icon/
     - assets/video/
     - assets/google_fonts/
+    # Continent : carte (images, masques, map.json, iles.json) et Storyboards.
+    - assets/continent/
+    - assets/pictos/
 
 # Génère les icônes d'app pour Android/iOS depuis assets/icon/*.png
 # (rendus depuis tool/icon/*.svg par tool/icon/render.ps1) :

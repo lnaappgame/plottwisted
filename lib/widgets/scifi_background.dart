@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'blurred_backdrop.dart';
 
 /// Fond animé de l'accueil, façon science-fiction : champ d'étoiles qui
 /// dérive lentement, anneaux orbitaux et grille d'horizon, très discrets
@@ -56,6 +57,10 @@ class SciFiScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Plot Twisted 2 : sous un BackdropScope, le gros plan flouté d'une région
+    // remplace le fond animé (tous les modes de la v1 repris sur la carte).
+    final backdrop = BackdropScope.maybeOf(context);
+    if (backdrop != null) return BlurredBackdropScaffold(image: backdrop, body: body);
     return Stack(
       fit: StackFit.expand,
       children: [

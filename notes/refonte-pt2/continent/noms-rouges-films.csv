@@ -1,0 +1,320 @@
+monde;niveau;film;acteur;leurre;leurre_us;film_origine;film_origine_us;certitude;remarque
+tutoriel;3;ROCKY (1977);Sylvester Stallone;John Rambo;John Rambo;Rambo;First Blood;sûr;"Rôle de toute la saga Rambo ; premier film."
+tutoriel;4;SEVEN / SE7EN (1996);Morgan Freeman;Dieu;God;Bruce tout-puissant;Bruce Almighty;sûr;Rôle repris dans Evan tout-puissant.
+tutoriel;4;SEVEN / SE7EN (1996);Brad Pitt;Joe Black;Joe Black;Rencontre avec Joe Black;Meet Joe Black;sûr;
+1;1;GLADIATOR (2000);Russell Crowe;Un homme d'exception;A Beautiful Mind;Un homme d'exception;A Beautiful Mind;sûr;Le leurre est le titre du film, pas un nom de personnage (rôle : John Nash) : question évidente.
+1;1;GLADIATOR (2000);Joaquin Phoenix;le Joker;the Joker;Joker;Joker;sûr;
+1;2;MATRIX / THE MATRIX (1999);Keanu Reeves;John Wick;John Wick;John Wick;John Wick;sûr;
+1;3;TITANIC (1997);Leonardo DiCaprio;Le loup de Wall Street;The Wolf of Wall Street;Le Loup de Wall Street;The Wolf of Wall Street;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Surnom de Jordan Belfort et titre du film : question évidente."
+1;3;TITANIC (1997);Kate Winslet;La méchante dans Divergente;The villain in Divergent;Divergente;Divergent;sûr;Rôle : Jeanine Matthews. Titre dans le leurre.
+1;4;FIGHT CLUB (1999);Edward Norton;"Le ""héros"" de American History X";Derek Vinyard;American History X;American History X;sûr;Rôle : Derek Vinyard. Titre dans le leurre FR.
+1;4;FIGHT CLUB (1999);Brad Pitt;Détective David Mills;Detective David Mills;Seven;Se7en;sûr;
+1;5;INCEPTION (2010);Leonardo DiCaprio;Jack Dawson;Jack Dawson;Titanic;Titanic;sûr;
+1;5;INCEPTION (2010);Cillian Murphy;J. Robert Oppenheimer;J. Robert Oppenheimer;Oppenheimer;Oppenheimer;sûr;
+1;6;JURASSIC PARK (1993);Sam Neill;Le scientifique dans Event Horizon;The scientist in Event Horizon;Event Horizon : Le Vaisseau de l'au-delà;Event Horizon;sûr;Rôle : Dr William Weir. Titre dans le leurre.
+1;7;INTERSTELLAR (2014);Matthew McConaughey;Ron Woodroof;Ron Woodroof;Dallas Buyers Club;Dallas Buyers Club;sûr;
+1;7;INTERSTELLAR (2014);Anne Hathaway;Sélina Kyle;Selina Kyle;The Dark Knight Rises;The Dark Knight Rises;sûr;
+1;8;INDEPENDENCE DAY (1996);Will Smith;Le prince de Bel-Air;The Fresh Prince of Bel-Air;Le Prince de Bel-Air;The Fresh Prince of Bel-Air;sûr;"Série ; le leurre est le titre : question évidente."
+1;8;INDEPENDENCE DAY (1996);Jeff Goldblum;la Mouche;The Fly;La Mouche;The Fly;sûr;Version 1986 (Seth Brundle).
+1;9;AVATAR (2009);Sam Worthington;Persée;Perseus;Le Choc des Titans;Clash of the Titans;sûr;
+1;9;AVATAR (2009);Sigourney Weaver;Ellen Ripley;Ellen Ripley;Alien;Alien;sûr;Aussi dans les suites (absentes de la base).
+1;10;STAR WARS (1977);Harrison Ford;Jack Ryan;Jack Ryan;Jeux de guerre;Patriot Games;sûr;Rôle repris dans Danger immédiat (absent de la base).
+1;10;STAR WARS (1977);Alec Guinness;Fagin dans Oliver Twist;Fagin in Oliver Twist;Oliver Twist;Oliver Twist;sûr;Film de David Lean (1948). Titre dans le leurre.
+2;1;IRON MAN (2008);Robert Downey Jr.;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;sûr;
+2;1;IRON MAN (2008);Jeff Bridges;The Dude;The Dude;The Big Lebowski;The Big Lebowski;sûr;
+2;2;DOCTOR STRANGE (2016);Benedict Cumberbatch;Sherlock Holmes;Sherlock Holmes;Sherlock;Sherlock;sûr;Série.
+2;2;DOCTOR STRANGE (2016);Tilda Swinton;Jadis la sorcière blanche;Jadis the White Witch;Le Monde de Narnia;The Chronicles of Narnia: The Lion, the Witch and the Wardrobe;sûr;Même libellé que l'énigme de la base.
+2;3;WONDER WOMAN (2017);Gal Gadot;La méchante Reine;The Evil Queen;Blanche-Neige;Snow White;sûr;Film Disney de 2025.
+2;3;WONDER WOMAN (2017);Chris Pine;James T. Kirk;James T. Kirk;Star Trek;Star Trek;sûr;Film de 2009.
+2;4;BLACK PANTHER (2018);Chadwick Boseman;James Brown;James Brown;Get On Up;Get On Up;sûr;
+2;4;BLACK PANTHER (2018);Michael B. Jordan;Adonis Creed;Adonis Creed;Creed;Creed;sûr;
+2;5;AVENGERS / THE AVENGERS (2012);Samuel L. Jackson;Shaft;Shaft;Shaft;Shaft;sûr;Version 2000.
+2;5;AVENGERS / THE AVENGERS (2012);Robert Downey Jr.;Charlie Chaplin;Charlie Chaplin;Chaplin;Chaplin;sûr;
+2;6;AQUAMAN (2018);Jason Momoa;Khal Drogo;Khal Drogo;Game of Thrones;Game of Thrones;sûr;Série.
+2;7;DEADPOOL (2016);Ryan Reynolds;Hal Jordan / Green Lantern;Hal Jordan / Green Lantern;Green Lantern;Green Lantern;sûr;
+2;7;DEADPOOL (2016);Morena Baccarin;La reine des Visiteurs dans V;The alien queen in V;V;V;sûr;Série V (2009), rôle : Anna. Titre dans le leurre.
+2;8;CAPTAIN AMERICA (2011);Chris Evans;la Torche;the Human Torch;Les 4 Fantastiques;Fantastic Four;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Chris Evans redevient la Torche dans Deadpool & Wolverine, énigme de la base (distracteur juste possible).
+2;8;CAPTAIN AMERICA (2011);Hugo Weaving;Elrond;Elrond;Le Seigneur des anneaux;The Lord of the Rings;sûr;US non rempli (ambigu) : la base US a deux titres du Seigneur des anneaux (The Lord of the Rings et The Fellowship of the Ring), justes tous les deux.
+2;9;X-MEN (2000);Hugh Jackman;Van Helsing;Van Helsing;Van Helsing;Van Helsing;sûr;
+2;9;X-MEN (2000);Patrick Stewart;Capitaine Picard;Captain Picard;Star Trek : La Nouvelle Génération;Star Trek: The Next Generation;sûr;Série.
+2;10;THE DARK KNIGHT (2008);Christian Bale;Patrick Bateman;Patrick Bateman;American Psycho;American Psycho;sûr;
+2;10;THE DARK KNIGHT (2008);Heath Ledger;Ennis Del Mar dans Le Secret de Brokeback Mountain;Ennis Del Mar in Brokeback Mountain;Le Secret de Brokeback Mountain;Brokeback Mountain;sûr;Titre dans le leurre.
+3;1;RETOUR VERS LE FUTUR / BACK TO THE FUTURE (1985);Michael J. Fox;Michael Flaherty;Michael Flaherty;Spin City;Spin City;sûr;Série.
+3;1;RETOUR VERS LE FUTUR / BACK TO THE FUTURE (1985);Christopher Lloyd;Oncle Fétide;Uncle Fester;La Famille Addams;The Addams Family;sûr;Film de 1991 (aussi Les Valeurs de la famille Addams).
+3;2;SOS FANTÔMES / GHOSTBUSTERS (1984);Bill Murray;Celui qui se fait tuer bêtement dans Zombieland;Garfield;Bienvenue à Zombieland;Garfield: The Movie;sûr;"FR : il y joue son propre rôle ; titre dans le leurre. US : leurre différent (voix de Garfield, 2004)."
+3;2;SOS FANTÔMES / GHOSTBUSTERS (1984);Dan Aykroyd;Elwood Blues;Elwood Blues;The Blues Brothers;The Blues Brothers;sûr;
+3;3;PIÈGE DE CRISTAL / DIE HARD (1988);Bruce Willis;Harry Stamper;Harry Stamper;Armageddon;Armageddon;sûr;
+3;3;PIÈGE DE CRISTAL / DIE HARD (1988);Alan Rickman;Severus Rogue;Severus Snape;Harry Potter;Harry Potter and the Sorcerer's Stone;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Rogue est aussi dans Harry Potter 2, énigme de la base.
+3;4;TOP GUN (1986);Tom Cruise;Ethan Hunt;Ethan Hunt;Mission : Impossible;Mission: Impossible;sûr;FR REMPLI le 26/11 (le bonus écarte la saga ; ambigu avant) : la base FR a déjà deux libellés du même film (« Mission : Impossible » et l'énigme « MISSION IMPOSSIBLE »), qui peuvent sortir ensemble. US rempli.
+3;4;TOP GUN (1986);Val Kilmer;Batman;Batman;Batman Forever;Batman Forever;sûr;
+3;6;PREDATOR (1987);Arnold Schwarzenegger;John Matrix;John Matrix;Commando;Commando;sûr;
+3;6;PREDATOR (1987);Carl Weathers;Apollo Creed (Rocky);Apollo Creed (Rocky);Rocky;Rocky;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Titre dans le leurre."
+3;7;L'ARME FATALE / LETHAL WEAPON (1987);Mel Gibson;William Wallace;William Wallace;Braveheart;Braveheart;sûr;
+3;8;KARATÉ KID / THE KARATE KID (1984);Ralph Macchio;Pas William Zabka, l'autre gamin;Not William Zabka, the other kid;;;incertain;LEURRE FAUX : désigne son propre rôle (Daniel LaRusso face à William Zabka) dans Karaté Kid, le film de l'énigme (ou Cobra Kai), pas un autre film.
+3;9;LE FLIC DE BEVERLY HILLS / BEVERLY HILLS COP (1984);Eddie Murphy;Le Prince Akeem;Prince Akeem;Un prince à New York;Coming to America;sûr;
+3;10;TERMINATOR / THE TERMINATOR (1984);Arnold Schwarzenegger;Mister Freeze;Mister Freeze;Batman & Robin;Batman & Robin;sûr;
+3;10;TERMINATOR / THE TERMINATOR (1984);Linda Hamilton;Catherine Parker (La Belle et la Bête, la série);Catherine Parker (Beauty and the Beast, the TV series);La Belle et la Bête (série);Beauty and the Beast (TV series);probable;LEURRE INEXACT : dans la série de 1987, Linda Hamilton joue Catherine Chandler, pas Catherine Parker. À corriger avant de remplir.
+4;1;300 (2006);Gérard Butler;Mike Banning;Mike Banning;La Chute de la Maison Blanche;Olympus Has Fallen;sûr;
+4;2;TITANIC (1997);Leonardo DiCaprio;Dom Cobb;Dom Cobb;Inception;Inception;sûr;
+4;4;GLADIATOR (2000);Russell Crowe;Jor-El;Jor-El;Man of Steel;Man of Steel;sûr;
+4;5;JOKER (2019);Joaquin Phoenix;Napoléon Bonaparte;Napoleon Bonaparte;Napoléon;Napoleon;sûr;
+4;6;TAXI DRIVER (1976);Robert De Niro;Vito Corleone;Vito Corleone;Le Parrain, 2e partie;The Godfather Part II;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : De Niro joue Vito jeune dans Le Parrain 2 (pas dans Le Parrain). Ajouter ce titre le rendrait juste aussi pour Michael Corleone (Pacino) et Sonny Corleone (James Caan, revu dans Le Parrain 2).
+4;7;LES AFFRANCHIS / GOODFELLAS (1990);Ray Liotta;Le fantôme de Shoeless Joe Jackson dans Jusqu'au bout du rêve;The ghost of Shoeless Joe Jackson;Jusqu'au bout du rêve;Field of Dreams;sûr;Titre dans le leurre FR.
+4;8;SCARFACE (1983);Al Pacino;Michael Corleone;Michael Corleone;Le Parrain;The Godfather;sûr;Aussi Le Parrain 2 et 3 (absents de la base).
+4;9;LE SILENCE DES AGNEAUX / THE SILENCE OF THE LAMBS (1991);Anthony Hopkins;Richard Nixon;Richard Nixon;Nixon;Nixon;sûr;
+4;10;PULP FICTION (1994);Samuel L. Jackson;Mace Windu;Mace Windu;Star Wars : La Menace fantôme;Star Wars: The Phantom Menace;sûr;Aussi épisodes II et III (absents de la base).
+5;1;GAME OF THRONES (2011-2019);Kit Harington;Milo (Pompéi);Milo (Pompeii);Pompéi;Pompeii;sûr;Titre dans le leurre.
+5;1;GAME OF THRONES (2011-2019);Emilia Clarke;Sarah Connor;Sarah Connor;Terminator Genisys;Terminator Genisys;sûr;
+5;2;BREAKING BAD (2008-2013);Aaron Paul;"Celui qui dit tout le temps ""bitch""";"The guy who says ""bitch"" all the time";;;incertain;LEURRE FAUX : décrit Jesse Pinkman, son rôle dans Breaking Bad même (ou El Camino), pas un autre film.
+5;3;FRIENDS (1994-2004);David Schwimmer;Capitaine Sobel;Captain Sobel;Frères d'armes;Band of Brothers;sûr;Mini-série.
+5;4;STRANGER THINGS (2016-2026);Millie Bobby Brown;Enola Holmes;Enola Holmes;Enola Holmes;Enola Holmes;sûr;
+5;5;CHERNOBYL (2019);Jared Harris;David Robert Jones;David Robert Jones;Fringe;Fringe;sûr;Série.
+5;5;CHERNOBYL (2019);Stellan Skarsgård;Erik Selvig;Erik Selvig;Thor;Thor;sûr;NON REMPLI (réserve depuis map.json v2 : Thor et Casino Royale sont des énigmes en réserve ; ambigu avant) : Erik Selvig est aussi dans Avengers (2012), énigme de la base.
+5;6;THE OFFICE (2005-2013);Steve Carell;Le gars toujours puceau à 40 ans;The guy who's always 40 and a virgin;40 ans, toujours puceau;The 40-Year-Old Virgin;sûr;
+5;7;SHERLOCK (2010-2017);Benedict Cumberbatch;Le Docteur Strange;Doctor Strange;Doctor Strange;Doctor Strange;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Strange aussi dans Avengers : Infinity War, Avengers 4 et Spider-Man 3 (No Way Home), énigmes de la base.
+5;7;SHERLOCK (2010-2017);Martin Freeman;Bilbo Sacquet;Bilbo Baggins;Le Hobbit : Un voyage inattendu;The Hobbit: An Unexpected Journey;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : ajouter Le Hobbit rendrait ce titre juste aussi pour Elrond (Hugo Weaving) et Gollum (Andy Serkis), remplis avec Le Seigneur des anneaux.
+5;8;PRISON BREAK (2005-2017);Wentworth Miller;Captain Cold;Captain Cold;Legends of Tomorrow;Legends of Tomorrow;sûr;Série (personnage apparu dans Flash). Même titre que Heat Wave pour éviter deux bonnes réponses.
+5;8;PRISON BREAK (2005-2017);Dominic Purcell;Heat Wave;Heat Wave;Legends of Tomorrow;Legends of Tomorrow;sûr;Série (personnage apparu dans Flash).
+5;9;THE WALKING DEAD (2010-2022);Andrew Lincoln;Celui qui est amoureux de Keira Knightley dans Love Actually;The one in love with Keira Knightley in Love Actually;Love Actually;Love Actually;sûr;Titre dans le leurre.
+5;10;PEAKY BLINDERS (2013-2022);Cillian Murphy;L'Épouvantail;The Scarecrow;Batman Begins;Batman Begins;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : l'Épouvantail (Cillian Murphy) revient dans The Dark Knight et The Dark Knight Rises, dans la base.
+5;10;PEAKY BLINDERS (2013-2022);Tom Hardy;Bane;Bane;The Dark Knight Rises;The Dark Knight Rises;sûr;
+6;1;NOTTING HILL (1999);Hugh Grant;Daniel Cleaver;Daniel Cleaver;Le Journal de Bridget Jones;Bridget Jones's Diary;sûr;
+6;1;NOTTING HILL (1999);Julia Roberts;Erin Brockovich;Erin Brockovich;Erin Brockovich, seule contre tous;Erin Brockovich;sûr;
+6;2;PRETTY WOMAN (1990);Richard Gere;Le gentil dans le film où il doit retrouver Bruce Willis, dans le Chacal;The good guy trying to find Bruce Willis in The Jackal;Le Chacal;The Jackal;sûr;Rôle : Declan Mulqueen. Titre dans le leurre.
+6;2;PRETTY WOMAN (1990);Julia Roberts;Anna Scott;Anna Scott;Notting Hill;Notting Hill;sûr;Même libellé que l'énigme (titre français : Coup de foudre à Notting Hill).
+6;3;500 JOURS ENSEMBLE / (500) DAYS OF SUMMER (2009);Joseph Gordon-Levitt;Don Jon;Don Jon;Don Jon;Don Jon;sûr;
+6;3;500 JOURS ENSEMBLE / (500) DAYS OF SUMMER (2009);Zooey Deschanel;L'actrice qui ressemble à Katy Perry;The actress who looks like Katy Perry;;;incertain;LEURRE FAUX : ce n'est pas un rôle (remarque sur le physique de l'actrice).
+6;4;QUATRE MARIAGES ET UN ENTERREMENT / FOUR WEDDINGS AND A FUNERAL (1994);Hugh Grant;Will Freeman;Will Freeman;Pour un garçon;About a Boy;sûr;
+6;4;QUATRE MARIAGES ET UN ENTERREMENT / FOUR WEDDINGS AND A FUNERAL (1994);Andie MacDowell;La journaliste idéaliste dans Un jour sans fin;The idealistic reporter in Groundhog Day;Un jour sans fin;Groundhog Day;sûr;Rôle : Rita, productrice télé. Titre dans le leurre.
+6;5;LOVE ACTUALLY (2003);Andrew Lincoln;Rick Grimes;Rick Grimes;The Walking Dead;The Walking Dead;sûr;Série.
+6;5;LOVE ACTUALLY (2003);Keira Knightley;Elizabeth Swann;Elizabeth Swann;Pirates des Caraïbes;Pirates of the Caribbean;sûr;
+6;6;LE JOURNAL DE BRIDGET JONES / BRIDGET JONES'S DIARY (2001);Renée Zellweger;Irène;Irene;Fous d'Irène;Me, Myself & Irene;sûr;
+6;6;LE JOURNAL DE BRIDGET JONES / BRIDGET JONES'S DIARY (2001);Colin Firth;Harry Hart;Harry Hart;Kingsman;Kingsman: The Secret Service;sûr;Même libellé que l'énigme.
+6;7;QUAND HARRY RENCONTRE SALLY / WHEN HARRY MET SALLY... (1989);Billy Crystal;Le psy dans Mafia Blues;The therapist in Analyze This;Mafia Blues;Analyze This;sûr;Titre dans le leurre.
+6;7;QUAND HARRY RENCONTRE SALLY / WHEN HARRY MET SALLY... (1989);Meg Ryan;l'héroïne de Nuit Blanche à Seattle;The heroine of Sleepless in Seattle;Nuits blanches à Seattle;Sleepless in Seattle;sûr;Titre dans le leurre.
+6;8;AMOUR ET AMNÉSIE / 50 FIRST DATES (2004);Adam Sandler;Happy Gilmore;Happy Gilmore;Happy Gilmore;Happy Gilmore;sûr;
+6;8;AMOUR ET AMNÉSIE / 50 FIRST DATES (2004);Drew Barrymore;celle qui se fait tuer au début de Scream;The girl who gets killed at the start of Scream;Scream;Scream;sûr;Titre dans le leurre.
+6;9;CRAZY, STUPID, LOVE. (2011);Steve Carell;Michael Scott;Michael Scott;The Office;The Office;sûr;Série.
+6;9;CRAZY, STUPID, LOVE. (2011);Ryan Gosling;Ken;Ken;Barbie;Barbie;sûr;
+6;10;P.S. : I LOVE YOU / P.S. I LOVE YOU (2007);Hilary Swank;L'héroïne/héros de Boys don't cry;The hero/heroine of Boys Don't Cry;Boys Don't Cry;Boys Don't Cry;sûr;Titre dans le leurre.
+6;10;P.S. : I LOVE YOU / P.S. I LOVE YOU (2007);Gerard Butler;Léonidas;Leonidas;300;300;sûr;
+7;1;LES ANIMAUX FANTASTIQUES / FANTASTIC BEASTS AND WHERE TO FIND THEM (2016);Eddie Redmayne;Stephen Hawking;Stephen Hawking;Une merveilleuse histoire du temps;The Theory of Everything;sûr;
+7;1;LES ANIMAUX FANTASTIQUES / FANTASTIC BEASTS AND WHERE TO FIND THEM (2016);Johnny Depp;Jack Sparrow;Jack Sparrow;Pirates des Caraïbes;Pirates of the Caribbean;sûr;
+7;2;HARRY POTTER / HARRY POTTER AND THE SORCERER'S STONE (2001);Daniel Radcliffe;Le méchant complètement barré dans Insaisissables 2;The completely unhinged villain in Now You See Me 2;Insaisissables 2;Now You See Me 2;sûr;Rôle : Walter Mabry. Titre dans le leurre.
+7;2;HARRY POTTER / HARRY POTTER AND THE SORCERER'S STONE (2001);Emma Watson;Belle;Belle;La Belle et la Bête;Beauty and the Beast;sûr;Version 2017.
+7;3;LE SEIGNEUR DES ANNEAUX / THE LORD OF THE RINGS: THE FELLOWSHIP OF THE RING (2001);Elijah Wood;Le héros de The Faculty;Casey Connor;The Faculty;The Faculty;sûr;Rôle : Casey Connor.
+7;3;LE SEIGNEUR DES ANNEAUX / THE LORD OF THE RINGS: THE FELLOWSHIP OF THE RING (2001);Ian McKellen;Magneto;Magneto;X-Men;X-Men;sûr;
+7;4;PIRATES DES CARAÏBES / PIRATES OF THE CARIBBEAN (2003);Johnny Depp;Le Chapelier Fou;The Mad Hatter;Alice au pays des merveilles;Alice in Wonderland;sûr;Version 2010.
+7;4;PIRATES DES CARAÏBES / PIRATES OF THE CARIBBEAN (2003);Orlando Bloom;Legolas;Legolas;Le Seigneur des anneaux;The Lord of the Rings;sûr;US non rempli (ambigu) : deux titres du Seigneur des anneaux dans la base US.
+7;5;TWILIGHT (2008);Kristen Stewart;Blanche-Neige;Snow White;Blanche-Neige et le Chasseur;Snow White and the Huntsman;sûr;
+7;5;TWILIGHT (2008);Robert Pattinson;Cédric Diggory;Cedric Diggory;Harry Potter et la Coupe de feu;Harry Potter and the Goblet of Fire;sûr;Seul film où il joue Cedric Diggory.
+7;6;HUNGER GAMES / THE HUNGER GAMES (2012);Jennifer Lawrence;Mystique;Mystique;X-Men : Le Commencement;X-Men: First Class;sûr;
+7;6;HUNGER GAMES / THE HUNGER GAMES (2012);Woody Harrelson;Tallahassee;Tallahassee;Bienvenue à Zombieland;Zombieland;sûr;
+7;8;LE MONDE DE NARNIA / THE CHRONICLES OF NARNIA: THE LION, THE WITCH AND THE WARDROBE (2005);Tilda Swinton;L'ancien;The Elder;Doctor Strange;Doctor Strange;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : l'Ancien apparaît aussi dans Avengers 4, énigme de la base.
+7;9;LE LABYRINTHE / THE MAZE RUNNER (2014);Dylan O'Brien;Stiles;Stiles;Teen Wolf;Teen Wolf;sûr;Série.
+7;10;SPIDER-MAN 3 / SPIDER-MAN: NO WAY HOME (2021);Tom Holland;Nathan Drake;Nathan Drake;Uncharted;Uncharted;sûr;
+7;10;SPIDER-MAN 3 / SPIDER-MAN: NO WAY HOME (2021);Alfred Molina;Satipo;Satipo;Indiana Jones;Indiana Jones;sûr;"Les Aventuriers de l'arche perdue ; même libellé que l'énigme de la base."
+8;9;DIRTY DANCING (1987);Patrick Swayze;Sam Wheat (Ghost);Sam Wheat (Ghost);Ghost;Ghost;sûr;Titre dans le leurre.
+9;1;SCARFACE (1983);Al Pacino;Le bon flic dans Heat;The good cop in Heat;Heat;Heat;sûr;Titre dans le leurre.
+9;1;SCARFACE (1983);Michelle Pfeiffer;Catwoman;Catwoman;Batman : Le Défi;Batman Returns;sûr;Rempli car le Batman de Michael Keaton (énigme Beetlejuice) reste vide (Batman est en réserve). Si on remplit Keaton un jour, retirer l'un des deux : Keaton est aussi Batman dans Batman : Le Défi.
+9;2;KING KONG (2005);Naomi Watts;La blonde dans Mulholland Drive;The blonde in Mulholland Drive;Mulholland Drive;Mulholland Drive;sûr;Titre dans le leurre.
+9;2;KING KONG (2005);Jack Black;Dewey Finn;Dewey Finn;Rock Academy;School of Rock;sûr;
+9;4;LA PLANÈTE DES SINGES / RISE OF THE PLANET OF THE APES (2011);James Franco;Harry Osborn;Harry Osborn;Spider-Man;Spider-Man;sûr;FR REMPLI le 26/11 (le bonus écarte la saga ; ambigu avant) : l'énigme « Spider-Man 3 » de la base (No Way Home) serait prise pour le film de 2007, où il est aussi Harry Osborn. US rempli (la base US dit No Way Home).
+9;5;TRUE LIES (1994);Arnold Schwarzenegger;L'ancien gouverneur de Californie;The former Governor of California;;;incertain;LEURRE FAUX : pas un rôle (fonction réelle de l'acteur).
+9;6;LES SEPT MERCENAIRES / THE MAGNIFICENT SEVEN (2016);Denzel Washington;Malcolm X;Malcolm X;Malcolm X;Malcolm X;sûr;
+9;6;LES SEPT MERCENAIRES / THE MAGNIFICENT SEVEN (2016);Chris Pratt;Star-Lord;Star-Lord;Les Gardiens de la Galaxie;Guardians of the Galaxy;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Star-Lord aussi dans Avengers : Infinity War et Avengers 4, énigmes de la base.
+9;7;OCEAN'S ELEVEN (2001);George Clooney;Batman;Batman;Batman & Robin;Batman & Robin;sûr;
+9;7;OCEAN'S ELEVEN (2001);Brad Pitt;Achille;Achilles;Troie;Troy;sûr;
+9;8;LA MOMIE / THE MUMMY (1999);Brendan Fraser;Georges de la Jungle;George of the Jungle;George de la jungle;George of the Jungle;sûr;
+9;9;GODZILLA (2014);Aaron Taylor-Johnson;Kick-Ass;Kick-Ass;Kick-Ass;Kick-Ass;sûr;
+9;10;LA GUERRE DES MONDES / WAR OF THE WORLDS (2005);Tom Cruise;Maverick;Maverick;Top Gun;Top Gun;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Maverick aussi dans Top Gun : Maverick, énigme de la base.
+10;4;TONNERRE SOUS LES TROPIQUES / TROPIC THUNDER (2008);Robert Downey Jr.;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;sûr;
+10;6;TARZAN / THE LEGEND OF TARZAN (2016);Margot Robbie;Harley Quinn;Harley Quinn;Suicide Squad;Suicide Squad;sûr;
+10;7;DEADPOOL 2 (2018);Ryan Reynolds;Green Lantern;Green Lantern;Green Lantern;Green Lantern;sûr;
+11;1;TRUE DETECTIVE (2014);Matthew McConaughey;Le héros d'Interstellar;The hero of Interstellar;Interstellar;Interstellar;sûr;Titre dans le leurre.
+11;4;FARGO (2014);Billy Bob Thornton;Karl Childers;Karl Childers;Sling Blade;Sling Blade;sûr;
+11;7;LE BUREAU DES LÉGENDES / THE BUREAU (2015);Mathieu Kassovitz;Nino Quincampoix;Nino Quincampoix;Le Fabuleux Destin d'Amélie Poulain;Amélie;sûr;
+11;9;DEXTER (2006);Michael C. Hall;David Fisher;David Fisher;Six Feet Under;Six Feet Under;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Série."
+11;10;BLUE BLOODS (2010);Tom Selleck;Magnum;Magnum;Magnum;Magnum, P.I.;sûr;Série.
+12;1;VERY BAD TRIP / THE HANGOVER (2009);Bradley Cooper;Eddie Mora;Eddie Mora;Limitless;Limitless;sûr;Orthographe du personnage : Eddie Morra.
+12;1;VERY BAD TRIP / THE HANGOVER (2009);Zach Galifianakis;le gars qui fait son émission entre deux fougères;The guy who does his show between two ferns;Between Two Ferns;Between Two Ferns;sûr;Émission web parodique (et film de 2019) où il joue son propre rôle.
+12;2;THE MASK (1994);Jim Carrey;Ace Ventura;Ace Ventura;Ace Ventura, détective chiens et chats;Ace Ventura: Pet Detective;sûr;
+12;2;THE MASK (1994);Cameron Diaz;Mary Jensen;Mary Jensen;Mary à tout prix;There's Something About Mary;sûr;
+12;3;MADAME DOUBTFIRE / MRS. DOUBTFIRE (1993);Robin Williams;Le prof dans le Cercle des poètes disparus;The teacher in Dead Poets Society;Le Cercle des poètes disparus;Dead Poets Society;sûr;Titre dans le leurre.
+12;3;MADAME DOUBTFIRE / MRS. DOUBTFIRE (1993);Sally Field;Mary Todd Lincoln;Mary Todd Lincoln;Lincoln;Lincoln;sûr;
+12;4;MEN IN BLACK (1997);Will Smith;Mike Lowrey;Mike Lowrey;Bad Boys;Bad Boys;sûr;
+12;4;MEN IN BLACK (1997);Tommy Lee Jones;Marshall Samuel Gerard;Marshall Samuel Gerard;Le Fugitif;The Fugitive;sûr;Il est marshal (un seul l). Rôle repris dans U.S. Marshals.
+12;5;LA NUIT AU MUSÉE / NIGHT AT THE MUSEUM (2006);Ben Stiller;Derek Zoolander;Derek Zoolander;Zoolander;Zoolander;sûr;
+12;5;LA NUIT AU MUSÉE / NIGHT AT THE MUSEUM (2006);Robin Williams;Le prof dans le cercle des poètes disparus;The professor in Dead Poets Society;Le Cercle des poètes disparus;Dead Poets Society;sûr;Titre dans le leurre.
+12;6;MISS DÉTECTIVE / MISS CONGENIALITY (2000);Sandra Bullock;Lenina Huxley dans Démolition Man;Lenina Huxley in Demolition Man;Demolition Man;Demolition Man;sûr;Titre dans le leurre.
+12;7;SUPERGRAVE / SUPERBAD (2007);Jonah Hill;Donnie Azoff;Donnie Azoff;Le Loup de Wall Street;The Wolf of Wall Street;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte."
+12;8;DUMB ET DUMBER / DUMB AND DUMBER (1994);Jim Carrey;Le Grinch;The Grinch;Le Grinch;How the Grinch Stole Christmas;sûr;Version 2000.
+12;8;DUMB ET DUMBER / DUMB AND DUMBER (1994);Jeff Daniels;l'équipier de Keanu Reeves dans Speed;Keanu Reeves's partner in Speed;Speed;Speed;sûr;Titre dans le leurre.
+12;9;JUMANJI 2 / JUMANJI: WELCOME TO THE JUNGLE (2017);Dwayne Johnson;Maui;Maui;Vaiana : La Légende du bout du monde;Moana;sûr;Voix.
+12;9;JUMANJI 2 / JUMANJI: WELCOME TO THE JUNGLE (2017);Karen Gillan;Nebula;Nebula;Les Gardiens de la Galaxie;Guardians of the Galaxy;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Nebula aussi dans Avengers : Infinity War et Avengers 4, énigmes de la base.
+12;10;THE TRUMAN SHOW (1998);Jim Carrey;Stanley Ipkiss;Stanley Ipkiss;The Mask;The Mask;sûr;
+13;1;BLADE RUNNER (1982);Harrison Ford;Indiana Jones;Indiana Jones;Indiana Jones;Indiana Jones;sûr;
+13;2;TERMINATOR 2 (1991);Linda Hamilton;La maire du Pic de Dante;The mayor in Dante's Peak;Le Pic de Dante;Dante's Peak;sûr;Rôle : Rachel Wando. Titre dans le leurre.
+13;2;TERMINATOR 2 (1991);Arnold Schwarzenegger;Conan le Barbare;Conan the Barbarian;Conan le Barbare;Conan the Barbarian;sûr;
+13;3;ALIEN (1979);Sigourney Weaver;Dr Grace Augustine;Dr. Grace Augustine;Avatar;Avatar;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Grace Augustine réapparaît dans Avatar : La Voie de l'eau, énigme de la base.
+13;4;MINORITY REPORT (2002);Tom Cruise;Vincent;Vincent;Collatéral;Collateral;sûr;
+13;5;BIENVENUE À GATTACA / GATTACA (1997);Ethan Hawke;Le bleu dans Training Day;The rookie in Training Day;Training Day;Training Day;sûr;Titre dans le leurre.
+13;5;BIENVENUE À GATTACA / GATTACA (1997);Jude Law;Pape Pie XIII;Pope Pius XIII;The Young Pope;The Young Pope;sûr;Série.
+13;6;PREMIER CONTACT / ARRIVAL (2016);Amy Adams;Lois Lane;Lois Lane;Man of Steel;Man of Steel;sûr;
+13;6;PREMIER CONTACT / ARRIVAL (2016);Jeremy Renner;Hawkeye;Hawkeye;Avengers;The Avengers;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Hawkeye aussi dans Avengers 4, énigme de la base.
+13;7;EDGE OF TOMORROW (2014);Tom Cruise;John Anderton;John Anderton;Minority Report;Minority Report;sûr;
+13;7;EDGE OF TOMORROW (2014);Emily Blunt;la peste dans le diable s'habille en Prada;The one who terrorizes everyone in The Devil Wears Prada;Le Diable s'habille en Prada;The Devil Wears Prada;sûr;Titre dans le leurre.
+13;8;I, ROBOT (2004);Will Smith;Jim West;Jim West;Wild Wild West;Wild Wild West;sûr;
+13;8;I, ROBOT (2004);Bridget Moynahan;Ava Fontaine;Ava Fontaine;Lord of War;Lord of War;sûr;Épouse du trafiquant joué par Nicolas Cage.
+13;9;PACIFIC RIM (2013);Charlie Hunnam;Arthur Pandaragon;King Arthur;Le Roi Arthur : La Légende d'Excalibur;King Arthur: Legend of the Sword;sûr;Orthographe : Arthur Pendragon (le leurre FR écrit Pandaragon).
+13;9;PACIFIC RIM (2013);Idris Elba;Heimdall;Heimdall;Thor;Thor;sûr;NON REMPLI (réserve depuis map.json v2 : Thor et Casino Royale sont des énigmes en réserve ; ambigu avant) : Heimdall aussi dans Avengers : Infinity War, énigme de la base.
+13;10;LA PLANÈTE DES SINGES / RISE OF THE PLANET OF THE APES (2011);Andy Serkis;Gollum;Gollum;Le Seigneur des anneaux;The Lord of the Rings;sûr;US non rempli (ambigu) : deux titres du Seigneur des anneaux dans la base US.
+13;10;LA PLANÈTE DES SINGES / RISE OF THE PLANET OF THE APES (2011);James Franco;Harry Osborn;Harry Osborn;Spider-Man;Spider-Man;sûr;FR REMPLI le 26/11 (le bonus écarte la saga ; ambigu avant) : « Spider-Man 3 » de la base, voir l'autre ligne Harry Osborn. US rempli.
+14;1;SHUTTER ISLAND (2010);Leonardo DiCaprio;Le loup de Wall Street;The Wolf of Wall Street;Le Loup de Wall Street;The Wolf of Wall Street;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Surnom de Jordan Belfort et titre du film : question évidente."
+14;1;SHUTTER ISLAND (2010);Ben Kingsley;Gandhi;Gandhi;Gandhi;Gandhi;sûr;
+14;2;ZODIAC (2007);Jake Gyllenhaal;Donnie Darko;Donnie Darko;Donnie Darko;Donnie Darko;sûr;
+14;3;GONE GIRL (2014);Ben Affleck;Bruce Wayne;Bruce Wayne;Batman v Superman : L'Aube de la justice;Batman v Superman: Dawn of Justice;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : ce titre serait juste aussi pour Superman (Henry Cavill) et Lois Lane (Amy Adams), remplis avec Man of Steel.
+14;3;GONE GIRL (2014);Rosamund Pike;Miranda Frost;Miranda Frost;Meurs un autre jour;Die Another Day;sûr;
+14;4;LE TALENTUEUX MR RIPLEY / THE TALENTED MR. RIPLEY (1999);Matt Damon;Jason Bourne;Jason Bourne;La Mémoire dans la peau;The Bourne Identity;sûr;
+14;4;LE TALENTUEUX MR RIPLEY / THE TALENTED MR. RIPLEY (1999);Jude Law;Docteur Watson;Doctor Watson;Sherlock Holmes;Sherlock Holmes;sûr;Version 2009.
+14;5;L.A. CONFIDENTIAL (1997);Russell Crowe;Robin des Bois;Robin Hood;Robin des Bois;Robin Hood;sûr;Version 2010 (pas Prince des voleurs).
+14;5;L.A. CONFIDENTIAL (1997);Guy Pearce;Leonard Shelby;Leonard Shelby;Memento;Memento;sûr;
+14;6;USUAL SUSPECTS / THE USUAL SUSPECTS (1995);Kevin Spacey;Lester Burnham;Lester Burnham;American Beauty;American Beauty;sûr;
+14;7;LES INFILTRÉS / THE DEPARTED (2006);Leonardo DiCaprio;Teddy Daniels;Teddy Daniels;Shutter Island;Shutter Island;sûr;
+14;7;LES INFILTRÉS / THE DEPARTED (2006);Matt Damon;Tom Ripley;Tom Ripley;Le Talentueux Mr Ripley;The Talented Mr. Ripley;sûr;
+14;8;HEAT (1995);Al Pacino;Michael Corleone;Michael Corleone;Le Parrain;The Godfather;sûr;
+14;8;HEAT (1995);Robert De Niro;Vito Corleone;Vito Corleone;Le Parrain, 2e partie;The Godfather Part II;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : voir l'autre ligne Vito Corleone (De Niro).
+14;9;COLLATÉRAL / COLLATERAL (2004);Jamie Foxx;Ray Charles;Ray Charles;Ray;Ray;sûr;
+14;9;COLLATÉRAL / COLLATERAL (2004);Tom Cruise;Jerry Maguire;Jerry Maguire;Jerry Maguire;Jerry Maguire;sûr;
+14;10;MEMENTO (2000);Guy Pearce;Ed Exley;Ed Exley;L.A. Confidential;L.A. Confidential;sûr;
+14;10;MEMENTO (2000);Carrie-Anne Moss;Trinity;Trinity;Matrix;The Matrix;sûr;
+15;1;IL FAUT SAUVER LE SOLDAT RYAN / SAVING PRIVATE RYAN (1998);Tom Hanks;Forrest Gump;Forrest Gump;Forrest Gump;Forrest Gump;sûr;
+15;1;IL FAUT SAUVER LE SOLDAT RYAN / SAVING PRIVATE RYAN (1998);Matt Damon;Jason Bourne;Jason Bourne;La Mémoire dans la peau;The Bourne Identity;sûr;
+15;2;LA LISTE DE SCHINDLER / SCHINDLER'S LIST (1993);Liam Neeson;Bryan Mills;Bryan Mills;Taken;Taken;sûr;
+15;2;LA LISTE DE SCHINDLER / SCHINDLER'S LIST (1993);Ralph Fiennes;Voldemort;Voldemort;Harry Potter et la Coupe de feu;Harry Potter and the Goblet of Fire;sûr;Premier film où il joue Voldemort (aussi films 5, 7 et 8, absents de la base).
+15;3;BRAVEHEART (1995);Mel Gibson;Mad Max;Mad Max;Mad Max;Mad Max;sûr;Film de 1979 (même libellé que l'énigme Mad Max de 2015, donc pas de doublon).
+15;3;BRAVEHEART (1995);Sophie Marceau;Elektra King;Elektra King;Le monde ne suffit pas;The World Is Not Enough;sûr;
+15;4;1917 (2019);George MacKay;Le grand amour de l'héroïne dans La Bête;The heroine's great love in The Beast;La Bête;The Beast;sûr;Film de Bertrand Bonello (2023). Titre dans le leurre.
+15;5;APOCALYPSE NOW (1979);Marlon Brando;Terry Malloy;Terry Malloy;Sur les quais;On the Waterfront;sûr;
+15;6;TU NE TUERAS POINT / HACKSAW RIDGE (2016);Andrew Garfield;L'incroyable Spider-man;The Amazing Spider-Man;The Amazing Spider-Man;The Amazing Spider-Man;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Andrew Garfield est aussi Spider-Man dans l'énigme « Spider-Man 3 » (No Way Home).
+15;7;DUNKERQUE / DUNKIRK (2017);Tom Hardy;Bane;Bane;The Dark Knight Rises;The Dark Knight Rises;sûr;
+15;8;PEARL HARBOR (2001);Ben Affleck;Mr Wolff;Mr. Wolff;Mr Wolff;The Accountant;sûr;
+15;8;PEARL HARBOR (2001);Josh Hartnett;Matt Eversmann;Matt Eversmann;La Chute du faucon noir;Black Hawk Down;sûr;
+15;9;AMERICAN SNIPER (2014);Bradley Cooper;Le gars de Limitless;The guy from Limitless;Limitless;Limitless;sûr;Titre dans le leurre.
+15;10;INGLOURIOUS BASTERDS (2009);Brad Pitt;Joe Black;Joe Black;Rencontre avec Joe Black;Meet Joe Black;sûr;
+15;10;INGLOURIOUS BASTERDS (2009);Christoph Waltz;Dr. King Schultz;Dr. King Schultz;Django Unchained;Django Unchained;sûr;
+16;1;MISSION IMPOSSIBLE / MISSION: IMPOSSIBLE (1996);Tom Cruise;Maverick;Maverick;Top Gun;Top Gun;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Maverick aussi dans Top Gun : Maverick, énigme de la base.
+16;2;FAST AND FURIOUS / FAST & FURIOUS (2001);Vin Diesel;Groot;Groot;Les Gardiens de la Galaxie;Guardians of the Galaxy;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Groot aussi dans Avengers : Infinity War et Avengers 4, énigmes de la base.
+16;3;POINT BREAK (1991);Patrick Swayze;Johnny Castle;Johnny Castle;Dirty Dancing;Dirty Dancing;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte."
+16;4;MAD MAX / MAD MAX: FURY ROAD (2015);Tom Hardy;Bane;Bane;The Dark Knight Rises;The Dark Knight Rises;sûr;
+16;4;MAD MAX / MAD MAX: FURY ROAD (2015);Charlize Theron;Calypso;Calypso;;;incertain;LEURRE FAUX : aucun rôle « Calypso » connu pour Charlize Theron (confusion avec Clea dans Doctor Strange 2 ou Cipher dans Fast and Furious 8 ?).
+16;5;SKYFALL (2012);Daniel Craig;Benoit Blanc;Benoit Blanc;À couteaux tirés;Knives Out;sûr;
+16;5;SKYFALL (2012);Javier Bardem;Anton Chigurh;Anton Chigurh;No Country for Old Men;No Country for Old Men;sûr;
+16;6;LA MÉMOIRE DANS LA PEAU / THE BOURNE IDENTITY (2002);Matt Damon;Will Hunting;Will Hunting;Will Hunting;Good Will Hunting;sûr;
+16;7;KINGSMAN / KINGSMAN: THE SECRET SERVICE (2014);Taron Egerton;Elton John;Elton John;Rocketman;Rocketman;sûr;
+16;7;KINGSMAN / KINGSMAN: THE SECRET SERVICE (2014);Colin Firth;Mark Darcy;Mark Darcy;Le Journal de Bridget Jones;Bridget Jones's Diary;sûr;
+16;8;TAKEN (2008);Liam Neeson;Oskar Schindler;Oskar Schindler;La Liste de Schindler;Schindler's List;sûr;
+16;9;JOHN WICK (2014);Keanu Reeves;Jack Traven;Jack Traven;Speed;Speed;sûr;
+16;9;JOHN WICK (2014);Alfie Allen;Theon Greyjoy;Theon Greyjoy;Game of Thrones;Game of Thrones;sûr;Série.
+16;10;SICARIO (2015);Josh Brolin;l'agent K;Agent K;Men in Black 3;Men in Black 3;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : ajouter ce titre le rendrait juste aussi pour l'agent J (Will Smith), rempli avec Men in Black.
+17;1;LES VISITEURS / THEY CALL ME TRINITY (1993);Jean Reno / Terence Hill (US);Léon;Léon;Léon;;sûr (US incertain);US : LEURRE FAUX pour Terence Hill (Léon est le rôle de Jean Reno, leurre FR recopié).
+17;1;LES VISITEURS / THEY CALL ME TRINITY (1993);Christian Clavier / Bud Spencer (US);Astérix;Astérix;Astérix et Obélix : Mission Cléopâtre;;sûr (US incertain);FR REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : même film que l'énigme « Astérix et Obélix 2 » (et même rôle dans Astérix et Obélix contre César). US : LEURRE FAUX pour Bud Spencer (leurre FR recopié).
+17;2;BIENVENUE CHEZ LES CH'TIS / GOOD BYE, LENIN! (2008);Dany Boon / Katrin Sass (US);Ruben Vandevoorde;Ruben Vandevoorde;Rien à déclarer;;incertain;"LEURRE FAUX : Ruben Vandevoorde est le rôle de Benoît Poelvoorde dans Rien à déclarer ; Dany Boon y joue Mathias Ducatel. US : leurre recopié, faux aussi pour Katrin Sass."
+17;3;INTOUCHABLES / AMÉLIE (2011);Omar Sy / Mathieu Kassovitz (US);Bakary;Vinz (La Haine);Tirailleurs;;sûr (US incertain);FR : rôle Bakary Diallo. US : LEURRE FAUX pour Mathieu Kassovitz (Vinz est Vincent Cassel dans La Haine, que Kassovitz a réalisé).
+17;4;LE DÎNER DE CONS / SHALL WE DANCE? (1998);Thierry Lhermitte / Kōji Yakusho (US);Le Comte de Ribeauvillé;Shinzaemon (13 Assassins);;13 Assassins;incertain (US sûr);FR : rôle « Comte de Ribeauvillé » introuvable pour Thierry Lhermitte, à vérifier. US : Kōji Yakusho y joue Shinzaemon Shimada.
+17;4;LE DÎNER DE CONS / SHALL WE DANCE? (1998);Jacques Villeret / Tamiyo Kusakari (US);François Pignon;;;;incertain;LEURRE FAUX : François Pignon est son rôle dans Le Dîner de cons même (le film de l'énigme). Pas de leurre US.
+17;5;LA VÉRITÉ SI JE MENS ! / 3 IDIOTS (1997);Richard Anconina / Aamir Khan (US);Le gars qui a fait Stars 80;The cricket captain in Lagaan;Stars 80;Lagaan;sûr;US : Aamir Khan y joue Bhuvan. Titres dans les leurres.
+17;5;LA VÉRITÉ SI JE MENS ! / 3 IDIOTS (1997);Richard Bohringer / R. Madhavan (US);Pelo;The revolutionary in Rang De Basanti;Le Grand Chemin;Rang De Basanti;sûr (US probable);FR : rôle Pelo (César 1988). US : LEURRE INEXACT, R. Madhavan y joue le pilote Ajay Rathod, pas un des révolutionnaires.
+17;6;ASTÉRIX ET OBÉLIX 2 / INSTRUCTIONS NOT INCLUDED (2002);Christian Clavier / Eugenio Derbez (US);Jacquouille la Fripouille;Mr. V (CODA);Les Visiteurs;CODA;sûr;
+17;6;ASTÉRIX ET OBÉLIX 2 / INSTRUCTIONS NOT INCLUDED (2002);Gérard Depardieu / Loreto Peralta (US);Victor Perrignon;;;;incertain;Rôle « Victor Perrignon » introuvable pour Gérard Depardieu, à vérifier. Pas de leurre US.
+17;7;LA GRANDE VADROUILLE / MONTY PYTHON AND THE HOLY GRAIL (1966);Louis de Funès / Graham Chapman (US);L'inspecteur Juve;King Brian (Life of Brian);Fantômas;Monty Python's Life of Brian;sûr (US probable);FR : commissaire Juve (aussi dans les deux suites). US : LEURRE INEXACT, Graham Chapman y joue Brian Cohen, pas un roi.
+17;7;LA GRANDE VADROUILLE / MONTY PYTHON AND THE HOLY GRAIL (1966);Bourvil / John Cleese (US);Le Passe-Muraille;Q (the James Bond films);Le Passe-Muraille;Die Another Day;sûr;US : John Cleese est R dans Le monde ne suffit pas, puis Q dans Die Another Day.
+17;8;LE PRÉNOM / LIFE IS BEAUTIFUL (2012);Patrick Bruel / Roberto Benigni (US);Simon Atlan;Inspector Clouseau Jr. (Son of the Pink Panther);L'Union sacrée;Son of the Pink Panther;probable (US sûr);FR : Simon Atlan dans L'Union sacrée (1989), de mémoire, à vérifier. US : Benigni y joue Jacques Gambrelli, fils de Clouseau.
+17;8;LE PRÉNOM / LIFE IS BEAUTIFUL (2012);Charles Berling / Nicoletta Braschi (US);Le baron Ponceludon de Malavoy;;Ridicule;;sûr;Rôle : Grégoire Ponceludon de Malavoy (titre de baron à vérifier). Pas de leurre US.
+17;9;OSS 117 / KUNG FU HUSTLE (2006);Jean Dujardin / Stephen Chow (US);George Valentin;Sing (Shaolin Soccer);The Artist;Shaolin Soccer;sûr;
+17;10;QU'EST-CE QU'ON A FAIT AU BON DIEU ? / CROCODILE DUNDEE (2014);Christian Clavier / Paul Hogan (US);Astérix;;Astérix et Obélix : Mission Cléopâtre;;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : même film que l'énigme « Astérix et Obélix 2 ». Pas de leurre US.
+17;10;QU'EST-CE QU'ON A FAIT AU BON DIEU ? / CROCODILE DUNDEE (2014);Chantal Lauby / Linda Kozlowski (US);Odile Deray;Rose Garner (Almost an Angel);La Cité de la peur;Almost an Angel;sûr;
+18;1;STAR WARS / STAR WARS 4 (1977);Alec Guinness;Fagin dans Oliver Twist;Fagin in Oliver Twist;Oliver Twist;Oliver Twist;sûr;Titre dans le leurre.
+18;2;ROCKY (1976);Sylvester Stallone;John Rambo;John Rambo;Rambo;First Blood;sûr;
+18;5;V POUR VENDETTA / V FOR VENDETTA (2005);Hugo Weaving;Agent Smith;Agent Smith;Matrix;The Matrix;sûr;
+18;6;THE DARK KNIGHT (2008);Heath Ledger;Ennis Del Mar dans Le Secret de Brokeback Mountain;Ennis Del Mar in Brokeback Mountain;Le Secret de Brokeback Mountain;Brokeback Mountain;sûr;Titre dans le leurre.
+18;7;TERMINATOR / THE TERMINATOR (1984);Arnold Schwarzenegger;Conan;Conan;Conan le Barbare;Conan the Barbarian;sûr;
+18;8;JURASSIC PARK (1993);Jeff Goldblum;La mouche;The Fly;La Mouche;The Fly;sûr;
+18;9;AVENGERS 4 (2012);Robert Downey Jr.;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;Sherlock Holmes;sûr;
+18;10;CASABLANCA (1942);Humphrey Bogart;La plus grande vedette masculine du cinéma américain de tous les temps;The greatest male star in American film history;;;incertain;LEURRE FAUX : pas un rôle (classement de l'American Film Institute).
+19;1;STAR WARS 8 (2017);Daisy Ridley;Ophélia;Ophelia;Ophelia;Ophelia;sûr;
+19;2;LE MAGICIEN D'OZ / THE WIZARD OF OZ (1939);Judy Garland;"La première ""Une étoile est née""";"The first ""A Star Is Born""";Une étoile est née;A Star Is Born;probable;"LEURRE INEXACT : la version de Judy Garland (1954) est la deuxième ; la première (1937) est avec Janet Gaynor. Ce n'est pas non plus un nom de personnage."
+19;8;ROCKY (1976);Sylvester Stallone;John Rambo;John Rambo;Rambo;First Blood;sûr;
+19;9;WORKING GIRL (1988);Harrison Ford;Indiana Jones;Indiana Jones;Indiana Jones;Indiana Jones;sûr;
+20;1;127 HEURES / 127 HOURS (2010);James Franco;Harry Osborn (Spider-Man);Harry Osborn (Spider-Man);Spider-Man;Spider-Man;sûr;FR REMPLI le 26/11 (le bonus écarte la saga ; ambigu avant) : « Spider-Man 3 » de la base, voir l'autre ligne Harry Osborn. US rempli.
+20;2;LE LOUP DE WALL STREET / THE WOLF OF WALL STREET (2013);Leonardo DiCaprio;Jack Dawson (Titanic);Jack Dawson (Titanic);Titanic;Titanic;sûr;Titre dans le leurre.
+20;2;LE LOUP DE WALL STREET / THE WOLF OF WALL STREET (2013);Jonah Hill;Seth;Seth;Supergrave;Superbad;sûr;
+20;3;ARRÊTE-MOI SI TU PEUX / CATCH ME IF YOU CAN (2002);Leonardo DiCaprio;Cobb (Inception);Cobb (Inception);Inception;Inception;sûr;Titre dans le leurre.
+20;3;ARRÊTE-MOI SI TU PEUX / CATCH ME IF YOU CAN (2002);Tom Hanks;Forrest Gump;Forrest Gump;Forrest Gump;Forrest Gump;sûr;
+20;4;LE STRATÈGE / MONEYBALL (2011);Brad Pitt;Achille;Achilles;Troie;Troy;sûr;
+20;4;LE STRATÈGE / MONEYBALL (2011);Jonah Hill;Seth;Seth;Supergrave;Superbad;sûr;
+20;5;TU NE TUERAS POINT / HACKSAW RIDGE (2016);Andrew Garfield;Spider-Man;Spider-Man;The Amazing Spider-Man;The Amazing Spider-Man;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Andrew Garfield est aussi Spider-Man dans l'énigme « Spider-Man 3 » (No Way Home).
+20;6;THE BLIND SIDE (2009);Sandra Bullock;L'héroïne de Speed;The heroine of Speed;Speed;Speed;sûr;Titre dans le leurre.
+20;7;LE MAJORDOME / THE BUTLER (2013);Forest Whitaker;Idi Amin;Idi Amin;Le Dernier Roi d'Écosse;The Last King of Scotland;sûr;
+20;8;LA COULEUR DES SENTIMENTS / THE HELP (2011);Emma Stone;Mia dans La La Land;Mia in La La Land;La La Land;La La Land;sûr;Titre dans le leurre.
+20;8;LA COULEUR DES SENTIMENTS / THE HELP (2011);Viola Davis;Amanda Waller (Suicide Squad);Amanda Waller (Suicide Squad);Suicide Squad;Suicide Squad;sûr;Titre dans le leurre.
+20;9;CAPITAINE PHILLIPS / CAPTAIN PHILLIPS (2013);Tom Hanks;Robert Langdon;Robert Langdon;Da Vinci Code;The Da Vinci Code;sûr;Aussi Anges et Démons et Inferno (absents de la base).
+20;10;HÔTEL RWANDA / HOTEL RWANDA (2004);Don Cheadle;Le policier cynique dans Collision;The cynical cop in Crash;Collision;Crash;sûr;Titre dans le leurre.
+21;2;DESPERATE HOUSEWIVES (2004);Teri Hatcher;Lois Lane (Loïs et Clark);Lois Lane (Lois & Clark);Loïs et Clark;Lois & Clark: The New Adventures of Superman;sûr;Série. Titre dans le leurre.
+21;4;MODERN FAMILY (2009);Ed O'Neill;Al Bundy (Mariés, deux enfants);Al Bundy (Married... with Children);Mariés, deux enfants;Married... with Children;sûr;Série. Titre dans le leurre.
+21;5;THE BIG BANG THEORY (2007);Kaley Cuoco;Billie Jenkins (Charmed);Billie Jenkins (Charmed);Charmed;Charmed;sûr;Série. Titre dans le leurre.
+21;7;GREY'S ANATOMY (2005);Patrick Dempsey;Robert Philip (Il était une fois);Robert Philip (Enchanted);Il était une fois;Enchanted;sûr;Titre dans le leurre.
+21;9;LE PRINCE DE BEL-AIR / THE FRESH PRINCE OF BEL-AIR (1990);Will Smith;Agent J (Men in Black);Agent J (Men in Black);Men in Black;Men in Black;sûr;Titre dans le leurre.
+21;10;LA FÊTE À LA MAISON / FULL HOUSE (1987);Bob Saget;La voix de Ted Mosby âgé (How I Met Your Mother);Future Ted's voice (How I Met Your Mother);How I Met Your Mother;How I Met Your Mother;sûr;Série. Titre dans le leurre.
+22;2;EDWARD AUX MAINS D'ARGENT / EDWARD SCISSORHANDS (1990);Johnny Depp;Jack Sparrow;Jack Sparrow;Pirates des Caraïbes;Pirates of the Caribbean;sûr;
+22;3;BIG FISH (2003);Ewan McGregor;Obi-Wan Kenobi;Obi-Wan Kenobi;Star Wars : La Menace fantôme;Star Wars: The Phantom Menace;sûr;Aussi épisodes II et III (absents de la base).
+22;4;CHARLIE ET LA CHOCOLATERIE / CHARLIE AND THE CHOCOLATE FACTORY (2005);Johnny Depp;Edward aux Mains d'Argent;Edward Scissorhands;Edward aux mains d'argent;Edward Scissorhands;sûr;
+22;5;BEETLEJUICE (1988);Michael Keaton;Batman;Batman;Batman;Batman;sûr;NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic). Film de 1989. Si on le remplit un jour, retirer Catwoman (Pfeiffer, Batman : Le Défi), sinon deux bonnes réponses pour Keaton.
+22;6;HOOK (1991);Robin Williams;Daniel Hillard;Daniel Hillard;Madame Doubtfire;Mrs. Doubtfire;sûr;
+22;6;HOOK (1991);Dustin Hoffman;Maître Shifu;Master Shifu;Kung Fu Panda;Kung Fu Panda;sûr;Voix.
+22;7;LA BELLE ET LA BÊTE / BEAUTY AND THE BEAST (2017);Emma Watson;Hermione Granger;Hermione Granger;Harry Potter;Harry Potter and the Sorcerer's Stone;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Hermione aussi dans Harry Potter 2, énigme de la base.
+22;8;MALÉFIQUE / MALEFICENT (2014);Angelina Jolie;Lara Croft;Lara Croft;Tomb Raider;Tomb Raider;sûr;
+22;10;HARRY POTTER 2 / HARRY POTTER AND THE CHAMBER OF SECRETS (2002);Daniel Radcliffe;Igor;Igor;Docteur Frankenstein;Victor Frankenstein;sûr;
+23;9;THOR (2011);Chris Hemsworth;Le Chasseur (Blanche-Neige);The Huntsman (Snow White);Blanche-Neige et le Chasseur;Snow White and the Huntsman;sûr;Titre dans le leurre.
+23;10;STAR WARS 5 / STAR WARS: THE EMPIRE STRIKES BACK (1980);Mark Hamill;Joker (voix);Joker (voice);Batman : la série animée;Batman: The Animated Series;sûr;Série animée.
+24;1;TOY STORY (1995);Tim Allen;Scott Calvin / Le Père Noël;Scott Calvin / Santa Claus;Super Noël;The Santa Clause;sûr;
+24;2;SHREK (2001);Alain Chabat / Mike Myers (US);Serge Karamazov;Austin Powers;La Cité de la peur;Austin Powers: International Man of Mystery;sûr;FR : Alain Chabat (voix française de Shrek). US : Mike Myers.
+24;2;SHREK (2001);Eddie Murphy;Axel Foley;Axel Foley;Le Flic de Beverly Hills;Beverly Hills Cop;sûr;
+24;5;LE ROI LION / THE LION KING (1994);Matthew Broderick;Léo Bloom;Leo Bloom;The Producers;The Producers;sûr;Version 2005.
+24;5;LE ROI LION / THE LION KING (1994);Jeremy Irons;Alfred Pennyworth (Batman v Superman);Alfred Pennyworth (Batman v Superman);Batman v Superman : L'Aube de la justice;Batman v Superman: Dawn of Justice;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : voir la ligne Bruce Wayne (Ben Affleck).
+24;7;MOI, MOCHE ET MÉCHANT / DESPICABLE ME (2010);Gad Elmaleh / Steve Carell (US);Coco;Michael Scott (The Office);Coco;The Office;sûr;FR : Gad Elmaleh (voix française de Gru), Coco (2009). US : Steve Carell.
+25;1;MILLION DOLLAR BABY (2004);Clint Eastwood;L'Inspecteur Harry;Dirty Harry;L'Inspecteur Harry;Dirty Harry;sûr;
+25;2;RAGING BULL (1980);Robert De Niro;Travis Bickle (Taxi Driver);Travis Bickle (Taxi Driver);Taxi Driver;Taxi Driver;sûr;Titre dans le leurre.
+25;2;RAGING BULL (1980);Joe Pesci;Harry (Maman, j'ai raté l'avion);Harry (Home Alone);Maman, j'ai raté l'avion !;Home Alone;sûr;Titre dans le leurre.
+25;3;INVICTUS (2009);Morgan Freeman;Lucius Fox;Lucius Fox;Batman Begins;Batman Begins;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Lucius Fox aussi dans The Dark Knight et The Dark Knight Rises.
+25;3;INVICTUS (2009);Matt Damon;Will Hunting;Will Hunting;Will Hunting;Good Will Hunting;sûr;
+25;4;CREED (2015);Michael B. Jordan;Erik Killmonger;Erik Killmonger;Black Panther;Black Panther;sûr;
+25;4;CREED (2015);Sylvester Stallone;Joseph Dredd;Judge Dredd;Judge Dredd;Judge Dredd;sûr;
+25;5;RASTA ROCKETT / COOL RUNNINGS (1993);John Candy;Del Griffith;Del Griffith;Un ticket pour deux;Planes, Trains and Automobiles;sûr;
+25;6;LE PLUS BEAU DES COMBATS / REMEMBER THE TITANS (2000);Denzel Washington;Alonzo Harris;Alonzo Harris;Training Day;Training Day;sûr;
+25;7;RUSH (2013);Chris Hemsworth;Thor;Thor;Thor;Thor;sûr;NON REMPLI (réserve depuis map.json v2 : Thor et Casino Royale sont des énigmes en réserve ; ambigu avant) : Thor aussi dans Avengers, Avengers : Infinity War et Avengers 4.
+25;8;LE MANS 66 / FORD V FERRARI (2019);Matt Damon;Jason Bourne;Jason Bourne;La Mémoire dans la peau;The Bourne Identity;sûr;
+25;8;LE MANS 66 / FORD V FERRARI (2019);Christian Bale;Bruce Wayne / Batman;Bruce Wayne / Batman;Batman Begins;Batman Begins;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Bale est Batman dans les trois films de Nolan, tous dans la base.
+25;9;BILLY ELLIOT (2000);Jamie Bell;Tintin;Tintin;Les Aventures de Tintin : Le Secret de la Licorne;The Adventures of Tintin;sûr;
+25;10;42 (2013);Chadwick Boseman;T'Challa;T'Challa;Black Panther;Black Panther;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : T'Challa aussi dans Avengers : Infinity War et Avengers 4.
+25;10;42 (2013);Harrison Ford;Han Solo;Han Solo;Star Wars;Star Wars;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Han Solo aussi dans Star Wars 5 et Star Wars 7, énigmes de la base.
+26;2;URGENCES / ER (1994);George Clooney;Batman;Batman;Batman & Robin;Batman & Robin;sûr;
+26;8;THE PITT (2025);Noah Wyle;Dr John Carter;Dr John Carter;Urgences;ER;sûr;Série.
+27;1;INDIANA JONES (1981);Harrison Ford;Han Solo;Han Solo;Star Wars;Star Wars;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : voir l'autre ligne Han Solo.
+27;2;JUMANJI (1995);Robin Williams;Daniel Hillard;Daniel Hillard;Madame Doubtfire;Mrs. Doubtfire;sûr;
+27;4;TOMB RAIDER (2001);Angelina Jolie;Mrs Smith;Mrs. Smith;Mr. et Mrs. Smith;Mr. & Mrs. Smith;sûr;
+27;4;TOMB RAIDER (2001);Daniel Craig;James Bond;James Bond;Casino Royale;Casino Royale;sûr;NON REMPLI (réserve depuis map.json v2 : Thor et Casino Royale sont des énigmes en réserve ; ambigu avant) : Daniel Craig est Bond dans Casino Royale et Skyfall, deux énigmes de la base.
+27;5;LE TOUR DU MONDE EN 80 JOURS / AROUND THE WORLD IN 80 DAYS (2004);Jackie Chan;Inspecteur Lee;Inspecteur Lee;Rush Hour;Rush Hour;sûr;Le leurre US est écrit en français (« Inspecteur Lee » au lieu d'« Inspector Lee »).
+27;6;BENJAMIN GATES / NATIONAL TREASURE (2004);Nicolas Cage;Ghost Rider;Ghost Rider;Ghost Rider;Ghost Rider;sûr;
+27;7;LE MASQUE DE ZORRO / THE MASK OF ZORRO (1998);Antonio Banderas;Le Chat Potté;Puss in Boots;Shrek 2;Shrek 2;sûr;"Première apparition ; aussi Le Chat Potté (2011)."
+27;7;LE MASQUE DE ZORRO / THE MASK OF ZORRO (1998);Anthony Hopkins;Hannibal Lecter;Hannibal Lecter;Le Silence des agneaux;The Silence of the Lambs;sûr;
+27;9;UNCHARTED (2022);Tom Holland;Peter Parker;Peter Parker;Spider-Man : Homecoming;Spider-Man: Homecoming;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Peter Parker aussi dans Spider-Man 3 (No Way Home), Avengers : Infinity War et Avengers 4.
+27;10;VOYAGE AU CENTRE DE LA TERRE / JOURNEY TO THE CENTER OF THE EARTH (2008);Brendan Fraser;Rick O'Connell;Rick O'Connell;La Momie;The Mummy;sûr;
+29;2;LE JOUR D'APRÈS / THE DAY AFTER TOMORROW (2004);Jake Gyllenhaal;Louis Bloom;Louis Bloom;Night Call;Nightcrawler;sûr;
+29;9;SAN ANDREAS (2015);Dwayne Johnson;Le Roi Scorpion;The Scorpion King;Le Roi Scorpion;The Scorpion King;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Apparu d'abord dans Le Retour de la momie."
+29;10;LE PIC DE DANTE / DANTE'S PEAK (1997);Pierce Brosnan;James Bond;James Bond;GoldenEye;GoldenEye;sûr;REMPLI le 26/11 (le bonus écarte désormais les films de la même saga ; ambigu avant) : Brosnan est Bond aussi dans Demain ne meurt jamais (déjà dans la base), Le monde ne suffit pas et Meurs un autre jour.
+30;4;THE BOYS (2019);Karl Urban;Judge Dredd;Judge Dredd;Dredd;Dredd;sûr;
+30;5;WESTWORLD (2016);Ed Harris;Christof;Christof;The Truman Show;The Truman Show;sûr;
+30;7;LOST, LES DISPARUS / LOST (2004);Evangeline Lilly;Les Fourmis;Antz;Fourmiz;Antz;incertain;"LEURRE FAUX : Evangeline Lilly ne joue pas dans Fourmiz / Antz (1998) ; elle est la Guêpe dans Ant-Man."
+30;8;LA SERVANTE ÉCARLATE / THE HANDMAID'S TALE (2017);Elisabeth Moss;Peggy Olson;Peggy Olson;Mad Men;Mad Men;sûr;"NON REMPLI (réserve) : titre d'une énigme en réserve du Continent, qui ne doit apparaître nulle part (test continent_logic) ; à remplir quand elle sera sur la carte. Série."
+30;9;THE WITCHER (2019);Henry Cavill;Clark Kent / Superman;Clark Kent / Superman;Man of Steel;Man of Steel;sûr;

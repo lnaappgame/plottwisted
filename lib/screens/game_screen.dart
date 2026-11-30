@@ -16,6 +16,7 @@ import '../services/streak_state.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/answer_row.dart';
+import '../widgets/blurred_backdrop.dart';
 import '../widgets/ask_friend_link.dart';
 import '../widgets/clapper_transition.dart';
 import '../widgets/input_mode_tip_dialog.dart';
@@ -28,6 +29,9 @@ import '../widgets/result_overlay.dart';
 import '../widgets/world_intro_overlay.dart';
 import '../widgets/scifi_background.dart';
 import 'shop_screen.dart';
+import 'single_riddle.dart';
+
+export 'single_riddle.dart';
 
 class _MiniPopupSpec {
   final String text;
@@ -46,7 +50,16 @@ class _MiniPopupSpec {
 
 class GameScreen extends StatefulWidget {
   final VoidCallback onBackToMenu;
-  const GameScreen({super.key, required this.onBackToMenu});
+
+  /// Mode « énigme seule » (Plot Twisted 2 — Continent) : une seule énigme,
+  /// déjà chargée par GameState.startSingle, lancée depuis la carte. Null :
+  /// le parcours de mondes de la v1, inchangé.
+  final SingleRiddleSetup? single;
+
+  /// Continent : appelé à la fin du tutoriel (terminé ou « J'ai déjà joué »),
+  /// à la place de l'écran du monde 1 de la v1. Null : comportement de la v1.
+  final VoidCallback? onTutorialDone;
+  const GameScreen({super.key, required this.onBackToMenu, this.single, this.onTutorialDone});
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -74,10 +87,25 @@ class _GameScreenState extends State<GameScreen> {
   // suivant affiché (leur étoile doit pouvoir rejoindre la barre de jokers).
   ({String? eyebrow, List<RewardGrant> grants})? _queuedReward;
 
+  // Mode énigme seule : écran intercalé entre la bonne réponse et la
+  // révélation (bonus « nom rouge »), null s'il n'y en a pas.
+  Widget? _interlude;
+
   @override
   void initState() {
     super.initState();
     final game = context.read<GameState>();
+    if (widget.single != null) {
+      // Ni écran de monde, ni choix de monde : l'énigme est déjà chargée.
+      _pendingWorldChoice = null;
+      _showResult = game.hasPendingSolve && game.puzzleLoaded;
+      if (!_showResult) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _checkIntroDialogsAfterLoad();
+        });
+      }
+      return;
+    }
     if (game.hasPendingSolve && game.puzzleLoaded) {
       // Niveau déjà trouvé, quitté avant « SUIVANT » (accueil ou app
       // fermée) : on rouvre sa révélation plutôt que de le faire refaire.
@@ -410,6 +438,11 @@ class _GameScreenState extends State<GameScreen> {
   // ─── Passer le niveau ───
   void _onPostponeLevel() {
     final game = context.read<GameState>();
+    if (widget.single != null) {
+      game.stashSingle();
+      widget.single!.onSkip();
+      return;
+    }
     if (!game.canPostponeLevel) {
       _toast(AppLocalizations.of(context).gameSkipLastLevel);
       return;
@@ -460,13 +493,31 @@ class _GameScreenState extends State<GameScreen> {
     final settings = context.read<AppSettings>();
     if (settings.sfxOn) context.read<SoundService>().playCorrect();
     context.read<StreakState>().recordAction();
+    final single = widget.single;
+    if (single != null) {
+      final game = context.read<GameState>();
+      single.onSolved(SingleRiddleResult(
+        solved: true,
+        withSkipJoker: game.solvedWithSkip,
+        attempts: game.attemptRows.length,
+        jokers: List.of(game.jokersUsed),
+      ));
+    }
     setState(() => _revealingAnswer = true);
     _revealTimer?.cancel();
     _revealTimer = Timer(const Duration(seconds: 1), () {
       if (!mounted) return;
+      final interlude = single?.interlude?.call(() {
+        if (!mounted) return;
+        setState(() {
+          _interlude = null;
+          _showResult = true;
+        });
+      });
       setState(() {
         _revealingAnswer = false;
-        _showResult = true;
+        _interlude = interlude;
+        _showResult = interlude == null;
       });
       // Trouvé du premier coup, sans joker : le joueur est content, c'est le
       // bon moment pour la demande d'avis du store (2 au plus, voir AppSettings).
@@ -510,6 +561,19 @@ class _GameScreenState extends State<GameScreen> {
     final game = context.read<GameState>();
     final t = AppLocalizations.of(context);
     setState(() => _showResult = false);
+
+    final single = widget.single;
+    if (single != null) {
+      // Énigme seule : pas de niveau suivant ni de choix de monde, la carte
+      // décide de la suite. Pas de pub forcée entre deux énigmes : la carte en
+      // montre une au retour après une zone conquise (ContinentAdPolicy).
+      // Règle C7 (1.0.16) : comme dans la v1, la première énigme réussie ouvre
+      // la fenêtre de consentement à la sortie de sa révélation.
+      ConsentGate.instance.firstSuccess();
+      game.finishSingle();
+      single.onNext();
+      return;
+    }
 
     final wasTutorial = game.inTutorial;
     final mustAd = game.mustShowForcedAd;
@@ -560,10 +624,10 @@ class _GameScreenState extends State<GameScreen> {
         buttonLabel: t.onboardContinue,
         onClose: () {
           game.enterWorld(1);
-          setState(() => _pendingWorldChoice = [1]);
           unawaited(context
               .read<NotificationService>()
               .askAndSchedule(locale: settings.locale, advent: game.advent));
+          _afterTutorial();
         },
       );
       return;
@@ -573,7 +637,7 @@ class _GameScreenState extends State<GameScreen> {
         t.gameTutorialComplete,
         onClose: () {
           game.enterWorld(1);
-          setState(() => _pendingWorldChoice = [1]);
+          _afterTutorial();
         },
       );
       return;
@@ -627,6 +691,17 @@ class _GameScreenState extends State<GameScreen> {
     // Un joueur qui revient n'a pas encore répondu au consentement : c'est le
     // bon moment (sans effet si la réponse est déjà donnée).
     ConsentGate.instance.firstSuccess();
+    _afterTutorial();
+  }
+
+  /// Après le tutoriel : la carte du Continent si l'appelant la fournit,
+  /// sinon l'écran du monde 1 de la v1.
+  void _afterTutorial() {
+    final done = widget.onTutorialDone;
+    if (done != null) {
+      done();
+      return;
+    }
     setState(() => _pendingWorldChoice = [1]);
   }
 
@@ -712,9 +787,8 @@ class _GameScreenState extends State<GameScreen> {
       );
     }
 
-    return SciFiScaffold(
-      baseColor: colors.bgDeep,
-      body: SafeArea(
+    final single = widget.single;
+    final body = SafeArea(
         child: Stack(
           children: [
             AbsorbPointer(
@@ -728,12 +802,15 @@ class _GameScreenState extends State<GameScreen> {
                     Row(
                       children: [
                         InkWell(
+                          key: const ValueKey('gameBackButton'),
                           onTap: widget.onBackToMenu,
                           child: Container(
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(color: colors.bgPanel, borderRadius: BorderRadius.circular(10)),
-                            child: const Icon(Icons.menu, color: AppColors.goldBright, size: 18),
+                            // Énigme seule : on revient à la carte, pas au menu.
+                            child: Icon(single != null ? Icons.arrow_back : Icons.menu,
+                                color: AppColors.goldBright, size: 18),
                           ),
                         ),
                         Expanded(
@@ -854,7 +931,9 @@ class _GameScreenState extends State<GameScreen> {
               ),
             ),
             Positioned.fill(child: JokerFxLayer(fx: _fx)),
-            if (_showResult) Positioned.fill(child: ResultOverlay(onNext: _onNextLevel)),
+            if (_interlude != null) Positioned.fill(child: _interlude!),
+            if (_showResult)
+              Positioned.fill(child: ResultOverlay(onNext: _onNextLevel, nextLabel: single?.nextLabel())),
             if (_miniPopup != null)
               MiniPopup(
                 text: _miniPopup!.text,
@@ -866,7 +945,12 @@ class _GameScreenState extends State<GameScreen> {
               ),
           ],
         ),
-      ),
-    );
+      );
+    // Énigme seule : la page reste celle de la v1, seul le fond change (gros
+    // plan de la région, flouté et assombri).
+    if (single?.background != null) {
+      return BlurredBackdropScaffold(image: single!.background!, body: body);
+    }
+    return SciFiScaffold(baseColor: colors.bgDeep, body: body);
   }
 }

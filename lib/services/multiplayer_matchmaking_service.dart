@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'data_retention.dart';
+import 'internal_build.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform, debugPrint;
 
 /// Un enregistrement de partie fantôme trouvé pour une énigme donnée.
@@ -29,7 +30,8 @@ class MultiplayerMatchmakingService {
   FirebaseFirestore? _db;
   final Random _rng = Random();
 
-  bool get _supported =>
+  // Version interne : jamais de lecture ni d'écriture dans le Firestore de la vraie PT.
+  bool get _supported => !kInternalBuild &&
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   Future<void> _ensureReady() async {

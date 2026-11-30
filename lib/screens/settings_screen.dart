@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
+import '../continent/logic/map_progress.dart';
 import '../services/app_settings.dart';
 import '../services/cloud_sync_service.dart';
 import '../services/defi_state.dart';
@@ -564,6 +565,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!second || !context.mounted) return;
 
     await context.read<GameState>().resetProgress();
+    // Plot Twisted 2 : la progression sur la carte du Continent repart aussi de zéro.
+    if (context.mounted) {
+      try {
+        await context.read<MapProgress>().reset();
+      } catch (_) {} // écran ouvert sans carte (tests)
+    }
     if (context.mounted) Navigator.of(context).pop();
   }
 }

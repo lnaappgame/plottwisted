@@ -1,0 +1,18 @@
+{
+  "_doc": "Noms anglais du Continent, à part de map.json pour qu'un nouvel export de la carte ne les efface pas. regions / zones : id -> nom. Les noms des zones écrites viennent des mondes de la v1 ; ceux des zones Storyboard sont construits dans le code (kStoryboardName).",
+  "regions": {
+    "0": "Heart of Cinema",
+    "1": "Scarlet Canyons",
+    "2": "Frost Peaks",
+    "3": "Spotlight Bay",
+    "4": "Eastern Cliffs",
+    "5": "Golden Plains",
+    "6": "Great Forest",
+    "7": "Emerald Lagoon",
+    "8": "Northern Unknown Lands",
+    "9": "Southern Unknown Lands"
+  },
+  "zones": {
+    "1": "First Frames"
+  }
+}

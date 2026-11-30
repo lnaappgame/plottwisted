@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform, visibleForTesting;
+import 'internal_build.dart';
 
 /// Fine enveloppe autour de Firebase Analytics — jamais bloquant, jamais
 /// d'exception remontée à l'appelant (même philosophie que les autres
@@ -17,7 +18,8 @@ import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, Tar
 const kAdventCaseSolvedEvent = 'advent_case_solved';
 
 class AnalyticsService {
-  bool get _supported =>
+  // Version interne : jamais de lecture ni d'écriture dans le Firestore de la vraie PT.
+  bool get _supported => !kInternalBuild &&
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   Future<void> logLevelCompleted({required int world, required int level, required String difficulty}) =>

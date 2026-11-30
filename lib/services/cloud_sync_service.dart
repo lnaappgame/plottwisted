@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'account_deletion.dart';
+import 'internal_build.dart';
 
 export 'account_deletion.dart' show AccountDeletionOutcome, AccountDeletionReport;
 
@@ -28,7 +29,8 @@ enum AccountLinkResult {
 /// Android seulement pour la sortie. Sur iPhone, la règle 4.8 d'Apple
 /// imposerait de proposer aussi « Se connecter avec Apple » à côté de
 /// Google : masquée en attendant que ce soit ajouté.
-bool get cloudBackupAvailable => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+// Coupée dans la version interne de PT 2 (voir kInternalBuild).
+bool get cloudBackupAvailable => !kInternalBuild && !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
 /// Sauvegarde/restauration de la progression via un compte Google lié à
 /// l'identifiant Firebase anonyme existant — pour ne pas perdre sa
