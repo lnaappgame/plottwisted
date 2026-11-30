@@ -99,11 +99,13 @@ int progressScore({
 final Map<int, int> _worldSizes = {for (final w in kWorlds) w.number: w.puzzles.length};
 
 /// [progressScore] pour la partie en cours.
+// Toujours la navigation v1 sauvegardée : une énigme jouée sur la carte du
+// Continent (mode énigme seule) ne doit jamais fausser le score v1.
 int progressScoreOf(GameState game) => progressScore(
-      worldsPlayed: game.worldsPlayedHistory,
-      currentWorld: game.worldIndex,
-      remainingInCurrent: game.remainingLevels.length,
-      pendingSolve: game.hasPendingSolve,
+      worldsPlayed: game.v1WorldsPlayed,
+      currentWorld: game.v1WorldIndex,
+      remainingInCurrent: game.v1RemainingLevels.length,
+      pendingSolve: game.v1HasPendingSolve,
       worldSize: (n) => _worldSizes[n] ?? 0,
     );
 

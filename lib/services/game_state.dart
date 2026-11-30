@@ -126,10 +126,12 @@ class GameState extends ChangeNotifier implements TitleGrid {
     await saveService.save(toJson());
   }
 
+  // Navigation v1 écrite sur le disque : la copie figée pendant le mode énigme
+  // seule (voir [_v1Nav]), sinon l'état courant.
   Map<String, dynamic> toJson() => {
-        'worldIndex': worldIndex,
-        'currentLevelNumber': currentLevelNumber,
-        'remainingLevels': remainingLevels,
+        'worldIndex': v1WorldIndex,
+        'currentLevelNumber': _v1Nav?.currentLevelNumber ?? currentLevelNumber,
+        'remainingLevels': v1RemainingLevels,
         'revealCount': revealCount,
         'eliminateCount': eliminateCount,
         'actorCount': actorCount,
@@ -143,18 +145,18 @@ class GameState extends ChangeNotifier implements TitleGrid {
         'colorsSeen': colorsSeen.toList(),
         'orangeIntroShown': orangeIntroShown,
         'violetIntroShown': violetIntroShown,
-        'gameStarted': gameStarted,
+        'gameStarted': _v1Nav?.gameStarted ?? gameStarted,
         'isAdFree': adService.isAdFree,
         'adFreeUntil': adService.adFreeUntil?.toIso8601String(),
         'worldChoiceReserve': worldChoiceReserve,
         'worldChoiceFrontier': _worldChoiceFrontier,
         'worldChoicesExhausted': _worldChoicesExhausted,
-        'worldsPlayedHistory': worldsPlayedHistory.toList(),
+        'worldsPlayedHistory': v1WorldsPlayed.toList(),
         'allWorldsCompleted': allWorldsCompleted,
         'allWorldsCompletedAtMax': _allWorldsCompletedAtMax,
-        'solvedPending': _solvedPendingKey,
+        'solvedPending': v1SolvedPending,
         'revealWordNerfExplained': revealWordNerfExplained,
-        'level': _levelJson(),
+        'level': _v1Nav != null ? _v1Nav!.level : _levelJson(),
         'postponedLevels': _postponedLevels,
         'wheelFreeSpinDay': wheelFreeSpinDay,
         'wheelAdSpinDay': wheelAdSpinDay,
@@ -277,6 +279,10 @@ class GameState extends ChangeNotifier implements TitleGrid {
   /// Charge la sauvegarde existante, s'il y en a une. À appeler au
   /// démarrage, avant que l'UI ne soit affichée (ou via [reloadFromSave]).
   Future<void> restore() async {
+    // Une sauvegarde relue (lancement, restauration Google) remplace tout : la
+    // copie v1 figée d'un mode énigme seule ne vaut plus.
+    _v1Nav = null;
+    singleMode = false;
     final data = await saveService.load();
     if (data == null) return;
     _restoring = true;
@@ -447,7 +453,7 @@ class GameState extends ChangeNotifier implements TitleGrid {
     return loc == 'en' ? 'World ${currentWorld.number}-$currentLevelNumber' : levelTitle;
   }
 
-  // ─── Mode « énigme seule » (Plot Twisted 2 — Continent) ───
+  // ─── Mode « énigme seule » (Continent) ───
   // La carte lance une énigme précise (monde, niveau) sans passer par le
   // parcours de mondes de la v1 : ni enterWorld(), ni choix du monde suivant,
   // ni advanceAfterSolve(). Jokers, pubs récompensées et révélation restent
@@ -456,18 +462,47 @@ class GameState extends ChangeNotifier implements TitleGrid {
   String? singleTitle;
   String? singleTitleUs;
 
+  // ─── Navigation v1 figée (étude de migration § 4.2) ───
+  // Le mode énigme seule réutilise les champs de navigation de la v1 (monde,
+  // niveau, file, révélation en attente, grille). Pour que la sauvegarde v1
+  // reste intacte, une copie en est prise à l'entrée dans ce mode : [toJson]
+  // écrit cette copie, et [leaveSingle] la remet en place. Une v1 (build de
+  // secours, téléphone resté en v1, restauration Google), la reprise sur la
+  // carte et le classement relisent donc toujours la vraie progression v1.
+  _V1Nav? _v1Nav;
+
+  /// Navigation v1 telle qu'elle est sauvegardée (jamais celle d'une énigme
+  /// jouée sur la carte).
+  int get v1WorldIndex => _v1Nav?.worldIndex ?? worldIndex;
+  List<int> get v1RemainingLevels => _v1Nav?.remainingLevels ?? remainingLevels;
+  Set<int> get v1WorldsPlayed => _v1Nav?.worldsPlayed ?? worldsPlayedHistory;
+  String? get v1SolvedPending => _v1Nav != null ? _v1Nav!.solvedPending : _solvedPendingKey;
+  bool get v1HasPendingSolve {
+    final nav = _v1Nav;
+    if (nav == null) return hasPendingSolve;
+    return nav.solvedPending != null && nav.solvedPending == '${nav.worldIndex}-${nav.currentLevelNumber}';
+  }
+
   /// Charge l'énigme [level] du monde [world] en mode énigme seule. Si
   /// [alreadySolved], l'écran de jeu rouvre directement sa révélation
   /// (relecture d'une énigme déjà trouvée).
   void startSingle(int world, int level, {String? title, String? titleUs, bool alreadySolved = false}) {
     stashSingle();
+    // Première énigme de la carte depuis la navigation v1 : on la fige.
+    _v1Nav ??= _V1Nav(
+      worldIndex: worldIndex,
+      currentLevelNumber: currentLevelNumber,
+      remainingLevels: List.of(remainingLevels),
+      solvedPending: _solvedPendingKey,
+      level: _levelJson(),
+      worldsPlayed: Set.of(worldsPlayedHistory),
+      gameStarted: gameStarted,
+    );
     singleMode = true;
     singleTitle = title;
     singleTitleUs = titleUs;
     gameStarted = true;
     worldIndex = world;
-    // Même fréquence de pub forcée que la v1 : elle dépend du nombre de mondes joués.
-    if (world != 0) worldsPlayedHistory.add(world);
     currentLevelNumber = level;
     remainingLevels = [level];
     _solvedPendingKey = alreadySolved ? '$world-$level' : null;
@@ -489,10 +524,24 @@ class GameState extends ChangeNotifier implements TitleGrid {
     notifyListeners();
   }
 
-  /// Retour à la carte : l'énigme en cours est mise de côté.
+  /// Retour à la carte : l'énigme en cours est mise de côté, et la navigation
+  /// v1 figée reprend sa place.
   void leaveSingle() {
     stashSingle();
     singleMode = false;
+    final nav = _v1Nav;
+    if (nav != null) {
+      _v1Nav = null;
+      worldIndex = nav.worldIndex;
+      currentLevelNumber = nav.currentLevelNumber;
+      remainingLevels = List.of(nav.remainingLevels);
+      _solvedPendingKey = nav.solvedPending;
+      worldsPlayedHistory = Set.of(nav.worldsPlayed);
+      gameStarted = nav.gameStarted;
+      // La grille v1 sera rechargée au prochain chargement de son niveau.
+      _savedLevel = nav.level;
+      puzzleLoaded = false;
+    }
     notifyListeners();
   }
 
@@ -754,6 +803,8 @@ class GameState extends ChangeNotifier implements TitleGrid {
   /// après double confirmation côté UI.
   Future<void> resetProgress() async {
     _saveDebounce?.cancel();
+    _v1Nav = null;
+    singleMode = false;
     worldIndex = 0;
     remainingLevels = [];
     currentLevelNumber = 1;
@@ -1680,4 +1731,26 @@ class GameState extends ChangeNotifier implements TitleGrid {
     _saveDebounce?.cancel();
     super.dispose();
   }
+}
+
+/// Copie de la navigation v1 prise à l'entrée dans le mode énigme seule du
+/// Continent (voir [GameState._v1Nav]).
+class _V1Nav {
+  final int worldIndex;
+  final int currentLevelNumber;
+  final List<int> remainingLevels;
+  final String? solvedPending;
+  final Map<String, dynamic>? level;
+  final Set<int> worldsPlayed;
+  final bool gameStarted;
+
+  const _V1Nav({
+    required this.worldIndex,
+    required this.currentLevelNumber,
+    required this.remainingLevels,
+    required this.solvedPending,
+    required this.level,
+    required this.worldsPlayed,
+    required this.gameStarted,
+  });
 }

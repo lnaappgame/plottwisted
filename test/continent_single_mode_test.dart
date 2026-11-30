@@ -66,7 +66,8 @@ void main() {
     expect(game.levelTitleFor('fr'), 'Énigme 3/5');
     expect(game.levelTitleFor('en'), 'Riddle 3/5');
     expect(game.canPostponeLevel, isFalse);
-    expect(game.worldsPlayedHistory, contains(9));
+    // Étude § 4.2 : jouer sur la carte n'ajoute plus le monde à l'historique v1.
+    expect(game.v1WorldsPlayed, isNot(contains(9)));
   });
 
   test('une énigme quittée en cours retrouve ses jokers joués', () {
