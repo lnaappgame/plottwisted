@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/defis_data.dart';
+import '../../screens/advent_calendar_screen.dart';
 import '../../screens/defi_screen.dart';
 import '../../screens/enigme_screen.dart';
 import '../../screens/multiplayer_screen.dart';
@@ -85,6 +86,22 @@ IslandStatus islandStatus(BuildContext context, MapIsland island) {
         locked: kInternalBuild,
         subtitle: kInternalBuild ? tr(context, 'Bientôt', 'Soon') : tr(context, 'Multijoueur', 'Multiplayer'),
       );
+    case 'evenements':
+      // Calendrier de l'Avent (1.0.16), du 1er décembre au 3 janvier : les
+      // cases à ouvrir allument la pastille.
+      final advent = context.watch<GameState>().advent;
+      if (!advent.isActive) {
+        return IslandStatus(actionable: false, locked: true, subtitle: tr(context, 'Bientôt', 'Soon'));
+      }
+      final toPlay = advent.toPlayCount;
+      return IslandStatus(
+        actionable: toPlay > 0,
+        locked: false,
+        subtitle: toPlay > 0
+            ? tr(context, 'Avent : $toPlay case${toPlay > 1 ? 's' : ''} à ouvrir',
+                'Advent: $toPlay door${toPlay > 1 ? 's' : ''} to open')
+            : tr(context, 'Calendrier de l\'Avent', 'Advent calendar'),
+      );
     default:
       return IslandStatus(actionable: false, locked: true, subtitle: tr(context, 'Bientôt', 'Soon'));
   }
@@ -114,9 +131,13 @@ void openIsland(BuildContext context, MapIsland island) {
         push(BackdropScope(image: regionBackdrop(1), child: const MultiplayerScreen()));
       }
     case 'evenements':
-      _soon(context, island,
-          tr(context, 'Les grands événements (Noël, Oscars, Halloween…) accosteront ici.',
-              'Big events (Christmas, Oscars, Halloween…) will land here.'));
+      if (context.read<GameState>().advent.isActive) {
+        push(const AdventCalendarScreen());
+      } else {
+        _soon(context, island,
+            tr(context, 'Les grands événements (Noël, Oscars, Halloween…) accosteront ici.',
+                'Big events (Christmas, Oscars, Halloween…) will land here.'));
+      }
     case 'frise':
       _soon(context, island,
           tr(context, 'Remonte le temps de décennie en décennie : bientôt.',

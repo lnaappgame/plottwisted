@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
+import '../continent/data/continent_data.dart';
 import '../continent/logic/map_progress.dart';
+import '../continent/v1_reprise.dart';
 import '../services/app_settings.dart';
 import '../services/cloud_sync_service.dart';
 import '../services/defi_state.dart';
@@ -409,6 +412,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             context.read<StreakState>().reloadFromSave(),
           ]);
           if (!context.mounted) return;
+          await _reloadContinent(context);
+          if (!context.mounted) return;
           await _showRestoreDialog(context);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -450,6 +455,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// local et qu'un redémarrage complet de l'app est nécessaire pour la
   /// voir apparaître (choix délibéré : plus sûr qu'un rechargement à chaud
   /// des 6 états en mémoire).
+  /// Continent (étude § 4.4) : après une restauration Google, la carte reprend
+  /// la sauvegarde restaurée. Une sauvegarde venue d'une v1 (sans carte)
+  /// relance la reprise de la progression v1 sur les données restaurées.
+  Future<void> _reloadContinent(BuildContext context) async {
+    final MapProgress progress;
+    final ContinentGame continent;
+    try {
+      progress = context.read<MapProgress>();
+      continent = context.read<ContinentGame>();
+    } catch (_) {
+      return; // écran ouvert sans carte (tests)
+    }
+    final game = context.read<GameState>();
+    await progress.reloadFromSave();
+    if (progress.v1Migrated) return;
+    try {
+      final data = await continent.ensureLoaded(rootBundle);
+      await runV1Reprise(game: game, progress: progress, data: data, analytics: game.analytics);
+    } catch (_) {
+      // Données de la carte illisibles : la reprise se fera au prochain lancement.
+    }
+  }
+
   Future<void> _showRestoreDialog(BuildContext context) async {
     final settings = context.read<AppSettings>();
     final colors = AppColors(settings.isLightTheme, colorblind: settings.colorblindMode);

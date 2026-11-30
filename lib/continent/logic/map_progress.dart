@@ -339,6 +339,16 @@ class MapProgress extends ChangeNotifier {
     }
   }
 
+  /// Après une restauration Google : tout l'état en mémoire reprend la
+  /// sauvegarde du disque. Sans carte sur le disque (sauvegarde venue d'une
+  /// v1), la carte repart vide et la reprise v1 n'est pas encore faite.
+  Future<void> reloadFromSave() async {
+    _saveDebounce?.cancel();
+    applyJson(const <String, dynamic>{});
+    await restore();
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _saveDebounce?.cancel();

@@ -11,8 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'continent/data/continent_data.dart';
 import 'continent/logic/map_progress.dart';
-import 'continent/logic/v1_migration.dart';
-import 'data/puzzles_data.dart';
+import 'continent/v1_reprise.dart';
 import 'continent/ui/common.dart' show regionBackdrop;
 import 'continent/ui/continent_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -193,28 +192,7 @@ Future<void> main() async {
   // ni réécrite : la carte est calculée à partir d'elle. Sans données de carte
   // ce lancement-ci, elle sera faite au suivant.
   if (continentData != null && !mapProgress.v1Migrated) {
-    final report = applyV1Migration(
-      progress: mapProgress,
-      map: continentData.map,
-      riddleKeys: continentData.riddleKeys,
-      solvedKeys: v1SolvedKeys(
-        worldsPlayed: gameState.v1WorldsPlayed,
-        currentWorld: gameState.v1WorldIndex,
-        remainingInCurrent: gameState.v1RemainingLevels,
-        solvedPending: gameState.v1SolvedPending,
-        worldSize: (n) => kWorlds.where((w) => w.number == n).firstOrNull?.puzzles.length ?? 0,
-      ),
-      currentWorld: gameState.v1WorldIndex,
-      currentLevel: gameState.currentLevelNumber,
-    );
-    if (report != null) {
-      // La grille v1 en cours (lettres, jokers joués) suit sur la carte.
-      gameState.shareV1GridWithMap();
-      // Cadeau de bienvenue des anciens joueurs (choix par défaut D4) : une fois.
-      if (report.solved > 0) gameState.grantJokers(reveal: 1, eliminate: 1, hint: 1);
-      unawaited(analytics.logV1Migration(solved: report.solved, stars: report.stars, zones: report.zones));
-      await mapProgress.flushSave();
-    }
+    await runV1Reprise(game: gameState, progress: mapProgress, data: continentData, analytics: analytics);
   }
 
   final purchaseService = PurchaseService();

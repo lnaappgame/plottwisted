@@ -474,6 +474,7 @@ class GameState extends ChangeNotifier implements TitleGrid {
   /// Navigation v1 telle qu'elle est sauvegardée (jamais celle d'une énigme
   /// jouée sur la carte).
   int get v1WorldIndex => _v1Nav?.worldIndex ?? worldIndex;
+  int get v1CurrentLevel => _v1Nav?.currentLevelNumber ?? currentLevelNumber;
   List<int> get v1RemainingLevels => _v1Nav?.remainingLevels ?? remainingLevels;
   Set<int> get v1WorldsPlayed => _v1Nav?.worldsPlayed ?? worldsPlayedHistory;
   String? get v1SolvedPending => _v1Nav != null ? _v1Nav!.solvedPending : _solvedPendingKey;

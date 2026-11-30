@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../continent/logic/map_progress.dart';
 
 /// Sauvegarde locale de la progression (monde/niveau/jokers), pour que le
 /// joueur retrouve exactement où il en était même après avoir complètement
@@ -51,6 +52,9 @@ class SaveService {
     'defi': _defiKey,
     'multiplayer': _multiplayerKey,
     'streak': _streakKey,
+    // Continent (étude de migration § 4.4) : la progression sur la carte. Une
+    // v1 qui restaure cette sauvegarde ignore cette clé.
+    'map': MapProgress.storageKey,
   };
 
   Future<Map<String, dynamic>> readAllForBackup() async {
@@ -68,6 +72,13 @@ class SaveService {
       if (data is Map) {
         await _write(entry.value, Map<String, dynamic>.from(data));
       }
+    }
+    // Sauvegarde venue d'une v1 (sans carte) : la carte de cet appareil ne
+    // correspond plus à la progression restaurée. Elle est effacée, puis
+    // recalculée par la reprise (voir runV1Reprise).
+    if (backup['map'] is! Map) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(MapProgress.storageKey);
     }
   }
 
