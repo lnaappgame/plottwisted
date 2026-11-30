@@ -275,6 +275,7 @@ class ContinentGame {
         riddleKeys: data.riddleKeys,
         statusOf: progress.statusOf,
         openAll: progress.openAll,
+        liftStartOrder: progress.v1Solved > 0,
       );
       _rulesRevision = progress.revision;
     }

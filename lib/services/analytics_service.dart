@@ -76,6 +76,11 @@ class AnalyticsService {
   /// Fin du tutoriel ; [seconds] = temps de jeu au premier plan.
   Future<void> logTutorialComplete({required int seconds}) => _log('tutorial_complete', {'seconds': seconds});
 
+  /// Reprise de la progression v1 sur la carte du Continent (une fois par
+  /// appareil) : énigmes v1 reprises, ★ et zones conquises sur la carte.
+  Future<void> logV1Migration({required int solved, required int stars, required int zones}) =>
+      _log('v1_migration', {'solved': solved, 'stars': stars, 'zones': zones});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 

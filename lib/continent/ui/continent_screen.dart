@@ -103,7 +103,10 @@ class _ContinentScreenState extends State<ContinentScreen> {
     await _refreshOverlay();
     if (!mounted) return;
     setState(() {});
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      // Ancien joueur de la v1 : d'abord le message de reprise, puis les bulles.
+      if (_progress.v1WelcomePending) await _showV1Welcome();
       if (!mounted) return;
       if (!_progress.coachDone) {
         setState(() => _coachIndex = 0);
@@ -118,6 +121,29 @@ class _ContinentScreenState extends State<ContinentScreen> {
         showPendingMapEvents(context, _game);
       }
     });
+  }
+
+  /// Message d'accueil de la reprise v1 (une seule fois), avec le cadeau de
+  /// bienvenue donné au lancement (choix par défaut D4).
+  Future<void> _showV1Welcome() async {
+    _progress.clearV1Welcome();
+    final rules = _game.rules;
+    final n = _progress.v1Solved;
+    final zones = rules.conquered.length;
+    _game.pendingEvents.insert(
+      0,
+      MapEventMessage(
+        icon: '🎬',
+        title: tr(context, 'TA PROGRESSION EST REPRISE', 'YOUR PROGRESS IS BACK'),
+        body: tr(
+            context,
+            'Tes $n énigmes trouvées sont sur la carte : ${rules.stars} ★ et $zones zone${zones > 1 ? 's' : ''} '
+                'conquise${zones > 1 ? 's' : ''}.\nCadeau de bienvenue : 3 jokers.',
+            'Your $n solved riddles are on the map: ${rules.stars} ★ and $zones zone${zones == 1 ? '' : 's'} '
+                'conquered.\nWelcome gift: 3 jokers.'),
+      ),
+    );
+    await showPendingMapEvents(context, _game);
   }
 
   void _onProgress() => _refreshOverlay();

@@ -49,7 +49,18 @@ class ContinentRules {
   /// Outil de test de la version interne : tout ouvrir (sauf la réserve).
   final bool openAll;
 
-  ContinentRules({required this.map, required this.riddleKeys, required this.statusOf, this.openAll = false}) {
+  /// Ancien joueur de la v1 dont la progression a été reprise : pas d'ordre de
+  /// départ imposé, ses zones suivent tout de suite les règles normales (choix
+  /// par défaut D3 de la version de test).
+  final bool liftStartOrder;
+
+  ContinentRules({
+    required this.map,
+    required this.riddleKeys,
+    required this.statusOf,
+    this.openAll = false,
+    this.liftStartOrder = false,
+  }) {
     _compute();
   }
 
@@ -122,7 +133,7 @@ class ContinentRules {
     // (l'écrit le plus simple), puis la zone des premières images seule, pour
     // que le joueur découvre les deux types d'énigmes ; ensuite les règles
     // normales.
-    if (!openAll) {
+    if (!openAll && !liftStartOrder) {
       final start = map.startZone, first = map.premiereZone;
       if (!conquered.contains(start.id)) {
         if (openRegions.contains(start.regionId) && _hasRiddles(start)) openZones.add(start.id);

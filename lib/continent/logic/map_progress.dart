@@ -72,6 +72,16 @@ class MapProgress extends ChangeNotifier {
   /// ouvertes (aperçu), sans toucher aux étoiles.
   bool openAll = false;
 
+  /// Reprise de la progression v1 déjà faite (voir applyV1Migration) : elle
+  /// n'a lieu qu'une fois.
+  bool v1Migrated = false;
+
+  /// Nombre d'énigmes v1 reprises (0 : nouveau joueur).
+  int v1Solved = 0;
+
+  /// Message d'accueil de la reprise pas encore montré.
+  bool v1WelcomePending = false;
+
   /// Incrémenté à chaque changement (sert à savoir quand recalculer les règles).
   int revision = 0;
 
@@ -105,6 +115,33 @@ class MapProgress extends ChangeNotifier {
     _results[key] = status;
     if (attempts != null) _attempts[key] = attempts;
     if (status == RiddleStatus.found && current != RiddleStatus.found) riddlesSinceAd++;
+    _changed();
+  }
+
+  /// Reprise v1 : ces énigmes deviennent trouvées, sans faire avancer le
+  /// compteur de pubs (voir applyV1Migration).
+  void importFoundKeys(Iterable<String> keys) {
+    for (final key in keys) {
+      _results[key] = RiddleStatus.found;
+      _qcm.remove(key);
+    }
+    _changed();
+  }
+
+  /// Fin de la reprise v1 : notée une fois pour toutes.
+  void finishV1Migration({required int solved, int? lastZone}) {
+    v1Migrated = true;
+    v1Solved = solved;
+    v1WelcomePending = solved > 0;
+    if (lastZone != null) lastZoneId = lastZone;
+    riddlesSinceAd = 0;
+    _changed();
+  }
+
+  /// Message d'accueil de la reprise montré.
+  void clearV1Welcome() {
+    if (!v1WelcomePending) return;
+    v1WelcomePending = false;
     _changed();
   }
 
@@ -194,6 +231,10 @@ class MapProgress extends ChangeNotifier {
     openAll = false;
     // Carte remise à zéro : les bulles du premier lancement reviennent.
     coachDone = false;
+    // La v1 est remise à zéro en même temps (Réglages) : plus rien à reprendre,
+    // la reprise reste faite.
+    v1Solved = 0;
+    v1WelcomePending = false;
     _changed();
     await flushSave();
   }
@@ -233,6 +274,9 @@ class MapProgress extends ChangeNotifier {
         'riddlesSinceAd': riddlesSinceAd,
         'coachDone': coachDone,
         'openAll': openAll,
+        'v1Migrated': v1Migrated,
+        'v1Solved': v1Solved,
+        'v1Welcome': v1WelcomePending,
       };
 
   void applyJson(Map<String, dynamic> j) {
@@ -278,6 +322,9 @@ class MapProgress extends ChangeNotifier {
     riddlesSinceAd = (j['riddlesSinceAd'] as num?)?.toInt() ?? 0;
     coachDone = j['coachDone'] == true;
     openAll = j['openAll'] == true;
+    v1Migrated = j['v1Migrated'] == true;
+    v1Solved = (j['v1Solved'] as num?)?.toInt() ?? 0;
+    v1WelcomePending = j['v1Welcome'] == true;
     revision++;
   }
 

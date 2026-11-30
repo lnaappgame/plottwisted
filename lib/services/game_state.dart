@@ -483,6 +483,17 @@ class GameState extends ChangeNotifier implements TitleGrid {
     return nav.solvedPending != null && nav.solvedPending == '${nav.worldIndex}-${nav.currentLevelNumber}';
   }
 
+  /// Reprise v1 sur la carte (étude § 4.1, règle 4) : la grille du niveau v1
+  /// en cours (lettres posées, jokers joués) est aussi rangée avec les niveaux
+  /// mis de côté, pour que l'énigme de la carte de même clé la retrouve. La
+  /// grille v1 elle-même reste en place.
+  void shareV1GridWithMap() {
+    final saved = _savedLevel;
+    final key = saved?['key'];
+    if (saved == null || key is! String) return;
+    _postponedLevels.putIfAbsent(key, () => Map.of(saved));
+  }
+
   /// Charge l'énigme [level] du monde [world] en mode énigme seule. Si
   /// [alreadySolved], l'écran de jeu rouvre directement sa révélation
   /// (relecture d'une énigme déjà trouvée).
