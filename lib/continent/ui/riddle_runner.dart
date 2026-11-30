@@ -14,7 +14,9 @@ import '../logic/continent_rules.dart';
 import '../logic/map_progress.dart';
 import '../logic/red_name_bonus.dart';
 import '../naming.dart';
+import '../data/fun_quiz.dart';
 import 'common.dart';
+import 'fun_view.dart';
 import 'picto_view.dart';
 import 'red_name_bonus_card.dart';
 
@@ -81,6 +83,11 @@ class _RiddleRunnerState extends State<RiddleRunner> {
   late int _index = widget.startIndex;
   int _generation = 0;
 
+  /// Mini-zone fun : la question de la case en cours, fixée à l'ouverture (une
+  /// question ratée fait passer la case à la suivante, mais la révélation
+  /// montre celle qui vient d'être jouée).
+  FunQuestion? _funQuestion;
+
   ZoneRiddle get _current => widget.riddles[_index];
   ContinentGame get _game => context.read<ContinentGame>();
   MapProgress get _progress => context.read<MapProgress>();
@@ -98,13 +105,16 @@ class _RiddleRunnerState extends State<RiddleRunner> {
 
   String _nextLabel() => _next() == null
       ? tr(context, 'RETOUR À LA CARTE', 'BACK TO THE MAP')
-      : tr(context, 'ÉNIGME SUIVANTE', 'NEXT RIDDLE');
+      : _current is FunZoneRiddle
+          ? tr(context, 'QUESTION SUIVANTE', 'NEXT QUESTION')
+          : tr(context, 'ÉNIGME SUIVANTE', 'NEXT RIDDLE');
 
   void _goTo(ZoneRiddle r) {
     RiddleRunner._prepare(context, r, widget.riddles.length, widget.zone == null ? null : _progress);
     setState(() {
       _index = r.index;
       _generation++;
+      _funQuestion = null;
     });
   }
 
@@ -243,6 +253,26 @@ class _RiddleRunnerState extends State<RiddleRunner> {
           initialState: _progress.qcmOf(r.key),
           onStateChanged: (s) => _progress.setQcm(r.key, s),
           onResult: (status, attempts) => _record(status, attempts: attempts),
+          nextLabel: _nextLabel,
+          onNext: _goNext,
+          onBack: _close,
+        ),
+      FunZoneRiddle() => FunRiddleView(
+          key: ValueKey('fun-$_generation'),
+          riddle: r,
+          question: _funQuestion ??= r.questionAt(_progress.funTurnOf(r.key)),
+          kind: zone?.funKind,
+          count: widget.riddles.length,
+          zoneName: zone == null ? '' : _game.data.zoneName(zone, isEn(context) ? 'en' : 'fr'),
+          background: widget.background,
+          alreadyFound: _progress.statusOf(r.key) == RiddleStatus.found,
+          initialState: _progress.qcmOf(r.key),
+          onStateChanged: (s) => _progress.setQcm(r.key, s),
+          onResult: (status, attempts) {
+            _record(status, attempts: attempts);
+            // Ratée : la prochaine visite de cette case montrera une autre question.
+            if (status == RiddleStatus.failed) _progress.advanceFunTurn(r.key);
+          },
           nextLabel: _nextLabel,
           onNext: _goNext,
           onBack: _close,

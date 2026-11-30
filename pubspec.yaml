@@ -54,6 +54,8 @@ flutter:
     # Continent : carte (images, masques, map.json, iles.json) et Storyboards.
     - assets/continent/
     - assets/pictos/
+    # Mini-zones fun (Projet 1B) : questions des quiz.
+    - assets/fun/
 
 # Génère les icônes d'app pour Android/iOS depuis assets/icon/*.png
 # (rendus depuis tool/icon/*.svg par tool/icon/render.ps1) :

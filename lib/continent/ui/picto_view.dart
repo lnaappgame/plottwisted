@@ -19,6 +19,7 @@ import '../logic/continent_rules.dart';
 import '../logic/map_progress.dart';
 import '../naming.dart';
 import 'common.dart';
+import 'qcm_widgets.dart';
 
 /// Nombre d'essais d'un Storyboard : un piège touché coûte un essai, le
 /// deuxième fait rater le Storyboard (pas d'étoile, à retenter plus tard).
@@ -216,7 +217,7 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
                     ],
                   ),
                 ),
-                _AttemptDots(left: _outcome == _Outcome.playing ? _left : 0),
+                QcmAttemptDots(left: _outcome == _Outcome.playing ? _left : 0, total: kPictoAttempts),
               ],
             ),
           ),
@@ -256,7 +257,7 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
                 ),
                 if (_qcm.hint && _outcome == _Outcome.playing) ...[
                   const SizedBox(height: 8),
-                  _InfoBox(icon: '🎬', text: _picto.texteFor(en ? 'en' : 'fr')),
+                  QcmInfoBox(icon: '🎬', text: _picto.texteFor(en ? 'en' : 'fr')),
                 ],
                 const SizedBox(height: 10),
                 ..._choices(qcm.choices, qcm.answer),
@@ -299,20 +300,20 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
       for (var i = 0; i < choices.length; i++)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: _ChoiceTile(
+          child: QcmChoiceTile(
             key: ValueKey('pictoChoice:$i'),
             // Tout en capitales : la casse des titres (souvent en capitales
             // dans pictos.json) ne doit pas trahir la bonne réponse.
             label: choices[i].toUpperCase(),
             state: _qcm.hit.contains(i)
-                ? _TileState.trap
+                ? QcmTileState.trap
                 : _qcm.cut.contains(i)
-                    ? _TileState.cut
+                    ? QcmTileState.cut
                     : playing
-                        ? _TileState.idle
+                        ? QcmTileState.idle
                         : i == answer
-                            ? _TileState.right
-                            : _TileState.dim,
+                            ? QcmTileState.right
+                            : QcmTileState.dim,
             onTap: playing ? () => _tap(i, answer) : null,
           ),
         ),
@@ -397,7 +398,7 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
                   style: AppTextStyles.body(size: 12, color: const Color(0xFFCFC3AE))),
             ),
           const SizedBox(height: 10),
-          _InfoBox(icon: '🎞️', text: picto.texteFor(en ? 'en' : 'fr')),
+          QcmInfoBox(icon: '🎞️', text: picto.texteFor(en ? 'en' : 'fr')),
           const SizedBox(height: 14),
           ElevatedButton(
             key: const ValueKey('pictoNext'),
@@ -408,127 +409,6 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
           ),
         ],
       ),
-    );
-  }
-}
-
-enum _TileState { idle, trap, cut, right, dim }
-
-/// Une réponse du QCM.
-class _ChoiceTile extends StatelessWidget {
-  final String label;
-  final _TileState state;
-  final VoidCallback? onTap;
-  const _ChoiceTile({super.key, required this.label, required this.state, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final (bg, border, fg) = switch (state) {
-      _TileState.idle => (const Color(0xE6120D09), AppColors.gold, const Color(0xFFECE3D2)),
-      _TileState.trap => (const Color(0xFF5A1620), AppColors.redBright, const Color(0xCCFFFFFF)),
-      _TileState.cut => (const Color(0x66120D09), const Color(0x33C9A24B), const Color(0x55ECE3D2)),
-      _TileState.right => (const Color(0xFF3E6B3E), AppColors.greenBright, Colors.white),
-      _TileState.dim => (const Color(0x99120D09), const Color(0x44C9A24B), const Color(0x99ECE3D2)),
-    };
-    final struck = state == _TileState.trap || state == _TileState.cut;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: state == _TileState.idle ? onTap : null,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 46),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: border, width: state == _TileState.right ? 2 : 1),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 58,
-                child: state == _TileState.cut
-                    ? const Text('✂️', style: TextStyle(fontSize: 13, color: Color(0x88FFFFFF)))
-                    : null,
-              ),
-              Expanded(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.body(size: 14, weight: FontWeight.w700, color: fg).copyWith(
-                    decoration: struck ? TextDecoration.lineThrough : null,
-                    decorationColor: state == _TileState.trap ? Colors.white : fg,
-                    decorationThickness: 2,
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: 58,
-                child: switch (state) {
-                  _TileState.trap => Container(
-                      key: const ValueKey('pictoTrapTag'),
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-                      decoration: BoxDecoration(color: AppColors.redBright, borderRadius: BorderRadius.circular(6)),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(tr(context, 'PIÈGE !', 'TRAP!'),
-                            style: AppTextStyles.body(size: 10.5, weight: FontWeight.w900, color: Colors.white)),
-                      ),
-                    ),
-                  _TileState.right => const Align(
-                      alignment: Alignment.centerRight, child: Icon(Icons.check_circle, color: Colors.white, size: 20)),
-                  _ => null,
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AttemptDots extends StatelessWidget {
-  final int left;
-  const _AttemptDots({required this.left});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var k = 0; k < kPictoAttempts; k++)
-          Container(
-            width: 11,
-            height: 11,
-            margin: const EdgeInsets.only(left: 4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: k < left ? AppColors.goldBright : const Color(0x33FFFFFF),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _InfoBox extends StatelessWidget {
-  final String icon;
-  final String text;
-  const _InfoBox({required this.icon, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.gold.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
-      ),
-      child: Text('$icon  $text',
-          style: AppTextStyles.body(size: 13, color: const Color(0xFFECE3D2)).copyWith(height: 1.45)),
     );
   }
 }

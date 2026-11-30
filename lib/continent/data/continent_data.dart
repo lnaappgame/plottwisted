@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' show min;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -11,6 +12,7 @@ import '../naming.dart';
 import '../logic/map_progress.dart';
 import '../logic/red_name_bonus.dart';
 import 'continent_map.dart';
+import 'fun_quiz.dart';
 import 'id_mask.dart';
 import 'pictos.dart';
 
@@ -46,6 +48,26 @@ class PictoZoneRiddle extends ZoneRiddle {
   String get key => picto.key;
 }
 
+/// Nombre de cases (de questions à trouver) d'une mini-zone fun.
+const int kFunSlots = 5;
+
+/// Une case d'une mini-zone fun (Projet 1B). Les 5 cases sont stables (la
+/// progression les retient, 1 ★ chacune) ; chacune prend sa question dans la
+/// réserve de la zone, et une question ratée cède sa place à la suivante de
+/// la réserve (voir MapProgress.funTurnOf) : on ne rejoue jamais une question
+/// dont on a déjà vu la réponse en éliminant.
+class FunZoneRiddle extends ZoneRiddle {
+  final int zoneId;
+  final List<FunQuestion> pool;
+  const FunZoneRiddle(super.index, this.zoneId, this.pool);
+
+  @override
+  String get key => 'fun:$zoneId:$index';
+
+  /// Question de la case après [turn] questions ratées.
+  FunQuestion questionAt(int turn) => pool[(index + kFunSlots * turn) % pool.length];
+}
+
 /// Tout ce que le Continent lit dans ses fichiers : la carte, les îles, les
 /// pictos (et leur répartition dans les zones pictos), les énigmes de chaque
 /// zone. Chargé une fois au démarrage (quelques dizaines de Ko de JSON).
@@ -54,9 +76,12 @@ class ContinentData {
   final List<MapIsland> islands;
   final List<PictoRiddle> pictos;
   final Map<int, List<PictoRiddle>> pictosByZone;
+
+  /// Questions des mini-zones fun (vide : les mini-zones restent « Bientôt »).
+  final FunQuiz fun;
   final Map<int, List<ZoneRiddle>> _riddles = {};
 
-  ContinentData({required this.map, required this.islands, required this.pictos})
+  ContinentData({required this.map, required this.islands, required this.pictos, this.fun = FunQuiz.empty})
       : pictosByZone = _pictosByZone(map, pictos) {
     for (final z in map.zones) {
       _riddles[z.id] = _buildRiddles(z);
@@ -74,6 +99,32 @@ class ContinentData {
       for (final z in zones) z.id: [for (final f in z.pictos ?? const <String>[]) if (byFilm[f] case final p?) p]
     };
   }
+
+  /// Réserve de questions de chaque mini-zone fun : les questions d'un genre
+  /// sont distribuées une à une entre les zones de ce genre, dans l'ordre
+  /// d'ouverture des régions (jamais deux fois la même question sur la carte).
+  /// Seules les questions en français comptent pour l'instant (version de test
+  /// en français, décision de PT prime du 30/11).
+  late final Map<int, List<FunQuestion>> funPools = () {
+    final out = <int, List<FunQuestion>>{};
+    int rank(MapZone z) {
+      final k = map.order.indexOf(z.regionId);
+      return k < 0 ? 1 << 20 : k;
+    }
+
+    final byKind = <String, List<MapZone>>{};
+    for (final z in map.zones.where((z) => z.isFun && z.funKind != null)) {
+      byKind.putIfAbsent(z.funKind!, () => []).add(z);
+    }
+    for (final e in byKind.entries) {
+      final zones = e.value..sort((a, b) => rank(a).compareTo(rank(b)));
+      final questions = fun.of(e.key).where((q) => q.hasLang('fr')).toList();
+      for (var j = 0; j < zones.length; j++) {
+        out[zones[j].id] = [for (var i = j; i < questions.length; i += zones.length) questions[i]];
+      }
+    }
+    return out;
+  }();
 
   /// Zone en images dont les images ne sont pas encore prêtes, ou mini-zone
   /// fun sans contenu : « Bientôt ».
@@ -99,9 +150,10 @@ class ContinentData {
       case ZoneKind.reserve:
         return const [];
       case ZoneKind.fun:
-        // Mini-zones fun : leur quiz arrive avec le moteur commun (étape D du
-        // Projet 1B). D'ici là, « Bientôt ».
-        return const [];
+        // Mini-zone fun : 5 cases, ou « Bientôt » tant que son genre n'a pas
+        // de questions.
+        final pool = funPools[z.id] ?? const <FunQuestion>[];
+        return [for (var i = 0; i < min(kFunSlots, pool.length); i++) FunZoneRiddle(i, z.id, pool)];
       case ZoneKind.pictos:
         final list = pictosByZone[z.id] ?? const [];
         return [for (var i = 0; i < list.length; i++) PictoZoneRiddle(i, list[i])];
@@ -160,10 +212,17 @@ class ContinentData {
     } catch (_) {
       // Facultatif : à défaut, pièges de secours (voir PictoRiddle.attachTraps).
     }
+    var fun = FunQuiz.empty;
+    try {
+      fun = await FunQuiz.load(bundle);
+    } catch (_) {
+      // Facultatif : à défaut, les mini-zones fun restent « Bientôt ».
+    }
     return ContinentData(
       map: ContinentMap.parse(results[0], english: english),
       islands: MapIsland.parseList(results[1]),
       pictos: PictoRiddle.attachTraps(PictoRiddle.parseList(results[2]), traps),
+      fun: fun,
     );
   }
 }

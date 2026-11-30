@@ -35,6 +35,9 @@ class ZoneSheet extends StatelessWidget {
     if (zone.isPictos) {
       subtitle = tr(context, '$kStoryboardName : $n films racontés en images · trouve le titre parmi 4 réponses',
           '$kStoryboardName: $n movies told in pictures · pick the title among 4 answers');
+    } else if (zone.isFun) {
+      subtitle = tr(context, 'Pause fun : $n questions pour rire · trouve la bonne réponse parmi 4',
+          'Fun break: $n light questions · pick the right answer among 4');
     } else {
       final w = world?.categoryLabelFor(loc) ?? zone.monde;
       subtitle = tr(context, '$n énigmes écrites · monde « $w »', '$n written riddles · “$w” world');
@@ -121,11 +124,20 @@ class _RiddleRow extends StatelessWidget {
       title = switch (r) {
         WrittenRiddle() => '${r.puzzle.titleFor(en ? 'en' : 'fr')} (${r.puzzle.year})',
         PictoZoneRiddle() => r.picto.titleFor(en ? 'en' : 'fr'),
+        FunZoneRiddle() => () {
+            final qcm = r.questionAt(progress.funTurnOf(r.key)).qcmFor(en ? 'en' : 'fr');
+            return qcm.choices[qcm.answer];
+          }(),
       };
       sub = tr(context, 'Trouvée · revoir la révélation', 'Found · see the reveal again');
     } else {
-      title = tr(context, 'Énigme ${riddle.index + 1}', 'Riddle ${riddle.index + 1}');
+      final fun = riddle is FunZoneRiddle;
+      title = fun
+          ? tr(context, 'Question ${riddle.index + 1}', 'Question ${riddle.index + 1}')
+          : tr(context, 'Énigme ${riddle.index + 1}', 'Riddle ${riddle.index + 1}');
       sub = switch (status) {
+        RiddleStatus.failed when fun =>
+          tr(context, 'Ratée · une autre question t\'attend', 'Missed · another question awaits'),
         RiddleStatus.failed => tr(context, 'Ratée · à retenter', 'Missed · try again'),
         RiddleStatus.skipped => tr(context, 'Passée · à reprendre', 'Skipped · come back to it'),
         _ => tr(context, 'À faire', 'To do'),

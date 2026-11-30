@@ -54,6 +54,10 @@ class MapProgress extends ChangeNotifier {
   final Map<String, int> _attempts = {};
   final Map<String, bool> _bonus = {};
   final Map<String, PictoQcmState> _qcm = {};
+
+  /// Mini-zones fun : questions ratées par case (la case passe alors à la
+  /// question suivante de sa réserve).
+  final Map<String, int> _funTurn = {};
   final Set<int> newZones = {};
   final Set<int> newRegions = {};
   final Set<int> rewardedZones = {};
@@ -115,6 +119,16 @@ class MapProgress extends ChangeNotifier {
     _results[key] = status;
     if (attempts != null) _attempts[key] = attempts;
     if (status == RiddleStatus.found && current != RiddleStatus.found) riddlesSinceAd++;
+    _changed();
+  }
+
+  /// Mini-zone fun : nombre de questions ratées sur cette case.
+  int funTurnOf(String key) => _funTurn[key] ?? 0;
+
+  /// Question ratée sur une case fun : la prochaine visite en montre une autre.
+  void advanceFunTurn(String key) {
+    _funTurn[key] = funTurnOf(key) + 1;
+    _qcm.remove(key);
     _changed();
   }
 
@@ -221,6 +235,7 @@ class MapProgress extends ChangeNotifier {
     _attempts.clear();
     _bonus.clear();
     _qcm.clear();
+    _funTurn.clear();
     newZones.clear();
     newRegions.clear();
     rewardedZones.clear();
@@ -265,6 +280,7 @@ class MapProgress extends ChangeNotifier {
         'attempts': _attempts,
         'bonus': _bonus,
         'qcm': {for (final e in _qcm.entries) e.key: e.value.toJson()},
+        'funTurn': _funTurn,
         'newZones': newZones.toList(),
         'newRegions': newRegions.toList(),
         'rewardedZones': rewardedZones.toList(),
@@ -303,6 +319,12 @@ class MapProgress extends ChangeNotifier {
       ..addAll({
         for (final e in ((j['qcm'] as Map?) ?? const {}).entries)
           if (PictoQcmState.fromJson(e.value) case final s when !s.isEmpty) e.key as String: s
+      });
+    _funTurn
+      ..clear()
+      ..addAll({
+        for (final e in ((j['funTurn'] as Map?) ?? const {}).entries)
+          if (e.value is num) e.key as String: (e.value as num).toInt()
       });
     Set<int> ints(Object? v) => {for (final e in (v as List?) ?? const []) if (e is num) e.toInt()};
     newZones

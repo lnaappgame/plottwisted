@@ -153,6 +153,11 @@ class _RegionScreenState extends State<RegionScreen> {
               'The pictures for this zone are coming with the next batch.'));
       return;
     }
+    // Questions fun en français seulement pour l'instant (version de test).
+    if (z.isFun && isEn(context) && !(_game.data.funPools[z.id] ?? const []).any((q) => q.hasLang('en'))) {
+      showMapToast(context, '🎭 Coming soon', 'This fun break will soon be available in English.');
+      return;
+    }
     if (!rules.zoneAccessible(z.id)) {
       showMapToast(context, tr(context, 'Terre dans la brume', 'Land in the mist'),
           tr(context, 'Conquiers une zone voisine pour la découvrir.', 'Conquer a neighbouring zone to discover it.'));
@@ -198,7 +203,10 @@ class _RegionScreenState extends State<RegionScreen> {
         _game.justConquered = null;
         // Pub forcée au retour sur la carte après une zone conquise (seul
         // réglage : ContinentAdPolicy ; sans effet dans la version interne).
-        if (ContinentAdPolicy.shouldShowAfterConquest(
+        // Jamais juste après une mini-zone fun, qui reste une pause (choix
+        // par défaut D5 de la version de test).
+        if (!(_map.zoneById[conquered]?.isFun ?? false) &&
+            ContinentAdPolicy.shouldShowAfterConquest(
           now: DateTime.now(),
           firstLaunchDay: context.read<AppSettings>().firstLaunchDay,
           riddlesFoundSinceLastAd: _progress.riddlesSinceAd,

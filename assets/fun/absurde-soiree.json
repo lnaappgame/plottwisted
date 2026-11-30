@@ -1,0 +1,1469 @@
+{
+ "_doc": "Mini-zones fun « Titres absurdes » : les questions de la manche 2 du mode Soirée (Cowork, 21/11/2026), reprises en solo pour la version de test seulement (décision de PT prime du 30/11, Q5). Le stock solo de Cowork (commande n° 1, lot 1C) les remplacera. Converti par soiree_vers_fun.py.",
+ "type": "absurde",
+ "lot": "soiree",
+ "questions": [
+  {
+   "id": "soiree-m2-01",
+   "langues": [
+    "fr"
+   ],
+   "film": "pulp-fiction",
+   "question": "Au Québec, « Pulp Fiction » de Tarantino est sorti sous quel titre ?",
+   "questionEn": "",
+   "choix": [
+    "Fiction pulpeuse",
+    "Fiction sans pépins",
+    "Jus de fiction avec pulpe",
+    "Fiction à la pulpe d'orange"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "À sa deuxième audition, Samuel L. Jackson est arrivé avec un hamburger qu'il était en train de manger. Il a joué la scène en l'agitant, avec tant de colère que le hamburger est entré dans le film.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Pulp_Fiction",
+    "anecdote : https://en.wikipedia.org/wiki/Pulp_Fiction"
+   ]
+  },
+  {
+   "id": "soiree-m2-02",
+   "langues": [
+    "fr"
+   ],
+   "film": "cars",
+   "question": "Au Québec, le film « Cars » de Pixar s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Les Bagnoles",
+    "Les Chars qui jasent",
+    "Vroum-Vroum et ses chums",
+    "Les Tacots à moustache"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le numéro de course de la voiture héroïne devait être le 57, l'année de naissance du réalisateur. Il est devenu le 95, pour l'année de sortie de « Toy Story ».",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Cars_(film)",
+    "anecdote : https://en.wikipedia.org/wiki/Cars_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-03",
+   "langues": [
+    "fr"
+   ],
+   "film": "toy-story",
+   "question": "Au Québec, « Toy Story » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Histoire de jouets",
+    "Le Coffre à bébelles",
+    "Cowboy contre cosmonaute en pyjama",
+    "Les Jouets qui parlent dans le dos"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Avant de s'appeler Buzz l'Éclair, le cosmonaute s'est appelé Tinny, puis Lunar Larry, puis Tempus from Morph.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Toy_Story",
+    "anecdote : https://en.wikipedia.org/wiki/Toy_Story"
+   ]
+  },
+  {
+   "id": "soiree-m2-04",
+   "langues": [
+    "fr"
+   ],
+   "film": "indestructibles",
+   "question": "Au Québec, « Les Indestructibles » portent un autre titre. Lequel, à la lettre près ?",
+   "questionEn": "",
+   "choix": [
+    "Les Incroyable (sans « s »)",
+    "Les Incroyablex (avec un « x »)",
+    "Les Incroyab' (sans la fin)",
+    "Les Super-Parents en collants"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour que le garçon ultra-rapide de la famille (Dash en VO) soit vraiment essoufflé dans la scène de la jungle, le réalisateur a fait courir son jeune comédien quatre fois autour du studio Pixar.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Les_Indestructibles",
+    "anecdote : https://en.wikipedia.org/wiki/The_Incredibles"
+   ]
+  },
+  {
+   "id": "soiree-m2-05",
+   "langues": [
+    "fr"
+   ],
+   "film": "very-bad-trip",
+   "question": "Au Québec, « Very Bad Trip » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Lendemain de veille",
+    "La Brosse du siècle",
+    "Trois gars pis un gros mal de bloc",
+    "Las Vegas, plus jamais"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "La dent qui manque à Ed Helms n'est pas un trucage : sa dent d'adulte n'a jamais poussé. Il a fait retirer son implant le temps du tournage.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Very_Bad_Trip",
+    "anecdote : https://en.wikipedia.org/wiki/The_Hangover"
+   ]
+  },
+  {
+   "id": "soiree-m2-07",
+   "langues": [
+    "fr"
+   ],
+   "film": "piege-de-cristal",
+   "question": "En Allemagne, « Piège de cristal » s'appelle « Stirb langsam ». Ce qui veut dire…",
+   "questionEn": "",
+   "choix": [
+    "Meurs lentement",
+    "Meurs, mais après le dessert",
+    "Meurs en chaussettes",
+    "Meurs un peu, puis repose-toi"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Dans la version allemande, les méchants ont été rebaptisés : « Hans devient Jack, Karl devient Charlie », etc.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "Stirb langsam (allemand)",
+    "anecdote : https://de.wikipedia.org/wiki/Stirb_langsam"
+   ]
+  },
+  {
+   "id": "soiree-m2-08",
+   "langues": [
+    "fr"
+   ],
+   "film": "frozen",
+   "question": "En Allemagne, « La Reine des neiges » a un sous-titre : « Völlig unverfroren ». Il veut dire…",
+   "questionEn": "",
+   "choix": [
+    "Complètement culottée (mot à mot : « pas gelée du tout »)",
+    "Complètement givrée (mot à mot : « froide de la tête aux pieds »)",
+    "Complètement fondue (mot à mot : « flaque de princesse »)",
+    "Complètement surgelée (mot à mot : « rayon des glaces »)"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Idina Menzel a eu le rôle d'Elsa grâce à un enregistrement d'une ancienne audition, où elle chantait « Blackbird » des Beatles pour un autre film Disney.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "Die Eiskönigin – Völlig unverfroren (allemand)",
+    "anecdote : https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-09",
+   "langues": [
+    "fr"
+   ],
+   "film": "annie-hall",
+   "question": "En Allemagne, « Annie Hall » de Woody Allen s'appelle « Der Stadtneurotiker ». Traduction ?",
+   "questionEn": "",
+   "choix": [
+    "Le Névrosé de la ville",
+    "Le Névrosé des champs",
+    "L'Angoissé du métro",
+    "Le Hypocondriaque du dimanche"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le premier titre que voulait Woody Allen était « Anhedonia », un mot qui désigne l'incapacité à éprouver du plaisir.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "Der Stadtneurotiker (allemand)",
+    "anecdote : https://en.wikipedia.org/wiki/Annie_Hall"
+   ]
+  },
+  {
+   "id": "soiree-m2-10",
+   "langues": [
+    "fr"
+   ],
+   "film": "la-haut",
+   "question": "Au Japon, le film « Là-haut » de Pixar s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "La Maison volante de papy Carl",
+    "Le Papy à l'hélium",
+    "La Maison qui fait pouet",
+    "Le Pépé qui flotte au-dessus des nuages"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Quand on a montré à Ed Asner, la voix originale de Carl, la maquette de son personnage, il a plaisanté : « Je ne lui ressemble pas du tout ».",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "カールじいさんの空飛ぶ家 (Kāru jīsan no sora tobu ie, japonais)",
+    "anecdote : https://en.wikipedia.org/wiki/Up_(2009_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-11",
+   "langues": [
+    "fr"
+   ],
+   "film": "moi-moche-et-mechant",
+   "question": "Au Japon, « Moi, moche et méchant » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Le Vol de la Lune de Gru, le voleur fantôme",
+    "Le Vol du fromage de Gru, le voleur à lunettes",
+    "Gru et les Chaussettes de la Lune",
+    "Le Méchant qui volait des nouilles"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Au départ, Gru devait ressembler à Dracula. Les réalisateurs l'ont ensuite inspiré des méchants de James Bond.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "怪盗グルーの月泥棒 (Kaitō Gurū no tsuki dorobō, japonais)",
+    "anecdote : https://en.wikipedia.org/wiki/Despicable_Me"
+   ]
+  },
+  {
+   "id": "soiree-m2-12",
+   "langues": [
+    "fr"
+   ],
+   "film": "dumbo",
+   "question": "Quel est le vrai nom de Dumbo, l'éléphant de Disney (1941) ?",
+   "questionEn": "",
+   "choix": [
+    "Jumbo Junior",
+    "Dumbo Senior",
+    "Pouet-Pouet Junior",
+    "Grandes-Oreilles Premier"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le magazine Time devait faire de Dumbo le « mammifère de l'année » en couverture le 8 décembre 1941. L'attaque de Pearl Harbor, la veille, a repoussé l'article au 29 décembre.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dumbo"
+   ]
+  },
+  {
+   "id": "soiree-m2-13",
+   "langues": [
+    "fr"
+   ],
+   "film": "jurassic-park",
+   "question": "Pour créer le cri des vélociraptors de « Jurassic Park », quel son a vraiment été utilisé ?",
+   "questionEn": "",
+   "choix": [
+    "Des tortues en train de s'accoupler",
+    "Un grille-pain qui a peur du noir",
+    "Un canard enrhumé dans une baignoire",
+    "Le réalisateur qui marche sur un Lego"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour les ronds dans le verre d'eau quand le T. rex approche, le responsable des effets a posé le verre… sur une guitare.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-14",
+   "langues": [
+    "fr"
+   ],
+   "film": "cool-hand-luke",
+   "question": "Dans « Luke la main froide » (1967), Paul Newman parie qu'il peut manger, en une heure…",
+   "questionEn": "",
+   "choix": [
+    "50 œufs durs",
+    "50 fondues savoyardes",
+    "50 bananes avec la peau",
+    "50 pots de moutarde"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le décor de la prison était si réaliste qu'un inspecteur du comté l'a pris pour de vrais logements d'ouvriers et l'a déclaré insalubre.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cool_Hand_Luke"
+   ]
+  },
+  {
+   "id": "soiree-m2-15",
+   "langues": [
+    "fr"
+   ],
+   "film": "lotr-deux-tours",
+   "question": "En tournant la scène des « Deux Tours » où Aragorn donne un coup de pied dans un casque d'orc, Viggo Mortensen s'est…",
+   "questionEn": "",
+   "choix": [
+    "cassé deux orteils",
+    "cassé deux casques",
+    "perdu deux chaussettes",
+    "réveillé deux trolls"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Orlando Bloom est tombé de cheval et s'est fêlé trois côtes. Peter Jackson surnommait ses acteurs blessés « les Blessés ambulants ».",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers"
+   ]
+  },
+  {
+   "id": "soiree-m2-16",
+   "langues": [
+    "fr"
+   ],
+   "film": "vice-versa",
+   "question": "Au Québec, « Vice-versa » de Pixar s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Sens dessus dessous",
+    "Ça brasse en dedans",
+    "Les Petits Bonshommes du coco",
+    "Tête à claques et pieds en éventail"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le réalisateur avait d'abord dressé une liste de vingt-six émotions possibles pour le film.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Vice-versa_(film,_2015)"
+   ]
+  },
+  {
+   "id": "soiree-m2-18",
+   "langues": [
+    "fr"
+   ],
+   "film": "nemo",
+   "question": "Au Québec, la poissonne Dory change de nom. Le film s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Trouver Doris",
+    "Trouver Gertrude",
+    "Trouver Dory, puis la reperdre",
+    "Chercher Doris sans la trouver"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "La voix des annonces de l'aquarium, c'est Sigourney Weaver, qui joue son propre rôle.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Monde_de_Dory",
+    "anecdote : https://en.wikipedia.org/wiki/Finding_Dory"
+   ]
+  },
+  {
+   "id": "soiree-m2-19",
+   "langues": [
+    "fr"
+   ],
+   "film": "american-pie",
+   "question": "Au Québec, « American Pie » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Folies de graduation",
+    "La Tarte à papa",
+    "Le Bal des tartes",
+    "Party de finissants en caleçon"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le titre de travail était « Great Falls ». Il a été changé en « American Pie » après une projection test ratée.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/American_Pie_(film)",
+    "anecdote : https://en.wikipedia.org/wiki/American_Pie_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-20",
+   "langues": [
+    "fr"
+   ],
+   "film": "scary-movie",
+   "question": "Au Québec, « Scary Movie » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Film de peur",
+    "Film qui fait un peu peur",
+    "Movie d'épeurant",
+    "Film de frousse à pas cher"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "« Scary Movie » était le titre de travail du film qu'il parodie : « Scream ».",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Scary_Movie",
+    "anecdote : https://en.wikipedia.org/wiki/Scary_Movie"
+   ]
+  },
+  {
+   "id": "soiree-m2-21",
+   "langues": [
+    "fr"
+   ],
+   "film": "superbad",
+   "question": "Au Québec, « SuperGrave » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Supermalades",
+    "Superpoches",
+    "Supermoumoutes",
+    "Superniaiseux en vacances"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Seth Rogen et Evan Goldberg ont écrit le scénario quand ils étaient eux-mêmes ados.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/SuperGrave",
+    "anecdote : https://en.wikipedia.org/wiki/Superbad_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-22",
+   "langues": [
+    "fr"
+   ],
+   "film": "ralph-breaks-the-internet",
+   "question": "Au Québec, « Ralph 2.0 » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Ralph brise l'Internet",
+    "Ralph mange le modem",
+    "Ralph débranche le wifi de mamie",
+    "Ralph tape sur l'ordi"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Dans la scène des princesses Disney, presque toutes ont leur voix originale : seules trois ont été remplacées.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Ralph_2.0",
+    "anecdote : https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet"
+   ]
+  },
+  {
+   "id": "soiree-m2-23",
+   "langues": [
+    "fr"
+   ],
+   "film": "ratatouille",
+   "question": "Au Japon, « Ratatouille » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Le Délicieux Restaurant de Rémy",
+    "Le Fromage qui pue de Rémy",
+    "La Cantine des rats",
+    "Rémy et la Soupe au chapeau"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le critique Anton Ego a été dessiné pour ressembler à un vautour.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "レミーのおいしいレストラン (Remī no oishii resutoran, japonais)",
+    "anecdote : https://en.wikipedia.org/wiki/Ratatouille_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-24",
+   "langues": [
+    "fr"
+   ],
+   "film": "moi-moche-et-mechant",
+   "question": "En Allemagne, « Moi, moche et méchant » s'appelle « Ich – Einfach unverbesserlich ». Traduction ?",
+   "questionEn": "",
+   "choix": [
+    "Moi – Tout simplement incorrigible",
+    "Moi – Puni pour toujours",
+    "Moi – Trop méchant pour le goûter",
+    "Moi – Banane et compagnie"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "La langue des Minions mélange du charabia et des mots de nombreuses langues. Les mots qui sonnent comme de l'anglais sont doublés dans chaque pays.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "Ich – Einfach unverbesserlich (allemand)",
+    "anecdote : https://en.wikipedia.org/wiki/Despicable_Me"
+   ]
+  },
+  {
+   "id": "soiree-m2-25",
+   "langues": [
+    "fr"
+   ],
+   "film": "brave",
+   "question": "Au Japon, « Rebelle » de Pixar s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Merida et la Forêt terrifiante",
+    "Merida et la Soupe d'ours",
+    "Merida et le Kilt hanté",
+    "Merida et ses Cheveux qui mordent"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour le film, l'équipe a créé trois tartans écossais originaux, un pour chacun de trois des quatre clans.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "メリダとおそろしの森 (Merida to osoroshi no mori, japonais)",
+    "anecdote : https://en.wikipedia.org/wiki/Brave_(2012_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-26",
+   "langues": [
+    "fr"
+   ],
+   "film": "eternal-sunshine-of-the-spotless-mind",
+   "question": "En Italie, « Eternal Sunshine of the Spotless Mind » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "Si tu me quittes, je t'efface",
+    "Si tu me quittes, je garde le chat",
+    "Si tu me quittes, je te recycle",
+    "Si tu pars, je mange ton yaourt"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le titre original vient d'un poème d'Alexander Pope écrit en 1717. Et Kate Winslet n'a pas teint ses cheveux : elle portait des perruques.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "Se mi lasci ti cancello (italien)",
+    "anecdote : https://en.wikipedia.org/wiki/Eternal_Sunshine_of_the_Spotless_Mind"
+   ]
+  },
+  {
+   "id": "soiree-m2-27",
+   "langues": [
+    "fr"
+   ],
+   "film": "very-bad-trip",
+   "question": "En Amérique latine, « Very Bad Trip » s'appelle « ¿Qué pasó ayer? ». Traduction ?",
+   "questionEn": "",
+   "choix": [
+    "Qu'est-ce qui s'est passé hier ?",
+    "Où est passé mon pantalon ?",
+    "Qui a mangé le gâteau du marié ?",
+    "Pourquoi y a-t-il une poule dans la douche ?"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le réalisateur voulait utiliser un vrai pistolet à impulsion électrique sur les acteurs. Les avocats du studio s'y sont opposés.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "¿Qué pasó ayer? (espagnol d'Amérique latine)",
+    "anecdote : https://en.wikipedia.org/wiki/The_Hangover"
+   ]
+  },
+  {
+   "id": "soiree-m2-28",
+   "langues": [
+    "fr"
+   ],
+   "film": "airplane",
+   "question": "En Allemagne, « Y a-t-il un pilote dans l'avion ? » s'appelle…",
+   "questionEn": "",
+   "choix": [
+    "L'Incroyable Voyage dans un avion fou",
+    "L'Incroyable Voyage dans un avion en carton",
+    "Le Vol fou du poulet pilote",
+    "Y a-t-il un steward dans le frigo ?"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "La première version du scénario suivait de très près les dialogues d'un vrai film catastrophe de 1957, « Zero Hour! ». Il a fallu en acheter les droits pour le parodier.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "Die unglaubliche Reise in einem verrückten Flugzeug (allemand)",
+    "anecdote : https://en.wikipedia.org/wiki/Airplane!"
+   ]
+  },
+  {
+   "id": "soiree-m2-29",
+   "langues": [
+    "fr"
+   ],
+   "film": "lotr-retour-du-roi",
+   "question": "Le fameux bruit de gorge de Gollum (« gollum, gollum »), Andy Serkis l'a imité sur…",
+   "questionEn": "",
+   "choix": [
+    "son chat qui recrache une boule de poils",
+    "une poule enrhumée",
+    "son voisin qui se gargarise au lait",
+    "un évier qui a le hoquet"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Dans « Le Retour du roi », Andy Serkis apparaît en vrai, sans effets, dans un retour en arrière où l'on voit Sméagol avant qu'il devienne Gollum.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gollum"
+   ]
+  },
+  {
+   "id": "soiree-m2-30",
+   "langues": [
+    "fr"
+   ],
+   "film": "titanic",
+   "question": "Dans « Titanic », le portrait de Rose dessiné par Jack a en réalité été dessiné par…",
+   "questionEn": "",
+   "choix": [
+    "James Cameron, le réalisateur",
+    "le cuisinier du Titanic",
+    "un iceberg très doué",
+    "le chien de la troisième classe"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le fameux collier du film est un faux : des zircons sertis dans de l'or blanc.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-31",
+   "langues": [
+    "fr"
+   ],
+   "film": "indestructibles",
+   "question": "Dans « Les Indestructibles », qui fait la voix originale de la styliste Edna Mode ?",
+   "questionEn": "",
+   "choix": [
+    "Brad Bird, le réalisateur du film",
+    "un vrai styliste qui déteste les capes",
+    "le bébé Jack-Jack, en avance pour son âge",
+    "un perroquet à grosses lunettes"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le réalisateur a pris le rôle lui-même après plusieurs essais de casting qui n'avaient rien donné.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Incredibles"
+   ]
+  },
+  {
+   "id": "soiree-m2-32",
+   "langues": [
+    "fr"
+   ],
+   "film": "la-haut",
+   "question": "Pour faire voler la maison de « Là-haut », combien de ballons a calculé un directeur technique de Pixar ?",
+   "questionEn": "",
+   "choix": [
+    "23 millions",
+    "Trois, mais très gros",
+    "Un seul, gonflé à la soupe",
+    "Aucun : un pigeon tire la maison"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "À l'écran, la maison qui vole a « seulement » 10 297 ballons, et 20 622 au décollage : avec 23 millions, les ballons ressemblaient à des petits points.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Up_(2009_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-33",
+   "langues": [
+    "fr"
+   ],
+   "film": "toy-story",
+   "question": "Au tout début, Woody, le cow-boy de « Toy Story », devait être…",
+   "questionEn": "",
+   "choix": [
+    "une marionnette de ventriloque, jugée sournoise et méchante",
+    "un ananas avec un chapeau",
+    "une chaussette shérif",
+    "un grille-pain qui fait « yee-haw »"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le prénom de Buzz l'Éclair est un clin d'œil à l'astronaute Buzz Aldrin.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Toy_Story"
+   ]
+  },
+  {
+   "id": "soiree-m2-34",
+   "langues": [
+    "fr"
+   ],
+   "film": "cars",
+   "question": "La vieille dépanneuse rouillée de « Cars » a été inspirée par…",
+   "questionEn": "",
+   "choix": [
+    "une vraie dépanneuse abandonnée, trouvée à Galena, au Kansas",
+    "le grille-pain du réalisateur",
+    "un tracteur qui chantait faux",
+    "une trottinette à moustache"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "C'est le responsable du scénario, Joe Ranft, qui a vu un personnage dans cette vieille dépanneuse que tout le monde ignorait.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cars_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-35",
+   "langues": [
+    "fr"
+   ],
+   "film": "monstres-et-cie",
+   "question": "La petite fille de « Monstres et Cie » (Boo en VO) avait une comédienne si jeune qu'on ne pouvait pas l'enregistrer comme une adulte. Comment a-t-on fait ?",
+   "questionEn": "",
+   "choix": [
+    "En la suivant dans les bureaux de Pixar avec un micro",
+    "En faisant parler son nounours à sa place",
+    "En doublant sa voix avec un canard",
+    "En lui chantant le texte en morse"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "L'idée du film vient en partie de l'enfance du réalisateur, qui croyait que des monstres vivaient dans son placard.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monsters,_Inc."
+   ]
+  },
+  {
+   "id": "soiree-m2-36",
+   "langues": [
+    "fr"
+   ],
+   "film": "monstres-et-cie",
+   "question": "Combien de poils a le gros monstre bleu de « Monstres et Cie » (Sulley en VO) ?",
+   "questionEn": "",
+   "choix": [
+    "2 320 413",
+    "Trois, mais bien coiffés",
+    "Aucun : c'est de la moquette",
+    "Un milliard et un"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "La toute première idée du film parlait d'un adulte hanté par les monstres qu'il avait dessinés enfant dans un cahier.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monsters,_Inc."
+   ]
+  },
+  {
+   "id": "soiree-m2-37",
+   "langues": [
+    "fr"
+   ],
+   "film": "et",
+   "question": "Pourquoi E.T. mange-t-il des Reese's Pieces, et pas des M&M's ?",
+   "questionEn": "",
+   "choix": [
+    "Le fabricant des M&M's a refusé, de peur qu'E.T. effraie les enfants",
+    "E.T. est allergique au chocolat de la Terre",
+    "Les M&M's ont mangé le scénario",
+    "Les M&M's étaient trop petits pour son doigt"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "C'est un concurrent, la marque Hershey, qui a accepté de prêter ses bonbons.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+   ]
+  },
+  {
+   "id": "soiree-m2-38",
+   "langues": [
+    "fr"
+   ],
+   "film": "et",
+   "question": "Le visage d'E.T. a été inspiré par…",
+   "questionEn": "",
+   "choix": [
+    "Albert Einstein, Ernest Hemingway et le poète Carl Sandburg",
+    "une figue, un hibou et un vieux sac de sport",
+    "trois tortues et une pomme de terre",
+    "un carlin, un radis et un oncle de Spielberg"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Spielberg a tourné le film à peu près dans l'ordre de l'histoire, pour aider ses jeunes acteurs à vivre les émotions.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+   ]
+  },
+  {
+   "id": "soiree-m2-39",
+   "langues": [
+    "fr"
+   ],
+   "film": "star-wars",
+   "question": "Dans « La Guerre des étoiles » (1977), la voix de Chewbacca mélange les cris de…",
+   "questionEn": "",
+   "choix": [
+    "quatre ours, un blaireau, un lion, un phoque et un morse",
+    "trois chats, un aspirateur et une cornemuse",
+    "un yack, un frigo et deux poules",
+    "un tuba, un bébé et un tracteur"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le personnage a été inspiré par le chien de George Lucas, un malamute d'Alaska.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-40",
+   "langues": [
+    "fr"
+   ],
+   "film": "star-wars",
+   "question": "La respiration de Dark Vador a été obtenue…",
+   "questionEn": "",
+   "choix": [
+    "en respirant dans le détendeur d'un masque de plongée",
+    "en enregistrant un aspirateur asthmatique",
+    "avec une paille dans un milk-shake",
+    "en écoutant un ronfleur à travers un tuyau d'arrosage"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Les bips de R2-D2 viennent en partie de bruits de bébé imités par l'ingénieur du son, enregistrés à travers un interphone.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-41",
+   "langues": [
+    "fr"
+   ],
+   "film": "sos-fantomes",
+   "question": "Dans « SOS Fantômes », la guimauve qui pleut sur la foule après l'explosion du bonhomme géant, c'était…",
+   "questionEn": "",
+   "choix": [
+    "de la mousse à raser",
+    "de la vraie guimauve, ramassée ensuite pour le goûter",
+    "de la crème Chantilly périmée",
+    "du yaourt nature lancé à la main"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le costume du bonhomme en guimauve existait en dix-huit exemplaires en mousse, chacun coûtant entre 25 000 et 30 000 dollars.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ghostbusters"
+   ]
+  },
+  {
+   "id": "soiree-m2-42",
+   "langues": [
+    "fr"
+   ],
+   "film": "sos-fantomes",
+   "question": "Sur le tournage de « SOS Fantômes », le fantôme vert et glouton (Slimer en VO) avait un surnom. Lequel ?",
+   "questionEn": "",
+   "choix": [
+    "Le fantôme Tête d'oignon",
+    "Le Cornichon volant",
+    "Gros Bisou baveux",
+    "Petit Pois rancunier"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Dan Aykroyd avait d'abord écrit le film pour le jouer avec John Belushi.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ghostbusters"
+   ]
+  },
+  {
+   "id": "soiree-m2-43",
+   "langues": [
+    "fr"
+   ],
+   "film": "retour-vers-le-futur",
+   "question": "Dans une première version de « Retour vers le futur », la machine à voyager dans le temps était…",
+   "questionEn": "",
+   "choix": [
+    "un réfrigérateur",
+    "un grille-pain à quatre fentes",
+    "une baignoire à roulettes",
+    "un appareil à raclette"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Spielberg a refusé le réfrigérateur : il avait peur que des enfants s'enferment dans le leur pour l'imiter.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Back_to_the_Future"
+   ]
+  },
+  {
+   "id": "soiree-m2-44",
+   "langues": [
+    "fr"
+   ],
+   "film": "retour-vers-le-futur",
+   "question": "Dans le scénario de « Retour vers le futur », Einstein, le chien de Doc, était d'abord…",
+   "questionEn": "",
+   "choix": [
+    "un chimpanzé nommé Shemp",
+    "un poisson rouge nommé Plutonium",
+    "une tortue nommée Turbo",
+    "un perroquet qui parle à l'envers"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le grand patron du studio voulait rebaptiser le film « Space Man from Pluto » (« L'Homme de l'espace venu de Pluton »).",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Back_to_the_Future"
+   ]
+  },
+  {
+   "id": "soiree-m2-45",
+   "langues": [
+    "fr"
+   ],
+   "film": "nemo",
+   "question": "Dans « Le Monde de Nemo », la voix originale de Crush, la tortue décontractée, c'est…",
+   "questionEn": "",
+   "choix": [
+    "le réalisateur du film, Andrew Stanton",
+    "un vrai surfeur de 150 ans",
+    "une tortue de l'aquarium de Sydney",
+    "un dauphin passé en accéléré"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour étudier les récifs de corail, les artistes du film ont pris des cours de plongée.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Finding_Nemo"
+   ]
+  },
+  {
+   "id": "soiree-m2-46",
+   "langues": [
+    "fr"
+   ],
+   "film": "nemo",
+   "question": "Au départ, le réalisateur du « Monde de Nemo » imaginait Dory…",
+   "questionEn": "",
+   "choix": [
+    "comme un personnage masculin",
+    "comme un poisson pané",
+    "comme un sous-marin jaune",
+    "comme une éponge qui chante"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Il a choisi Ellen DeGeneres après l'avoir vue, dans son émission, changer cinq fois de sujet avant de finir une seule phrase.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Finding_Nemo"
+   ]
+  },
+  {
+   "id": "soiree-m2-47",
+   "langues": [
+    "fr"
+   ],
+   "film": "shrek",
+   "question": "Mike Myers a demandé à réenregistrer toutes les répliques de Shrek…",
+   "questionEn": "",
+   "choix": [
+    "avec un accent écossais",
+    "la bouche pleine de boue du marais",
+    "en verlan",
+    "en chantant comme un opéra"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Avant lui, Chris Farley avait déjà enregistré presque tous les dialogues de Shrek.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shrek"
+   ]
+  },
+  {
+   "id": "soiree-m2-48",
+   "langues": [
+    "fr"
+   ],
+   "film": "roi-lion",
+   "question": "« Le Roi lion » devait s'appeler « Le Roi de la jungle ». Pourquoi le titre a-t-il changé ?",
+   "questionEn": "",
+   "choix": [
+    "Parce que l'histoire se passe dans la savane, pas dans la jungle",
+    "Parce que Timon voulait son nom dans le titre",
+    "Parce que les lions sont allergiques aux lianes",
+    "Parce que « jungle » ne rimait pas avec Simba"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Un spécialiste des animaux sauvages est venu plusieurs fois au studio avec des lions, pour que les animateurs les observent.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Lion_King"
+   ]
+  },
+  {
+   "id": "soiree-m2-49",
+   "langues": [
+    "fr"
+   ],
+   "film": "roi-lion",
+   "question": "La charge des gnous du « Roi lion » dure deux minutes et demie à l'écran. Combien de temps a-t-elle demandé ?",
+   "questionEn": "",
+   "choix": [
+    "Plus de deux ans, à cinq spécialistes",
+    "Un après-midi, pendant la sieste des lions",
+    "Deux minutes et demie, en direct",
+    "Six mois, un par gnou"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le producteur avait demandé de mettre « autant de Hamlet que possible ». Les auteurs se sont plutôt inspirés des histoires bibliques de Joseph et de Moïse.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Lion_King"
+   ]
+  },
+  {
+   "id": "soiree-m2-50",
+   "langues": [
+    "fr"
+   ],
+   "film": "jurassic-park",
+   "question": "Sur le tournage de « Jurassic Park », quels mots Spielberg avait-il interdits ?",
+   "questionEn": "",
+   "choix": [
+    "« monstre » et « créature » : il fallait dire « animaux »",
+    "« coupez » et « action » : il fallait siffler",
+    "« jambon » et « beurre »",
+    "« météorite », par superstition"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pendant l'attaque des voitures, une dent du T. rex est tombée. Trop dure à remettre : la scène a été tournée sans, et ça se voit dans le film.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-51",
+   "langues": [
+    "fr"
+   ],
+   "film": "lotr-deux-tours",
+   "question": "Dans « Les Deux Tours », combien de temps fallait-il à l'ordinateur pour calculer une seule image de l'arbre qui marche et qui parle (Treebeard en VO) ?",
+   "questionEn": "",
+   "choix": [
+    "De 28 à 48 heures",
+    "Le temps de faire pousser un vrai chêne",
+    "Trois secondes, mais il réfléchissait longtemps avant de répondre",
+    "Une semaine, dimanche compris"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Gollum, lui, demandait environ quatre heures par image, pour que sa peau ait l'air vraie.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers"
+   ]
+  },
+  {
+   "id": "soiree-m2-52",
+   "langues": [
+    "fr"
+   ],
+   "film": "dents-de-la-mer",
+   "question": "Sur le tournage des « Dents de la mer », le requin mécanique avait un surnom. Lequel ?",
+   "questionEn": "",
+   "choix": [
+    "Bruce, comme l'avocat de Spielberg",
+    "Mâchouille, comme le chien de la cantine",
+    "Gérard, comme le cuisinier",
+    "Patrick, comme le maire de la ville"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Les requins mécaniques tombaient souvent en panne, en partie parce que leurs tuyaux prenaient l'eau de mer.",
+   "revelationEn": "",
+   "famille": true,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jaws_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-53",
+   "langues": [
+    "fr"
+   ],
+   "film": "pulp-fiction",
+   "question": "Dans « Pulp Fiction », la coiffure frisée de Jules vient…",
+   "questionEn": "",
+   "choix": [
+    "d'une erreur : l'assistant de Tarantino a acheté la mauvaise perruque",
+    "d'un sèche-cheveux en panne",
+    "d'un pari perdu contre un figurant",
+    "d'une permanente faite en 1950 et jamais refaite"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Jules devait d'abord porter une énorme coupe afro.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pulp_Fiction"
+   ]
+  },
+  {
+   "id": "soiree-m2-54",
+   "langues": [
+    "fr"
+   ],
+   "film": "piege-de-cristal",
+   "question": "Pour jouer John McClane dans « Piège de cristal », Bruce Willis était…",
+   "questionEn": "",
+   "choix": [
+    "seulement le sixième choix",
+    "le choix du chat du réalisateur",
+    "pris parce qu'il passait par là pieds nus",
+    "le seul qui tenait dans les conduits d'aération"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Dans le film, un « expert » parle à la télé du « syndrome d'Helsinki ». « Comme Helsinki, en Suède ? » « Non, en Finlande. »",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://de.wikipedia.org/wiki/Stirb_langsam"
+   ]
+  },
+  {
+   "id": "soiree-m2-55",
+   "langues": [
+    "fr"
+   ],
+   "film": "dents-de-la-mer",
+   "question": "« Il va nous falloir un plus gros bateau » (« Les Dents de la mer ») : en projection test, le public hurlait tellement que…",
+   "questionEn": "",
+   "choix": [
+    "on a monté le son de la réplique et allongé la réaction de l'acteur",
+    "on a distribué des bouchons d'oreille",
+    "on a remplacé le requin par un poisson rouge",
+    "on a vendu des bateaux gonflables à la sortie"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le requin du « Monde de Nemo » s'appelle Bruce en clin d'œil au requin des « Dents de la mer ».",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jaws_(film)",
+    "https://en.wikipedia.org/wiki/Finding_Nemo"
+   ]
+  },
+  {
+   "id": "soiree-m2-56",
+   "langues": [
+    "fr"
+   ],
+   "film": "american-pie",
+   "question": "Le titre de travail d'« American Pie » commençait par…",
+   "questionEn": "",
+   "choix": [
+    "« Comédie ado sans titre qu'on peut faire pour moins de 10 millions de dollars… »",
+    "« Les Aventures de la tarte qui parle… »",
+    "« Mon papa, ma tarte et moi… »",
+    "« Bac+0 : la soirée… »"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le petit budget a laissé beaucoup de liberté aux acteurs, qui ont improvisé une grande partie des dialogues.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/American_Pie_(film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-57",
+   "langues": [
+    "fr"
+   ],
+   "film": "titanic",
+   "question": "Pour le dessin de Rose dans « Titanic », Kate Winslet a posé…",
+   "questionEn": "",
+   "choix": [
+    "en maillot de bain, devant James Cameron",
+    "sur un iceberg en carton",
+    "avec un pingouin sur la tête",
+    "en scaphandre, par pudeur"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour la sécurité des cascadeurs, beaucoup d'accessoires du bateau étaient en caoutchouc mousse.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+   ]
+  },
+  {
+   "id": "soiree-m2-58",
+   "langues": [
+    "fr"
+   ],
+   "film": "lotr-deux-tours",
+   "question": "Quelle actrice a refusé le rôle d'Éowyn dans « Le Seigneur des anneaux », et l'a regretté ?",
+   "questionEn": "",
+   "choix": [
+    "Uma Thurman",
+    "Gollum, en perruque",
+    "La mère de Frodon",
+    "Un cheval du Rohan"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pendant la bataille du gouffre de Helm, Viggo Mortensen s'est aussi cassé une dent.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers"
+   ]
+  },
+  {
+   "id": "soiree-m2-59",
+   "langues": [
+    "fr"
+   ],
+   "film": "annie-hall",
+   "question": "Lequel de ces titres a vraiment été envisagé pour « Annie Hall » de Woody Allen ?",
+   "questionEn": "",
+   "choix": [
+    "« Rollercoaster Named Desire » (« Un grand huit nommé Désir »)",
+    "« Woody et les Pigeons de Manhattan »",
+    "« Le Névrosé fait du ski »",
+    "« Annie, mange ta soupe »"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Pour vendre le mot « Anhedonia », une agence de pub avait proposé de fausses unes de journaux à scandale, comme « Anhedonia frappe Cleveland ! ».",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Annie_Hall"
+   ]
+  },
+  {
+   "id": "soiree-m2-60",
+   "langues": [
+    "fr"
+   ],
+   "film": "piege-de-cristal",
+   "question": "Argument des fans pour dire que « Piège de cristal » est un film de Noël : la femme de McClane s'appelle Holly, comme…",
+   "questionEn": "",
+   "choix": [
+    "le houx, la plante de Noël",
+    "la sœur du Père Noël",
+    "le renne préféré de Bruce Willis",
+    "une marque de bûche glacée"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le policier Al Powell fredonne une chanson sur la neige, alors qu'il ne neige pas à Los Angeles. À la fin, des papiers tombent de la tour comme des flocons.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://de.wikipedia.org/wiki/Stirb_langsam"
+   ]
+  },
+  {
+   "id": "soiree-m2-61",
+   "langues": [
+    "fr"
+   ],
+   "film": "airplane",
+   "question": "Selon le coréalisateur David Zucker, pourquoi les acteurs de « Y a-t-il un pilote dans l'avion ? » sont-ils si drôles ?",
+   "questionEn": "",
+   "choix": [
+    "Ils n'avaient jamais joué de comédie avant",
+    "Ils étaient tous chatouilleux",
+    "On les payait à la blague",
+    "L'avion était rempli de gaz hilarant"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Le pilote automatique du film est une poupée gonflable, qu'une hôtesse regonfle en pleine crise.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Airplane!"
+   ]
+  },
+  {
+   "id": "soiree-m2-62",
+   "langues": [
+    "fr"
+   ],
+   "film": "superbad",
+   "question": "Pourquoi l'édition spéciale DVD de « SuperGrave » a-t-elle fait scandale à Hawaï ?",
+   "questionEn": "",
+   "choix": [
+    "Elle contenait une copie de la fausse carte d'identité de McLovin",
+    "Elle sentait l'ananas",
+    "Le DVD ne tournait que dans le sens inverse",
+    "La jaquette était en vraie feuille de palmier"
+   ],
+   "choixEn": [],
+   "bonne": 0,
+   "revelation": "Seth Rogen devait d'abord jouer l'un des deux ados. Il a finalement joué un policier.",
+   "revelationEn": "",
+   "famille": false,
+   "difficulte": 1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Superbad_(film)"
+   ]
+  }
+ ]
+}
