@@ -9,10 +9,22 @@
     "5": "Golden Plains",
     "6": "Great Forest",
     "7": "Emerald Lagoon",
-    "8": "Northern Unknown Lands",
-    "9": "Southern Unknown Lands"
+    "8": "Pine Peninsula",
+    "9": "Mirage Dunes",
+    "10": "Studio Oasis"
   },
   "zones": {
-    "1": "First Frames"
+    "1": "First Frames",
+    "92": "Absurd Titles",
+    "93": "Behind the Scenes",
+    "96": "Blooper Reel",
+    "103": "Absurd Titles",
+    "104": "Absurd Titles",
+    "105": "Blooper Reel",
+    "106": "Blooper Reel",
+    "107": "Blooper Reel",
+    "108": "Absurd Titles",
+    "109": "Behind the Scenes",
+    "110": "Behind the Scenes"
   }
 }

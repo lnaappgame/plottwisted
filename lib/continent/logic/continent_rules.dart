@@ -148,7 +148,7 @@ class ContinentRules {
     }
     final gates = gatesFor(map);
     bool passable(MapZone v) =>
-        v.isPictos && openRegions.contains(v.regionId) && v.neighbors.any(conquered.contains);
+        (v.isPictos || v.isFun) && openRegions.contains(v.regionId) && v.neighbors.any(conquered.contains);
     for (final z in map.zones) {
       if (z.isReserve || !_hasRiddles(z) || conquered.contains(z.id)) continue;
       if (!openRegions.contains(z.regionId)) continue;
@@ -182,7 +182,7 @@ class ContinentRules {
     final z = map.zoneById[zoneId];
     if (z == null || z.isReserve) return ZoneState.reserve;
     if (!openRegions.contains(z.regionId)) return ZoneState.regionLocked;
-    if (z.isPictos && !_hasRiddles(z)) return ZoneState.soon;
+    if ((z.isPictos || z.isFun) && !_hasRiddles(z)) return ZoneState.soon;
     if (conquered.contains(zoneId)) return ZoneState.conquered;
     if (openZones.contains(zoneId)) return fresh.contains(zoneId) ? ZoneState.fresh : ZoneState.open;
     return ZoneState.locked;

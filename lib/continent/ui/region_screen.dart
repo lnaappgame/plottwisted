@@ -142,6 +142,12 @@ class _RegionScreenState extends State<RegionScreen> {
       return;
     }
     if (_game.data.isComingSoon(z)) {
+      if (z.isFun) {
+        showMapToast(context, tr(context, '🎭 Bientôt', '🎭 Coming soon'),
+            tr(context, 'Une pause pour rire entre deux énigmes : son quiz arrive très vite.',
+                'A fun break between riddles: its quiz is coming very soon.'));
+        return;
+      }
       showMapToast(context, tr(context, '🎞️ Bientôt', '🎞️ Coming soon'),
           tr(context, 'Les images de cette zone arrivent avec la prochaine série.',
               'The pictures for this zone are coming with the next batch.'));
@@ -493,7 +499,7 @@ class _ZoneLabel extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text((zone.isPictos ? '🎞️ ' : '') + name,
+          Text((zone.isPictos ? '🎞️ ' : (zone.isFun ? '🎭 ' : '')) + name,
               textAlign: TextAlign.center,
               maxLines: 2,
               style: AppTextStyles.body(size: 11, weight: FontWeight.w800, color: AppColors.goldBright)

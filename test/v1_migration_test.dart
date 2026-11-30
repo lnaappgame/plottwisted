@@ -150,12 +150,12 @@ void main() {
       expect(last.half, 2);
     });
 
-    test('simulation de l\'étude (§ 4.1) : mondes 1 à 35 finis = 250 ★ sur la carte actuelle', () {
+    test('mondes 1 à 35 finis : les 350 énigmes v1 sont sur la carte agrandie (étude : 250 avant)', () {
       final p = MapProgress();
       final report = migrate(p, _keys(played: [for (var w = 1; w <= 35; w++) w], current: 35, remaining: const []))!;
       expect(report.solved, 350);
-      expect(report.stars, 250);
-      expect(report.zones, 50);
+      expect(report.stars, 350);
+      expect(report.zones, 70);
     });
 
     test('une seule fois : un second appel ne change rien', () {

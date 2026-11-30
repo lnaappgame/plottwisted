@@ -102,7 +102,7 @@ void main() {
             find.byKey(const ValueKey('edge:island-defi')).evaluate().length,
         1);
     expect(find.byKey(const ValueKey('recommended-arrow')), findsOneWidget);
-    expect(find.text('0 / 390'), findsOneWidget); // 250 énigmes écrites + 140 Storyboards
+    expect(find.text('0 / 490'), findsOneWidget); // 350 énigmes écrites + 140 Storyboards
     expect(tester.takeException(), isNull);
 
     // La fiche d'une zone ouverte liste ses 5 énigmes.

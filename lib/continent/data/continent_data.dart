@@ -75,8 +75,9 @@ class ContinentData {
     };
   }
 
-  /// Zone en images dont les images ne sont pas encore prêtes : « Bientôt ».
-  bool isComingSoon(MapZone z) => z.isPictos && riddlesOf(z.id).isEmpty;
+  /// Zone en images dont les images ne sont pas encore prêtes, ou mini-zone
+  /// fun sans contenu : « Bientôt ».
+  bool isComingSoon(MapZone z) => (z.isPictos || z.isFun) && riddlesOf(z.id).isEmpty;
 
   /// Les énigmes écrites présentes dans une zone de la carte. Les autres (en
   /// réserve pour plus tard) ne doivent apparaître nulle part, pas même comme
@@ -96,6 +97,10 @@ class ContinentData {
   List<ZoneRiddle> _buildRiddles(MapZone z) {
     switch (z.kind) {
       case ZoneKind.reserve:
+        return const [];
+      case ZoneKind.fun:
+        // Mini-zones fun : leur quiz arrive avec le moteur commun (étape D du
+        // Projet 1B). D'ici là, « Bientôt ».
         return const [];
       case ZoneKind.pictos:
         final list = pictosByZone[z.id] ?? const [];

@@ -61,20 +61,29 @@ void main() {
     late ContinentData data;
     setUpAll(() => data = _loadData());
 
-    test('chargement : 10 régions, 90 zones (50 écrites, 28 en images, 12 en réserve)', () {
+    test('chargement : 11 régions, 109 zones (70 écrites, 28 en images, 11 mini-zones fun)', () {
       final map = data.map;
       expect(map.repereW, 896);
       expect(map.repereH, 960);
       expect(map.tilt, 15);
-      expect(map.regions, hasLength(10));
-      expect(map.zones, hasLength(90));
-      expect(map.zones.where((z) => z.isWritten), hasLength(50));
+      expect(map.regions, hasLength(11));
+      expect(map.zones, hasLength(109));
+      expect(map.zones.where((z) => z.isWritten), hasLength(70));
       expect(map.zones.where((z) => z.isPictos), hasLength(28));
-      expect(map.zones.where((z) => z.isReserve), hasLength(12));
-      expect(map.order, [0, 3, 6, 2, 5, 4, 1, 7]);
+      expect(map.zones.where((z) => z.isFun), hasLength(11));
+      expect(map.zones.where((z) => z.isReserve), isEmpty);
+      // Une mini-zone fun par région, en alternance Titres absurdes / Bêtisier / Anecdotes.
+      for (final r in map.regions) {
+        expect(map.zonesOf(r.id).where((z) => z.isFun), hasLength(1), reason: r.nom);
+      }
+      expect(map.zones.where((z) => z.isFun).map((z) => z.funKind).toSet(), {'absurde', 'betisier', 'anecdotes'});
+      expect(map.order, [0, 3, 6, 8, 2, 5, 4, 1, 9, 7, 10]);
       expect(map.thresholdFor(0), 0);
-      expect(map.thresholdFor(7), 255);
-      expect(map.thresholdFor(8), isNull); // réserve
+      expect(map.thresholdFor(8), 90);
+      expect(map.thresholdFor(7), 320);
+      expect(map.thresholdFor(10), 355);
+      expect(map.regionById[8]!.nameFor('en'), 'Pine Peninsula');
+      expect(map.regionById[10]!.frame, isNotNull);
       expect(map.regionById[0]!.frame, const Rect.fromLTRB(245, 176, 698, 679));
       expect(map.regionById[0]!.nameFor('en'), 'Heart of Cinema');
       expect(map.startZone.nom, 'Blockbusters · 1');
@@ -96,11 +105,11 @@ void main() {
           expect(r.level <= 5, z.half == 1, reason: '${z.nom} niveau ${r.level}');
         }
       }
-      // Les 50 zones écrites portent 250 énigmes, sans doublon ; les 100 autres
-      // restent en réserve et n'apparaissent nulle part (pas même dans le bonus).
+      // Les 70 zones écrites portent les 350 énigmes de la v1, sans doublon
+      // (Projet 1B : plus aucune énigme v1 en réserve).
       final keys = data.map.zones.where((z) => z.isWritten).expand((z) => data.riddleKeys[z.id]!).toSet();
-      expect(keys, hasLength(250));
-      expect(data.activePuzzles, hasLength(250));
+      expect(keys, hasLength(350));
+      expect(data.activePuzzles, hasLength(350));
       for (final loc in ['fr', 'en']) {
         final reserveTitles = {
           for (final w in kWorlds)
@@ -219,14 +228,13 @@ void main() {
       final start = data.map.startZone, first = data.map.premiereZone!;
       var rules = rulesWith({});
       expect(rules.stars, 0);
-      // 50 zones écrites × 5 + 140 Storyboards.
-      expect(rules.totalStars, 50 * 5 + 140);
+      // 70 zones écrites × 5 + 140 Storyboards (les mini-zones fun comptent dès que leur quiz existe).
+      expect(rules.totalStars, 70 * 5 + 140);
       expect(rules.openRegions, {0});
       expect(rules.phase, StartPhase.depart);
       expect(rules.openZones, {start.id});
       expect(rules.recommendedZone()!.id, start.id);
       expect(rules.stateOf(data.map.zones.firstWhere((z) => z.regionId == 3).id), ZoneState.regionLocked);
-      expect(rules.stateOf(data.map.zones.firstWhere((z) => z.isReserve).id), ZoneState.reserve);
 
       final results = <String, int>{};
       conquer(results, start.id);
@@ -270,9 +278,9 @@ void main() {
       final rules = rulesWith(results);
       expect(rules.stars, 30);
       expect(rules.openRegions, containsAll([0, 3])); // 2e rang : Baie des Projecteurs, seuil 30
-      expect(rules.openRegions.contains(6), isFalse); // 3e rang : 55
+      expect(rules.openRegions.contains(6), isFalse); // 3e rang : 60
       expect(rules.nextLockedRegion()!.region.id, 6);
-      expect(rules.nextLockedRegion()!.missing, 25);
+      expect(rules.nextLockedRegion()!.missing, 30);
       // La région 3 s'ouvre par ses portes.
       final gates3 = ContinentRules.gatesFor(data.map)[3]!;
       expect(rules.openZones, containsAll(gates3));
@@ -303,8 +311,8 @@ void main() {
 
     test('outil « tout ouvrir » : toutes les régions sauf la réserve', () {
       final rules = rulesWith({}, openAll: true);
-      expect(rules.openRegions, {0, 1, 2, 3, 4, 5, 6, 7});
-      expect(rules.openZones, hasLength(50 + 28)); // 50 écrites + 28 Storyboards
+      expect(rules.openRegions, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+      expect(rules.openZones, hasLength(70 + 28)); // 70 écrites + 28 Storyboards (fun : « Bientôt »)
       expect(rules.stars, 0);
     });
 
@@ -373,9 +381,10 @@ void main() {
     test('région terminée à 100 % : toutes ses zones jouables, sans les « Bientôt »', () {
       final data = _loadData();
       final game = ContinentGame(MapProgress(), data: data);
-      // La Lagune (région 7) : 3 zones écrites + 2 zones en images.
+      // La Lagune (région 7) : 5 zones écrites + 2 zones en images (sa mini-zone fun
+      // n'a pas encore de quiz : « Bientôt », hors du compte).
       final lagoon = data.map.zonesOf(7).where((z) => data.riddlesOf(z.id).isNotEmpty).toList();
-      expect(lagoon, hasLength(5));
+      expect(lagoon, hasLength(7));
       RecordEffect? last;
       for (final z in lagoon) {
         for (final r in data.riddlesOf(z.id)) {

@@ -440,8 +440,11 @@ class _ContinentScreenState extends State<ContinentScreen> {
         avoidOverlap: true,
         // Près du bord : décalée vers l'intérieur, jamais coupée.
         keepOnScreen: true,
-        // « Terres inconnues » : masquées s'il n'y a pas la place.
-        optional: r.reserve,
+        // Sans place libre, une étiquette s'efface plutôt que d'en chevaucher
+        // une autre (11 régions depuis le Projet 1B). Toujours montrées : celle
+        // de la région conseillée (flèche « ICI ») et celles des régions
+        // nouvelles. « Terres inconnues » : masquées s'il n'y a pas la place.
+        optional: r.reserve || (r.id != recommended?.regionId && !progress.newRegions.contains(r.id)),
         child: _RegionLabel(region: r, rules: rules, progress: progress, onTap: () => _onRegionTap(r)),
       );
     int rank(MapRegion r) => r.reserve ? 2 : (rules.regionOpen(r.id) ? 0 : 1);

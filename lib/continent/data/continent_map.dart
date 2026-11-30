@@ -14,11 +14,14 @@ import 'package:flutter/services.dart' show AssetBundle;
 /// - `ex`, `ey`, `cadre` : repère projeté (la vue 3/4 peinte), de taille
 ///   [repere] (896 × 960) — l'image `continent.jpg` en est un multiple.
 
-enum ZoneKind { written, pictos, reserve }
+/// written : énigmes écrites de la v1 ; pictos : Storyboards ; fun : mini-zone
+/// fun (quiz, map.json v3, Projet 1B) ; reserve : terres pas encore ouvertes.
+enum ZoneKind { written, pictos, fun, reserve }
 
 ZoneKind _kindOf(String? type) => switch (type) {
       'écrit' => ZoneKind.written,
       'pictos' => ZoneKind.pictos,
+      'fun' => ZoneKind.fun,
       _ => ZoneKind.reserve,
     };
 
@@ -107,6 +110,10 @@ class MapZone {
   /// Nom anglais (fichier noms_en.json), vide sinon.
   final String nomUs;
 
+  /// Mini-zone fun : le genre de quiz (« absurde », « betisier »,
+  /// « anecdotes »), null pour les autres zones.
+  final String? funKind;
+
   const MapZone({
     required this.id,
     required this.nom,
@@ -123,10 +130,12 @@ class MapZone {
     this.depart = false,
     this.premiere = false,
     this.nomUs = '',
+    this.funKind,
   });
 
   bool get isWritten => kind == ZoneKind.written;
   bool get isPictos => kind == ZoneKind.pictos;
+  bool get isFun => kind == ZoneKind.fun;
   bool get isReserve => kind == ZoneKind.reserve;
 
   factory MapZone.fromJson(Map<String, dynamic> j, {String nomUs = ''}) => MapZone(
@@ -145,6 +154,7 @@ class MapZone {
         depart: j['depart'] == true,
         premiere: j['premiere'] == true,
         nomUs: j['nomUs'] as String? ?? nomUs,
+        funKind: j['fun'] as String?,
       );
 }
 
