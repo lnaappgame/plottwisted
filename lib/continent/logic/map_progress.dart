@@ -152,6 +152,14 @@ class MapProgress extends ChangeNotifier {
     _changed();
   }
 
+  /// Version web de test : la reprise v1 pourra être refaite (carte d'un
+  /// ancien joueur). Jamais appelée dans le vrai jeu.
+  void webTestAllowV1Migration() {
+    v1Migrated = false;
+    v1Solved = 0;
+    _changed();
+  }
+
   /// Message d'accueil de la reprise montré.
   void clearV1Welcome() {
     if (!v1WelcomePending) return;

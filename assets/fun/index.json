@@ -1,6 +1,7 @@
 {
   "_doc": "Fichiers de questions des mini-zones fun (Projet 1B), lus dans cet ordre. Format : notes/refonte-pt2/COWORK-1B-COMMANDES.md. Un nouveau lot de Cowork s'ajoute ici après relecture.",
   "fichiers": [
-    "absurde-soiree.json"
+    "absurde-soiree.json",
+    "betisier-lot1.json"
   ]
 }

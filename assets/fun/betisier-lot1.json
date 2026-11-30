@@ -1,0 +1,975 @@
+{
+  "type": "betisier",
+  "lot": 1,
+  "questions": [
+    {
+      "id": "bet-001",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "La Guerre des étoiles",
+      "filmEn": "Star Wars",
+      "annee": 1977,
+      "question": "Dans La Guerre des étoiles (1977), que fait un stormtrooper en entrant dans une salle de l'Étoile de la mort ?",
+      "questionEn": "In Star Wars (1977), what does a stormtrooper do as he enters a room on the Death Star?",
+      "choix": [
+        "Il se cogne la tête contre la porte",
+        "Il glisse sur le sol trop lisse",
+        "Il fait tomber son casque",
+        "Il tire sur un collègue"
+      ],
+      "choixEn": [
+        "He bangs his head on the door",
+        "He slips on the shiny floor",
+        "He drops his helmet",
+        "He shoots a colleague"
+      ],
+      "bonne": 0,
+      "revelation": "Le figurant Laurie Goode raconte qu'il avait mal au ventre ce jour-là. George Lucas a gardé la prise, et ce « bonk » est devenu culte.",
+      "revelationEn": "Extra Laurie Goode says he had an upset stomach that day. George Lucas kept the take, and the 'bonk' became legendary.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://www.hollywoodreporter.com/heat-vision/star-wars-40th-anniversary-head-banging-stormtrooper-explains-classic-blunder-1003769",
+        "https://www.cbc.ca/radio/day6/trump-s-odds-for-re-election-house-hippos-are-back-empire-strikes-door-bahamas-tourism-after-dorian-more-1.5306553/which-stormtrooper-bonked-his-head-on-a-door-investigating-a-star-wars-mystery-1.5306560"
+      ]
+    },
+    {
+      "id": "bet-002",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Les Dents de la mer",
+      "filmEn": "Jaws",
+      "annee": 1975,
+      "question": "Sur le tournage des Dents de la mer, quel surnom l'équipe a-t-elle donné au requin mécanique, souvent en panne ?",
+      "questionEn": "On the set of Jaws, what nickname did the crew give the mechanical shark, which kept breaking down?",
+      "choix": [
+        "Bruce, comme l'avocat de Spielberg",
+        "Moby, comme la baleine",
+        "Steven, comme le réalisateur",
+        "Gégé, comme le machiniste"
+      ],
+      "choixEn": [
+        "Bruce, after Spielberg's lawyer",
+        "Moby, after the whale",
+        "Steven, after the director",
+        "Gus, after the grip"
+      ],
+      "bonne": 0,
+      "revelation": "Abîmé par l'eau salée, le requin tombait sans cesse en panne. L'équipe l'avait baptisé Bruce, du prénom de l'avocat de Spielberg, Bruce Ramer.",
+      "revelationEn": "Damaged by salt water, the shark kept breaking down. The crew named it Bruce, after Spielberg's lawyer, Bruce Ramer.",
+      "famille": false,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jaws_(film)"
+      ]
+    },
+    {
+      "id": "bet-003",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Pretty Woman",
+      "filmEn": "Pretty Woman",
+      "annee": 1990,
+      "question": "Dans Pretty Woman, Richard Gere referme d'un coup sec l'écrin du collier sur les doigts de Julia Roberts. Ce moment était…",
+      "questionEn": "In Pretty Woman, Richard Gere snaps the necklace case shut on Julia Roberts's fingers. That moment was…",
+      "choix": [
+        "Improvisé : son rire est vrai",
+        "Écrit au mot près dans le scénario",
+        "Une idée de la doublure",
+        "Ajouté au montage, en trucage"
+      ],
+      "choixEn": [
+        "Improvised: her laugh is real",
+        "Written word for word in the script",
+        "The stand-in's idea",
+        "Added in the edit as an effect"
+      ],
+      "bonne": 0,
+      "revelation": "Le geste n'était pas prévu : Richard Gere l'a improvisé, et l'éclat de rire surpris de Julia Roberts a été gardé dans le film.",
+      "revelationEn": "It wasn't planned: Richard Gere improvised it, and Julia Roberts's surprised laugh stayed in the film.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pretty_Woman"
+      ]
+    },
+    {
+      "id": "bet-004",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Les Aventuriers de l'arche perdue",
+      "filmEn": "Raiders of the Lost Ark",
+      "annee": 1981,
+      "question": "Dans Les Aventuriers de l'arche perdue, une mouche se pose sur la lèvre de Belloq en pleine réplique. Que fait l'acteur ?",
+      "questionEn": "In Raiders of the Lost Ark, a fly lands on Belloq's lip mid-line. What does the actor do?",
+      "choix": [
+        "Il continue sa réplique",
+        "Il éclate de rire",
+        "Il la chasse d'un revers de main",
+        "Il demande qu'on coupe"
+      ],
+      "choixEn": [
+        "He keeps delivering his line",
+        "He bursts out laughing",
+        "He swats it away",
+        "He asks them to cut"
+      ],
+      "bonne": 0,
+      "revelation": "Paul Freeman a continué comme si de rien n'était. On dit souvent qu'il l'a avalée, mais lui assure qu'elle s'est envolée.",
+      "revelationEn": "Paul Freeman carried on as if nothing happened. People often say he swallowed it, but he insists it flew away.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+      ]
+    },
+    {
+      "id": "bet-005",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Titanic",
+      "filmEn": "Titanic",
+      "annee": 1997,
+      "question": "Pour la ressortie en 3D de Titanic en 2012, James Cameron a refait un seul plan. Lequel ?",
+      "questionEn": "For Titanic's 3D re-release in 2012, James Cameron redid just one shot. Which one?",
+      "choix": [
+        "Le ciel étoilé que regarde Rose",
+        "Le naufrage final",
+        "Le baiser à la proue",
+        "La porte qui flotte"
+      ],
+      "choixEn": [
+        "The starry sky Rose looks at",
+        "The final sinking",
+        "The kiss at the bow",
+        "The floating door"
+      ],
+      "bonne": 0,
+      "revelation": "L'astrophysicien Neil deGrasse Tyson lui avait reproché un ciel faux. Cameron a refait les étoiles telles qu'on les voyait en avril 1912.",
+      "revelationEn": "Astrophysicist Neil deGrasse Tyson had criticised the inaccurate sky. Cameron redid the stars as they really looked in April 1912.",
+      "famille": false,
+      "difficulte": 3,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+      ]
+    },
+    {
+      "id": "bet-006",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Retour vers le futur",
+      "filmEn": "Back to the Future",
+      "annee": 1985,
+      "question": "En VO de Retour vers le futur, Doc dit « jigowatts » au lieu de « gigawatts ». Pourquoi ?",
+      "questionEn": "In Back to the Future, Doc says 'jigowatts' instead of 'gigawatts'. Why?",
+      "choix": [
+        "Les auteurs l'ont entendu dire ainsi",
+        "Une faute de frappe dans le script",
+        "Une blague de Christopher Lloyd",
+        "Un accent imposé par le studio"
+      ],
+      "choixEn": [
+        "The writers heard it said that way",
+        "A typo in the script",
+        "A Christopher Lloyd joke",
+        "An accent the studio insisted on"
+      ],
+      "bonne": 0,
+      "revelation": "Les scénaristes ne connaissaient pas la prononciation courante et ont repris celle d'un physicien consulté pour le film.",
+      "revelationEn": "The writers didn't know the usual pronunciation and copied the way a physicist they consulted for the film said it.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://www.vice.com/en/article/things-you-should-know-about-back-to-the-future/"
+      ]
+    },
+    {
+      "id": "bet-007",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Princesse malgré elle",
+      "filmEn": "The Princess Diaries",
+      "annee": 2001,
+      "question": "Dans Princesse malgré elle, Anne Hathaway tombe des gradins sous la pluie. Cette chute…",
+      "questionEn": "In The Princess Diaries, Anne Hathaway falls on the bleachers in the rain. That fall…",
+      "choix": [
+        "Est vraie, et a été gardée",
+        "A été faite par une cascadeuse",
+        "A été ajoutée en images de synthèse",
+        "A demandé 12 prises"
+      ],
+      "choixEn": [
+        "Was real, and they kept it",
+        "Was done by a stuntwoman",
+        "Was added with CGI",
+        "Took 12 takes"
+      ],
+      "bonne": 0,
+      "revelation": "Anne Hathaway a vraiment glissé et a continué sa scène. Le réalisateur Garry Marshall a trouvé ça drôle et l'a gardé.",
+      "revelationEn": "Anne Hathaway really slipped and kept going. Director Garry Marshall found it funny and kept it.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Princess_Diaries_(film)"
+      ]
+    },
+    {
+      "id": "bet-008",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Piège de cristal",
+      "filmEn": "Die Hard",
+      "annee": 1988,
+      "question": "Pour la chute de Hans Gruber dans Piège de cristal, on a dit à Alan Rickman qu'on le lâcherait à « trois ». Et en vrai ?",
+      "questionEn": "For Hans Gruber's fall in Die Hard, Alan Rickman was told he'd be dropped on 'three'. What really happened?",
+      "choix": [
+        "On l'a lâché avant, par surprise",
+        "On a utilisé un mannequin",
+        "Il a sauté lui-même",
+        "On a filmé la chute à l'envers"
+      ],
+      "choixEn": [
+        "They let go early, by surprise",
+        "They used a dummy",
+        "He jumped himself",
+        "They filmed the fall in reverse"
+      ],
+      "bonne": 0,
+      "revelation": "L'équipe l'a lâché plus tôt que prévu pour avoir une vraie surprise sur son visage. Le réalisateur dit qu'on ne peut pas jouer ça.",
+      "revelationEn": "The crew let go earlier than promised to capture genuine surprise on his face. The director says you can't fake that.",
+      "famille": false,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Die_Hard"
+      ]
+    },
+    {
+      "id": "bet-009",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Dirty Dancing",
+      "filmEn": "Dirty Dancing",
+      "annee": 1987,
+      "question": "Dans Dirty Dancing, Baby n'arrive pas à garder son sérieux quand Johnny lui caresse le bras. Ce rire…",
+      "questionEn": "In Dirty Dancing, Baby can't keep a straight face when Johnny runs his hand down her arm. That laugh…",
+      "choix": [
+        "Est un vrai fou rire gardé au montage",
+        "Est écrit dans le scénario",
+        "Est une idée du chorégraphe",
+        "A été ajouté au doublage"
+      ],
+      "choixEn": [
+        "Is a real giggle kept in the edit",
+        "Is written in the script",
+        "Was the choreographer's idea",
+        "Was added in post-production"
+      ],
+      "bonne": 0,
+      "revelation": "Jennifer Grey était chatouilleuse et riait à chaque essai, ce qui agaçait Patrick Swayze. Le film garde son rire et l'air excédé de son partenaire.",
+      "revelationEn": "Jennifer Grey was ticklish and giggled every time, which annoyed Patrick Swayze. The film keeps her laugh and his exasperated look.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dirty_Dancing"
+      ]
+    },
+    {
+      "id": "bet-010",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "filmEn": "The Lord of the Rings: The Fellowship of the Ring",
+      "annee": 2001,
+      "question": "Dans La Communauté de l'anneau, Gandalf se cogne la tête contre une poutre chez Bilbon. C'était…",
+      "questionEn": "In The Fellowship of the Ring, Gandalf bangs his head on a beam in Bilbo's house. That was…",
+      "choix": [
+        "Un vrai accident, gardé au montage",
+        "Un effet numérique",
+        "Une blague de l'acteur de Bilbon",
+        "Une scène tirée du livre"
+      ],
+      "choixEn": [
+        "A real accident kept in the film",
+        "A digital effect",
+        "A prank by Bilbo's actor",
+        "A scene taken from the book"
+      ],
+      "bonne": 0,
+      "revelation": "Selon Peter Jackson, Ian McKellen, trop grand pour le décor, s'est vraiment cogné, et il a si bien continué la scène que la prise a été gardée.",
+      "revelationEn": "According to Peter Jackson, Ian McKellen, too tall for the set, really hit his head and played on so well that the take was kept.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://www.gamespot.com/gallery/lord-of-the-rings-rewind-38-things-you-didnt-know-/2900-3547/",
+        "https://cinemablend.com/news/2475173/5-lord-of-the-rings-movie-facts-you-probably-dont-know"
+      ]
+    },
+    {
+      "id": "bet-011",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Harry Potter (la saga)",
+      "filmEn": "Harry Potter (series)",
+      "annee": 2001,
+      "question": "Pourquoi Daniel Radcliffe a-t-il cassé autant de baguettes sur les tournages des Harry Potter ?",
+      "questionEn": "Why did Daniel Radcliffe break so many wands while filming the Harry Potter films?",
+      "choix": [
+        "Il tambourinait avec sur ses jambes",
+        "Il les mâchouillait entre les prises",
+        "Il s'asseyait dessus",
+        "Il les lançait comme des fléchettes"
+      ],
+      "choixEn": [
+        "He drummed on his legs with them",
+        "He chewed them between takes",
+        "He kept sitting on them",
+        "He threw them like darts"
+      ],
+      "bonne": 0,
+      "revelation": "Il s'en servait comme de baguettes de batterie. Selon lui, une baguette cassait toutes les trois ou quatre semaines, au grand désespoir des accessoiristes.",
+      "revelationEn": "He used them as drumsticks. By his own account, one snapped every three or four weeks, to the prop master's despair.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://www.yahoo.com/lifestyle/daniel-radcliffe-says-broke-wands-192500515.html",
+        "https://looper.com/290902/why-daniel-radcliffe-had-to-keep-replacing-his-wands-on-harry-potter"
+      ]
+    },
+    {
+      "id": "bet-012",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Harry Potter à l'école des sorciers",
+      "filmEn": "Harry Potter and the Sorcerer's Stone",
+      "annee": 2001,
+      "question": "Sur le tournage de Harry Potter à l'école des sorciers, quelle manie d'Emma Watson gâchait des prises ?",
+      "questionEn": "On the set of Harry Potter and the Sorcerer's Stone, which habit of Emma Watson's ruined takes?",
+      "choix": [
+        "Elle articulait le texte des autres",
+        "Elle riait dès qu'on disait « Action »",
+        "Elle regardait la caméra",
+        "Elle faisait tomber sa baguette"
+      ],
+      "choixEn": [
+        "She mouthed the other actors' lines",
+        "She laughed whenever they said 'Action'",
+        "She kept looking at the camera",
+        "She kept dropping her wand"
+      ],
+      "bonne": 0,
+      "revelation": "Elle connaissait par cœur les répliques de Daniel Radcliffe et Rupert Grint et les mimait en même temps qu'eux. Le réalisateur devait souvent couper.",
+      "revelationEn": "She knew Daniel Radcliffe's and Rupert Grint's lines by heart and mouthed along with them. The director often had to call cut.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://www.nme.com/news/watch-emma-watson-reveal-how-she-used-to-ruin-harry-potter-takes-2005327",
+        "https://time.com/4693434/emma-watson-on-filming-harry-potter"
+      ]
+    },
+    {
+      "id": "bet-013",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Game of Thrones (série)",
+      "filmEn": "Game of Thrones (TV series)",
+      "annee": 2019,
+      "question": "Dans un épisode de la saison 8 de Game of Thrones, quel objet moderne traîne sur la table d'un banquet ?",
+      "questionEn": "In a season 8 episode of Game of Thrones, what modern object is left on a banquet table?",
+      "choix": [
+        "Un gobelet de café jetable",
+        "Une bouteille de ketchup",
+        "Un téléphone portable",
+        "Une paire de lunettes de soleil"
+      ],
+      "choixEn": [
+        "A disposable coffee cup",
+        "A ketchup bottle",
+        "A mobile phone",
+        "A pair of sunglasses"
+      ],
+      "bonne": 0,
+      "revelation": "Un gobelet d'un café local, oublié sur le plateau. Tout le monde y a vu un Starbucks, et HBO l'a effacé numériquement deux jours plus tard.",
+      "revelationEn": "A cup from a local café, left on set. Everyone assumed it was Starbucks, and HBO digitally erased it two days later.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Last_of_the_Starks"
+      ]
+    },
+    {
+      "id": "bet-014",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "The Mandalorian (série)",
+      "filmEn": "The Mandalorian (TV series)",
+      "annee": 2020,
+      "question": "Dans un épisode de The Mandalorian (2020), qui apparaît par erreur au fond d'une fusillade ?",
+      "questionEn": "In a 2020 episode of The Mandalorian, who accidentally appears in the background of a shootout?",
+      "choix": [
+        "Un technicien en jean",
+        "Un drone de tournage",
+        "Le réalisateur costumé",
+        "Un Ewok en peluche"
+      ],
+      "choixEn": [
+        "A crew member in jeans",
+        "A filming drone",
+        "The director in costume",
+        "A stuffed Ewok toy"
+      ],
+      "bonne": 0,
+      "revelation": "Les fans l'ont surnommé « Jeans Guy ». Une semaine plus tard, Disney+ l'avait effacé de l'épisode.",
+      "revelationEn": "Fans nicknamed him 'Jeans Guy'. A week later, Disney+ had erased him from the episode.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://www.gamespot.com/articles/the-mandalorians-jeans-guy-has-been-removed-from-disney/1100-6484980/",
+        "https://www.syfy.com/syfy-wire/the-mandalorian-digitally-removed-jeans-guy-blooper"
+      ]
+    },
+    {
+      "id": "bet-015",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Toy Story 2",
+      "filmEn": "Toy Story 2",
+      "annee": 1999,
+      "question": "Pendant la fabrication de Toy Story 2, une commande informatique efface presque tout le film. Qui le sauve ?",
+      "questionEn": "While Toy Story 2 was being made, a computer command wiped out almost the whole film. Who saved it?",
+      "choix": [
+        "Une employée qui en avait une copie",
+        "Les sauvegardes du studio",
+        "Steve Jobs en personne",
+        "Un informaticien appelé en urgence"
+      ],
+      "choixEn": [
+        "An employee who had a copy",
+        "The studio's backups",
+        "Steve Jobs himself",
+        "An emergency IT consultant"
+      ],
+      "bonne": 0,
+      "revelation": "Les sauvegardes de Pixar ne marchaient plus depuis un mois. Galyn Susman, qui travaillait chez elle depuis la naissance de son bébé, avait une copie du film.",
+      "revelationEn": "Pixar's backups had stopped working a month earlier. Galyn Susman, working from home with her newborn, had a copy of the film.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Toy_Story_2"
+      ]
+    },
+    {
+      "id": "bet-016",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Les Huit Salopards",
+      "filmEn": "The Hateful Eight",
+      "annee": 2015,
+      "question": "Dans Les Huit Salopards, Kurt Russell fracasse une guitare. Quel était le problème ?",
+      "questionEn": "In The Hateful Eight, Kurt Russell smashes a guitar. What was the problem?",
+      "choix": [
+        "C'était une vraie guitare de musée",
+        "C'était la guitare de Tarantino",
+        "C'était la guitare de l'acteur",
+        "Elle était promise à une vente"
+      ],
+      "choixEn": [
+        "It was a real museum guitar",
+        "It was Tarantino's guitar",
+        "It was the actor's own guitar",
+        "It was due to be auctioned"
+      ],
+      "bonne": 0,
+      "revelation": "Une Martin des années 1870 prêtée par un musée. Elle devait être échangée contre une copie, mais personne n'avait prévenu l'acteur. Le musée ne prête plus rien au cinéma.",
+      "revelationEn": "An 1870s Martin lent by a museum. It was meant to be swapped for a copy, but nobody told the actor. The museum no longer lends to films.",
+      "famille": false,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Hateful_Eight"
+      ]
+    },
+    {
+      "id": "bet-017",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "American Sniper",
+      "filmEn": "American Sniper",
+      "annee": 2014,
+      "question": "Dans American Sniper, pourquoi Bradley Cooper tient-il un bébé visiblement en plastique ?",
+      "questionEn": "In American Sniper, why is Bradley Cooper holding an obviously plastic baby?",
+      "choix": [
+        "Les vrais bébés n'étaient pas disponibles",
+        "Pour faire des économies",
+        "C'était une blague de Clint Eastwood",
+        "Pour une scène de rêve"
+      ],
+      "choixEn": [
+        "The real babies weren't available",
+        "To save money",
+        "It was a Clint Eastwood joke",
+        "It's a dream sequence"
+      ],
+      "bonne": 0,
+      "revelation": "Selon le scénariste, le premier bébé est arrivé avec de la fièvre et le second n'est jamais venu. La poupée a fait rire des salles entières.",
+      "revelationEn": "The screenwriter said the first baby showed up with a fever and the second never came. The doll made whole audiences laugh.",
+      "famille": false,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/American_Sniper"
+      ]
+    },
+    {
+      "id": "bet-018",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "The Blues Brothers",
+      "filmEn": "The Blues Brothers",
+      "annee": 1980,
+      "question": "À sa sortie, The Blues Brothers détenait un record mondial. Lequel ?",
+      "questionEn": "When it came out, The Blues Brothers held a world record. Which one?",
+      "choix": [
+        "Le plus de voitures détruites",
+        "Le plus de chansons dans un film",
+        "Le plus de figurants en policiers",
+        "Le plus long générique"
+      ],
+      "choixEn": [
+        "Most cars destroyed in a film",
+        "Most songs in a single film",
+        "Most extras dressed as cops",
+        "Longest end credits"
+      ],
+      "bonne": 0,
+      "revelation": "L'équipe avait acheté 60 voitures de police à 400 dollars pièce, et la plupart ont fini en miettes à la fin du tournage.",
+      "revelationEn": "The crew bought 60 police cars at $400 each, and most of them were wrecked by the end of filming.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Blues_Brothers_(film)"
+      ]
+    },
+    {
+      "id": "bet-019",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Breaking Bad (série)",
+      "filmEn": "Breaking Bad (TV series)",
+      "annee": 2010,
+      "question": "Dans Breaking Bad, Walter lance une pizza qui atterrit sur le toit du garage. Combien de prises a-t-il fallu ?",
+      "questionEn": "In Breaking Bad, Walter throws a pizza that lands on the garage roof. How many takes did it need?",
+      "choix": [
+        "Une seule",
+        "Douze",
+        "Trente-cinq",
+        "Aucune : c'est un trucage"
+      ],
+      "choixEn": [
+        "Just one",
+        "Twelve",
+        "Thirty-five",
+        "None: it's a visual effect"
+      ],
+      "bonne": 0,
+      "revelation": "Bryan Cranston l'a réussie du premier coup. Depuis, des fans viennent lancer des pizzas sur le toit de la vraie maison, au grand dam des propriétaires.",
+      "revelationEn": "Bryan Cranston nailed it first time. Since then, fans have thrown pizzas onto the real house's roof, much to the owners' dismay.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Caballo_sin_Nombre"
+      ]
+    },
+    {
+      "id": "bet-020",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Jurassic Park",
+      "filmEn": "Jurassic Park",
+      "annee": 1993,
+      "question": "Sur le tournage de Jurassic Park, pourquoi le T. rex mécanique se mettait-il à trembler ?",
+      "questionEn": "On the set of Jurassic Park, why did the mechanical T. rex start shaking?",
+      "choix": [
+        "Sa peau gorgée d'eau l'alourdissait",
+        "Il avait peur de l'orage",
+        "Son moteur chauffait au soleil",
+        "Un câble était coincé dans sa queue"
+      ],
+      "choixEn": [
+        "Its rain-soaked skin made it heavy",
+        "It was scared of the storm",
+        "Its motor overheated in the sun",
+        "A cable was stuck in its tail"
+      ],
+      "bonne": 0,
+      "revelation": "Sa peau en mousse absorbait la pluie artificielle et l'alourdissait. Entre les prises, l'équipe devait le sécher avec des peaux de chamois.",
+      "revelationEn": "Its foam skin soaked up the artificial rain and got heavier. Between takes, the crew had to dry it with chamois cloths.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+      ]
+    },
+    {
+      "id": "bet-021",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Shining",
+      "filmEn": "The Shining",
+      "annee": 1980,
+      "question": "Dans Shining, Jack Nicholson défonce une porte à la hache. Pourquoi a-t-il fallu une vraie porte ?",
+      "questionEn": "In The Shining, Jack Nicholson axes through a door. Why did they need a real door?",
+      "choix": [
+        "Il cassait la fausse trop vite",
+        "Le studio n'avait plus de décor",
+        "Kubrick voulait un vrai bruit",
+        "La fausse faisait trop neuve"
+      ],
+      "choixEn": [
+        "He broke the fake one too fast",
+        "The studio ran out of sets",
+        "Kubrick wanted a real sound",
+        "The fake one looked too new"
+      ],
+      "bonne": 0,
+      "revelation": "Ancien pompier volontaire, Nicholson venait à bout de la fausse porte en un rien de temps. Kubrick a dû passer à une vraie.",
+      "revelationEn": "A former volunteer firefighter, Nicholson tore through the fake door far too quickly, so Kubrick switched to a real one.",
+      "famille": false,
+      "difficulte": 3,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Shining_(film)"
+      ]
+    },
+    {
+      "id": "bet-022",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Spider-Man",
+      "filmEn": "Spider-Man",
+      "annee": 2002,
+      "question": "Dans Spider-Man (2002), Peter rattrape tout un plateau-repas au vol. Comment la scène a-t-elle été faite ?",
+      "questionEn": "In Spider-Man (2002), Peter catches a whole lunch tray in mid-air. How was it done?",
+      "choix": [
+        "Pour de vrai, main collée au plateau",
+        "Entièrement en images de synthèse",
+        "Avec un jongleur en doublure",
+        "En passant la prise à l'envers"
+      ],
+      "choixEn": [
+        "For real, hand glued to the tray",
+        "Entirely with CGI",
+        "With a juggler as a double",
+        "By playing the take backwards"
+      ],
+      "bonne": 0,
+      "revelation": "Pas d'effets spéciaux : Tobey Maguire avait la main collée au plateau et a tout rattrapé pour de vrai… au bout de 156 prises et 16 heures.",
+      "revelationEn": "No visual effects: Tobey Maguire had his hand glued to the tray and caught it all for real… after 156 takes and 16 hours.",
+      "famille": true,
+      "difficulte": 3,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)"
+      ]
+    },
+    {
+      "id": "bet-023",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Friends (série)",
+      "filmEn": "Friends (TV series)",
+      "annee": 1994,
+      "question": "Dans Friends, le numéro de l'appartement de Monica change au fil des épisodes. Pourquoi ?",
+      "questionEn": "In Friends, the number on Monica's apartment door changes. Why?",
+      "choix": [
+        "Elle vit en fait plus haut",
+        "Des fans ont trouvé la vraie adresse",
+        "Le 5 portait malheur à l'équipe",
+        "La porte d'origine a été volée"
+      ],
+      "choixEn": [
+        "She actually lives higher up",
+        "Fans found the real address",
+        "The crew thought 5 was unlucky",
+        "The original door was stolen"
+      ],
+      "bonne": 0,
+      "revelation": "C'est le 5 au début. Les scénaristes ont ensuite décidé qu'elle vivait bien plus haut dans l'immeuble, et la porte est passée au 20.",
+      "revelationEn": "It starts as number 5. The writers then decided she lived on a much higher floor, so the door became number 20.",
+      "famille": true,
+      "difficulte": 3,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monica%27s_apartment"
+      ]
+    },
+    {
+      "id": "bet-024",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Rocky",
+      "filmEn": "Rocky",
+      "annee": 1976,
+      "question": "Juste avant le grand combat de Rocky, qu'est-ce qui cloche sur l'affiche géante du match ?",
+      "questionEn": "Just before Rocky's big fight, what's wrong with the giant poster above the ring?",
+      "choix": [
+        "La couleur de son short",
+        "Son nom est mal écrit",
+        "Ce n'est pas sa photo",
+        "La date est fausse"
+      ],
+      "choixEn": [
+        "The colours of his shorts",
+        "His name is misspelled",
+        "It's not his photo",
+        "The date is wrong"
+      ],
+      "bonne": 0,
+      "revelation": "L'affiche le montre en short rouge à bande blanche, alors qu'il porte l'inverse. Rocky le signale, et on lui répond que ça n'a pas d'importance.",
+      "revelationEn": "The poster shows him in red shorts with a white stripe, but he wears the opposite. Rocky points it out and is told it doesn't matter.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rocky"
+      ]
+    },
+    {
+      "id": "bet-025",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Avengers",
+      "filmEn": "The Avengers",
+      "annee": 2012,
+      "question": "La scène du shawarma, après le générique d'Avengers, a été tournée après l'avant-première. Quel souci pour Chris Evans ?",
+      "questionEn": "The Avengers' post-credits shawarma scene was shot after the premiere. What was Chris Evans's problem?",
+      "choix": [
+        "Sa barbe, cachée par une fausse mâchoire",
+        "Un bras dans le plâtre",
+        "Des cheveux teints en blond",
+        "Son costume avait disparu"
+      ],
+      "choixEn": [
+        "His beard, hidden by a fake jaw",
+        "An arm in a cast",
+        "Hair dyed blond",
+        "His costume had gone missing"
+      ],
+      "bonne": 0,
+      "revelation": "La scène a été tournée le lendemain de l'avant-première. Chris Evans s'était laissé pousser la barbe et a dû porter une prothèse de mâchoire.",
+      "revelationEn": "It was shot the day after the premiere. Chris Evans had grown a beard and had to wear a prosthetic jaw.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+      ]
+    },
+    {
+      "id": "bet-026",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Maman, j'ai raté l'avion !",
+      "filmEn": "Home Alone",
+      "annee": 1990,
+      "question": "Sur le tournage de Maman, j'ai raté l'avion !, quel mot Joe Pesci devait-il dire à la place de ses jurons ?",
+      "questionEn": "On the set of Home Alone, which word did Joe Pesci have to say instead of swearing?",
+      "choix": [
+        "« Fridge » (frigo)",
+        "« Fudge » (caramel)",
+        "« Pizza »",
+        "« Cheese » (fromage)"
+      ],
+      "choixEn": [
+        "“Fridge”",
+        "“Fudge”",
+        "“Pizza”",
+        "“Cheese”"
+      ],
+      "bonne": 0,
+      "revelation": "Il oubliait qu'il tournait un film familial. Chris Columbus lui a demandé de dire « fridge » à la place, d'où ses fameux marmonnements.",
+      "revelationEn": "He kept forgetting it was a family film. Chris Columbus told him to say 'fridge' instead, hence all his famous muttering.",
+      "famille": true,
+      "difficulte": 2,
+      "sources": [
+        "https://www.mentalfloss.com/article/60262/25-things-you-might-not-know-about-home-alone",
+        "https://nzherald.co.nz/entertainment/what-you-never-knew-about-home-alone/IMAQMLZNQOGZ2QUMNAFB5YOT3U"
+      ]
+    },
+    {
+      "id": "bet-027",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Le Loup de Wall Street",
+      "filmEn": "The Wolf of Wall Street",
+      "annee": 2013,
+      "question": "Dans Le Loup de Wall Street, d'où vient le célèbre martèlement de poitrine de Matthew McConaughey ?",
+      "questionEn": "In The Wolf of Wall Street, where does Matthew McConaughey's famous chest-thumping come from?",
+      "choix": [
+        "De son propre rituel avant les prises",
+        "D'une idée de Martin Scorsese",
+        "D'un vrai chant de traders",
+        "D'une danse de son enfance"
+      ],
+      "choixEn": [
+        "His own pre-take warm-up ritual",
+        "An idea from Martin Scorsese",
+        "A real traders' chant",
+        "A dance from his childhood"
+      ],
+      "bonne": 0,
+      "revelation": "Il le faisait avant chaque prise pour se détendre. Leonardo DiCaprio l'a vu et lui a proposé de le mettre dans la scène.",
+      "revelationEn": "He did it before takes to relax. Leonardo DiCaprio noticed and suggested he put it in the scene.",
+      "famille": false,
+      "difficulte": 1,
+      "sources": [
+        "https://www.mic.com/articles/81745/matthew-mcconaughey-reveals-how-that-chest-beating-wolf-of-wall-street-really-came-about",
+        "https://dev.avclub.com/matthew-mcconaughey-s-wolf-of-wall-street-chest-thump-g-1798266862"
+      ]
+    },
+    {
+      "id": "bet-028",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Batman",
+      "filmEn": "Batman",
+      "annee": 1989,
+      "question": "Dans le Batman de 1989, pourquoi le héros se retourne-t-il d'un bloc, buste compris ?",
+      "questionEn": "In 1989's Batman, why does the hero turn his whole upper body instead of his head?",
+      "choix": [
+        "Son masque l'empêchait de tourner la tête",
+        "Pour imiter une chauve-souris",
+        "Une consigne de Tim Burton",
+        "Michael Keaton avait un torticolis"
+      ],
+      "choixEn": [
+        "The cowl stopped him turning his head",
+        "To move like a bat",
+        "Tim Burton told him to",
+        "Michael Keaton had a stiff neck"
+      ],
+      "bonne": 0,
+      "revelation": "Le costume en caoutchouc était si rigide que Michael Keaton ne pouvait pas tourner le cou. D'où ce mouvement, surnommé le « Bat-turn ».",
+      "revelationEn": "The rubber suit was so rigid that Michael Keaton couldn't turn his neck, hence the famous 'Bat-turn'.",
+      "famille": true,
+      "difficulte": 1,
+      "sources": [
+        "https://cinemablend.com/new/Why-Michael-Keaton-Was-Afraid-Play-Batman-68899.html",
+        "https://www.slashfilm.com/1322342/michael-keaton-updated-batsuit-the-flash-practicality"
+      ]
+    },
+    {
+      "id": "bet-029",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "La Mélodie du bonheur",
+      "filmEn": "The Sound of Music",
+      "annee": 1965,
+      "question": "Dans La Mélodie du bonheur, la scène d'amour du kiosque est filmée en ombre chinoise. Pourquoi ?",
+      "questionEn": "In The Sound of Music, the gazebo love scene is filmed in silhouette. Why?",
+      "choix": [
+        "Les deux acteurs avaient le fou rire",
+        "Le décor n'était pas fini",
+        "Julie Andrews avait un rhume",
+        "Le kiosque était trop petit"
+      ],
+      "choixEn": [
+        "The two actors had the giggles",
+        "The set wasn't finished",
+        "Julie Andrews had a cold",
+        "The gazebo was too small"
+      ],
+      "bonne": 0,
+      "revelation": "Les gros projecteurs faisaient des bruits très incongrus, et Julie Andrews et Christopher Plummer riaient à chaque prise. On les a filmés en contre-jour.",
+      "revelationEn": "The big lights made very rude noises, and Julie Andrews and Christopher Plummer kept giggling, so they were filmed backlit.",
+      "famille": true,
+      "difficulte": 3,
+      "sources": [
+        "https://rodgersandhammerstein.com/song/something-good/",
+        "https://playbill.com/article/julie-andrews-couldnt-stop-giggling-while-filming-a-sound-of-music-scene"
+      ]
+    },
+    {
+      "id": "bet-030",
+      "langues": [
+        "fr",
+        "en"
+      ],
+      "film": "Pirates des Caraïbes : La Malédiction du Black Pearl",
+      "filmEn": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "annee": 2003,
+      "question": "Dans Pirates des Caraïbes : La Malédiction du Black Pearl, qui se glisse au fond de l'image quand Jack donne ses ordres ?",
+      "questionEn": "In Pirates of the Caribbean: The Curse of the Black Pearl, who sneaks into the shot as Jack gives his orders?",
+      "choix": [
+        "Un technicien en chapeau de cow-boy",
+        "Un touriste avec un appareil photo",
+        "Un plongeur en combinaison",
+        "Un enfant en pyjama"
+      ],
+      "choixEn": [
+        "A crew member in a cowboy hat",
+        "A tourist with a camera",
+        "A diver in a wetsuit",
+        "A child in pyjamas"
+      ],
+      "bonne": 0,
+      "revelation": "Pendant que Jack lance « Sur le pont ! », un membre de l'équipe coiffé d'un chapeau de cow-boy apparaît dans un coin de l'image. Pas très XVIIIe siècle !",
+      "revelationEn": "As Jack orders his crew on deck, a crew member in a cowboy hat appears in a corner of the frame. Not very 18th-century!",
+      "famille": true,
+      "difficulte": 3,
+      "sources": [
+        "https://mentalfloss.com/article/63627/12-crew-members-who-accidentally-appeared-famous-movies"
+      ]
+    }
+  ]
+}

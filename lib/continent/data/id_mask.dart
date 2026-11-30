@@ -1,5 +1,8 @@
-import 'dart:io' show ZLibCodec;
 import 'dart:typed_data';
+
+// ZLib du paquet archive : celui du système sur Android et iOS, en Dart pur sur
+// le web (dart:io n'existe pas dans le navigateur ; version web de test, 1B).
+import 'package:archive/archive.dart' show ZLibDecoder;
 
 /// Masque d'identifiants d'une carte : un octet par pixel, valeur = id de
 /// zone (0 = mer). Décodé UNE fois depuis le PNG 8 bits exporté par l'outil
@@ -59,7 +62,7 @@ class IdMask {
       6 => 4, // RVBA
       _ => throw FormatException('Masque : type de couleur $colorType non pris en charge'),
     };
-    final raw = Uint8List.fromList(ZLibCodec().decode(idat.takeBytes()));
+    final raw = const ZLibDecoder().decodeBytes(idat.takeBytes());
     final stride = width * channels;
     if (raw.length < height * (stride + 1)) throw const FormatException('Masque : données tronquées');
     final out = Uint8List(width * height);

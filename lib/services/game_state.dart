@@ -484,6 +484,26 @@ class GameState extends ChangeNotifier implements TitleGrid {
     return nav.solvedPending != null && nav.solvedPending == '${nav.worldIndex}-${nav.currentLevelNumber}';
   }
 
+  /// Version web de test : une fausse partie v1 (les [worldsDone] premiers
+  /// mondes finis, puis [levelsInNext] niveaux du suivant), pour montrer la
+  /// carte d'un ancien joueur. Jamais appelée dans le vrai jeu.
+  Future<void> webTestSetV1Progress({int worldsDone = 12, int levelsInNext = 2}) async {
+    final numbers = [for (final w in kWorlds) w.number]..sort();
+    final next = numbers[worldsDone];
+    _v1Nav = null;
+    singleMode = false;
+    worldsPlayedHistory = {...numbers.take(worldsDone), next};
+    worldIndex = next;
+    currentLevelNumber = levelsInNext + 1;
+    remainingLevels = [for (var l = levelsInNext + 1; l <= 10; l++) l];
+    _solvedPendingKey = null;
+    _savedLevel = null;
+    puzzleLoaded = false;
+    gameStarted = true;
+    await flushSave();
+    notifyListeners();
+  }
+
   /// Reprise v1 sur la carte (étude § 4.1, règle 4) : la grille du niveau v1
   /// en cours (lettres posées, jokers joués) est aussi rangée avec les niveaux
   /// mis de côté, pour que l'énigme de la carte de même clé la retrouve. La

@@ -95,7 +95,9 @@ class ZoneSheet extends StatelessWidget {
                     ? tr(context, 'ZONE CONQUISE 👑', 'ZONE CONQUERED 👑')
                     : stars > 0
                         ? tr(context, 'CONTINUER · ${n - stars} à trouver', 'CONTINUE · ${n - stars} to find')
-                        : tr(context, 'JOUER · 1 ★ par titre trouvé', 'PLAY · 1 ★ per title found'),
+                        : zone.isFun
+                            ? tr(context, 'JOUER · 1 ★ par bonne réponse', 'PLAY · 1 ★ per right answer')
+                            : tr(context, 'JOUER · 1 ★ par titre trouvé', 'PLAY · 1 ★ per title found'),
                 style: AppTextStyles.display(size: 17, color: const Color(0xFFECE3D2)),
               ),
             ),

@@ -1,5 +1,6 @@
 // Mini-zones fun du Continent (Projet 1B, étape D) : questions, répartition
 // entre les zones, rotation après une question ratée, écran du quiz.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cine_devinette/continent/data/continent_data.dart';
@@ -20,7 +21,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-FunQuiz _quiz() => FunQuiz.parse([File('assets/fun/absurde-soiree.json').readAsStringSync()]);
+/// Toutes les questions livrées, comme l'appli les lit (assets/fun/index.json).
+FunQuiz _quiz() {
+  final index = jsonDecode(File('assets/fun/index.json').readAsStringSync()) as Map<String, dynamic>;
+  return FunQuiz.parse([for (final f in index['fichiers'] as List) File('assets/fun/$f').readAsStringSync()]);
+}
 
 ContinentData _data() => ContinentData(
       map: ContinentMap.parse(File('assets/continent/map.json').readAsStringSync(),
@@ -57,10 +62,26 @@ void main() {
         for (final w in kWorlds)
           for (final p in w.puzzles) ...[_norm(p.titleFor('fr')), _norm(p.titleFor('en'))]
       };
-      for (final f in _quiz().of('absurde')) {
-        for (final c in f.choices) {
+      final quiz = _quiz();
+      for (final f in quiz.byKind.values.expand((l) => l)) {
+        for (final c in [...f.choices, ...f.choicesEn]) {
           expect(titles.contains(_norm(c)), isFalse, reason: '${f.id} : « $c »');
         }
+      }
+    });
+
+    test('lot Bêtisier de Cowork : 30 questions en français et en anglais, bien formées', () {
+      final q = _quiz().of('betisier');
+      expect(q, hasLength(30));
+      for (final f in q) {
+        expect(f.hasLang('fr'), isTrue, reason: f.id);
+        expect(f.hasLang('en'), isTrue, reason: f.id);
+        expect(f.choices.toSet(), hasLength(4), reason: f.id);
+        expect(f.choicesEn.toSet(), hasLength(4), reason: f.id);
+        expect(f.reveal, isNotEmpty, reason: f.id);
+        expect(f.revealEn, isNotEmpty, reason: f.id);
+        // Même place pour la bonne réponse en français et en anglais.
+        expect(f.qcmFor('fr').answer, f.qcmFor('en').answer, reason: f.id);
       }
     });
   });
@@ -69,25 +90,27 @@ void main() {
     late ContinentData data;
     setUpAll(() => data = _data());
 
-    test('4 mini-zones « Titres absurdes » de 5 cases, réserves distinctes ; les autres restent « Bientôt »', () {
-      final absurdes = data.map.zones.where((z) => z.funKind == 'absurde').toList();
-      expect(absurdes, hasLength(4));
+    test('Titres absurdes et Bêtisier : 5 cases par zone, réserves distinctes ; les Anecdotes restent « Bientôt »', () {
       final vues = <String>{};
-      for (final z in absurdes) {
-        final pool = data.funPools[z.id]!;
-        expect(pool, hasLength(15), reason: z.nom);
-        for (final q in pool) {
-          expect(vues.add(q.id), isTrue, reason: 'question ${q.id} dans deux zones');
+      for (final (kind, perZone) in [('absurde', 15), ('betisier', 7)]) {
+        final zones = data.map.zones.where((z) => z.funKind == kind).toList();
+        expect(zones, hasLength(kind == 'absurde' ? 4 : 4), reason: kind);
+        for (final z in zones) {
+          final pool = data.funPools[z.id]!;
+          expect(pool.length, greaterThanOrEqualTo(perZone), reason: z.nom);
+          for (final q in pool) {
+            expect(vues.add(q.id), isTrue, reason: 'question ${q.id} dans deux zones');
+          }
+          expect(data.riddleKeys[z.id], [for (var i = 0; i < 5; i++) 'fun:${z.id}:$i']);
+          expect(data.isComingSoon(z), isFalse);
         }
-        expect(data.riddleKeys[z.id], [for (var i = 0; i < 5; i++) 'fun:${z.id}:$i']);
-        expect(data.isComingSoon(z), isFalse);
       }
-      for (final z in data.map.zones.where((z) => z.isFun && z.funKind != 'absurde')) {
+      for (final z in data.map.zones.where((z) => z.funKind == 'anecdotes')) {
         expect(data.isComingSoon(z), isTrue, reason: z.nom);
       }
-      // 350 énigmes écrites + 140 Storyboards + 4 × 5 questions fun.
+      // 350 énigmes écrites + 140 Storyboards + 8 mini-zones fun × 5 questions.
       final rules = ContinentRules(map: data.map, riddleKeys: data.riddleKeys, statusOf: (_) => RiddleStatus.todo);
-      expect(rules.totalStars, 350 + 140 + 20);
+      expect(rules.totalStars, 350 + 140 + 40);
     });
 
     test('une question ratée cède sa place à la suivante de la réserve, et c\'est sauvegardé', () async {

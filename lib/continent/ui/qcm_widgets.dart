@@ -13,7 +13,11 @@ class QcmChoiceTile extends StatelessWidget {
   final String label;
   final QcmTileState state;
   final VoidCallback? onTap;
-  const QcmChoiceTile({super.key, required this.label, required this.state, required this.onTap});
+
+  /// Étiquette d'une réponse fausse touchée : « PIÈGE ! » (Storyboards) par
+  /// défaut, « FAUX ! » dans les mini-zones fun.
+  final String? wrongTag;
+  const QcmChoiceTile({super.key, required this.label, required this.state, required this.onTap, this.wrongTag});
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +70,10 @@ class QcmChoiceTile extends StatelessWidget {
                       decoration: BoxDecoration(color: AppColors.redBright, borderRadius: BorderRadius.circular(6)),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(tr(context, 'PIÈGE !', 'TRAP!'),
-                            style: AppTextStyles.body(size: 10.5, weight: FontWeight.w900, color: Colors.white)),
+                        // ExtraBold (w800) : la graisse Black n'est pas embarquée
+                        // (assets/google_fonts), elle provoquait une erreur de police.
+                        child: Text(wrongTag ?? tr(context, 'PIÈGE !', 'TRAP!'),
+                            style: AppTextStyles.body(size: 10.5, weight: FontWeight.w800, color: Colors.white)),
                       ),
                     ),
                   QcmTileState.right => const Align(

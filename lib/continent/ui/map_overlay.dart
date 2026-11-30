@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'dart:ui' show Color;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import '../data/continent_map.dart';
 import '../data/id_mask.dart';
 import '../logic/continent_rules.dart';
@@ -185,7 +187,11 @@ Future<ui.Image> _decode(Uint8List rgba, int w, int h) {
 Future<ui.Image> buildOverlayImage(IdMask mask, OverlayTables tables, {required bool continent}) async {
   final ids = mask.ids, w = mask.width, h = mask.height;
   final state = tables.state, color = tables.color, region = tables.region;
-  final buffers = await Isolate.run(() => computeOverlay(ids, w, h, state, color, region, continent));
+  // Pas d'isolat dans un navigateur (version web de test) : le calcul se fait
+  // sur place, ce qui reste rapide à la résolution du masque.
+  final buffers = kIsWeb
+      ? computeOverlay(ids, w, h, state, color, region, continent)
+      : await Isolate.run(() => computeOverlay(ids, w, h, state, color, region, continent));
   final brume = await _decode(buffers.brume, w, h);
   final sharp = await _decode(buffers.sharp, w, h);
   final recorder = ui.PictureRecorder();

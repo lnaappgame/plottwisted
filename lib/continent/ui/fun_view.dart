@@ -179,6 +179,7 @@ class _FunRiddleBodyState extends State<_FunRiddleBody> {
                     child: QcmChoiceTile(
                       key: ValueKey('funChoice:$i'),
                       label: qcm.choices[i],
+                      wrongTag: tr(context, 'FAUX !', 'WRONG!'),
                       state: _qcm.hit.contains(i)
                           ? QcmTileState.trap
                           : _outcome == _Outcome.playing

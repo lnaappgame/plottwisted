@@ -18,6 +18,7 @@ import '../data/continent_data.dart';
 import '../data/continent_map.dart';
 import '../logic/continent_rules.dart';
 import '../logic/map_progress.dart';
+import '../v1_reprise.dart';
 import 'coach_marks.dart';
 import 'common.dart';
 import 'indicators.dart';
@@ -26,6 +27,7 @@ import 'map_layers.dart';
 import 'map_view.dart';
 import 'region_screen.dart';
 import 'riddle_runner.dart';
+import 'web_test_panel.dart';
 
 /// Accueil de Plot Twisted 2 : charge les données du Continent si besoin,
 /// puis montre la carte.
@@ -280,7 +282,28 @@ class _ContinentScreenState extends State<ContinentScreen> {
     );
   }
 
+  /// Version web de test : la carte d'un ancien joueur (fausse partie v1 de
+  /// 122 énigmes), reprise par la vraie fonction de reprise, puis son message.
+  Future<void> _runV1Demo() async {
+    final game = context.read<GameState>();
+    final data = _game.data;
+    await game.webTestSetV1Progress();
+    await _progress.reset();
+    _progress.webTestAllowV1Migration();
+    await runV1Reprise(game: game, progress: _progress, data: data);
+    _progress.setCoachDone();
+    if (!mounted) return;
+    await _refreshOverlay();
+    if (!mounted) return;
+    setState(() {});
+    await _showV1Welcome();
+  }
+
   void _openTestTools() {
+    if (kWebTest) {
+      showWebTestPanel(context, onDemo: _runV1Demo);
+      return;
+    }
     final game = context.read<GameState>();
     showDialog(
       context: context,
@@ -654,7 +677,9 @@ class _TopBar extends StatelessWidget {
                     child: InkWell(
                       key: const ValueKey('continentTestTools'),
                       onTap: onTestTools,
-                      child: const Ribbon(text: 'VERSION DE TEST · 🧪 OUTILS', color: Color(0xFF5B3A8C)),
+                      child: Ribbon(
+                          text: kWebTest ? 'VERSION DE TEST · 📝 DONNE TON AVIS' : 'VERSION DE TEST · 🧪 OUTILS',
+                          color: const Color(0xFF5B3A8C)),
                     ),
                   ),
                 ),

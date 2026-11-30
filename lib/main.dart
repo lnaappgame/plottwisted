@@ -21,6 +21,7 @@ import 'screens/game_screen.dart';
 import 'services/advent_calendar.dart';
 import 'services/internal_build.dart';
 import 'services/no_ad_service.dart';
+import 'services/simulated_ad_service.dart';
 import 'services/analytics_service.dart';
 import 'services/app_settings.dart';
 import 'services/tcf_consent.dart';
@@ -65,8 +66,13 @@ Future<void> main() async {
   ]);
   final analytics = AnalyticsService();
   // Version interne (--dart-define=INTERNAL_BUILD=true) : aucune pub réelle,
-  // une pub récompensée est accordée tout de suite (voir NoAdService).
-  final adService = kInternalBuild ? NoAdService(analytics: analytics) : AdService(analytics: analytics);
+  // une pub récompensée est accordée tout de suite (voir NoAdService). Version
+  // web de test (WEB_TEST) : pubs simulées, aux mêmes moments que les vraies.
+  final adService = kWebTest
+      ? SimulatedAdService(analytics: analytics)
+      : kInternalBuild
+          ? NoAdService(analytics: analytics)
+          : AdService(analytics: analytics);
   final saveService = SaveService();
   final appSettings = AppSettings(saveService: saveService);
   // Toute première ouverture du jeu sur cet appareil (1.0.16, B1) : aucune
@@ -434,6 +440,8 @@ class CineDevinetteApp extends StatelessWidget {
         builder: (context, settings, _) {
           AppTextStyles.useDyslexicFont = settings.dyslexicMode;
           return MaterialApp(
+            // Version web de test : les pubs simulées s'ouvrent par ce navigateur.
+            navigatorKey: kRootNavigatorKey,
             // Décision de Damien (30/11) : « Plot Twisted 2 » n'apparaît nulle part.
             title: 'Plot Twist(ed)',
             debugShowCheckedModeBanner: false,
@@ -512,6 +520,9 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _startBackgroundServices();
       });
+    } else if (kWebTest) {
+      // Version web de test : sans la vidéo d'intro (plus légère en 4G).
+      _screen = _Screen.continent;
     }
   }
 
