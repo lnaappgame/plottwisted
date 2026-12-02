@@ -497,6 +497,9 @@ class _ContinentScreenState extends State<ContinentScreen> {
         // Entière à l'écran ; hors champ, remplacée par sa flèche de bord.
         keepOnScreen: true,
         edgeHint: EdgeHint(symbol: island.symbol, alert: status.actionable),
+        // Flèche de bord d'une île que la carte ne peut pas amener à l'écran
+        // (PC) : elle ouvre l'île elle-même.
+        onEdgeTap: () => openIsland(context, island),
         child: IslandMarker(island: island, onTap: () => openIsland(context, island)),
       ));
     }
@@ -513,6 +516,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
         keepOnScreen: true,
         maxLevel: 0,
         edgeHint: const EdgeHint(symbol: '★', alert: false),
+        onEdgeTap: () => _onRegionTap(r),
         // La marge du haut garde la place du rebond (10 dp) : rien ne s'y pose.
         child: Padding(
           padding: const EdgeInsets.only(top: 10),

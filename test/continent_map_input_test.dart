@@ -156,6 +156,99 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   });
 
+  testWidgets('flèche de bord d\'une île que la carte ne peut pas amener à l\'écran : ouvre l\'île', (tester) async {
+    // Écran de PC (île de l'Énigme, 02/12) : la carte tient entière, elle ne
+    // glisse plus ; l'île est sous la barre du bas, montrée par sa flèche.
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final opened = <String>[];
+    final controller = MapViewController();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: MapView(
+          contentSize: const Size(1000, 1000),
+          layers: [MapLayer(image: image, rect: const Rect.fromLTWH(0, 0, 1000, 1000))],
+          controller: controller,
+          bottomInset: 120,
+          onTap: (_) {},
+          markers: [
+            MapMarker(
+              key: const ValueKey('ile-bas'),
+              at: const Offset(500, 990),
+              keepOnScreen: true,
+              edgeHint: const EdgeHint(symbol: '?'),
+              onEdgeTap: () => opened.add('ile-bas'),
+              child: const SizedBox(width: 60, height: 56),
+            ),
+            const MapMarker(
+              key: ValueKey('sans-action'),
+              at: Offset(980, 990),
+              keepOnScreen: true,
+              edgeHint: EdgeHint(symbol: '!'),
+              child: SizedBox(width: 60, height: 56),
+            ),
+          ],
+        ),
+      ),
+    ));
+    await tester.pump();
+    final edge = find.byKey(const ValueKey('edge:ile-bas'));
+    expect(edge, findsOneWidget);
+    final before = controller.screenOf(const Offset(500, 990));
+    await mouseClick(tester, tester.getCenter(edge), move: const Offset(3, 2));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(opened, ['ile-bas']);
+    expect(controller.screenOf(const Offset(500, 990)), before); // la carte n'a pas bougé
+    // Sans action : la flèche essaie seulement de faire glisser la carte.
+    await mouseClick(tester, tester.getCenter(find.byKey(const ValueKey('edge:sans-action'))));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(opened, ['ile-bas']);
+  });
+
+  testWidgets('flèche de bord quand la carte peut glisser : elle glisse, sans ouvrir l\'île', (tester) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final opened = <String>[];
+    final controller = MapViewController();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: MapView(
+          contentSize: const Size(1000, 1000),
+          layers: [MapLayer(image: image, rect: const Rect.fromLTWH(0, 0, 1000, 1000))],
+          controller: controller,
+          zoomButtons: true,
+          onTap: (_) {},
+          markers: [
+            MapMarker(
+              key: const ValueKey('ile'),
+              at: const Offset(950, 500),
+              keepOnScreen: true,
+              edgeHint: const EdgeHint(symbol: '?'),
+              onEdgeTap: () => opened.add('ile'),
+              child: const SizedBox(width: 60, height: 56),
+            ),
+          ],
+        ),
+      ),
+    ));
+    await tester.pump();
+    // Zoom avant : l'île sort du champ à droite.
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byKey(const ValueKey('zoomIn')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    final edge = find.byKey(const ValueKey('edge:ile'));
+    expect(edge, findsOneWidget);
+    await tester.tap(edge);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(opened, isEmpty);
+    expect(find.byKey(const ValueKey('edge:ile')), findsNothing); // l'île est à l'écran
+  });
+
   testWidgets('boutons + et − : clic tremblé compté', (tester) async {
     final m = await pumpMap(tester);
     final before = m.controller.screenOf(const Offset(300, 300))!;

@@ -59,6 +59,12 @@ class MapMarker {
   /// toucher fait glisser la carte jusqu'à lui.
   final EdgeHint? edgeHint;
 
+  /// Toucher de la flèche de bord quand la carte ne peut pas glisser jusqu'au
+  /// repère (déjà en butée, par exemple sur un écran de PC où le continent
+  /// tient entier en hauteur) : l'action du repère lui-même (ouvrir l'île).
+  /// Sans elle, la flèche fait seulement glisser la carte.
+  final VoidCallback? onEdgeTap;
+
   /// Niveaux de zoom ([MapZoom]) où le repère est montré, bornes comprises
   /// (noms des régions seulement en zoomant, par exemple).
   final int minLevel;
@@ -75,6 +81,7 @@ class MapMarker {
     this.attachTo,
     this.childBelow,
     this.edgeHint,
+    this.onEdgeTap,
     this.minLevel = 0,
     this.maxLevel = 99,
   });
@@ -397,6 +404,34 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
     return _animateTo(p.dx - image.dx * _s, p.dy - image.dy * _s, _s, const Duration(milliseconds: 480));
   }
 
+  /// Zone de l'écran où un repère compte comme visible (sinon : flèche de
+  /// bord), comme dans [build].
+  Rect _visibleArea() {
+    final size = _size!;
+    return Rect.fromLTRB(0, widget.topInset, size.width, size.height - widget.bottomInset).deflate(14);
+  }
+
+  /// Toucher d'une flèche de bord : la carte glisse jusqu'au repère. Si elle
+  /// ne peut pas l'amener dans le champ (butée : sur PC, le continent tient
+  /// entier en hauteur et ne glisse plus), l'action du repère est faite
+  /// directement ([MapMarker.onEdgeTap]) ; sinon le toucher ne faisait rien
+  /// (île de l'Énigme, retour de Damien du 02/12).
+  void _onEdgeArrowTap(MapMarker m) {
+    final size = _size, proj = _proj, action = m.onEdgeTap;
+    if (size == null || proj == null) return;
+    if (action != null) {
+      final center = Offset(size.width / 2, (widget.topInset + size.height - widget.bottomInset) / 2);
+      final p = proj.toPlane(center);
+      final t = _clamped(p.dx - m.at.dx * _s, p.dy - m.at.dy * _s, _s);
+      final after = proj.toScreen(Offset(t.tx + m.at.dx * t.s, t.ty + m.at.dy * t.s));
+      if (!_visibleArea().contains(after)) {
+        action();
+        return;
+      }
+    }
+    _panTo(m.at);
+  }
+
   void _onScaleStart(ScaleStartDetails d) {
     _anim.stop();
     _s0 = _s;
@@ -550,7 +585,7 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
             key: m.key is ValueKey ? ValueKey('edge:${(m.key as ValueKey).value}') : null,
             left: at.dx - 21,
             top: at.dy - 21,
-            child: _EdgeArrow(hint: hint, angle: math.atan2(dd.dy, dd.dx), onTap: () => _panTo(m.at)),
+            child: _EdgeArrow(hint: hint, angle: math.atan2(dd.dy, dd.dx), onTap: () => _onEdgeArrowTap(m)),
           ));
           // La flèche remplace le repère : jamais un repère à moitié coupé
           // au bord, à côté de sa propre flèche.
