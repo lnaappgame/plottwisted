@@ -90,7 +90,9 @@ bool _isMarker(String key) =>
     key.startsWith('recommended-arrow') ||
     key.startsWith('zone-arrow');
 
-bool _isArrow(String key) => key.startsWith('recommended-arrow') || key.startsWith('zone-arrow');
+// La petite flèche « ICI » de la vue d'ensemble (recommended-arrow-far) garde déjà la place de son rebond.
+bool _isArrow(String key) =>
+    (key.startsWith('recommended-arrow') && !key.startsWith('recommended-arrow-far')) || key.startsWith('zone-arrow');
 
 /// Rectangles (écran, dp) des repères affichés.
 List<(String, Rect)> _markerRects(WidgetTester tester) {

@@ -24,10 +24,16 @@ import 'common.dart';
 import 'indicators.dart';
 import 'islands.dart';
 import 'map_layers.dart';
+import 'map_tap.dart';
 import 'map_view.dart';
 import 'region_screen.dart';
 import 'riddle_runner.dart';
 import 'web_test_panel.dart';
+
+/// Paliers de zoom du continent (zoom relatif au cadrage d'arrivée) : jusqu'à
+/// 1,2 la vue d'ensemble, sans noms de régions ; puis les noms ; au-delà de
+/// 1,85 leurs étoiles. Un toucher de « + » zoome de 1,4 : le 1er palier.
+const List<double> kContinentZoomSteps = [1.2, 1.85];
 
 /// Accueil de Plot Twisted 2 : charge les données du Continent si besoin,
 /// puis montre la carte.
@@ -414,6 +420,10 @@ class _ContinentScreenState extends State<ContinentScreen> {
                 fitHeight: true,
                 containFactor: 0.98,
                 zoomButtons: true,
+                // Vue d'ensemble (cadrage d'arrivée) : la carte et les îles,
+                // sans noms ; les noms des régions arrivent en zoomant (petites
+                // étiquettes), puis leurs étoiles (retour de Damien, 02/12).
+                zoomSteps: kContinentZoomSteps,
                 onTap: _onMapTap,
                 markers: _markers(data, rules, progress),
               ),
@@ -463,11 +473,13 @@ class _ContinentScreenState extends State<ContinentScreen> {
         avoidOverlap: true,
         // Près du bord : décalée vers l'intérieur, jamais coupée.
         keepOnScreen: true,
+        // Vue d'ensemble : aucun nom (la carte reste lisible) ; ils arrivent
+        // en zoomant.
+        minLevel: 1,
         // Sans place libre, une étiquette s'efface plutôt que d'en chevaucher
-        // une autre (11 régions depuis le Projet 1B). Toujours montrées : celle
-        // de la région conseillée (flèche « ICI ») et celles des régions
-        // nouvelles. « Terres inconnues » : masquées s'il n'y a pas la place.
-        optional: r.reserve || (r.id != recommended?.regionId && !progress.newRegions.contains(r.id)),
+        // une autre (11 régions depuis le Projet 1B). Toujours montrée : celle
+        // de la région conseillée (flèche « ICI »).
+        optional: r.reserve || r.id != recommended?.regionId,
         child: _RegionLabel(region: r, rules: rules, progress: progress, onTap: () => _onRegionTap(r)),
       );
     int rank(MapRegion r) => r.reserve ? 2 : (rules.regionOpen(r.id) ? 0 : 1);
@@ -490,14 +502,31 @@ class _ContinentScreenState extends State<ContinentScreen> {
     }
     out.addAll(regions.where((r) => r.reserve).map(regionMarker));
     if (recommended != null) {
-      // Flèche vers la région conseillée : suit son étiquette (même décalée),
-      // peinte par-dessus les autres ; passe sous l'étiquette si une île, une
-      // flèche de bord ou une autre étiquette occupe le dessus.
       final r = map.regionById[recommended.regionId]!;
+      // Vue d'ensemble : le seul repère posé sur les terres, une petite flèche
+      // « ICI » sur la région conseillée (hors champ : flèche au bord).
+      out.add(MapMarker(
+        key: const ValueKey('recommended-arrow-far'),
+        at: r.label,
+        anchor: const Offset(-0.5, -1),
+        avoidOverlap: true,
+        keepOnScreen: true,
+        maxLevel: 0,
+        edgeHint: const EdgeHint(symbol: '★', alert: false),
+        // La marge du haut garde la place du rebond (10 dp) : rien ne s'y pose.
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: BouncingArrow(label: tr(context, 'ICI', 'HERE')),
+        ),
+      ));
+      // En zoomant : la flèche suit l'étiquette de la région (même décalée),
+      // peinte par-dessus les autres ; elle passe sous l'étiquette si une île,
+      // une flèche de bord ou une autre étiquette occupe le dessus.
       out.add(MapMarker(
         key: const ValueKey('recommended-arrow'),
         at: r.label,
         attachTo: ValueKey('region-label-${r.id}'),
+        minLevel: 1,
         child: BouncingArrow(label: tr(context, 'ICI', 'HERE')),
         childBelow: BouncingArrow(label: tr(context, 'ICI', 'HERE'), pointUp: true),
       ));
@@ -529,55 +558,56 @@ class _RegionLabel extends StatelessWidget {
     final isNew = progress.newRegions.contains(r.id);
     final stars = rules.regionStars(r.id), total = rules.regionTotalStars(r.id);
     final done = rules.regionConquered(r.id), zones = rules.regionZoneCount(r.id);
-    // De loin, seulement le nom (et le cadenas) : les détails reviennent en zoomant.
-    final far = MapZoom.of(context) == 0;
+    // Petites étiquettes, comme celles des zones dans le gros plan d'une
+    // région (retour de Damien, 02/12) : au 1er palier de zoom le nom seul
+    // (cadenas, coupe), au suivant ses étoiles en plus. De loin, aucune (voir
+    // regionMarker).
+    final details = MapZoom.of(context) >= 2;
     // Région terminée à 100 % : étiquette dorée.
     final complete = open && rules.regionComplete(r.id);
+    final ink = complete ? const Color(0xFF2A1A08) : const Color(0xFFECE3D2);
     final card = Container(
-      padding: far ? const EdgeInsets.fromLTRB(7, 2, 7, 3) : const EdgeInsets.fromLTRB(9, 4, 9, 5),
+      padding: const EdgeInsets.fromLTRB(8, 3, 8, 4),
+      constraints: const BoxConstraints(maxWidth: 150),
       decoration: BoxDecoration(
-        color: complete ? null : (open ? const Color(0xD9120D09) : const Color(0xB3120D09)),
+        color: complete ? null : (open ? const Color(0xE0120D09) : const Color(0xB3120D09)),
         gradient: complete
             ? const LinearGradient(colors: [Color(0xF08A6A1F), Color(0xF0D9B24C), Color(0xF08A6A1F)])
             : null,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(9),
         border: Border.all(
             color: complete
                 ? const Color(0xFFFFF1C1)
-                : (open ? AppColors.gold.withValues(alpha: 0.8) : const Color(0x66C9A24B)),
-            width: complete ? 1.5 : 1),
-        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 4, offset: Offset(0, 2))],
+                : (open ? AppColors.gold.withValues(alpha: 0.7) : const Color(0x66C9A24B)),
+            width: complete || (isNew && open) ? 1.5 : 1),
+        boxShadow: const [BoxShadow(color: Color(0x77000000), blurRadius: 4, offset: Offset(0, 2))],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text((far && !open ? '🔒 ' : '') + (complete ? '🏆 ' : '') + r.nameFor(en ? 'en' : 'fr').toUpperCase(),
-              style: AppTextStyles.display(
-                      size: far ? 12 : 13.5,
+          Text((!open ? '🔒 ' : '') + (complete ? '🏆 ' : '') + r.nameFor(en ? 'en' : 'fr'),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: AppTextStyles.body(
+                      size: 11,
+                      weight: FontWeight.w800,
                       color: complete
                           ? const Color(0xFF2A1A08)
                           : (open ? AppColors.goldBright : const Color(0xFFCFC3AE)))
-                  .copyWith(letterSpacing: 0.8)),
-          if (far)
-            const SizedBox.shrink()
-          else if (complete)
-            Text(tr(context, '100 % · $stars ★', '100 % · $stars ★'),
-                style: AppTextStyles.body(size: 9.5, weight: FontWeight.w800, color: const Color(0xFF2A1A08)))
-          else if (open) ...[
-            // Compact : le détail (zones conquises) est dans le gros plan.
-            Text('$stars / $total ★ · $done/$zones 👑',
-                style: AppTextStyles.body(size: 9.5, weight: FontWeight.w700, color: const Color(0xFFECE3D2))),
-            const SizedBox(height: 3),
-            ThinProgress(value: total == 0 ? 0 : stars / total, width: 70),
-          ] else
-            Text(tr(context, '🔒 à ${_threshold(r)} ★', '🔒 at ${_threshold(r)} ★'),
-                style: AppTextStyles.body(size: 9.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE))),
+                  .copyWith(height: 1.1)),
+          if (details)
+            Text(
+                complete
+                    ? '100 % · $stars ★'
+                    : open
+                        ? '★ $stars/$total · 👑 $done/$zones'
+                        : tr(context, 'à ${_threshold(r)} ★', 'at ${_threshold(r)} ★'),
+                style: AppTextStyles.body(size: 10, weight: FontWeight.w700, color: open ? ink : const Color(0xFFCFC3AE))),
         ],
       ),
     );
-    return GestureDetector(
+    return MapTap(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Padding(
         // Le ruban NOUVEAU et la pastille débordent de la carte : la marge les
         // contient (l'anti-chevauchement compte toute la taille du repère).

@@ -20,6 +20,7 @@ import '../../widgets/daily_wheel_dialog.dart';
 import '../data/continent_map.dart';
 import 'common.dart';
 import 'indicators.dart';
+import 'map_tap.dart';
 import 'map_view.dart' show MapZoom;
 
 /// Ce qu'une île montre : pastille, sous-titre (compte à rebours...), halo.
@@ -177,10 +178,11 @@ class IslandMarker extends StatelessWidget {
               style: AppTextStyles.display(size: island.symbol.length > 2 ? 14 : 19, color: AppColors.goldBright))
           : Text(island.symbol, style: const TextStyle(fontSize: 22)),
     );
-    return GestureDetector(
+    // Toucher tolérant (voir MapTap), sur tout le repère : médaillon, marge et
+    // nom (au moins 60 × 56 dp).
+    return MapTap(
       key: ValueKey('island:${island.id}'),
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Padding(
         // La pastille « ! » déborde du médaillon : la marge la contient
         // (l'anti-chevauchement compte toute la taille du repère).

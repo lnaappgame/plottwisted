@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'indicators.dart';
+import 'map_tap.dart';
 import 'tilt.dart';
 
 /// Ce qu'affiche la flèche du bord de l'écran quand un repère est hors champ
@@ -56,6 +59,11 @@ class MapMarker {
   /// toucher fait glisser la carte jusqu'à lui.
   final EdgeHint? edgeHint;
 
+  /// Niveaux de zoom ([MapZoom]) où le repère est montré, bornes comprises
+  /// (noms des régions seulement en zoomant, par exemple).
+  final int minLevel;
+  final int maxLevel;
+
   const MapMarker({
     required this.at,
     required this.child,
@@ -67,6 +75,8 @@ class MapMarker {
     this.attachTo,
     this.childBelow,
     this.edgeHint,
+    this.minLevel = 0,
+    this.maxLevel = 99,
   });
 }
 
@@ -74,14 +84,18 @@ class MapMarker {
 /// dont le point est sorti du champ s'efface (entier, collé au bord).
 const double kMarkerFadeDistance = 48;
 
-/// Niveau de zoom courant, lu par les étiquettes : de loin (0) seulement les
-/// noms, au cadrage d'arrivée (1) les détails, de près (2) tout.
+/// Paliers de zoom par défaut (gros plan d'une région) : de loin (0), au
+/// cadrage d'arrivée (1), de près (2).
+const List<double> kDefaultZoomSteps = [0.82, 1.6];
+
+/// Niveau de zoom courant, lu par les étiquettes : 0 de loin, puis 1, 2...
+/// à chaque palier de [MapView.zoomSteps] franchi en zoomant.
 class MapZoom extends InheritedWidget {
   final int level;
   const MapZoom({super.key, required this.level, required super.child});
 
   /// [zoom] = échelle courante / échelle du cadrage d'arrivée.
-  static int levelFor(double zoom) => zoom < 0.82 ? 0 : (zoom > 1.6 ? 2 : 1);
+  static int levelFor(double zoom, [List<double> steps = kDefaultZoomSteps]) => steps.where((s) => zoom > s).length;
 
   static int of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MapZoom>()?.level ?? 1;
 
@@ -131,7 +145,11 @@ class MapLayer {
 
   @override
   bool operator ==(Object other) =>
-      other is MapLayer && other.image == image && other.overlay == overlay && other.rect == rect && other.feather == feather;
+      other is MapLayer &&
+      other.image == image &&
+      other.overlay == overlay &&
+      other.rect == rect &&
+      other.feather == feather;
 
   @override
   int get hashCode => Object.hash(image, overlay, rect, feather);
@@ -176,6 +194,10 @@ class MapView extends StatefulWidget {
   /// Boutons + et − (en bas à droite).
   final bool zoomButtons;
 
+  /// Paliers du niveau de zoom ([MapZoom]), en zoom relatif au cadrage
+  /// d'arrivée.
+  final List<double> zoomSteps;
+
   const MapView({
     super.key,
     required this.contentSize,
@@ -193,6 +215,7 @@ class MapView extends StatefulWidget {
     this.seaColor = const Color(0xFF11315D),
     this.containFactor = 0.96,
     this.zoomButtons = false,
+    this.zoomSteps = kDefaultZoomSteps,
   });
 
   @override
@@ -248,6 +271,7 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     if (widget.controller?._state == this) widget.controller?._state = null;
+    _settleTimer?.cancel();
     _anim.dispose();
     super.dispose();
   }
@@ -268,9 +292,8 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
     final full = _xBounds(), fullTop = proj.toPlane(Offset(vw / 2, 0)).dy;
     final fullBottom = proj.toPlane(Offset(vw / 2, size.height)).dy;
     final cover = widget.coverRect;
-    final coverS = cover == null
-        ? 0.0
-        : math.max((full.$2 - full.$1) / cover.width, (fullBottom - fullTop) / cover.height) * 1.01;
+    final coverS =
+        cover == null ? 0.0 : math.max((full.$2 - full.$1) / cover.width, (fullBottom - fullTop) / cover.height) * 1.01;
     final home = cover != null
         ? coverS
         : widget.fitHeight
@@ -396,14 +419,71 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
     });
   }
 
+  Timer? _settleTimer;
+
+  /// Fin d'une suite de crans de molette : signalée une fois, à l'arrêt.
+  void _settleSoon() {
+    _settleTimer?.cancel();
+    _settleTimer = Timer(const Duration(milliseconds: 250), _settled);
+  }
+
+  /// Zoom d'un facteur autour du point [local] de l'écran (il reste sous le
+  /// curseur).
+  void _zoomAt(Offset local, double factor) {
+    if (_size == null || _proj == null || factor <= 0) return;
+    _anim.stop();
+    final focus = _imageOf(local);
+    final s = (_s * factor).clamp(_minS, _maxS);
+    final p = _proj!.toPlane(local);
+    setState(() {
+      _s = s;
+      _tx = p.dx - focus.dx * s;
+      _ty = p.dy - focus.dy * s;
+      _clamp();
+    });
+    _settleSoon();
+  }
+
+  /// Glissement de [delta] (écran) depuis le point [local].
+  void _panBy(Offset local, Offset delta) {
+    if (_size == null || _proj == null) return;
+    _anim.stop();
+    final a = _proj!.toPlane(local), b = _proj!.toPlane(local + delta);
+    setState(() {
+      _tx += b.dx - a.dx;
+      _ty += b.dy - a.dy;
+      _clamp();
+    });
+    _settleSoon();
+  }
+
+  /// Sur ordinateur (version web) : molette = zoom centré sur le curseur ;
+  /// pincement du pavé tactile (Ctrl + molette pour le navigateur) = zoom ;
+  /// glissement à deux doigts sur le pavé tactile = déplacement. Le pincement
+  /// au doigt sur téléphone passe par le geste d'échelle, inchangé.
+  void _onPointerSignal(PointerSignalEvent event) {
+    if (event is PointerScrollEvent) {
+      GestureBinding.instance.pointerSignalResolver.register(event, (e) {
+        final ev = e as PointerScrollEvent;
+        if (ev.kind == PointerDeviceKind.trackpad) {
+          _panBy(ev.localPosition, -ev.scrollDelta);
+        } else if (ev.scrollDelta.dy != 0) {
+          _zoomAt(ev.localPosition, math.exp(-ev.scrollDelta.dy.clamp(-300.0, 300.0) / 400));
+        }
+      });
+    } else if (event is PointerScaleEvent) {
+      GestureBinding.instance.pointerSignalResolver
+          .register(event, (e) => _zoomAt(e.localPosition, (e as PointerScaleEvent).scale));
+    }
+  }
+
   /// Rectangle occupé par une flèche de bord centrée en [at] (pastille, pointe
   /// et pastille « ! » comprises).
   static Rect _edgeArrowRect(Offset at) => Rect.fromCenter(center: at, width: 50, height: 50);
 
   /// Position libre la plus proche de [at] le long du bord de [inner]
   /// (verticalement sur les bords gauche et droit, sinon horizontalement).
-  static Offset _slideAlongEdge(Offset at,
-      {required bool vertical, required Rect inner, required List<Rect> taken}) {
+  static Offset _slideAlongEdge(Offset at, {required bool vertical, required Rect inner, required List<Rect> taken}) {
     bool free(Offset c) => !taken.any((t) => t.overlaps(_edgeArrowRect(c).deflate(1)));
     if (free(at)) return at;
     const step = 26.0;
@@ -446,7 +526,11 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
         ...widget.markers.where((m) => m.attachTo != null),
       ];
       final edgeTaken = <Rect>[];
+      final level = MapZoom.levelFor(_s / _homeS, widget.zoomSteps);
       for (final m in ordered) {
+        // Repère d'un autre niveau de zoom (nom de région de loin...) : absent,
+        // flèche de bord comprise.
+        if (level < m.minLevel || level > m.maxLevel) continue;
         final p = proj.toScreen(Offset(_tx + m.at.dx * _s, _ty + m.at.dy * _s));
         final hint = m.edgeHint;
         if (hint != null && !visible.contains(p)) {
@@ -456,7 +540,8 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
           final kx = d.dx == 0 ? double.infinity : (inner.width / 2) / d.dx.abs();
           final ky = d.dy == 0 ? double.infinity : (inner.height / 2) / d.dy.abs();
           final k = math.min(kx, ky);
-          final at = _slideAlongEdge(center + d * k, vertical: kx <= ky, inner: inner, taken: [...edgeTaken, ...obstacles]);
+          final at =
+              _slideAlongEdge(center + d * k, vertical: kx <= ky, inner: inner, taken: [...edgeTaken, ...obstacles]);
           final r = _edgeArrowRect(at);
           edgeTaken.add(r);
           if (m.key != null) _edgeRects[m.key!] = r;
@@ -474,7 +559,8 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
         var opacity = 1.0;
         if (m.keepOnScreen) {
           // Point sorti du champ : le repère reste entier au bord et s'efface.
-          final out = [bounds.left - p.dx, p.dx - bounds.right, bounds.top - p.dy, p.dy - bounds.bottom, 0.0].reduce(math.max);
+          final out =
+              [bounds.left - p.dx, p.dx - bounds.right, bounds.top - p.dy, p.dy - bounds.bottom, 0.0].reduce(math.max);
           if (out >= kMarkerFadeDistance) continue;
           opacity = 1 - out / kMarkerFadeDistance;
         } else if (p.dx < -200 || p.dy < -200 || p.dx > size.width + 200 || p.dy > size.height + 200) {
@@ -485,82 +571,91 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
       // Les flèches de bord comptent comme des repères posés : les étiquettes
       // et la flèche « ICI » s'en écartent.
       obstacles.addAll(edgeTaken);
-      final level = MapZoom.levelFor(_s / _homeS);
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onScaleStart: _onScaleStart,
-        onScaleUpdate: _onScaleUpdate,
-        onScaleEnd: (_) => _settled(),
-        onTapUp: (d) => widget.onTap(_imageOf(d.localPosition)),
-        child: Stack(
-          clipBehavior: Clip.hardEdge,
-          children: [
-            Positioned.fill(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _MapPainter(
-                    layers: widget.layers,
-                    matrix: proj.matrix,
-                    tx: _tx,
-                    ty: _ty,
-                    s: _s,
-                    sea: widget.seaColor,
-                  ),
-                ),
-              ),
-            ),
-            Positioned.fill(
-              child: MapZoom(
-                level: level,
-                child: CustomMultiChildLayout(
-                  delegate: _MarkerLayout(
-                    placed: placed,
-                    topInset: widget.topInset,
-                    bottomInset: widget.bottomInset,
-                    bounds: bounds,
-                    obstacles: obstacles,
-                    rects: _markerRects,
-                  ),
-                  children: [
-                    for (var i = 0; i < placed.length; i++)
-                      LayoutId(
-                        key: placed[i].marker.key,
-                        id: i,
-                        // Toujours enveloppé (même à 1) : l'arbre ne change pas
-                        // quand le repère s'efface, ses animations continuent.
-                        child: placed[i].marker.keepOnScreen
-                            ? Opacity(opacity: placed[i].opacity, child: placed[i].marker.child)
-                            : placed[i].marker.child,
+      // Toucher de la carte : tolérant (voir MapTap), compté seulement si aucun
+      // repère ne l'a pris.
+      return Listener(
+        onPointerSignal: _onPointerSignal,
+        child: MapTap(
+          onTapAt: (global) {
+            final box = context.findRenderObject();
+            if (box is RenderBox && box.attached) widget.onTap(_imageOf(box.globalToLocal(global)));
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onScaleStart: _onScaleStart,
+            onScaleUpdate: _onScaleUpdate,
+            onScaleEnd: (_) => _settled(),
+            child: Stack(
+              clipBehavior: Clip.hardEdge,
+              children: [
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _MapPainter(
+                        layers: widget.layers,
+                        matrix: proj.matrix,
+                        tx: _tx,
+                        ty: _ty,
+                        s: _s,
+                        sea: widget.seaColor,
                       ),
-                    // Variantes « dessous » des repères attachés (une seule des
-                    // deux est posée à l'écran, l'autre est mise de côté).
-                    for (var i = 0; i < placed.length; i++)
-                      if (placed[i].marker.childBelow case final below?)
-                        LayoutId(
-                          key: placed[i].marker.key is ValueKey
-                              ? ValueKey('${(placed[i].marker.key as ValueKey).value}:below')
-                              : null,
-                          id: _BelowId(i),
-                          child: below,
-                        ),
-                  ],
+                    ),
+                  ),
                 ),
-              ),
+                Positioned.fill(
+                  child: MapZoom(
+                    level: level,
+                    child: CustomMultiChildLayout(
+                      delegate: _MarkerLayout(
+                        placed: placed,
+                        topInset: widget.topInset,
+                        bottomInset: widget.bottomInset,
+                        bounds: bounds,
+                        obstacles: obstacles,
+                        rects: _markerRects,
+                      ),
+                      children: [
+                        for (var i = 0; i < placed.length; i++)
+                          LayoutId(
+                            key: placed[i].marker.key,
+                            id: i,
+                            // Toujours enveloppé (même à 1) : l'arbre ne change pas
+                            // quand le repère s'efface, ses animations continuent.
+                            child: placed[i].marker.keepOnScreen
+                                ? Opacity(opacity: placed[i].opacity, child: placed[i].marker.child)
+                                : placed[i].marker.child,
+                          ),
+                        // Variantes « dessous » des repères attachés (une seule des
+                        // deux est posée à l'écran, l'autre est mise de côté).
+                        for (var i = 0; i < placed.length; i++)
+                          if (placed[i].marker.childBelow case final below?)
+                            LayoutId(
+                              key: placed[i].marker.key is ValueKey
+                                  ? ValueKey('${(placed[i].marker.key as ValueKey).value}:below')
+                                  : null,
+                              id: _BelowId(i),
+                              child: below,
+                            ),
+                      ],
+                    ),
+                  ),
+                ),
+                ...edges,
+                if (widget.zoomButtons)
+                  Positioned(
+                    right: 10,
+                    bottom: widget.bottomInset + 8,
+                    child: Column(
+                      children: [
+                        _ZoomButton(key: const ValueKey('zoomIn'), icon: Icons.add, onTap: () => _zoomBy(1.4)),
+                        const SizedBox(height: 6),
+                        _ZoomButton(key: const ValueKey('zoomOut'), icon: Icons.remove, onTap: () => _zoomBy(1 / 1.4)),
+                      ],
+                    ),
+                  ),
+              ],
             ),
-            ...edges,
-            if (widget.zoomButtons)
-              Positioned(
-                right: 10,
-                bottom: widget.bottomInset + 8,
-                child: Column(
-                  children: [
-                    _ZoomButton(key: const ValueKey('zoomIn'), icon: Icons.add, onTap: () => _zoomBy(1.4)),
-                    const SizedBox(height: 6),
-                    _ZoomButton(key: const ValueKey('zoomOut'), icon: Icons.remove, onTap: () => _zoomBy(1 / 1.4)),
-                  ],
-                ),
-              ),
-          ],
+          ),
         ),
       );
     });
@@ -574,9 +669,10 @@ class _ZoomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    // Toucher tolérant (voir MapTap) : un clic un peu tremblé n'est pas pris
+    // pour un glissement de la carte.
+    return MapTap(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
       child: Container(
         width: 38,
         height: 38,
@@ -601,9 +697,8 @@ class _EdgeArrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final symbolIsText = hint.symbol.runes.every((r) => r < 0x2000);
-    return GestureDetector(
+    return MapTap(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: SizedBox(
         width: 42,
         height: 42,
@@ -864,10 +959,12 @@ class _MarkerLayout extends MultiChildLayoutDelegate {
       }
       for (final x in xs) {
         final above = Rect.fromLTWH(x - s.width / 2, target.top + 2 - s.height, s.width, s.height);
-        options.add((rect: above, zone: Rect.fromLTRB(above.left, above.top - lift, above.right, above.bottom), below: false));
+        options.add(
+            (rect: above, zone: Rect.fromLTRB(above.left, above.top - lift, above.right, above.bottom), below: false));
         if (sb != null) {
           final below = Rect.fromLTWH(x - sb.width / 2, target.bottom - 2, sb.width, sb.height);
-          options.add((rect: below, zone: Rect.fromLTRB(below.left, below.top, below.right, below.bottom + lift), below: true));
+          options.add(
+              (rect: below, zone: Rect.fromLTRB(below.left, below.top, below.right, below.bottom + lift), below: true));
         }
       }
       bool inBounds(Rect z) => bounds.inflate(0.5).contains(z.topLeft) && bounds.inflate(0.5).contains(z.bottomRight);
@@ -966,6 +1063,10 @@ class _MapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // La carte reste dans sa zone : sur un écran large (ordinateur), l'appli
+    // est une colonne de 520 dp au plus, et la carte zoomée débordait de part
+    // et d'autre, là où les îles ne sont plus que des flèches de bord.
+    canvas.clipRect(Offset.zero & size);
     // La mer au-delà de la carte (le haut du plateau penché laisse voir le large).
     canvas.drawRect(Offset.zero & size, Paint()..color = sea);
     canvas.save();

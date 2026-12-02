@@ -13,6 +13,7 @@ import '../logic/map_progress.dart';
 import 'common.dart';
 import 'indicators.dart';
 import 'map_layers.dart';
+import 'map_tap.dart';
 import 'map_view.dart';
 import 'riddle_runner.dart';
 import 'zone_sheet.dart';
@@ -466,9 +467,8 @@ class _ZoneLabel extends StatelessWidget {
     final progress = context.read<MapProgress>();
     if (state == ZoneState.locked || state == ZoneState.soon) {
       final soon = state == ZoneState.soon;
-      return GestureDetector(
+      return MapTap(
         onTap: onTap,
-        behavior: HitTestBehavior.opaque,
         child: Padding(
           padding: const EdgeInsets.all(6),
           // Pas d'« alignment » ici : sous les contraintes lâches de la carte,
@@ -517,9 +517,8 @@ class _ZoneLabel extends StatelessWidget {
         ],
       ),
     );
-    return GestureDetector(
+    return MapTap(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Padding(
         // Le ruban NOUVELLE déborde du cadre : la marge du haut le contient.
         padding: const EdgeInsets.fromLTRB(6, 10, 6, 6),

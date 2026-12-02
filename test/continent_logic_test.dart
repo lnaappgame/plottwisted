@@ -461,7 +461,64 @@ void main() {
           expect(again.choices, bonus.choices);
         }
       }
-      expect(found, greaterThanOrEqualTo(200)); // 224 énigmes FR avec bonus au 26/11/2026 (avant remplissage)
+      // 224 énigmes FR avec bonus au 26/11/2026 ; moins depuis le 02/12 (pas de
+      // bonus quand le nom rouge contient sa réponse).
+      expect(found, greaterThanOrEqualTo(120));
+    });
+
+    test('aucun bonus proposé ne contient sa réponse (retour de Damien, 02/12)', () {
+      final data = _loadData();
+      final counts = <String, int>{};
+      final problems = <String>[];
+      for (final loc in const ['fr', 'en']) {
+        for (final w in kWorlds) {
+          for (var i = 0; i < w.puzzles.length; i++) {
+            final key = '${w.number}-${i + 1}';
+            final bonus = RedNameBonus.forPuzzle(w.puzzles[i], key, loc, pool: data.filmPool(loc));
+            if (bonus == null) continue;
+            counts[loc] = (counts[loc] ?? 0) + 1;
+            // La réponse (au moins 4 lettres) n'est pas écrite dans le nom
+            // rouge, ni l'inverse ; ni un mot commun (voir answerInName).
+            final kd = RedNameBonus.titleKey(bonus.decoyName), ka = RedNameBonus.titleKey(bonus.answer);
+            if ((ka.length >= 4 && kd.contains(ka)) ||
+                (kd.length >= 4 && ka.contains(kd)) ||
+                RedNameBonus.answerInName(bonus.decoyName, bonus.answer)) {
+              problems.add('$loc $key « ${bonus.decoyName} » → ${bonus.answer}');
+            }
+          }
+        }
+      }
+      expect(problems, isEmpty);
+      // Énigmes avec bonus au 02/12/2026, après le filtre : voir SUIVI-1B.md.
+      expect(counts['fr'], greaterThanOrEqualTo(120), reason: '$counts');
+      expect(counts['en'], greaterThanOrEqualTo(120), reason: '$counts');
+      // printOnFailure n'affiche rien si tout passe : compteurs pour les notes.
+      // ignore: avoid_print
+      print('Bonus nom rouge (énigmes des mondes) : $counts');
+    });
+
+    test('nom rouge qui contient sa réponse : pas de bonus', () {
+      for (final (decoy, film) in const [
+        ('La méchante dans Divergente', 'Divergente'),
+        ('Le "héros" de American History X', 'American History X'),
+        ('John Wick', 'John Wick'),
+        ("Un homme d'exception", "Un homme d'exception"),
+        ('le Joker', 'Joker'),
+        ('La reine des Visiteurs dans V', 'V'),
+        ('Jim West', 'Wild Wild West'),
+        ('Elwood Blues', 'The Blues Brothers'),
+        ("Irène", "Fous d'Irène"),
+      ]) {
+        expect(RedNameBonus.answerInName(decoy, film), isTrue, reason: '$decoy → $film');
+      }
+      for (final (decoy, film) in const [
+        ('Ed', 'Shaun of the Dead'),
+        ('Jack Dawson (Titanic)', 'Gladiator'),
+        ('Le gentil dans le film', 'Le Film de ma vie'),
+        ('Maximus', 'Gladiator'),
+      ]) {
+        expect(RedNameBonus.answerInName(decoy, film), isFalse, reason: '$decoy → $film');
+      }
     });
 
     test('aucune mauvaise réponse n\'est une bonne réponse (même acteur, même rôle)', () {
@@ -507,7 +564,7 @@ void main() {
         }
       }
       expect(problems, isEmpty);
-      expect(checked, greaterThan(400));
+      expect(checked, greaterThan(280)); // 311 au 02/12 (sans les noms rouges qui contiennent leur réponse)
     });
 
     test('sagas et libellés : même film ou même saga reconnus', () {

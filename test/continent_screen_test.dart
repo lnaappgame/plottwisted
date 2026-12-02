@@ -88,21 +88,36 @@ void main() {
       ),
     ));
     // Décodage des images et calcul du calque (isolat) : vrai temps.
-    for (var i = 0; i < 40 && find.text('CŒUR DU CINÉMA').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 40 && find.byKey(const ValueKey('continent-view')).evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
       await tester.pump();
     }
-    expect(find.text('CŒUR DU CINÉMA'), findsOneWidget);
-    expect(find.text('BAIE DES PROJECTEURS'), findsOneWidget);
-    expect(find.textContaining('🔒 à 30 ★'), findsOneWidget);
+    await tester.pump();
+    // Vue d'ensemble (retour de Damien, 02/12) : aucun nom de région, la
+    // flèche « ICI » seule sur les terres.
+    expect(find.text('Cœur du cinéma'), findsNothing);
+    expect(find.byKey(const ValueKey('recommended-arrow-far')), findsOneWidget);
+    expect(find.byKey(const ValueKey('recommended-arrow')), findsNothing);
     // Le Phare du Défi : son médaillon s'il est dans le champ, sinon sa flèche
     // de bord à la place (jamais les deux, jamais un médaillon coupé).
     expect(
         find.byKey(const ValueKey('island:defi')).evaluate().length +
             find.byKey(const ValueKey('edge:island-defi')).evaluate().length,
         1);
-    expect(find.byKey(const ValueKey('recommended-arrow')), findsOneWidget);
     expect(find.text('0 / 490'), findsOneWidget); // 350 énigmes écrites + 140 Storyboards
+    // En zoomant : les noms (petites étiquettes), puis les étoiles.
+    await tester.tap(find.byKey(const ValueKey('zoomIn')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Cœur du cinéma'), findsOneWidget);
+    expect(find.byKey(const ValueKey('recommended-arrow')), findsOneWidget);
+    expect(find.byKey(const ValueKey('recommended-arrow-far')), findsNothing);
+    expect(find.textContaining('★ 0/'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('zoomIn')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Cœur du cinéma'), findsOneWidget);
+    expect(find.textContaining('★ 0/'), findsWidgets);
     expect(tester.takeException(), isNull);
 
     // La fiche d'une zone ouverte liste ses 5 énigmes.

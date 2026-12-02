@@ -10,7 +10,9 @@ import 'answer_matching.dart';
 /// vient le nom rouge « X » ? » — 4 titres, 1 seul essai.
 ///
 /// 339 leurres sur 394 ont ce film renseigné au 26/11/2026 ; les autres
-/// (incertains, ou film d'une énigme en réserve) restent sans bonus.
+/// (incertains, ou film d'une énigme en réserve) restent sans bonus. Depuis
+/// le 02/12, pas de bonus non plus quand le nom rouge contient déjà sa
+/// réponse ([answerInName]).
 class RedNameBonus {
   final String decoyName;
   final String answer;
@@ -56,8 +58,43 @@ class RedNameBonus {
     return RedNameBonus(decoyName: decoy, answer: answer, choices: choices);
   }
 
-  static bool _eligible(PersonRef p, String locale) =>
-      p.decoyFor(locale).trim().isNotEmpty && p.decoyFilmFor(locale).trim().isNotEmpty;
+  static bool _eligible(PersonRef p, String locale) {
+    final decoy = p.decoyFor(locale).trim(), film = p.decoyFilmFor(locale).trim();
+    return decoy.isNotEmpty && film.isNotEmpty && !answerInName(decoy, film);
+  }
+
+  /// Le nom rouge [decoy] trahit-il déjà son film [film] ? Alors la question
+  /// serait ridicule (« La méchante dans Divergente » → Divergente, « John
+  /// Wick » → John Wick, « Jim West » → Wild Wild West) : pas de bonus.
+  /// Vrai si l'un des deux titres normalisés contient l'autre (un titre de
+  /// moins de 4 lettres doit être un mot entier de l'autre : « V », mais pas
+  /// « Ed » dans Shaun of the Dead), ou s'ils ont un mot commun d'au moins
+  /// 4 lettres, hors mots vides (« dans », « with »...). Langue par langue.
+  static bool answerInName(String decoy, String film) {
+    final kd = titleKey(decoy), kf = titleKey(film);
+    if (kd.isEmpty || kf.isEmpty) return false;
+    final wd = _words(decoy), wf = _words(film);
+    bool inside(String part, String whole, Set<String> wholeWords) =>
+        part.length >= 4 ? whole.contains(part) : wholeWords.contains(part);
+    if (inside(kf, kd, wd) || inside(kd, kf, wf)) return true;
+    return wd.any((w) => w.length >= 4 && !_stopWords.contains(w) && wf.contains(w));
+  }
+
+  /// Mots d'un texte, en minuscules et sans accents.
+  static Set<String> _words(String text) => {
+        for (final w in text.split(RegExp(r'[^\p{L}\p{N}]+', unicode: true)))
+          if (normalizeAnswer(w) case final n when n.isNotEmpty) n,
+      };
+
+  /// Mots vides d'au moins 4 lettres, fréquents dans les descriptions des
+  /// noms rouges (« Le gentil dans le film où... ») comme dans les titres.
+  static const Set<String> _stopWords = {
+    'dans', 'avec', 'pour', 'sans', 'sous', 'chez', 'vers', 'entre', 'contre', 'plus', 'tout', 'tous', 'toute',
+    'toutes', 'celui', 'celle', 'ceux', 'celles', 'elle', 'elles', 'leur', 'leurs', 'notre', 'votre', 'cette',
+    'dont', 'quand', 'comme', 'mais', 'aussi', 'apres', 'avant', 'depuis', 'encore', 'tres', 'trop', 'film', 'films',
+    'role', 'personnage', 'with', 'from', 'into', 'that', 'this', 'their', 'there', 'these', 'those', 'what', 'when',
+    'where', 'which', 'over', 'under', 'about', 'after', 'before', 'movie', 'character', 'part',
+  };
 
   /// Clé d'un titre : même film sous deux libellés (« Mission : Impossible »,
   /// « MISSION IMPOSSIBLE », « The Matrix » / « Matrix ») = même clé.
