@@ -137,6 +137,7 @@ class _RiddleRunnerState extends State<RiddleRunner> {
     if (zone != null && _progress.statusOf(_current.key) == RiddleStatus.todo) {
       _game.record(zone, _current, RiddleStatus.skipped);
     }
+    if (zone != null) context.read<GameState>().analytics.logMapRiddleSkip(zone: zone.id, kind: _kindOf(zone));
     final next = _next();
     if (next == null) {
       showMapToast(context, tr(context, 'Dernière énigme de la zone', 'Last riddle of the zone'),
@@ -147,11 +148,38 @@ class _RiddleRunnerState extends State<RiddleRunner> {
     }
   }
 
+  static String _kindOf(MapZone zone) => zone.isPictos ? 'pictos' : (zone.isFun ? 'fun' : 'written');
+
+  /// Mesure de la carte (2.0.0) : Storyboards, mini-zones fun, zones et
+  /// régions. Les énigmes écrites gardent level_completed (GameState).
+  void _measure(MapZone zone, ZoneRiddle riddle, int status, int? attempts, RecordEffect effect) {
+    final analytics = context.read<GameState>().analytics;
+    final stars = _game.rules.stars;
+    if (status == RiddleStatus.found || status == RiddleStatus.failed) {
+      final result = status == RiddleStatus.found ? 'found' : 'failed';
+      if (riddle is PictoZoneRiddle) {
+        analytics.logMapStoryboard(zone: zone.id, film: riddle.picto.film, result: result, attempts: attempts ?? 1);
+      } else if (riddle is FunZoneRiddle) {
+        analytics.logMapFunAnswer(zone: zone.id, kind: zone.funKind ?? '', result: result, attempts: attempts ?? 1);
+      }
+    }
+    if (effect.zoneConquered) {
+      analytics.logMapZoneConquered(zone: zone.id, region: zone.regionId, kind: _kindOf(zone), stars: stars);
+    }
+    for (final id in effect.newRegions) {
+      analytics.logMapRegionUnlock(region: id, stars: stars);
+    }
+    for (final id in effect.completedRegions) {
+      analytics.logMapRegionComplete(region: id, stars: stars);
+    }
+  }
+
   /// Résultat d'une énigme : étoile, zones ouvertes, récompense de conquête.
   void _record(int status, {int? attempts}) {
     final zone = widget.zone;
     if (zone == null) return; // tutoriel : rien sur la carte
     final effect = _game.record(zone, _current, status, attempts: attempts);
+    _measure(zone, _current, status, attempts, effect);
     final data = _game.data;
     final en = isEn(context);
     final loc = en ? 'en' : 'fr';

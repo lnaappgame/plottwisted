@@ -9,6 +9,7 @@ import 'package:cine_devinette/continent/data/pictos.dart';
 import 'package:cine_devinette/continent/logic/continent_rules.dart';
 import 'package:cine_devinette/continent/logic/map_progress.dart';
 import 'package:cine_devinette/continent/logic/v1_migration.dart';
+import 'package:cine_devinette/continent/v1_reprise.dart';
 import 'package:cine_devinette/data/puzzles_data.dart';
 import 'package:cine_devinette/services/progress_leaderboard.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -183,6 +184,44 @@ void main() {
       expect(q.v1Solved, 20);
       expect(q.v1WelcomePending, isTrue);
       expect(q.statusOf('2-10'), RiddleStatus.found);
+    });
+  });
+
+  group('guardV1Reprise : la reprise ne bloque jamais le lancement (B1, 2.0.0)', () {
+    test('une erreur est gardée pour Crashlytics, une seule fois, et la carte reste non reprise', () async {
+      final progress = MapProgress();
+      final report = await guardV1Reprise(() async {
+        progress.importFoundKeys({'1-1'});
+        throw StateError('sauvegarde v1 inattendue');
+      });
+      expect(report, isNull);
+      expect(progress.v1Migrated, isFalse); // retentée au lancement suivant
+      final err = takeV1RepriseError();
+      expect(err, isNotNull);
+      expect(err!.error, isA<StateError>());
+      expect(takeV1RepriseError(), isNull);
+    });
+
+    test('sans erreur : le rapport passe, rien en attente', () async {
+      final report = await guardV1Reprise(() async => const V1MigrationReport(solved: 3, stars: 3, zones: 0));
+      expect(report?.solved, 3);
+      expect(takeV1RepriseError(), isNull);
+    });
+
+    test("reprise retentée après une erreur à mi-chemin : même carte que d'un seul coup", () async {
+      SharedPreferences.setMockInitialValues({});
+      final data = _loadData();
+      final keys = _inOrder(3, doneInNext: 4);
+      final once = MapProgress();
+      applyV1Migration(progress: once, map: data.map, riddleKeys: data.riddleKeys, solvedKeys: keys, currentWorld: 4, currentLevel: 5);
+      final twice = MapProgress();
+      await guardV1Reprise(() async {
+        twice.importFoundKeys(keys);
+        throw StateError('coupure');
+      });
+      takeV1RepriseError();
+      applyV1Migration(progress: twice, map: data.map, riddleKeys: data.riddleKeys, solvedKeys: keys, currentWorld: 4, currentLevel: 5);
+      expect(twice.toJson(), once.toJson());
     });
   });
 }

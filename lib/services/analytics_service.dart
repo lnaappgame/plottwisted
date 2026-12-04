@@ -81,6 +81,45 @@ class AnalyticsService {
   Future<void> logV1Migration({required int solved, required int stars, required int zones}) =>
       _log('v1_migration', {'solved': solved, 'stars': stars, 'zones': zones});
 
+  // ─── Carte du Continent (2.0.0) : rétention par région et par type de zone ───
+  // Identifiants de map.json (région, zone) et du fichier des Storyboards
+  // (film) : rien sur le joueur. Les énigmes écrites gardent level_completed.
+
+  /// Entrée dans le gros plan d'une région (depuis le continent, ou en
+  /// glissant d'une région à l'autre) ; [stars] = ★ du joueur sur la carte.
+  Future<void> logMapRegionEnter({required int region, required int stars}) =>
+      _log('map_region_enter', {'region': region, 'stars': stars});
+
+  /// Région débloquée par le seuil d'étoiles.
+  Future<void> logMapRegionUnlock({required int region, required int stars}) =>
+      _log('map_region_unlock', {'region': region, 'stars': stars});
+
+  /// Région terminée à 100 %.
+  Future<void> logMapRegionComplete({required int region, required int stars}) =>
+      _log('map_region_complete', {'region': region, 'stars': stars});
+
+  /// Zone conquise (toutes ses énigmes trouvées) ; [kind] = `written`,
+  /// `pictos` ou `fun`.
+  Future<void> logMapZoneConquered(
+          {required int zone, required int region, required String kind, required int stars}) =>
+      _log('map_zone_conquered', {'zone': zone, 'region': region, 'kind': kind, 'stars': stars});
+
+  /// Réponse finale à un Storyboard : [result] = `found` ou `failed` ;
+  /// [attempts] = réponses données (1 = du premier coup).
+  Future<void> logMapStoryboard(
+          {required int zone, required String film, required String result, required int attempts}) =>
+      _log('map_storyboard', {'zone': zone, 'film': film, 'result': result, 'attempts': attempts});
+
+  /// Réponse à une question d'une mini-zone fun ; [kind] = genre du quiz
+  /// (`absurde`, `betisier`…), [result] = `found` ou `failed`.
+  Future<void> logMapFunAnswer(
+          {required int zone, required String kind, required String result, required int attempts}) =>
+      _log('map_fun_answer', {'zone': zone, 'kind': kind, 'result': result, 'attempts': attempts});
+
+  /// Énigme passée sur la carte ; [kind] comme pour une zone.
+  Future<void> logMapRiddleSkip({required int zone, required String kind}) =>
+      _log('map_riddle_skip', {'zone': zone, 'kind': kind});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 

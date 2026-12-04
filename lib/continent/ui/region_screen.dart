@@ -61,7 +61,10 @@ class _RegionScreenState extends State<RegionScreen> {
     super.initState();
     _progress.addListener(_onProgress);
     // Reprise au prochain lancement : on reviendra sur ce gros plan.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _progress.setLastRegion(_regionId));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _progress.setLastRegion(_regionId);
+      _logEnter(_regionId);
+    });
     _load();
   }
 
@@ -89,6 +92,12 @@ class _RegionScreenState extends State<RegionScreen> {
     if ((a || b) && mounted) setState(() {});
   }
 
+  /// Mesure (2.0.0) : entrée dans le gros plan d'une région.
+  void _logEnter(int regionId) {
+    if (!mounted) return;
+    context.read<GameState>().analytics.logMapRegionEnter(region: regionId, stars: _game.rules.stars);
+  }
+
   /// Passe au gros plan d'une autre région (sans bouger la vue). L'ancien
   /// gros plan reste affiché jusqu'à ce que le nouveau soit prêt.
   Future<void> _switchRegion(int regionId) async {
@@ -98,6 +107,7 @@ class _RegionScreenState extends State<RegionScreen> {
     final token = ++_switchToken;
     setState(() => _regionId = regionId); // titre et étoiles tout de suite
     _progress.setLastRegion(regionId);
+    _logEnter(regionId);
     final close = MapLayers.regionOf(r);
     await close.load(rootBundle);
     await close.refresh(_map, _game.rules, _progress.newZones);
@@ -142,6 +152,9 @@ class _RegionScreenState extends State<RegionScreen> {
               'Locked region: you need $t ★ in total, you have ${rules.stars}.'));
       return;
     }
+    // Mini-zone fun masquée dans la langue du jeu (B4) : la terre peinte
+    // seulement, sans zone à ouvrir.
+    if (_game.hidden(z)) return;
     if (_game.data.isComingSoon(z)) {
       if (z.isFun) {
         showMapToast(context, tr(context, '🎭 Bientôt', '🎭 Coming soon'),
@@ -152,11 +165,6 @@ class _RegionScreenState extends State<RegionScreen> {
       showMapToast(context, tr(context, '🎞️ Bientôt', '🎞️ Coming soon'),
           tr(context, 'Les images de cette zone arrivent avec la prochaine série.',
               'The pictures for this zone are coming with the next batch.'));
-      return;
-    }
-    // Questions fun en français seulement pour l'instant (version de test).
-    if (z.isFun && isEn(context) && !(_game.data.funPools[z.id] ?? const []).any((q) => q.hasLang('en'))) {
-      showMapToast(context, '🎭 Coming soon', 'This fun break will soon be available in English.');
       return;
     }
     if (!rules.zoneAccessible(z.id)) {
@@ -254,7 +262,9 @@ class _RegionScreenState extends State<RegionScreen> {
     // Ordre de pose (les suivantes s'écartent des précédentes) : zones jouables
     // de la région affichée, ses autres zones, puis celles des autres régions.
     int rank(MapZone z) => (z.regionId == _regionId ? 0 : 2) + (rules.zoneAccessible(z.id) ? 0 : 1);
-    final zones = data.map.zones.where((z) => !z.isReserve).toList()..sort((a, b) => rank(a).compareTo(rank(b)));
+    // Mini-zones fun sans question dans la langue du jeu : masquées (B4).
+    final zones = data.map.zones.where((z) => !z.isReserve && !_game.hidden(z)).toList()
+      ..sort((a, b) => rank(a).compareTo(rank(b)));
     for (final z in zones) {
       final state = rules.stateOf(z.id, fresh: progress.newZones);
       if (state == ZoneState.reserve || state == ZoneState.regionLocked) continue;
@@ -481,7 +491,7 @@ class _ZoneLabel extends StatelessWidget {
               border: Border.all(color: const Color(0x66C9A24B)),
             ),
             child: soon
-                ? Text(tr(context, '🎞️ Bientôt', '🎞️ Soon'),
+                ? Text(zone.isFun ? tr(context, '🎭 Bientôt', '🎭 Soon') : tr(context, '🎞️ Bientôt', '🎞️ Soon'),
                     style: AppTextStyles.body(size: 10.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE)))
                 : const Icon(Icons.lock, size: 14, color: Color(0xFFCFC3AE)),
           ),

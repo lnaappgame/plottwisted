@@ -174,6 +174,31 @@ class ContinentData {
       if (e.value.isNotEmpty) e.key: [for (final r in e.value) r.key]
   };
 
+  /// Mini-zone fun dont les questions n'existent pas toutes dans [locale] :
+  /// masquée sur la carte de cette langue (ni étiquette, ni étoiles, ni
+  /// toucher ; sortie 2.0.0, B4). Au 05/12 : en anglais, les Titres absurdes
+  /// (français seulement) et les Anecdotes (pas encore écrites) sont masqués,
+  /// le Bêtisier (écrit dans les deux langues) reste. Une mini-zone fun reste
+  /// un passage entre ses voisines (voir ContinentRules), jouée ou non.
+  bool funHiddenIn(MapZone z, String locale) {
+    if (!z.isFun || locale == 'fr') return false;
+    final pool = funPools[z.id] ?? const <FunQuestion>[];
+    return pool.isEmpty || !pool.every((q) => q.hasLang(locale));
+  }
+
+  final Map<String, Map<int, List<String>>> _riddleKeysByLocale = {};
+
+  /// [riddleKeys] sans les zones masquées dans [locale] : les étoiles, les
+  /// totaux et les régions terminées de la carte de cette langue.
+  Map<int, List<String>> riddleKeysFor(String locale) => locale == 'fr'
+      ? riddleKeys
+      : _riddleKeysByLocale.putIfAbsent(
+          locale,
+          () => {
+                for (final e in riddleKeys.entries)
+                  if (!funHiddenIn(map.zoneById[e.key]!, locale)) e.key: e.value
+              });
+
   static final RegExp _numbered = RegExp(r'·\s*(\d+)\s*$');
 
   /// Nom affiché d'une zone :
@@ -332,11 +357,24 @@ class ContinentGame {
   ContinentRules? _rules;
   int _rulesRevision = -1;
 
+  /// Langue du contenu de la carte (réglage du jeu) : les mini-zones fun sans
+  /// question dans cette langue sont masquées (voir ContinentData.funHiddenIn).
+  String get locale => _locale;
+  String _locale = 'fr';
+  set locale(String value) {
+    if (value == _locale) return;
+    _locale = value;
+    _rules = null;
+  }
+
+  /// La zone est masquée sur la carte de la langue du jeu.
+  bool hidden(MapZone z) => data.funHiddenIn(z, _locale);
+
   ContinentRules get rules {
     if (_rules == null || _rulesRevision != progress.revision) {
       _rules = ContinentRules(
         map: data.map,
-        riddleKeys: data.riddleKeys,
+        riddleKeys: data.riddleKeysFor(_locale),
         statusOf: progress.statusOf,
         openAll: progress.openAll,
         liftStartOrder: progress.v1Solved > 0,

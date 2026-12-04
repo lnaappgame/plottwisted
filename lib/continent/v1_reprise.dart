@@ -42,3 +42,29 @@ Future<V1MigrationReport?> runV1Reprise({
   await progress.flushSave();
   return report;
 }
+
+/// Erreur d'une reprise faite au lancement, en attente d'être envoyée à
+/// Crashlytics (qui n'est prêt qu'après Firebase, donc après runApp).
+({Object error, StackTrace stack})? _pendingRepriseError;
+
+/// Reprise au lancement (sortie 2.0.0, B1) : une sauvegarde v1 inattendue ne
+/// doit jamais empêcher l'appli de démarrer. En cas d'erreur, la carte part
+/// telle qu'elle est, l'erreur est gardée pour Crashlytics, et la reprise sera
+/// retentée au lancement suivant (elle n'est marquée faite qu'à la fin, et ses
+/// étapes s'additionnent sans doublon). La sauvegarde v1 n'est jamais réécrite :
+/// une version corrigée pourra toujours tout recalculer à partir d'elle.
+Future<V1MigrationReport?> guardV1Reprise(Future<V1MigrationReport?> Function() run) async {
+  try {
+    return await run();
+  } catch (error, stack) {
+    _pendingRepriseError = (error: error, stack: stack);
+    return null;
+  }
+}
+
+/// L'erreur de reprise en attente (une seule fois), pour Crashlytics.
+({Object error, StackTrace stack})? takeV1RepriseError() {
+  final e = _pendingRepriseError;
+  _pendingRepriseError = null;
+  return e;
+}

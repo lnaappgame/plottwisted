@@ -196,9 +196,12 @@ Future<void> main() async {
   // Reprise de la progression v1 sur la carte (étude § 4.1), une seule fois,
   // avant toute énigme jouée sur la carte. La sauvegarde v1 n'est ni effacée
   // ni réécrite : la carte est calculée à partir d'elle. Sans données de carte
-  // ce lancement-ci, elle sera faite au suivant.
+  // ce lancement-ci, elle sera faite au suivant. Jamais bloquante : une erreur
+  // part à Crashlytics (voir _initBackgroundServices) et l'appli démarre.
   if (continentData != null && !mapProgress.v1Migrated) {
-    await runV1Reprise(game: gameState, progress: mapProgress, data: continentData, analytics: analytics);
+    final data = continentData;
+    await guardV1Reprise(
+        () => runV1Reprise(game: gameState, progress: mapProgress, data: data, analytics: analytics));
   }
 
   final purchaseService = PurchaseService();
@@ -309,6 +312,12 @@ Future<void> _initBackgroundServices({
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: false);
         return true;
       };
+      // Reprise v1 du lancement tombée en erreur (B1) : remontée ici, une fois.
+      final reprise = takeV1RepriseError();
+      if (reprise != null) {
+        unawaited(FirebaseCrashlytics.instance
+            .recordError(reprise.error, reprise.stack, reason: 'v1_reprise', fatal: false));
+      }
     } catch (_) {}
     // App Check : chaque appel Firestore porte une preuve qu'il vient du vrai
     // jeu installé depuis le store (Play Integrity sur Android, DeviceCheck
@@ -432,8 +441,11 @@ class CineDevinetteApp extends StatelessWidget {
         Provider.value(value: cloudSyncService),
         if (progressLeaderboard != null) ChangeNotifierProvider<ProgressLeaderboard>.value(value: progressLeaderboard!),
         ChangeNotifierProvider<MapProgress>(create: (_) => mapProgress ?? MapProgress()),
-        ProxyProvider<MapProgress, ContinentGame>(
-          update: (_, progress, previous) => previous ?? ContinentGame(progress, data: continentData),
+        // La langue du jeu suit le réglage : la carte anglaise masque les
+        // mini-zones fun sans question en anglais (sortie 2.0.0, B4).
+        ProxyProvider2<MapProgress, AppSettings, ContinentGame>(
+          update: (_, progress, settings, previous) =>
+              (previous ?? ContinentGame(progress, data: continentData))..locale = settings.locale,
         ),
       ],
       child: Consumer<AppSettings>(
