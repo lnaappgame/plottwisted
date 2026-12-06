@@ -166,6 +166,22 @@ void main() {
       expect(runner.startIndex, 1, reason: 'la première énigme non trouvée : la passée');
       await tearDownApp(tester);
     }
+    // 2 bis. La zone conseillée est une mini-zone fun (cas vu sur le OnePlus le 06/12).
+    {
+      final h = _Harness();
+      final fun = h.data.map.zones.firstWhere((z) => z.funKind == 'absurde' && h.data.riddlesOf(z.id).isNotEmpty);
+      h.completeZone(h.data.map.startZone);
+      h.completeZone(h.data.map.premiereZone!);
+      h.progress
+        ..setOpenAll(true)
+        ..lastZoneId = fun.id;
+      await pumpContinent(tester, h);
+      expect(h.continent.rules.recommendedZone(lastZoneId: h.progress.lastZoneId)?.id, fun.id);
+      final runner = await tapContinue(tester);
+      expect(runner.zone?.id, fun.id);
+      expect(runner.startIndex, 0);
+      await tearDownApp(tester);
+    }
     // 3. Tout est conquis : pas de bouton.
     {
       final h = _Harness();
