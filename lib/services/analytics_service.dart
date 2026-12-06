@@ -120,6 +120,11 @@ class AnalyticsService {
   Future<void> logMapRiddleSkip({required int zone, required String kind}) =>
       _log('map_riddle_skip', {'zone': zone, 'kind': kind});
 
+  /// Bouton « Continuer » du continent : droit à la prochaine énigme de la
+  /// zone conseillée.
+  Future<void> logMapContinue({required int zone, required int region}) =>
+      _log('map_continue', {'zone': zone, 'region': region});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 

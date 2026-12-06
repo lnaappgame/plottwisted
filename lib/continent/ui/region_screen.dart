@@ -26,7 +26,11 @@ import 'zone_sheet.dart';
 /// zone précédente pour la finir.
 class RegionScreen extends StatefulWidget {
   final int regionId;
-  const RegionScreen({super.key, required this.regionId});
+
+  /// Bouton « Continuer » du continent : zone dont la prochaine énigme s'ouvre
+  /// dès l'arrivée, sans passer par sa fiche (comme son bouton JOUER).
+  final int? continueZone;
+  const RegionScreen({super.key, required this.regionId, this.continueZone});
 
   /// Fond flouté des pages d'énigme de cette région (petite version du gros plan).
   static ImageProvider backgroundFor(int regionId) => regionBackdrop(regionId);
@@ -48,6 +52,7 @@ class _RegionScreenState extends State<RegionScreen> {
   /// Zone touchée avant d'aller dans une autre région (« ↩ » pour y revenir).
   int? _previousZone;
   bool _busy = false;
+  bool _continued = false;
 
   /// Zone qui joue son animation de conquête (une fois).
   int? _celebrate;
@@ -79,7 +84,22 @@ class _RegionScreenState extends State<RegionScreen> {
     await Future.wait([_continent.load(rootBundle), close.load(rootBundle)]);
     _close = close;
     await _refreshOverlays();
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    _continueIfAsked();
+  }
+
+  /// « Continuer » (continent) : la prochaine énigme de la zone demandée, une
+  /// seule fois, si elle est toujours jouable.
+  void _continueIfAsked() {
+    final id = widget.continueZone;
+    if (id == null || _continued) return;
+    _continued = true;
+    final z = _map.zoneById[id];
+    if (z == null || _game.hidden(z) || !_game.rules.zoneAccessible(z.id)) return;
+    final next = _game.nextUnsolved(z.id);
+    if (next == null) return;
+    _openZone(z, index: next.index);
   }
 
   void _onProgress() => _refreshOverlays();
@@ -126,6 +146,8 @@ class _RegionScreenState extends State<RegionScreen> {
   /// sinon les zones jouables de la région au centre de l'écran.
   Offset? _initialFocus() {
     final rules = _game.rules;
+    final asked = _map.zoneById[widget.continueZone ?? -1];
+    if (asked != null && asked.regionId == widget.regionId) return asked.label;
     final last = _map.zoneById[_progress.lastZoneId ?? -1];
     if (last != null && last.regionId == widget.regionId) return last.label;
     final open = _map.zonesOf(widget.regionId).where((z) => rules.openZones.contains(z.id)).toList();
@@ -190,11 +212,13 @@ class _RegionScreenState extends State<RegionScreen> {
     await _switchRegion(z.regionId);
   }
 
-  Future<void> _openZone(MapZone z) async {
+  /// Ouvre la fiche de la zone, puis l'énigme choisie. Avec [index]
+  /// (bouton « Continuer »), cette énigme directement, sans la fiche.
+  Future<void> _openZone(MapZone z, {int? index}) async {
     if (_busy) return;
     _busy = true;
     _progress.clearNewZone(z.id);
-    final index = await showModalBottomSheet<int>(
+    index ??= await showModalBottomSheet<int>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

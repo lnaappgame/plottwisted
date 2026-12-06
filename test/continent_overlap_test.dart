@@ -240,7 +240,7 @@ void main() {
       await tester.pump();
     }
     await _settle(tester);
-    const top = 39.0 + 56, bottom = 64.0;
+    const top = 39.0 + 56, bottom = kContinentBottomWithContinue; // bouton « Continuer » affiché
     final problems = <String>[];
     Future<void> check(String view) => _check(tester, problems, '$name / $view', topInset: top, bottomInset: bottom);
     await check('continent arrivée');

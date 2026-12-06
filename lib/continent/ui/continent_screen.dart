@@ -35,6 +35,11 @@ import 'web_test_panel.dart';
 /// 1,85 leurs étoiles. Un toucher de « + » zoome de 1,4 : le 1er palier.
 const List<double> kContinentZoomSteps = [1.2, 1.85];
 
+/// Bande du bas du continent (dp) quand le bouton « Continuer » est affiché
+/// au-dessus de la ligne « Prochaine région » (64 dp sans lui) : la carte et
+/// ses repères restent au-dessus.
+const double kContinentBottomWithContinue = 122;
+
 /// Accueil de Plot Twisted 2 : charge les données du Continent si besoin,
 /// puis montre la carte.
 class ContinentHome extends StatefulWidget {
@@ -162,7 +167,18 @@ class _ContinentScreenState extends State<ContinentScreen> {
     if (changed && mounted) setState(() {});
   }
 
-  Future<void> _enterRegion(MapRegion r, {bool animate = true}) async {
+  /// Bouton « Continuer » : droit à la prochaine énigme de la zone conseillée
+  /// (celle de la flèche « ICI »), comme le « Jouer » de l'accueil de la v1
+  /// (retour de Thierry, 06/12 : « revenir quand on veut »).
+  void _continue() {
+    final z = _game.rules.recommendedZone(lastZoneId: _progress.lastZoneId);
+    final r = z == null ? null : _game.data.map.regionById[z.regionId];
+    if (z == null || r == null || r.frame == null) return;
+    context.read<GameState>().analytics.logMapContinue(zone: z.id, region: r.id);
+    _enterRegion(r, continueZone: z.id);
+  }
+
+  Future<void> _enterRegion(MapRegion r, {bool animate = true, int? continueZone}) async {
     if (_entering) return;
     _entering = true;
     _progress.clearNewRegion(r.id);
@@ -171,7 +187,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
     await Navigator.of(context).push(PageRouteBuilder<void>(
       transitionDuration: Duration(milliseconds: animate ? 380 : 0),
       reverseTransitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (_, __, ___) => RegionScreen(regionId: r.id),
+      pageBuilder: (_, __, ___) => RegionScreen(regionId: r.id, continueZone: continueZone),
       transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
     ));
     if (!mounted) return;
@@ -396,6 +412,9 @@ class _ContinentScreenState extends State<ContinentScreen> {
     final rules = game.rules;
     final img = _layers.image;
     final steps = _coachIndex == null || img == null ? const <CoachStep>[] : _coachSteps();
+    // Zone de la flèche « ICI » et du bouton « Continuer » (null : tout est
+    // conquis dans les régions ouvertes).
+    final recommended = rules.recommendedZone(lastZoneId: progress.lastZoneId);
 
     return Scaffold(
       backgroundColor: const Color(0xFF11315D),
@@ -413,7 +432,9 @@ class _ContinentScreenState extends State<ContinentScreen> {
                 controller: _controller,
                 // Barre du haut (+ ruban « version de test » en interne).
                 topInset: MediaQuery.paddingOf(context).top + (kInternalBuild ? 72 : 56),
-                bottomInset: 64,
+                // Bas : la ligne « Prochaine région », et au-dessus le bouton
+                // « Continuer » quand il y a une zone à jouer.
+                bottomInset: recommended == null ? 64 : kContinentBottomWithContinue,
                 // Portrait : le continent remplit la hauteur utile (moins de mer
                 // vide) ; on glisse de gauche à droite, les îles hors champ sont
                 // signalées par des flèches au bord de l'écran.
@@ -443,7 +464,25 @@ class _ContinentScreenState extends State<ContinentScreen> {
                 },
               ),
             ),
-          Positioned(left: 12, right: 12, bottom: 12, child: SafeArea(top: false, child: _BottomHint(rules: rules))),
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: SafeArea(
+              top: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (img != null && recommended != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _ContinueButton(zone: recommended, data: data, rules: rules, onTap: _continue),
+                    ),
+                  _BottomHint(rules: rules),
+                ],
+              ),
+            ),
+          ),
           if (_coachIndex != null && steps.isNotEmpty)
             Positioned.fill(
               child: CoachOverlay(
@@ -719,6 +758,54 @@ class _TopBar extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bouton « Continuer » du continent : la prochaine énigme de la zone
+/// conseillée (flèche « ICI »), en un toucher.
+class _ContinueButton extends StatelessWidget {
+  final MapZone zone;
+  final ContinentData data;
+  final ContinentRules rules;
+  final VoidCallback onTap;
+  const _ContinueButton({required this.zone, required this.data, required this.rules, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = isEn(context) ? 'en' : 'fr';
+    final n = data.riddlesOf(zone.id).length;
+    return Center(
+      child: ElevatedButton(
+        key: const ValueKey('continentContinue'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.crimson,
+          elevation: 6,
+          padding: const EdgeInsets.fromLTRB(18, 8, 24, 8),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: AppColors.goldBright.withValues(alpha: 0.7)),
+          ),
+        ),
+        onPressed: onTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.play_arrow_rounded, size: 30, color: Color(0xFFECE3D2)),
+            const SizedBox(width: 6),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr(context, 'CONTINUER', 'CONTINUE'),
+                    style: AppTextStyles.display(size: 19, color: const Color(0xFFECE3D2))),
+                Text('${data.zoneName(zone, loc)} · ${rules.starsIn(zone.id)} / $n ★',
+                    style: AppTextStyles.body(size: 11, weight: FontWeight.w600, color: const Color(0xFFF3D9A0))),
+              ],
+            ),
+          ],
         ),
       ),
     );
