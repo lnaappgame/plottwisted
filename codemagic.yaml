@@ -61,6 +61,44 @@ workflows:
             --build-number=$NEXT \
             $REAL_ADS_FLAG \
             --export-options-plist=/Users/builder/export_options.plist
+      - name: Symboles iOS (dSYM) vers Crashlytics
+        script: |
+          # Correctif commun du studio (notes/studio/codemagic-dsym-spm.md) : sous
+          # Swift Package Manager (aucun Podfile), upload-symbols n'est plus dans
+          # ios/Pods ; on le cherche aussi dans DerivedData et build/ios.
+          # DSYM_REQUIRED=1 (workflow de production) : le build s'arrête AVANT
+          # l'envoi à App Store Connect si aucun dSYM ne part ; en TestFlight
+          # (pubs de test), un avertissement suffit.
+          UPLOAD=""
+          for ROOT in ios/Pods "$HOME/Library/Developer/Xcode/DerivedData" build/ios; do
+            [ -d "$ROOT" ] || continue
+            UPLOAD=$(find "$ROOT" -path "*Crashlytics*" -name upload-symbols -type f 2>/dev/null | head -1)
+            [ -n "$UPLOAD" ] && break
+          done
+          if [ -z "$UPLOAD" ]; then
+            if [ "${DSYM_REQUIRED:-0}" = 1 ]; then
+              echo "ERREUR : upload-symbols introuvable, symboles iOS non envoyés"
+              exit 1
+            fi
+            echo "ATTENTION : upload-symbols introuvable, symboles iOS non envoyés"
+            exit 0
+          fi
+          chmod +x "$UPLOAD"
+          echo "upload-symbols : $UPLOAD"
+          find build/ios/archive -name "*.dSYM" -type d > /tmp/dsyms.txt
+          SENT=0
+          while IFS= read -r DSYM; do
+            if "$UPLOAD" -gsp ios/Runner/GoogleService-Info.plist -p ios "$DSYM"; then
+              SENT=$((SENT + 1))
+            else
+              echo "ATTENTION : symboles non envoyés ($DSYM)"
+            fi
+          done < /tmp/dsyms.txt
+          echo "Symboles iOS envoyés à Crashlytics : $SENT dSYM sur $(wc -l < /tmp/dsyms.txt | tr -d ' ')"
+          if [ "$SENT" -eq 0 ] && [ "${DSYM_REQUIRED:-0}" = 1 ]; then
+            echo "ERREUR : aucun dSYM envoyé"
+            exit 1
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -88,6 +126,7 @@ workflows:
         APP_STORE_APPLE_ID: 6820246879
         REAL_ADS_FLAG: "--dart-define=REAL_ADS=true"
         BUILD_OFFSET: 1
+        DSYM_REQUIRED: 1
     scripts: *ios_signed_scripts
     artifacts:
       - build/ios/ipa/*.ipa
