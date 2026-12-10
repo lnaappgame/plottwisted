@@ -5,6 +5,7 @@ import '../models/joker.dart';
 import '../models/puzzle.dart';
 import '../services/app_settings.dart';
 import '../services/game_state.dart';
+import '../soiree/party_config.dart' show kSoireeModeEnabled;
 import '../theme/app_theme.dart';
 import '../widgets/joker_style.dart';
 
@@ -195,6 +196,11 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
       _ModeBlock(t.instrModeDefiTitle, t.instrModeDefiDesc, colors),
       const SizedBox(height: 16),
       _ModeBlock(t.instrModeMpTitle, t.instrModeMpDesc, colors),
+      // Mode Soirée (2.1.0) : français seulement, comme son île sur la carte.
+      if (kSoireeModeEnabled && Localizations.localeOf(context).languageCode != 'en') ...[
+        const SizedBox(height: 16),
+        _ModeBlock(t.instrModePartyTitle, t.instrModePartyDesc, colors),
+      ],
     ];
   }
 }

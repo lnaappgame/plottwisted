@@ -315,6 +315,8 @@
   "instrModeDefiDesc": "Un thème par jour (un « commun ») et toutes ses réponses affichées. Pour chaque indice, touche la bonne réponse le plus vite possible : chaque erreur ajoute 5 secondes. Un sans-faute et un chrono rapide rapportent des jokers.",
   "instrModeMpTitle": "⚔️ Multijoueur",
   "instrModeMpDesc": "Affronte un adversaire de ton niveau en 3 manches : le premier à trouver la réponse marque le point. Ton classement Elo évolue à chaque match ; 5 parties par jour.",
+  "instrModePartyTitle": "🎉 Mode Soirée",
+  "instrModePartyDesc": "Un jeu de plateau ciné à plusieurs, entre amis ou en famille : chacun sur son téléphone (on rejoint la soirée avec un code), ou un seul téléphone posé sur la table. 3 manches et une finale, environ 25 minutes ; un maître du jeu valide les réponses. On y entre par l'île de la Soirée, au sud de la carte.",
 
   "streakCalendarTitle": "📅 CALENDRIER DE SÉRIE",
   "streakCalendarSubtitle": "{streak} jour(s) d'affilée — jour {jour} sur {total}",

@@ -964,6 +964,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affronte un adversaire de ton niveau en 3 manches : le premier à trouver la réponse marque le point. Ton classement Elo évolue à chaque match ; 5 parties par jour.';
 
   @override
+  String get instrModePartyTitle => '🎉 Mode Soirée';
+
+  @override
+  String get instrModePartyDesc =>
+      'Un jeu de plateau ciné à plusieurs, entre amis ou en famille : chacun sur son téléphone (on rejoint la soirée avec un code), ou un seul téléphone posé sur la table. 3 manches et une finale, environ 25 minutes ; un maître du jeu valide les réponses. On y entre par l\'île de la Soirée, au sud de la carte.';
+
+  @override
   String get streakCalendarTitle => '📅 CALENDRIER DE SÉRIE';
 
   @override

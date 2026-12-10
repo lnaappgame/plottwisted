@@ -958,6 +958,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Face an opponent of your level over 3 rounds: the first to find the answer scores the point. Your Elo rating changes after each match; 5 games a day.';
 
   @override
+  String get instrModePartyTitle => '🎉 Party Mode';
+
+  @override
+  String get instrModePartyDesc =>
+      'A movie board game for friends and family: everyone on their own phone (join the party with a code), or one phone on the table. 3 rounds and a final, about 25 minutes; a game master checks the answers. Enter it from Party Island, south of the map.';
+
+  @override
   String get streakCalendarTitle => '📅 STREAK CALENDAR';
 
   @override
