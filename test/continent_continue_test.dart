@@ -149,6 +149,27 @@ void main() {
       expect(runner.startIndex, 0);
       await tearDownApp(tester);
     }
+    // 1 bis. Un doigt posé sur la carte pendant le zoom vers la région : le zoom
+    // s'arrête, mais l'énigme s'ouvre quand même (avant la 2.1.0, l'attente
+    // ne finissait jamais et plus aucune région ne s'ouvrait).
+    {
+      final h = _Harness();
+      await pumpContinent(tester, h);
+      await tester.tap(find.byKey(_continue));
+      await tester.pump(const Duration(milliseconds: 100)); // zoom en cours
+      final view = find.byKey(const ValueKey('continent-view'));
+      final gesture = await tester.startGesture(tester.getCenter(view) + const Offset(0, -150));
+      await tester.pump(const Duration(milliseconds: 20));
+      await gesture.moveBy(const Offset(40, 0));
+      await tester.pump(const Duration(milliseconds: 20));
+      await gesture.moveBy(const Offset(40, 0));
+      await tester.pump(const Duration(milliseconds: 20));
+      await gesture.up();
+      await _waitFor(tester, find.byType(RiddleRunner));
+      expect(find.byType(RiddleRunner), findsOneWidget, reason: 'zoom interrompu : l\'énigme s\'ouvre quand même');
+      expect(tester.widget<RiddleRunner>(find.byType(RiddleRunner)).zone?.id, h.data.map.startZone.id);
+      await tearDownApp(tester);
+    }
     // 2. Une énigme passée dans la zone en cours : « Continuer » y ramène.
     {
       final h = _Harness();

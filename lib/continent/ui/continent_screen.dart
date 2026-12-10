@@ -173,6 +173,9 @@ class _ContinentScreenState extends State<ContinentScreen> {
   void _continue() {
     final z = _game.rules.recommendedZone(lastZoneId: _progress.lastZoneId);
     final r = z == null ? null : _game.data.map.regionById[z.regionId];
+    // Trace locale (logcat, tag flutter) : un toucher « sans effet » sur le
+    // OnePlus le 06/12, non reproduit ; ce qui suit le dira s'il revient.
+    debugPrint('[continuer] zone=${z?.id} région=${r?.id} cadre=${r?.frame != null} en_cours=$_entering');
     if (z == null || r == null || r.frame == null) return;
     context.read<GameState>().analytics.logMapContinue(zone: z.id, region: r.id);
     _enterRegion(r, continueZone: z.id);

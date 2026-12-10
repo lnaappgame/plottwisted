@@ -374,7 +374,15 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
     _to = target;
     _anim.duration = duration;
     _curve = CurvedAnimation(parent: _anim, curve: Curves.easeInOutCubic);
-    await _anim.forward(from: 0);
+    try {
+      await _anim.forward(from: 0).orCancel;
+    } on TickerCanceled {
+      // Animation interrompue (doigt posé sur la carte, autre animation, carte
+      // fermée) : on rend quand même la main. Sans cela, l'appelant attendait
+      // pour toujours : plus aucune région ne s'ouvrait après un « Continuer »
+      // touché pendant que la carte bougeait, jusqu'au redémarrage du jeu.
+      return;
+    }
     _settled();
   }
 
