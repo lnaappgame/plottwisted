@@ -1912,7 +1912,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyLinkConnectedHelp =>
-      'Chaque joueur ouvre Plot Twisted sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !';
+      'Chaque joueur ouvre Plot Twist(ed) sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !';
 
   @override
   String get partyLinkSingleHelp =>
@@ -1972,7 +1972,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyRoomCodeHelp =>
-      'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.';
+      'Les autres joueurs ouvrent Plot Twist(ed), touchent l\'île de la Soirée sur la carte, puis « Rejoindre une soirée », et tapent ce code.';
 
   @override
   String get partyRoomQrHelp =>

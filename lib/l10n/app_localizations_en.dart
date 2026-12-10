@@ -1893,7 +1893,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyLinkConnectedHelp =>
-      'Each player opens Plot Twisted on their own phone and joins the party with a code. Needs internet (Wi-Fi or mobile data). Dice final!';
+      'Each player opens Plot Twist(ed) on their own phone and joins the party with a code. Needs internet (Wi-Fi or mobile data). Dice final!';
 
   @override
   String get partyLinkSingleHelp =>
@@ -1952,7 +1952,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyRoomCodeHelp =>
-      'The other players open Plot Twisted, then Party Mode, “Join a party”, and type this code.';
+      'The other players open Plot Twist(ed), tap Party Island on the map, then “Join a party”, and type this code.';
 
   @override
   String get partyRoomQrHelp =>

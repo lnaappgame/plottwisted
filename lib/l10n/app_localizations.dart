@@ -3274,7 +3274,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyLinkConnectedHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque joueur ouvre Plot Twisted sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !'**
+  /// **'Chaque joueur ouvre Plot Twist(ed) sur son téléphone et rejoint la soirée avec un code. Il faut internet (Wi-Fi ou 4G). Finale aux dés !'**
   String get partyLinkConnectedHelp;
 
   /// No description provided for @partyLinkSingleHelp.
@@ -3382,7 +3382,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyRoomCodeHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Les autres joueurs ouvrent Plot Twisted, puis Mode Soirée, « Rejoindre une soirée », et tapent ce code.'**
+  /// **'Les autres joueurs ouvrent Plot Twist(ed), touchent l\'île de la Soirée sur la carte, puis « Rejoindre une soirée », et tapent ce code.'**
   String get partyRoomCodeHelp;
 
   /// No description provided for @partyRoomQrHelp.
