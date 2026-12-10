@@ -39,7 +39,17 @@ class AnalyticsService {
   Future<void> logMultiplayerMatchResult({required String result, required int eloApres}) =>
       _log('multiplayer_match_result', {'result': result, 'elo_apres': eloApres});
 
-  Future<void> logAdWatched({required String type}) => _log('ad_watched', {'type': type});
+  Future<void> logAdWatched({required String type, String? placement}) =>
+      _log('ad_watched', {'type': type, if (placement != null) 'placement': placement});
+
+  /// Mode Soirée : issue de la pub d'une manche (shown, closed, failed,
+  /// skipped, timeout).
+  Future<void> logPartyAd({required int round, required String result}) =>
+      _log('party_ad', {'round': round, 'result': result});
+
+  /// Mode Soirée : une « page de pub (pour rire) » entre deux manches
+  /// (fausse pub humoristique, id de la pub). Ce n'est pas une pub AdMob.
+  Future<void> logPartyFakeAd({required String id}) => _log('party_fake_ad', {'id': id});
 
   /// Le joueur vient de terminer le tout dernier niveau du tout dernier
   /// monde disponible (Jeu principal) — pas de nouveau contenu à proposer
@@ -156,6 +166,31 @@ class AnalyticsService {
 
   /// Le joueur se retire du classement.
   Future<void> logLeaderboardLeave() => _log('leaderboard_leave', {});
+
+  // ─── Mode Soirée ───
+
+  /// Début d'une partie (ou d'une revanche). [mode] : 'single' (un seul
+  /// téléphone) ou 'connected' (salon en ligne, phase 2).
+  Future<void> logPartyStart({required String mode, required int teams, required int players, required bool family}) =>
+      _log('party_start', {'mode': mode, 'teams': teams, 'players': players, 'family': family ? 1 : 0});
+
+  /// Fin d'une manche : [round] de 1 à 3, 4 pour la finale.
+  Future<void> logPartyRound({required int round, required int seconds}) =>
+      _log('party_round', {'round': round, 'seconds': seconds});
+
+  /// Un joueur entre dans une soirée connectée ([via] : 'code' ; 'qr' quand
+  /// le QR code sera là). Une seule fois par joueur et par salon : un retour
+  /// après une coupure ne compte pas.
+  Future<void> logPartyJoin({required String via}) => _log('party_join', {'via': via});
+
+  /// Fin d'une partie, envoyée en quittant l'écran de fin : [rematch] vrai
+  /// si les joueurs ont choisi « Revanche ? ».
+  Future<void> logPartyEnd({required int seconds, required bool rematch}) =>
+      _log('party_end', {'seconds': seconds, 'rematch': rematch ? 1 : 0});
+
+  /// Un partage lancé depuis le jeu ([content] : 'party_score' pour le
+  /// score d'une soirée).
+  Future<void> logShare({required String content}) => _log('share', {'content': content});
 
   // ─── Envoi, avec mise en mémoire avant la réponse au consentement ───
 

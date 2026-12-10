@@ -8,6 +8,7 @@ import '../services/app_settings.dart';
 import '../services/game_state.dart';
 import '../services/progress_leaderboard.dart';
 import '../services/streak_state.dart';
+import '../soiree/party_config.dart' show kSoireeModeEnabled;
 import '../theme/app_theme.dart';
 import '../widgets/avatar_view.dart';
 import '../widgets/clapper_transition.dart';
@@ -21,6 +22,7 @@ import 'multiplayer_screen.dart';
 import 'progress_leaderboard_screen.dart';
 import 'settings_screen.dart';
 import 'shop_screen.dart';
+import 'soiree_setup_screen.dart';
 import 'instructions_screen.dart';
 import 'streak_calendar_screen.dart';
 
@@ -312,6 +314,19 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: Text(t.homeMultiplayer, style: modeText),
                             ),
                           ),
+                          if (kSoireeModeEnabled) ...[
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                key: const ValueKey('homeParty'),
+                                onPressed: () => _enterMode(() => Navigator.of(context)
+                                    .push(MaterialPageRoute(builder: (_) => const SoireeSetupScreen()))),
+                                style: modeStyle,
+                                child: Text(t.homeParty, style: modeText),
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,

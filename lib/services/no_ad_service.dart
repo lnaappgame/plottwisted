@@ -33,8 +33,16 @@ class NoAdService extends AdService {
   void prepareForcedAd() {}
 
   @override
-  Future<void> showForcedAd() async {
+  Future<void> showForcedAd({String? placement}) async {
     forcedRequested++;
+  }
+
+  /// Mode Soirée : aucune pub ici, la manche 2 continue tout de suite (la
+  /// version web montre sa propre fausse pub, voir soiree_room_screen).
+  @override
+  Future<String> showPartyAd() async {
+    forcedRequested++;
+    return 'skipped';
   }
 
   @override

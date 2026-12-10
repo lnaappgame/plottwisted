@@ -315,7 +315,7 @@ class AdService {
   /// sinon le niveau suivant démarre sans pub cette fois-ci (aucune attente,
   /// aucun blocage maison de secours) et un chargement part pour la
   /// prochaine occasion.
-  Future<void> showForcedAd() async {
+  Future<void> showForcedAd({String? placement}) async {
     if (isCurrentlyAdFree || !_canRequest || adsHeld || clickGuard.interstitialsBlocked) return;
     final ad = _interstitialAd;
     if (ad == null) {
@@ -349,7 +349,23 @@ class AdService {
       return;
     }
     await completer.future;
-    analytics.logAdWatched(type: 'interstitial');
+    analytics.logAdWatched(type: 'interstitial', placement: placement);
+  }
+
+  /// Pub du mode Soirée (manche 2, placement `party_r2`) : mêmes règles que les
+  /// autres interstitielles (consentement, « sans pub », pub déjà prête, jamais
+  /// d'attente). Renvoie `shown` (vue et fermée), `skipped` (sans pub, pas de
+  /// consentement, pubs retenues au premier lancement, trop de clics
+  /// aujourd'hui, web ou tests) ou `failed` (aucune pub prête : un chargement
+  /// part pour la prochaine fois).
+  Future<String> showPartyAd() async {
+    if (isCurrentlyAdFree || !_canRequest || adsHeld || clickGuard.interstitialsBlocked) return 'skipped';
+    if (_interstitialAd == null) {
+      prepareForcedAd();
+      return 'failed';
+    }
+    await showForcedAd(placement: 'party_r2');
+    return 'shown';
   }
 
   /// Pub à récompense pour le bouton "Gagner un joker". Affichée seulement si

@@ -2,11 +2,26 @@
     <!-- Rappels locaux (Défi du jour, L'énigme de la semaine) — obligatoire
          à partir d'Android 13 (API 33), demandée explicitement au runtime. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Mode Soirée : scan du QR code d'une soirée (mobile_scanner, qui la
+         déclare aussi). Demandée seulement au toucher de « Scanner le QR
+         code » ; facultative pour le Play Store : les appareils sans caméra
+         tapent le code. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- La permission CAMERA sous-entend aussi l'autofocus « obligatoire » : sans
+         cette ligne, Play cacherait le jeu aux appareils sans autofocus. -->
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <application
         android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:appCategory="game">
+        <!-- Mode Soirée : modèle ML Kit de lecture des QR codes fourni par les
+             services Google Play et téléchargé dès l'installation (voir
+             dev.steenbakker.mobile_scanner.useUnbundled dans gradle.properties). -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -62,6 +62,11 @@
 	     en.lproj / fr.lproj/InfoPlist.strings. -->
 		<key>NSUserTrackingUsageDescription</key>
 		<string>This lets us show you more relevant ads and keep the game free.</string>
+		<!-- Mode Soirée : scan du QR code d'une soirée (mobile_scanner). La caméra
+	     n'est demandée qu'au toucher de « Scanner le QR code ». Texte par
+	     défaut (anglais) ; traductions dans en.lproj / fr.lproj/InfoPlist.strings. -->
+		<key>NSCameraUsageDescription</key>
+		<string>The camera is only used to scan a party's QR code in Party Mode. No pictures are saved.</string>
 		<!-- SKAdNetwork : Google (cstr6suwn9) et les acheteurs tiers d'AdMob, liste complète de
 		     https://developers.google.com/admob/ios/3p-skadnetworks (mise à jour du 30/01/2026,
 		     50 identifiants, recopiés de Faisceau 411fa45). Règle du studio (C7) : même liste dans tous les jeux. -->

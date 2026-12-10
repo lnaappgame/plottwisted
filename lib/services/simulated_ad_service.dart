@@ -31,7 +31,7 @@ class SimulatedAdService extends NoAdService {
   }
 
   @override
-  Future<void> showForcedAd() async {
+  Future<void> showForcedAd({String? placement}) async {
     forcedRequested++;
     if (isCurrentlyAdFree) return;
     await _show(

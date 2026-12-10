@@ -34,9 +34,25 @@ void main() {
     // La source reste dans ce que la page du lien accepte : [a-z0-9_-], 20 caractères au plus.
     for (final s in [ShareService.sourceLevel, ShareService.sourceDefi, ShareService.sourceEnigme,
         ShareService.sourceDuel, ShareService.sourceAskFriend, ShareService.sourceAskFriendEnigme,
-        ShareService.sourceInvite, ShareService.sourceEvent, ShareService.sourceAdvent]) {
+        ShareService.sourceInvite, ShareService.sourceEvent, ShareService.sourceAdvent,
+        ShareService.sourceParty]) {
       expect(RegExp(r'^[a-z0-9_-]{1,20}$').hasMatch(s), isTrue, reason: s);
     }
+  });
+
+  test('score d\'une soirée : classement avec médailles, égalités au même rang', () {
+    final ranking = ShareService.partyRanking([
+      (name: 'Les Bleus', score: 14, rank: 1),
+      (name: 'Les Rouges', score: 14, rank: 1),
+      (name: 'Les Verts', score: 9, rank: 3),
+      (name: 'Les Jaunes', score: 2, rank: 4),
+    ]);
+    expect(ranking, '🥇 Les Bleus · 14\n🥇 Les Rouges · 14\n🥉 Les Verts · 9\n4. Les Jaunes · 2');
+    final link = ShareService.link(ShareService.sourceParty);
+    final fr = AppLocalizationsFr().partyShareText(4, ranking, link);
+    expect(fr, startsWith('🎉 Soirée Plot Twist(ed) · 4 équipes\n🥇 Les Bleus · 14'));
+    expect(fr, endsWith(link));
+    expect(AppLocalizationsEn().partyShareText(2, ranking, link), contains('party night · 2 teams'));
   });
 
   test('« Demander à un ami » ne révèle jamais le titre', () {

@@ -29,6 +29,7 @@ class ShareService {
   static const sourceInvite = 'p-invit';
   static const sourceEvent = 'p-halloween';
   static const sourceAdvent = 'p-avent';
+  static const sourceParty = 'p-soiree';
 
   static String link(String source) => '$_base?s=$source';
 
@@ -91,6 +92,17 @@ class ShareService {
   /// la semaine de sortie du jeu (lundi 19/10/2026, UTC).
   static int enigmeWeekNumber(DateTime weekStart) =>
       max(1, weekStart.toUtc().difference(DateTime.utc(2026, 10, 19)).inDays ~/ 7 + 1);
+
+  /// Classement d'une soirée, une ligne par équipe dans l'ordre :
+  /// « 🥇 Les Rouges · 24 ». [rank] : 1 = premier (égalités au même rang).
+  static String partyRanking(List<({String name, int score, int rank})> teams) => teams
+      .map((t) => '${switch (t.rank) {
+            1 => '🥇',
+            2 => '🥈',
+            3 => '🥉',
+            _ => '${t.rank}.',
+          }} ${t.name} · ${t.score}')
+      .join('\n');
 
   static String colorEmoji(NameColor c) => switch (c) {
         NameColor.green => '🟢',
