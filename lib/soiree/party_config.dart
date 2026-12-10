@@ -2,9 +2,9 @@
 /// joueurs, équipes et maître du jeu.
 library;
 
-/// Entrée « 🎉 Mode Soirée » de l'accueil. Allumée sur la branche `soiree`
-/// pour le test web ; à remettre à false avant toute version des stores qui
-/// ne doit pas encore contenir le mode (sortie prévue en 1.0.17).
+/// Mode Soirée allumé : l'île de la Soirée sur la carte du continent (2.1.0,
+/// en français seulement) et l'ancienne entrée « 🎉 Mode Soirée » de
+/// l'accueil v1. Mettre false pour une version des stores sans le mode.
 const bool kSoireeModeEnabled = true;
 
 /// Famille : plus de dessins animés et de films récents, vrais noms dans les

@@ -527,6 +527,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
     // Îles : des points de la carte (elles suivent glissement, zoom et
     // inclinaison) ; hors champ, une flèche au bord de l'écran les signale.
     for (final island in data.islands) {
+      if (!islandVisible(context, island)) continue;
       final status = islandStatus(context, island);
       out.add(MapMarker(
         key: ValueKey('island-${island.id}'),

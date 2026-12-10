@@ -6,6 +6,7 @@ import '../../screens/advent_calendar_screen.dart';
 import '../../screens/defi_screen.dart';
 import '../../screens/enigme_screen.dart';
 import '../../screens/multiplayer_screen.dart';
+import '../../screens/soiree_setup_screen.dart';
 import '../../services/app_settings.dart';
 import '../../services/defi_service.dart';
 import '../../services/defi_state.dart';
@@ -13,6 +14,7 @@ import '../../services/enigme_service.dart';
 import '../../services/enigme_state.dart';
 import '../../services/game_state.dart';
 import '../../services/internal_build.dart';
+import '../../soiree/party_config.dart' show kSoireeModeEnabled;
 import '../../theme/app_theme.dart';
 import '../../widgets/clapper_transition.dart';
 import '../../widgets/blurred_backdrop.dart';
@@ -103,9 +105,36 @@ IslandStatus islandStatus(BuildContext context, MapIsland island) {
                 'Advent: $toPlay door${toPlay > 1 ? 's' : ''} to open')
             : tr(context, 'Calendrier de l\'Avent', 'Advent calendar'),
       );
+    case 'soiree':
+      // Mode Soirée (2.1.0) : un jeu de plateau à plusieurs. Pas de pastille
+      // (rien n'« attend » le joueur) ; la soirée de Noël s'annonce dès
+      // qu'elle s'ouvre.
+      return IslandStatus(
+        actionable: false,
+        locked: false,
+        subtitle: christmasPartyIsNew(now)
+            ? tr(context, 'Nouveau : soirée de Noël', 'New: Christmas evening')
+            : tr(context, 'Jeu à plusieurs', 'Play together'),
+      );
     default:
       return IslandStatus(actionable: false, locked: true, subtitle: tr(context, 'Bientôt', 'Soon'));
   }
+}
+
+/// La soirée de Noël du mode Soirée s'ouvre le 18 décembre ; l'île l'annonce
+/// jusqu'au 6 janvier.
+bool christmasPartyIsNew(DateTime now) {
+  final start = DateTime(2026, 12, 18);
+  final end = DateTime(2027, 1, 7);
+  return !now.isBefore(start) && now.isBefore(end);
+}
+
+/// Îles montrées sur la carte. L'île de la Soirée n'existe qu'en français :
+/// le contenu du mode Soirée (pitchs, questions, thèmes, finales) n'a pas
+/// encore de version anglaise.
+bool islandVisible(BuildContext context, MapIsland island) {
+  if (island.id == 'soiree') return kSoireeModeEnabled && !isEn(context);
+  return true;
 }
 
 /// Toucher une île : le mode de la v1 correspondant (ou « bientôt »).
@@ -139,6 +168,8 @@ void openIsland(BuildContext context, MapIsland island) {
             tr(context, 'Les grands événements (Noël, Oscars, Halloween…) accosteront ici.',
                 'Big events (Christmas, Oscars, Halloween…) will land here.'));
       }
+    case 'soiree':
+      push(const SoireeSetupScreen());
     case 'frise':
       _soon(context, island,
           tr(context, 'Remonte le temps de décennie en décennie : bientôt.',
