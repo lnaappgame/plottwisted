@@ -191,7 +191,7 @@ class _RegionScreenState extends State<RegionScreen> {
     }
     if (!rules.zoneAccessible(z.id)) {
       showMapToast(context, tr(context, 'Terre dans la brume', 'Land in the mist'),
-          tr(context, 'Conquiers une zone voisine pour la découvrir.', 'Conquer a neighbouring zone to discover it.'));
+          tr(context, 'Conquiers une zone voisine pour la découvrir.', 'Conquer a neighboring zone to discover it.'));
       return;
     }
     if (z.regionId != _regionId) {
@@ -449,7 +449,7 @@ class _RegionScreenState extends State<RegionScreen> {
                     ),
                     child: Text(
                         tr(context, 'Touche une zone · glisse vers les régions voisines',
-                            'Tap a zone · drag to the neighbouring regions'),
+                            'Tap a zone · drag to the neighboring regions'),
                         style: AppTextStyles.body(size: 11.5, weight: FontWeight.w600, color: const Color(0xFFECE3D2))),
                   ),
                 ),

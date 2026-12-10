@@ -187,20 +187,27 @@ void main() {
       expect(runner.startIndex, 1, reason: 'la première énigme non trouvée : la passée');
       await tearDownApp(tester);
     }
-    // 2 bis. La zone conseillée est une mini-zone fun (cas vu sur le OnePlus le 06/12).
+    // 2 bis. Juste à côté d'une mini-zone fun pas encore commencée (cas vu sur le
+    // OnePlus le 06/12) : « Continuer » mène à de vraies énigmes (2.1.0) ; une
+    // fois le quiz commencé, il y ramène.
     {
       final h = _Harness();
-      final fun = h.data.map.zones.firstWhere((z) => z.funKind == 'absurde' && h.data.riddlesOf(z.id).isNotEmpty);
+      final fun = h.data.map.zones.firstWhere((z) => z.funKind == 'absurde' && h.data.riddlesOf(z.id).length > 1);
       h.completeZone(h.data.map.startZone);
       h.completeZone(h.data.map.premiereZone!);
       h.progress
         ..setOpenAll(true)
         ..lastZoneId = fun.id;
+      final notFun = h.continent.rules.recommendedZone(lastZoneId: h.progress.lastZoneId);
+      expect(notFun, isNotNull);
+      expect(notFun!.isFun, isFalse, reason: 'quiz fun pas commencé : de vraies énigmes d\'abord');
+      // Le quiz commencé (une question trouvée) : on le finit.
+      h.progress.setStatus(h.data.riddlesOf(fun.id).first.key, RiddleStatus.found);
       await pumpContinent(tester, h);
       expect(h.continent.rules.recommendedZone(lastZoneId: h.progress.lastZoneId)?.id, fun.id);
       final runner = await tapContinue(tester);
       expect(runner.zone?.id, fun.id);
-      expect(runner.startIndex, 0);
+      expect(runner.startIndex, 1);
       await tearDownApp(tester);
     }
     // 3. Tout est conquis : pas de bouton.

@@ -222,7 +222,12 @@ class ContinentRules {
       final z = map.zoneById[id]!;
       if (inRegion != null && z.regionId != inRegion) continue;
       // Une zone déjà commencée passe devant (on finit ce qu'on commence).
-      final d = (z.top - from).distance - (touched.contains(id) ? 10000 : 0);
+      // Une mini-zone fun pas encore commencée passe derrière les vraies
+      // énigmes : « Continuer » et la flèche « ICI » ne mènent à un quiz fun
+      // que s'il ne reste rien d'autre d'ouvert (retour de Thierry, 06/12 :
+      // les « Titres absurdes », « bof »).
+      final started = touched.contains(id);
+      final d = (z.top - from).distance - (started ? 10000 : 0) + (z.isFun && !started ? 5000 : 0);
       if (d < bestD) {
         bestD = d;
         best = z;
