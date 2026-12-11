@@ -301,7 +301,7 @@
       Phone: +33 6 19 56 21 68 — Contact: lna.app.game@gmail.com<br>
       SIRET (French business ID): 790 346 076 00025<br>
       EU VAT number: FR 19790346076
-      <span class="updated">Last updated: November 22, 2026 (English translation: November 22, 2026)</span>
+      <span class="updated">Last updated: December 11, 2026 (English translation: December 11, 2026)</span>
     </div>
 
     <details class="toc">
@@ -374,8 +374,11 @@
     <p><strong>Reminders.</strong> If you accept them, the app schedules reminders on your phone (Daily Challenge, Weekly Puzzle and, in December, Advent calendar boxes). Everything happens on your device: no data is sent for this. You can stop them at any time in your phone's settings.</p>
     <p><strong>Rating requests.</strong> From time to time, the app may show the Google Play or App Store rating window. Your rating and review go directly to the store, under its own rules; LNA App does not receive them together with your identity.</p>
 
-    <h3>2.9 What we do not do</h3>
-    <p>LNA App does not sell any data to third parties, does not use any analytics or ad-targeting tool other than those listed above (Google AdMob, Firebase), does not use the data described in sections 2.2 to 2.4 for any purpose other than the one it was collected for, and has no access to your contacts, photos, precise location or any other data on your device not mentioned in this policy.</p>
+    <h3>2.9 Party Mode (multiplayer board game)</h3>
+    <p>With <strong>one phone</strong>, the whole game stays on your device: nothing is sent. With <strong>everyone on their own phone</strong>, players meet in an online room (Firebase Firestore), linked to the anonymous technical identifier described in section 2.2. The room stores the <strong>first name</strong> each player types, team names and colors, each player's role and the progress of the game (answers, buzzer, scores). This information is <strong>visible to the other players in the same room</strong>, which can only be joined with its code or QR code. It is <strong>automatically deleted about 25 hours</strong> after the game. Type a first name or a nickname, never your full name. <strong>The camera</strong> is only used to read a party's QR code, when you tap “Scan the QR code”: no picture is stored or sent.</p>
+
+    <h3>2.10 What we do not do</h3>
+    <p>LNA App does not sell any data to third parties, does not use any analytics or ad-targeting tool other than those listed above (Google AdMob, Firebase), does not use the data described in sections 2.2 to 2.4 and 2.9 for any purpose other than the one it was collected for, and has no access to your contacts, photos, camera (except to read a party's QR code, section 2.9), precise location or any other data on your device not mentioned in this policy.</p>
 
     <h2 id="c3">3. Legal basis and purposes</h2>
     <ul>
@@ -385,10 +388,11 @@
       <li>Technical diagnostics (Crashlytics) and server protection (App Check, section 2.4) are based on LNA App's legitimate interest in fixing malfunctions and protecting its servers.</li>
       <li>Personalized ads (section 2.5) are based on your <strong>consent</strong>, collected through the tool mentioned in that section; you can refuse it without losing access to the game (non-personalized ads may then be shown).</li>
       <li>In-app purchases (section 2.6) are based on the performance of the contract concluded at the time of purchase.</li>
+      <li>Online Party Mode (section 2.9) is based on the performance of the service you request by creating or joining a party.</li>
     </ul>
 
     <h2 id="c4">4. Recipients of the data</h2>
-    <p>The recipients of the data described above are: <strong>Google</strong> (for Firebase — Authentication, Firestore, Analytics, Crashlytics, App Check; AdMob for advertising; Google Play for purchases and Google Sign-In) and <strong>Apple</strong> (App Store, for purchases on iOS), each strictly within the scope of the services described above. No data is sold or passed on to any other third party. Your nickname is also visible to other players in Multiplayer mode and, if you choose to appear on it, on the player leaderboard (section 2.3).</p>
+    <p>The recipients of the data described above are: <strong>Google</strong> (for Firebase — Authentication, Firestore, Analytics, Crashlytics, App Check; AdMob for advertising; Google Play for purchases and Google Sign-In) and <strong>Apple</strong> (App Store, for purchases on iOS), each strictly within the scope of the services described above. No data is sold or passed on to any other third party. Your nickname is also visible to other players in Multiplayer mode and, if you choose to appear on it, on the player leaderboard (section 2.3); in Party Mode, your first name is visible to the players in the same room (section 2.9).</p>
 
     <h2 id="c5">5. Transfers outside the European Union</h2>
     <p>Google and Apple may process some data, in particular data related to Firebase and AdMob, outside the European Union (in particular in the United States). These transfers rely on the safeguards provided by these companies (including the European Commission's standard contractual clauses). See their respective privacy policies for more details: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> for Google, <a href="https://www.apple.com/legal/privacy/en-ww/" target="_blank" rel="noopener">apple.com/legal/privacy</a> for Apple.</p>
@@ -400,6 +404,7 @@
       <li>Leaderboard and Multiplayer round results, nickname included (section 2.3), are kept for at most <strong>24 months</strong> after the week or game concerned, then deleted from our servers.</li>
       <li>The nickname and progress shown on the player leaderboard (section 2.3) are kept for as long as you appear on it, and for at most <strong>24 months</strong> after your last progress; they are deleted as soon as you leave the leaderboard.</li>
       <li>Usage measurement data linked to a device (Firebase Analytics, section 2.4) is kept for <strong>14 months</strong>, and crash reports (Crashlytics) for <strong>90 days</strong>, then deleted automatically.</li>
+      <li>The data of a Party Mode room (first names, teams, progress of the game, section 2.9) is automatically deleted about <strong>25 hours</strong> after it is written.</li>
       <li>Data processed by Google for AdMob or Google Play is kept for the periods set by Google.</li>
     </ul>
 
@@ -444,7 +449,7 @@
       SIRET (French business ID): 790 346 076 00025<br>
       EU VAT number: FR 19790346076<br>
       Publication director: Damien Ellena
-      <span class="updated">Last updated: November 22, 2026 (English translation: November 22, 2026)</span>
+      <span class="updated">Last updated: December 11, 2026 (English translation: December 11, 2026)</span>
     </div>
 
     <details class="toc">
@@ -542,6 +547,7 @@
     <p><strong>Weekly Puzzle.</strong> The User's solving time and their ranking relative to the other players of the same week are sent to and kept on the Publisher's Firebase servers, associated with an anonymous technical identifier (and not with a personal identity), in order to calculate and display a shared leaderboard. This leaderboard is reset every week; a personal history of past results remains available locally on the User's device.</p>
     <p><strong>Multiplayer.</strong> This mode does not connect two players in real time: it compares the User's performance with a reference time, which may come from a game actually recorded by another player at a different time, or from a generic calibration time when the real data available for a given puzzle is insufficient. The result of each round played by the User (time, win/loss) is kept on the Publisher's servers to feed this mechanism for the benefit of all players, together with the User's nickname (section 7), which is shown as the opponent's name to players who later race against this reference time. This data is kept for at most 24 months.</p>
     <p><strong>Player leaderboard (optional).</strong> If the User chooses to appear on it, their nickname and progress (number of levels solved, shown as “world-level”) are stored on the Publisher's servers and visible to all players. The User may leave it at any time (“Leave” on the leaderboard screen, or “Leave the leaderboard” in the settings): their nickname and progress are then erased. This data is kept for at most 24 months after the last progress.</p>
+    <p><strong>Party Mode.</strong> With everyone on their own phone, the host creates an online room that the other players join with its code or QR code. First names, teams and the progress of the game are shared among the players in the room and automatically deleted about 25 hours after the game. Answers are checked by the game master; the Publisher does not referee games. The User undertakes not to enter any abusive content, or content infringing the rights of others, in first names and team names.</p>
     <p>The User undertakes not to artificially manipulate these mechanisms (automation, exploitation of technical flaws) in order to distort a leaderboard or obtain an undue advantage; the Publisher reserves the right to remove from a leaderboard any result obviously obtained fraudulently.</p>
     <p>These features require an active internet connection and are not available offline. The number of daily Multiplayer games may be limited, with the option of getting extra games by watching optional ads.</p>
 
