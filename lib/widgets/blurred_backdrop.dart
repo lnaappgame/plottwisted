@@ -21,15 +21,20 @@ class BlurredBackdropScaffold extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         ColoredBox(color: light ? const Color(0xFFF2EDE1) : const Color(0xFF0C0906)),
-        RepaintBoundary(
-          child: ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7, tileMode: TileMode.clamp),
-            child: Image(
-              image: image,
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.low,
-              gaplessPlayback: true,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        // Le flou déborde de son cadre (environ 3 sigma) : sur iPad, il teintait le bord des bandes sombres de part et
+        // d'autre de la colonne de 520 points. Coupé net ici ; rien ne change sur téléphone (le débord y sortait de
+        // l'écran).
+        ClipRect(
+          child: RepaintBoundary(
+            child: ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7, tileMode: TileMode.clamp),
+              child: Image(
+                image: image,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.low,
+                gaplessPlayback: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
             ),
           ),
         ),
