@@ -262,7 +262,19 @@ class AnalyticsService {
     } catch (_) {}
   }
 
-  Future<void> _log(String name, Map<String, Object> params) async {
+  /// Paramètres déclarés (ou prévus) en dimensions personnalisées de GA4 : ils partent en texte, sous le même nom.
+  /// Un nombre y donne « (not set) » : relevé du 20/11, « Monde » et « Niveau » vides sur tous les level_completed.
+  /// Déclarés par PT prime : world, level (14/11), step, joined, seconds (p90) ; prévus pour la carte : region, zone.
+  /// Les autres nombres (stars, attempts, solved…) restent des nombres, pour des métriques.
+  static const dimensionParams = {'world', 'level', 'step', 'joined', 'seconds', 'region', 'zone'};
+
+  static Map<String, Object> asDimensions(Map<String, Object> params) => {
+        for (final MapEntry(:key, :value) in params.entries)
+          key: dimensionParams.contains(key) && value is num ? '$value' : value,
+      };
+
+  Future<void> _log(String name, Map<String, Object> rawParams) async {
+    final params = asDimensions(rawParams);
     if (!(supportedOverride ?? _supported)) return;
     if (isReservedName(name)) return;
     if (!_consentDecided) {

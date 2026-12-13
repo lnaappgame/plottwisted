@@ -23,11 +23,25 @@ void main() {
   test('defi_completed : bonus envoyé en 1 ou 0, jamais en booléen', () async {
     await service.logDefiCompleted(bonus: true, seconds: 42);
     await settle();
-    expect(sent['defi_completed'], {'bonus': 1, 'seconds': 42});
+    expect(sent['defi_completed'], {'bonus': 1, 'seconds': '42'});
 
     await service.logDefiCompleted(bonus: false, seconds: 7);
     await settle();
-    expect(sent['defi_completed'], {'bonus': 0, 'seconds': 7});
+    expect(sent['defi_completed'], {'bonus': 0, 'seconds': '7'});
+  });
+
+  test('dimensions GA4 en texte (sinon « (not set) »), métriques en nombres', () async {
+    await service.logLevelCompleted(world: 12, level: 5, difficulty: 'hard');
+    await service.logTutorialStep(step: 3, stepName: 'jokers');
+    await service.logLeaderboardOpen(rankBucket: 'top10', joined: true);
+    await service.logMapZoneConquered(zone: 41, region: 3, kind: 'pictos', stars: 87);
+    await service.logMapStoryboard(zone: 41, film: 'alien', result: 'found', attempts: 2);
+    await settle();
+    expect(sent['level_completed'], {'world': '12', 'level': '5', 'difficulty': 'hard'});
+    expect(sent['tutorial_step'], {'step': '3', 'step_name': 'jokers'});
+    expect(sent['leaderboard_open'], {'rank_bucket': 'top10', 'joined': '1'});
+    expect(sent['map_zone_conquered'], {'zone': '41', 'region': '3', 'kind': 'pictos', 'stars': 87});
+    expect(sent['map_storyboard'], {'zone': '41', 'film': 'alien', 'result': 'found', 'attempts': 2});
   });
 
   test('aucun événement n\'envoie de booléen (texte ou nombre seulement)', () async {
@@ -64,7 +78,7 @@ void main() {
       expect(sent['defi_completed']!['bonus'], flag ? 1 : 0);
       expect(sent[kAdventCaseSolvedEvent]!['on_time'], flag ? 1 : 0);
       expect(sent['wheel_spin']!['after_ad'], flag ? 1 : 0);
-      expect(sent['leaderboard_open']!['joined'], flag ? 1 : 0);
+      expect(sent['leaderboard_open']!['joined'], flag ? '1' : '0', reason: 'dimension GA4 : en texte');
     }
   });
 }

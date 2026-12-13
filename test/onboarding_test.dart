@@ -149,7 +149,7 @@ void main() {
         for (final e in events)
           if (e.name == 'tutorial_step') (e.params['step'], e.params['step_name'])
       ];
-      expect(steps, [(1, 'launch'), (2, 'puzzle_1_shown'), (3, 'first_letter')]);
+      expect(steps, [('1', 'launch'), ('2', 'puzzle_1_shown'), ('3', 'first_letter')]); // dimensions GA4 : en texte
     });
 
     test('1re réussite, puis les 4 niveaux : tutorial_complete {seconds}, pubs de nouveau permises', () async {
@@ -178,11 +178,11 @@ void main() {
       expect(s.ads.adsHeld, isFalse);
       final complete = events.where((e) => e.name == 'tutorial_complete').toList();
       expect(complete.length, 1);
-      expect(complete.single.params['seconds'], 95);
+      expect(complete.single.params['seconds'], '95');
       expect(
           [for (final e in events) if (e.name == 'tutorial_step') e.params['step_name']],
           ['launch', 'puzzle_1_shown', 'first_letter', 'first_success', 'puzzle_2_shown', 'puzzle_3_shown', 'puzzle_4_shown']);
-      expect([for (final e in events) if (e.name == 'level_start') e.params['level']], [1, 2, 3, 4]);
+      expect([for (final e in events) if (e.name == 'level_start') e.params['level']], ['1', '2', '3', '4']);
     });
 
     test('quitter et revenir ne remesure pas les étapes déjà passées (sauvegarde)', () async {
@@ -213,11 +213,11 @@ void main() {
       expect(s.ads.adsHeld, isFalse);
       expect(s.game.worldIndex, 1);
       final skip = events.firstWhere((e) => e.name == 'tutorial_skip');
-      expect(skip.params['seconds'], 12);
+      expect(skip.params['seconds'], '12');
       final abandon = events.firstWhere((e) => e.name == 'level_abandon');
       expect(abandon.params['reason'], 'skip_tutorial');
-      expect(abandon.params['world'], 0);
-      expect(abandon.params['level'], 1);
+      expect(abandon.params['world'], '0');
+      expect(abandon.params['level'], '1');
       expect(names(), isNot(contains('tutorial_complete')));
     });
   });
@@ -231,9 +231,9 @@ void main() {
     await flush();
     final abandon = events.firstWhere((e) => e.name == 'level_abandon');
     expect(abandon.params['reason'], 'postpone');
-    expect(abandon.params['level'], 1);
+    expect(abandon.params['level'], '1');
     // Le niveau suivant démarre.
-    expect([for (final e in events) if (e.name == 'level_start') e.params['level']], [1, 2]);
+    expect([for (final e in events) if (e.name == 'level_start') e.params['level']], ['1', '2']);
   });
 
   test('changer de langue en cours de niveau ne recompte pas level_start', () async {
