@@ -9,10 +9,8 @@
 
 import 'dart:async';
 import 'dart:io';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -20,9 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cine_devinette/continent/data/continent_data.dart';
 import 'package:cine_devinette/continent/data/continent_map.dart';
-import 'package:cine_devinette/continent/logic/map_progress.dart';
-import 'package:cine_devinette/continent/ui/common.dart' show regionBackdrop;
 import 'package:cine_devinette/continent/logic/continent_rules.dart';
+import 'package:cine_devinette/continent/logic/map_progress.dart';
 import 'package:cine_devinette/continent/ui/continent_screen.dart';
 import 'package:cine_devinette/continent/ui/fun_view.dart';
 import 'package:cine_devinette/continent/ui/picto_view.dart';
@@ -39,29 +36,10 @@ import 'package:cine_devinette/services/save_service.dart';
 import 'package:cine_devinette/services/sound_service.dart';
 import 'package:cine_devinette/services/streak_state.dart';
 import 'package:cine_devinette/theme/app_theme.dart';
-import 'package:cine_devinette/widgets/blurred_backdrop.dart';
-import 'package:cine_devinette/widgets/tablet_scale.dart';
 
-import '../support/app_fonts.dart';
+import 'vitrine_support.dart';
 
-const _capture = bool.fromEnvironment('CAPTURE');
 const _out = String.fromEnvironment('OUT', defaultValue: 'build/vitrine-2.1.0');
-
-/// Un format de store : taille en points, densité, marges système (encoche, barre d'accueil).
-class _Device {
-  final String name;
-  final Size points;
-  final double dpr;
-  final double top, bottom;
-  const _Device(this.name, this.points, this.dpr, {required this.top, required this.bottom});
-  Size get pixels => points * dpr;
-}
-
-const _ipad13 = _Device('ipad-13', Size(1024, 1366), 2, top: 24, bottom: 20); // 2048 × 2732
-const _iphone69 = _Device('iphone-6.9', Size(440, 956), 3, top: 62, bottom: 34); // 1320 × 2868
-// Play : 2:1 au plus. 432 × 864 points, la hauteur pour laquelle l'écran de jeu est conçu (860 points, voir
-// TabletScale) : 1080 × 2160.
-const _play = _Device('play', Size(432, 864), 2.5, top: 24, bottom: 16);
 
 /// Les données de la carte chargées comme dans le jeu (ContinentData.load), pièges des Storyboards compris.
 late ContinentData _shared;
@@ -113,39 +91,14 @@ class _Harness {
           locale: Locale(locale),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: _withFallback(buildAppTheme(isLight: settings.isLightTheme, dyslexicMode: settings.dyslexicMode)),
-          // Copie de CineDevinetteApp.builder (lib/main.dart), plus la frontière de capture.
-          builder: (context, child) => RepaintBoundary(
-            key: shotKey,
-            child: Container(
-              color: AppColors(settings.isLightTheme).bgDeep,
-              child: TabletScale(
-                scale: tabletScaleFor(MediaQuery.of(context).size),
-                child: Builder(
-                  builder: (context) => MediaQuery(
-                    data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(settings.largeText ? 1.3 : 1.0)),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 520),
-                        child: BackdropScope(image: regionBackdrop(0), child: child!),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          theme: withVitrineFallback(buildAppTheme(isLight: settings.isLightTheme, dyslexicMode: settings.dyslexicMode)),
+          builder: (context, child) => vitrineFrame(shotKey: shotKey, settings: settings, context: context, child: child!),
           home: const ContinentHome(),
         ),
       );
 }
 
-Future<void> _settle(WidgetTester tester, {int frames = 6}) async {
-  for (var i = 0; i < frames; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
-    await tester.pump(const Duration(milliseconds: 100));
-  }
-}
+Future<void> _settle(WidgetTester tester, {int frames = 6}) => vitrineSettle(tester, frames: frames);
 
 Future<void> _waitFor(WidgetTester tester, Finder finder, {int tries = 80}) async {
   for (var i = 0; i < tries && finder.evaluate().isEmpty; i++) {
@@ -154,101 +107,15 @@ Future<void> _waitFor(WidgetTester tester, Finder finder, {int tries = 80}) asyn
   }
 }
 
-Future<void> _loadFont(String family, String path) async {
-  final f = File(path);
-  if (!f.existsSync()) return;
-  await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())))).load();
-}
-
-/// Les icônes Material, et des polices de repli pour les émojis et les symboles (★) : le banc n'a pas les polices
-/// du système d'un téléphone. Polices de Windows (rendu proche, pas celui d'Apple ni de Google).
-const _fallback = ['VitrineEmoji', 'VitrineSymbol'];
-
-Future<void> _loadExtraFonts() async {
-  final root = Platform.environment['FLUTTER_ROOT'];
-  await _loadFont('MaterialIcons', '$root/bin/cache/artifacts/material_fonts/materialicons-regular.otf');
-  await _loadFont('VitrineEmoji', 'C:/Windows/Fonts/seguiemj.ttf');
-  await _loadFont('VitrineSymbol', 'C:/Windows/Fonts/seguisym.ttf');
-  // google_fonts donne à chaque style le repli [famille de base] (« LibreFranklin » pour « LibreFranklin_600 »),
-  // qui remplace celui du thème. Ces familles de base, jamais chargées par le jeu, servent ici de repli ; une famille
-  // n'offre qu'une police par graisse, d'où des copies en mémoire à une autre graisse déclarée (OS/2) :
-  // - Libre Franklin : Segoe UI Emoji (couleur, tout sauf ★) en normal et en extra-gras, Segoe UI Symbol (★, émojis
-  //   en noir et blanc, tout sauf 🟢) en gras. Relevé du 13/12 (SYMBOLES=true) : ★ y est en demi-gras ou gras, les
-  //   icônes des jokers (🟢) en normal, les émojis des boutons en extra-gras ;
-  // - Bebas Neue et Lexend : Segoe UI Symbol seul (★ en graisse normale dans les titres).
-  final emoji = File('C:/Windows/Fonts/seguiemj.ttf'), symbol = File('C:/Windows/Fonts/seguisym.ttf');
-  if (!emoji.existsSync() || !symbol.existsSync()) return;
-  final e = emoji.readAsBytesSync(), s = symbol.readAsBytesSync();
-  ByteData bd(Uint8List b) => ByteData.sublistView(b);
-  await (FontLoader('LibreFranklin')
-        ..addFont(Future.value(bd(e)))
-        ..addFont(Future.value(bd(_withWeight(s, 700))))
-        ..addFont(Future.value(bd(_withWeight(e, 800)))))
-      .load();
-  for (final family in ['BebasNeue', 'Lexend']) {
-    await (FontLoader(family)..addFont(Future.value(bd(s)))).load();
-  }
-}
-
-/// Copie d'une police TrueType avec une autre graisse déclarée (OS/2.usWeightClass).
-Uint8List _withWeight(Uint8List source, int weight) {
-  final bytes = Uint8List.fromList(source);
-  final data = ByteData.sublistView(bytes);
-  for (var i = 0; i < data.getUint16(4); i++) {
-    final rec = 12 + 16 * i;
-    if (String.fromCharCodes(bytes.sublist(rec, rec + 4)) == 'OS/2') {
-      data.setUint16(data.getUint32(rec + 8) + 4, weight);
-      return bytes;
-    }
-  }
-  throw StateError('pas de table OS/2');
-}
-
-/// Les symboles et émojis à l'écran (caractère, police, graisse), pour repérer ceux qu'aucune police du banc ne
-/// dessine. Ponctuation française et typographique exclue.
-Set<String> _symbolsOnScreen(WidgetTester tester) {
-  final found = <String>{};
-  void visit(InlineSpan span, TextStyle? parent) {
-    final style = parent == null ? span.style : parent.merge(span.style);
-    if (span is TextSpan) {
-      for (final r in (span.text ?? '').runes) {
-        if (r < 0x2190 || r == 0x2026 || r == 0x2019 || r == 0x2013 || r == 0x2014 || r == 0xFE0F) continue;
-        final family = style?.fontFamily ?? '?';
-        found.add('${String.fromCharCode(r)} U+${r.toRadixString(16).toUpperCase()} $family '
-            '${style?.fontWeight?.value ?? 400} ${style?.fontFamilyFallback ?? const []}');
-      }
-      for (final c in span.children ?? const <InlineSpan>[]) {
-        visit(c, style);
-      }
-    }
-  }
-
-  for (final rp in tester.renderObjectList<RenderParagraph>(find.byType(RichText, skipOffstage: true))) {
-    visit(rp.text, null);
-  }
-  return found;
-}
-
-/// Le thème du jeu, avec les polices de repli du banc (sur un téléphone, le système s'en charge).
-ThemeData _withFallback(ThemeData t) => t.copyWith(
-      textTheme: t.textTheme.apply(fontFamilyFallback: _fallback),
-      primaryTextTheme: t.primaryTextTheme.apply(fontFamilyFallback: _fallback),
-    );
-
 void main() {
   setUpAll(() async {
-    await preloadAppFonts();
-    await _loadExtraFonts();
+    await loadVitrineFonts();
     _shared = await ContinentData.load(rootBundle);
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  Future<void> launch(WidgetTester tester, _Device d, _Harness h) async {
-    tester.view.physicalSize = d.pixels;
-    tester.view.devicePixelRatio = d.dpr;
-    tester.view.padding = FakeViewPadding(top: d.top * d.dpr, bottom: d.bottom * d.dpr);
-    tester.view.viewPadding = FakeViewPadding(top: d.top * d.dpr, bottom: d.bottom * d.dpr);
-    addTearDown(tester.view.reset);
+  Future<void> launch(WidgetTester tester, StoreDevice d, _Harness h) async {
+    useDevice(tester, d);
     final previous = HttpOverrides.current;
     HttpOverrides.global = _NoNetwork();
     addTearDown(() => HttpOverrides.global = previous);
@@ -258,42 +125,8 @@ void main() {
     await _settle(tester);
   }
 
-  Future<void> shot(WidgetTester tester, _Harness h, _Device d, String name) async {
-    await tester.runAsync(() async {
-      for (final e in find.byType(Image).evaluate()) {
-        await precacheImage((e.widget as Image).image, e, onError: (_, __) {});
-      }
-    });
-    await _settle(tester, frames: 3);
-    expect(tester.takeException(), isNull, reason: '$name : erreur de rendu');
-    for (final banned in ['Bientôt', 'bientôt', 'Coming soon', 'coming soon', 'TEST', 'testeur']) {
-      expect(find.textContaining(banned), findsNothing, reason: '$name : « $banned » à l\'écran');
-    }
-    for (final s in _symbolsOnScreen(tester)) {
-      // Une case vide à l'image : un symbole que la police de repli choisie (graisse) ne dessine pas.
-      final parts = s.split(' ');
-      final weight = int.parse(parts[3]);
-      final fallback = s.substring(s.indexOf('['));
-      final missing = switch (fallback) {
-        '[LibreFranklin]' => weight >= 600 && weight < 800 ? {'U+1F7E2'} : {'U+2605'},
-        '[BebasNeue]' || '[Lexend]' => {'U+1F7E2'},
-        _ => const <String>{},
-      };
-      expect(missing.contains(parts[1]), isFalse, reason: '$name : « ${parts[0]} » sans police ($s)');
-      // ignore: avoid_print
-      if (const bool.fromEnvironment('SYMBOLES')) print('${d.name} ${h.locale} $name : $s');
-    }
-    if (!_capture) return;
-    await tester.runAsync(() async {
-      final ro = h.shotKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final image = await ro.toImage(pixelRatio: d.dpr);
-      expect((image.width, image.height), (d.pixels.width.round(), d.pixels.height.round()));
-      final png = (await image.toByteData(format: ui.ImageByteFormat.png))!;
-      File('$_out/${d.name}/${h.locale}/$name.png')
-        ..createSync(recursive: true)
-        ..writeAsBytesSync(png.buffer.asUint8List());
-    });
-  }
+  Future<void> shot(WidgetTester tester, _Harness h, StoreDevice d, String name) => vitrineShot(tester,
+      shotKey: h.shotKey, d: d, out: '$_out/${d.name}/${h.locale}/$name', label: '${d.name} ${h.locale} $name');
 
   /// Ouvre une page par-dessus la carte, comme le jeu, et attend qu'elle soit dessinée.
   Future<void> open(WidgetTester tester, Future<void> Function(BuildContext ctx) push, Finder ready) async {
@@ -314,7 +147,7 @@ void main() {
   // recharge pas (calque et images gardés en cache). --dart-define=SERIE="ipad-13 fr" pour une seule série.
   const only = String.fromEnvironment('SERIE');
   testWidgets('vitrine 2.1.0 : iPad 13 pouces, iPhone 6,9 pouces et Play, en FR et en EN', (tester) async {
-    for (final d in [_ipad13, _iphone69, _play]) {
+    for (final d in [ipad13, iphone69, playPhone]) {
       for (final locale in ['fr', 'en']) {
         if (only.isNotEmpty && only != '${d.name} $locale') continue;
         final h = _Harness(locale);
