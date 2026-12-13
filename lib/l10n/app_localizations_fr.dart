@@ -1693,7 +1693,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String partyPointsInPlay(int points) {
-    return '$points pts en jeu';
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points pts en jeu',
+      one: '1 pt en jeu',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2225,7 +2231,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String partyReaderWaiting(String team) {
-    return '$team répond… La bonne réponse s\'affichera ensuite.';
+    return '$team : réponse en cours… La bonne réponse s\'affichera ensuite.';
   }
 
   @override

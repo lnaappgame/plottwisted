@@ -1039,10 +1039,11 @@ class _RoomView {
             children: [
               Icon(icon, color: c, size: 26),
               const SizedBox(height: 2),
-              Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.body(size: 12, weight: FontWeight.w800, color: c)),
+              // Réduit plutôt que coupé : « Fin de manche » ne tenait pas sur les téléphones Android étroits.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label, maxLines: 1, style: AppTextStyles.body(size: 12, weight: FontWeight.w800, color: c)),
+              ),
             ],
           ),
         ),

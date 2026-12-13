@@ -2938,7 +2938,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyPointsInPlay.
   ///
   /// In fr, this message translates to:
-  /// **'{points} pts en jeu'**
+  /// **'{points, plural, =1{1 pt en jeu} other{{points} pts en jeu}}'**
   String partyPointsInPlay(int points);
 
   /// No description provided for @partyJudgeGm.
@@ -3760,7 +3760,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyReaderWaiting.
   ///
   /// In fr, this message translates to:
-  /// **'{team} répond… La bonne réponse s\'affichera ensuite.'**
+  /// **'{team} : réponse en cours… La bonne réponse s\'affichera ensuite.'**
   String partyReaderWaiting(String team);
 
   /// No description provided for @partyPingIntroRules.
