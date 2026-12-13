@@ -12,7 +12,7 @@ import 'package:flutter/services.dart' show AssetBundle;
 /// - `x`, `y` : vue de dessus (sert aux distances : portes d'entrée, zone
 ///   conseillée) ;
 /// - `ex`, `ey`, `cadre` : repère projeté (la vue 3/4 peinte), de taille
-///   [repere] (896 × 960) — l'image `continent.jpg` en est un multiple.
+///   [repere] (896 × 960) — l'image `continent.webp` en est un multiple.
 
 /// written : énigmes écrites de la v1 ; pictos : Storyboards ; fun : mini-zone
 /// fun (quiz, map.json v3, Projet 1B) ; reserve : terres pas encore ouvertes.

@@ -81,7 +81,7 @@ class PictoRiddle {
         titreUs: j['titreUs'] as String? ?? '',
         texte: j['texte'] as String? ?? '',
         texteUs: j['texteUs'] as String? ?? '',
-        image: j['image'] as String? ?? '${j['film']}.jpg',
+        image: j['image'] as String? ?? '${j['film']}.webp',
       );
 
   static const listAssetPath = 'assets/pictos/pictos.json';

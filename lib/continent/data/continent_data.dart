@@ -443,9 +443,9 @@ class MapAssets {
     });
   }
 
-  static const String continentImage = 'assets/continent/continent.jpg';
+  static const String continentImage = 'assets/continent/continent.webp';
   static const String continentMask = 'assets/continent/continent_ids.png';
-  static String regionImage(int id) => 'assets/continent/r$id.jpg';
+  static String regionImage(int id) => 'assets/continent/r$id.webp';
   static String regionMask(int id) => 'assets/continent/r${id}_ids.png';
 }
 
