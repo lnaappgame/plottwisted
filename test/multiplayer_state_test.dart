@@ -30,6 +30,23 @@ void _answerCorrectly(MultiplayerState state) {
   }
 }
 
+/// Attend en vrai temps que [ready] soit vrai, au plus [max]. Le jeu enchaîne
+/// ses écrans avec de vrais Timer de 2 s, puis cherche le fantôme de la manche
+/// suivante (appel asynchrone) : quand toute la suite tourne en parallèle, ça
+/// prend plus que les 4,2 s fixes d'avant, et le test répondait trop tôt
+/// (tests instables du 13/12). On attend donc l'état, pas une durée.
+Future<void> _until(bool Function() ready, {Duration max = const Duration(seconds: 30)}) async {
+  final sw = Stopwatch()..start();
+  while (!ready()) {
+    if (sw.elapsed > max) fail('état attendu jamais atteint en ${max.inSeconds} s');
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+  }
+}
+
+/// La manche [index] est prête à jouer : lancée, pas encore résolue, fantôme trouvé.
+bool _mancheReady(MultiplayerState s, int index) =>
+    s.roundIndex == index && !s.roundResolved && s.roundStartTime != null;
+
 /// Joue et gagne un match complet 2-0 le plus vite possible (répond juste à
 /// chaque manche), pour tester la limite quotidienne/l'historique sans
 /// attendre les temps fantômes réels.
@@ -38,10 +55,10 @@ Future<void> _gagnerMatch(MultiplayerState state) async {
   _answerCorrectly(state); // manche 1 : victoire (1-0)
   // La grille reste surlignée 2s, puis l'écran de résultat de manche 2s de
   // plus, avant d'enchaîner — y compris avant la manche décisive et avant
-  // l'écran de résultat final (4s au total à chaque fois).
-  await Future.delayed(const Duration(milliseconds: 4200));
+  // l'écran de résultat final (4s au moins à chaque fois).
+  await _until(() => _mancheReady(state, 1));
   _answerCorrectly(state); // manche 2 : victoire (2-0), match décidé
-  await Future.delayed(const Duration(milliseconds: 4200));
+  await _until(() => state.matchOver);
 }
 
 void main() {
@@ -114,19 +131,22 @@ void main() {
     final state = _state();
     await state.startMatch();
     _answerCorrectly(state); // manche 1
-    await Future.delayed(const Duration(milliseconds: 4200));
+    await _until(() => _mancheReady(state, 1));
     _answerCorrectly(state); // manche 2, décisive (2-0)
     expect(state.roundResolved, isTrue);
     expect(state.showRoundResult, isFalse); // grille encore surlignée
     expect(state.matchOver, isFalse);
     expect(state.currentEnigme, isNotNull); // la bonne réponse reste affichable
 
-    await Future.delayed(const Duration(milliseconds: 2100));
-    expect(state.showRoundResult, isTrue); // bascule vers l'écran de résultat de manche
-    expect(state.matchOver, isFalse);
+    // Chaque étape dure au moins 2 s (de vrais Timer : plus, si la machine est chargée).
+    final sw = Stopwatch()..start();
+    await _until(() => state.showRoundResult);
+    expect(sw.elapsedMilliseconds, greaterThanOrEqualTo(1900), reason: 'grille surlignée 2 s');
+    expect(state.matchOver, isFalse); // écran de résultat de manche d'abord
 
-    await Future.delayed(const Duration(milliseconds: 2100));
-    expect(state.matchOver, isTrue); // puis bascule vers le résultat du match
+    sw.reset();
+    await _until(() => state.matchOver); // puis bascule vers le résultat du match
+    expect(sw.elapsedMilliseconds, greaterThanOrEqualTo(1500), reason: 'résultat de manche 2 s');
   });
 
   test('tick() après le temps du fantôme résout la manche en sa faveur', () async {
@@ -265,12 +285,12 @@ void main() {
     final eloDepart = state.eloRating;
     await state.startMatch();
     _answerCorrectly(state); // manche 1 gagnée
-    await Future.delayed(const Duration(milliseconds: 4200)); // laisse _startRound() s'enchaîner
+    await _until(() => _mancheReady(state, 1)); // laisse _startRound() s'enchaîner
     expect(state.matchOver, isFalse);
     expect(state.playerScore, 1);
     _answerCorrectly(state); // manche 2 gagnée -> match plié 2-0
     expect(state.matchOver, isFalse); // la grille puis le résultat de manche restent affichés 4s
-    await Future.delayed(const Duration(milliseconds: 4200));
+    await _until(() => state.matchOver);
     expect(state.matchOver, isTrue);
     expect(state.matchResult, 'victoire');
     // Temps de secours : adversaire présumé au même Elo que le joueur -> expectedScore=0.5.
@@ -311,9 +331,9 @@ void main() {
     await state.startMatch(); // refusé : quota du jour épuisé
     expect(state.matchesPlayed, matchesAvant);
     expect(state.matchActive, isFalse);
-    // _gagnerMatch() attend ~8,4s réelles par match (2 manches x 4,2s) ; ce
-    // test en enchaîne 5, largement au-delà du timeout par défaut de 30s.
-  }, timeout: const Timeout(Duration(seconds: 90)));
+    // _gagnerMatch() attend au moins 8 s réelles par match (2 transitions de 4 s) ; ce
+    // test en enchaîne 5 : timeout large, la machine pouvant être chargée.
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('onAdMatchRewarded donne une partie de plus, jusqu\'à 5 pubs par jour', () async {
     final state = _state();
@@ -335,7 +355,7 @@ void main() {
     // Une 6e pub n'ajoute rien de plus.
     state.onAdMatchRewarded();
     expect(state.adsWatchedForMatchesToday, kMultiplayerAdsMaxParJour);
-  }, timeout: const Timeout(Duration(seconds: 90)));
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('historique enregistre chaque match, le plus récent en premier', () async {
     final state = _state();
