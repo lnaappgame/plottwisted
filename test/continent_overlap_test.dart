@@ -31,13 +31,25 @@ import 'package:cine_devinette/services/streak_state.dart';
 /// Repères de la carte : aucun ne doit être coupé par le bord de l'écran ni
 /// en chevaucher un autre (étiquettes de régions et de zones, îles, flèches de
 /// bord, flèche « ICI », boutons de zoom), sur le continent et dans le gros
-/// plan de chacune des 8 régions, à plusieurs niveaux de zoom.
+/// plan de chacune des 8 régions, à plusieurs niveaux de zoom. Dans les gros
+/// plans, aucune étiquette ni pastille ne couvre un grand décor peint
+/// (assets/continent/decors.json : palais, phare, avion, tentes...).
+
+List<MapDecor> _decors() => MapDecor.parseList(File('assets/continent/decors.json').readAsStringSync());
 
 ContinentData _data() => ContinentData(
       map: ContinentMap.parse(File('assets/continent/map.json').readAsStringSync()),
       islands: MapIsland.parseList(File('assets/continent/iles.json').readAsStringSync()),
       pictos: PictoRiddle.parseList(File('assets/pictos/pictos.json').readAsStringSync()),
+      decors: _decors(),
     );
+
+/// Noms des décors, dans l'ordre de MapView.keepClear (pour les messages).
+final List<String> _decorNames = [for (final d in _decors()) '${d.name} (région ${d.regionId})'];
+
+/// Repères qui ne doivent jamais couvrir un décor : étiquettes et pastilles
+/// de zones (« Bientôt » compris), noms des régions fermées.
+bool _mustKeepClear(String key) => key.startsWith('zone-label-') || key.startsWith('region-lock-');
 
 /// Polices Google Fonts : téléchargées à l'exécution, la requête reste en
 /// attente en test (voir continent_screen_test.dart).
@@ -149,6 +161,23 @@ List<String> _problems(WidgetTester tester, String view, {required double topIns
       }
     }
   }
+  // Grands décors des gros plans : aucune étiquette, aucune pastille dessus.
+  for (final mv in find.byType(MapView).evaluate()) {
+    final decors = (mv.widget as MapView).controller?.keepClearRects ?? const <Rect>[];
+    for (var d = 0; d < decors.length; d++) {
+      final r = decors[d];
+      if (!r.overlaps(screen)) continue;
+      for (final (k, m) in items) {
+        if (!_mustKeepClear(k) || !m.overlaps(screen)) continue;
+        // Même marge que la pose des repères (MapView : 2 dp de contact toléré).
+        if (m.deflate(2.1).overlaps(r)) {
+          final inter = m.intersect(r);
+          out.add('$view : « $k » couvre le décor « ${d < _decorNames.length ? _decorNames[d] : d} » '
+              '(${inter.width.toStringAsFixed(0)}×${inter.height.toStringAsFixed(0)} dp)');
+        }
+      }
+    }
+  }
   return out;
 }
 
@@ -232,6 +261,20 @@ void _phone(WidgetTester tester) {
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  test('grands décors : chacun dans le gros plan de sa région, de taille plausible', () {
+    final map = _data().map;
+    final decors = _decors();
+    expect(decors, isNotEmpty);
+    for (final d in decors) {
+      final frame = map.regionById[d.regionId]?.frame;
+      expect(frame, isNotNull, reason: '${d.name} : région ${d.regionId} inconnue');
+      expect(frame!.contains(d.rect.topLeft) && frame.contains(d.rect.bottomRight), isTrue,
+          reason: '${d.name} : hors du cadre de la région ${d.regionId}');
+      expect(d.rect.width, inInclusiveRange(8, 80), reason: '${d.name} : largeur');
+      expect(d.rect.height, inInclusiveRange(8, 80), reason: '${d.name} : hauteur');
+    }
+  });
 
   Future<List<String>> scanContinent(WidgetTester tester, _Harness h, String name) async {
     await tester.pumpWidget(h.app(const ContinentHome()));

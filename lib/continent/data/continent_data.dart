@@ -79,9 +79,17 @@ class ContinentData {
 
   /// Questions des mini-zones fun (vide : les mini-zones restent « Bientôt »).
   final FunQuiz fun;
+
+  /// Grands décors des gros plans, que les étiquettes laissent visibles.
+  final List<MapDecor> decors;
   final Map<int, List<ZoneRiddle>> _riddles = {};
 
-  ContinentData({required this.map, required this.islands, required this.pictos, this.fun = FunQuiz.empty})
+  ContinentData(
+      {required this.map,
+      required this.islands,
+      required this.pictos,
+      this.fun = FunQuiz.empty,
+      this.decors = const []})
       : pictosByZone = _pictosByZone(map, pictos) {
     for (final z in map.zones) {
       _riddles[z.id] = _buildRiddles(z);
@@ -243,11 +251,18 @@ class ContinentData {
     } catch (_) {
       // Facultatif : à défaut, les mini-zones fun restent « Bientôt ».
     }
+    var decors = const <MapDecor>[];
+    try {
+      decors = MapDecor.parseList(await bundle.loadString(MapDecor.assetPath, cache: false));
+    } catch (_) {
+      // Facultatif : à défaut, les étiquettes ne s'écartent que les unes des autres.
+    }
     return ContinentData(
       map: ContinentMap.parse(results[0], english: english),
       islands: MapIsland.parseList(results[1]),
       pictos: PictoRiddle.attachTraps(PictoRiddle.parseList(results[2]), traps),
       fun: fun,
+      decors: decors,
     );
   }
 }

@@ -316,3 +316,32 @@ class MapIsland {
           MapIsland.fromJson((e as Map).cast<String, dynamic>())
       ];
 }
+
+/// Un grand décor peint dans un gros plan (`assets/continent/decors.json`) :
+/// palais, phare, avion, tentes... Les étiquettes et les pastilles de la carte
+/// s'en écartent, à tous les niveaux de zoom (jamais d'« autocollant » posé sur
+/// un décor). Un fichier à part : map.json reste celui de l'outil de carte.
+class MapDecor {
+  final int regionId;
+  final String name;
+
+  /// Emprise du décor, dans le repère projeté de map.json (`ex`, `ey`).
+  final Rect rect;
+
+  const MapDecor({required this.regionId, required this.name, required this.rect});
+
+  /// `x`, `y` : centre ; `rx`, `ry` : demi-largeur et demi-hauteur.
+  factory MapDecor.fromJson(Map<String, dynamic> j) => MapDecor(
+        regionId: (j['r'] as num).toInt(),
+        name: j['nom'] as String? ?? '',
+        rect: Rect.fromCenter(
+            center: Offset(_d(j['x']), _d(j['y'])), width: 2 * _d(j['rx']), height: 2 * _d(j['ry'])),
+      );
+
+  static const assetPath = 'assets/continent/decors.json';
+
+  static List<MapDecor> parseList(String source) => [
+        for (final e in (jsonDecode(source) as Map<String, dynamic>)['decors'] as List)
+          MapDecor.fromJson((e as Map).cast<String, dynamic>())
+      ];
+}

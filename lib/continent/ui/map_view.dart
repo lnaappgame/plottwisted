@@ -91,6 +91,9 @@ class MapMarker {
 /// dont le point est sorti du champ s'efface (entier, collé au bord).
 const double kMarkerFadeDistance = 48;
 
+/// Liseré (dp) gardé libre autour des décors [MapView.keepClear].
+const double kKeepClearMargin = 4;
+
 /// Paliers de zoom par défaut (gros plan d'une région) : de loin (0), au
 /// cadrage d'arrivée (1), de près (2).
 const List<double> kDefaultZoomSteps = [0.82, 1.6];
@@ -137,6 +140,10 @@ class MapViewController {
   /// il a été posé (après les décalages anti-chevauchement) ; null s'il n'est
   /// pas affiché. Sert aux bulles d'aide (viser le repère tel qu'il est vu).
   Rect? markerRect(Key key) => _state?._edgeRects[key] ?? _state?._markerRects[key];
+
+  /// Emprise à l'écran des décors [MapView.keepClear] au dernier affichage,
+  /// dans le même ordre (vérifiée par les tests de chevauchement).
+  List<Rect> get keepClearRects => List.unmodifiable(_state?._keepClearRects ?? const <Rect>[]);
 }
 
 /// Une image posée sur la carte : le continent entier, ou le gros plan d'une
@@ -205,6 +212,11 @@ class MapView extends StatefulWidget {
   /// d'arrivée.
   final List<double> zoomSteps;
 
+  /// Décors peints à laisser visibles (rectangles en pixels de l'image) : les
+  /// repères « avoidOverlap » s'en écartent comme des boutons de zoom, à tous
+  /// les niveaux de zoom.
+  final List<Rect> keepClear;
+
   const MapView({
     super.key,
     required this.contentSize,
@@ -223,6 +235,7 @@ class MapView extends StatefulWidget {
     this.containFactor = 0.96,
     this.zoomButtons = false,
     this.zoomSteps = kDefaultZoomSteps,
+    this.keepClear = const [],
   });
 
   @override
@@ -238,6 +251,7 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
   double _maxS = 1.1;
   final Map<Key, Rect> _markerRects = {};
   final Map<Key, Rect> _edgeRects = {};
+  final List<Rect> _keepClearRects = [];
 
   double _s0 = 1;
   Offset _focusImage = Offset.zero;
@@ -365,6 +379,16 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
     final proj = _proj;
     if (proj == null) return null;
     return proj.toScreen(Offset(_tx + image.dx * _s, _ty + image.dy * _s));
+  }
+
+  /// Cadre (écran) englobant le rectangle [image] de l'image, inclinaison comprise.
+  Rect _screenRectOf(TiltProjection proj, Rect image) {
+    final pts = [
+      for (final c in [image.topLeft, image.topRight, image.bottomLeft, image.bottomRight])
+        proj.toScreen(Offset(_tx + c.dx * _s, _ty + c.dy * _s))
+    ];
+    return Rect.fromLTRB(pts.map((p) => p.dx).reduce(math.min), pts.map((p) => p.dy).reduce(math.min),
+        pts.map((p) => p.dx).reduce(math.max), pts.map((p) => p.dy).reduce(math.max));
   }
 
   Future<void> _animateTo(double tx, double ty, double s, Duration duration, {bool clamp = true}) async {
@@ -614,6 +638,14 @@ class _MapViewState extends State<MapView> with SingleTickerProviderStateMixin {
       // Les flèches de bord comptent comme des repères posés : les étiquettes
       // et la flèche « ICI » s'en écartent.
       obstacles.addAll(edgeTaken);
+      // Grands décors peints : à l'écran (cadre englobant de leurs coins,
+      // inclinaison comprise), ils comptent aussi comme déjà occupés, avec un
+      // liseré de [kKeepClearMargin] pour qu'aucune étiquette ne les frôle.
+      _keepClearRects
+        ..clear()
+        ..addAll(widget.keepClear.map((r) => _screenRectOf(proj, r)));
+      final screen = Offset.zero & size;
+      obstacles.addAll(_keepClearRects.where((r) => r.overlaps(screen)).map((r) => r.inflate(kKeepClearMargin)));
       // Toucher de la carte : tolérant (voir MapTap), compté seulement si aucun
       // repère ne l'a pris.
       return Listener(

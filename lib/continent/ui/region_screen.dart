@@ -370,6 +370,8 @@ class _RegionScreenState extends State<RegionScreen> {
                 onTap: _onMapTap,
                 onViewSettled: _onViewSettled,
                 markers: _markers(rules, progress),
+                // Grands décors (de cette région et des voisines visibles) : jamais sous une étiquette.
+                keepClear: [for (final d in _game.data.decors) d.rect],
               ),
             ),
           Positioned(
