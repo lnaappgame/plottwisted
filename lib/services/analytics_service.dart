@@ -108,6 +108,21 @@ class AnalyticsService {
   Future<void> logMapRegionComplete({required int region, required int stars}) =>
       _log('map_region_complete', {'region': region, 'stars': stars});
 
+  /// Toutes les énigmes principales trouvées (zones écrites de la carte :
+  /// 350 énigmes en 2.1). Même nom que la fin du contenu de la v1, qui
+  /// comptait les mêmes énigmes : une seule ligne dans GA4 pour « combien de
+  /// joueurs ont tout fini ». Envoyé une fois, à l'énigme qui termine.
+  /// [riddles] et [zones] = taille du contenu principal à cet instant (il
+  /// grandira avec les mises à jour).
+  Future<void> logMainRiddlesCompleted({required int riddles, required int zones, required int stars}) =>
+      _log(mainRiddlesCompletedEvent, {'riddles': riddles, 'zones': zones, 'stars': stars});
+  static const mainRiddlesCompletedEvent = 'all_content_completed';
+
+  /// Toute la carte conquise (Storyboards et mini-zones fun comprises).
+  Future<void> logMapCompleted({required int zones, required int stars}) =>
+      _log(mapCompletedEvent, {'zones': zones, 'stars': stars});
+  static const mapCompletedEvent = 'map_completed';
+
   /// Zone conquise (toutes ses énigmes trouvées) ; [kind] = `written`,
   /// `pictos` ou `fun`.
   Future<void> logMapZoneConquered(
@@ -264,9 +279,10 @@ class AnalyticsService {
 
   /// Paramètres déclarés (ou prévus) en dimensions personnalisées de GA4 : ils partent en texte, sous le même nom.
   /// Un nombre y donne « (not set) » : relevé du 20/11, « Monde » et « Niveau » vides sur tous les level_completed.
-  /// Déclarés par PT prime : world, level (14/11), step, joined, seconds (p90) ; prévus pour la carte : region, zone.
+  /// Déclarés par PT prime : world, level (14/11), step, joined, seconds (p90) ; prévus pour la carte : region, zone ;
+  /// riddles (taille du contenu principal à la fin de toutes les énigmes, 17/12).
   /// Les autres nombres (stars, attempts, solved…) restent des nombres, pour des métriques.
-  static const dimensionParams = {'world', 'level', 'step', 'joined', 'seconds', 'region', 'zone'};
+  static const dimensionParams = {'world', 'level', 'step', 'joined', 'seconds', 'region', 'zone', 'riddles'};
 
   static Map<String, Object> asDimensions(Map<String, Object> params) => {
         for (final MapEntry(:key, :value) in params.entries)

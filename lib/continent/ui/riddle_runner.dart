@@ -172,6 +172,13 @@ class _RiddleRunnerState extends State<RiddleRunner> {
     for (final id in effect.completedRegions) {
       analytics.logMapRegionComplete(region: id, stars: stars);
     }
+    // Fin de toutes les énigmes principales, puis de toute la carte (garde-fou :
+    // test/continent_completion_test.dart, à garder vert à chaque version).
+    final rules = _game.rules;
+    if (effect.mainRiddlesCompleted) {
+      analytics.logMainRiddlesCompleted(riddles: rules.mainRiddleCount, zones: rules.mainZoneCount, stars: stars);
+    }
+    if (effect.mapCompleted) analytics.logMapCompleted(zones: rules.conquered.length, stars: stars);
   }
 
   /// Résultat d'une énigme : étoile, zones ouvertes, récompense de conquête.

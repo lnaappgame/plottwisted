@@ -205,6 +205,25 @@ class ContinentRules {
     return n > 0 && regionConquered(regionId) == n;
   }
 
+  /// Zones écrites jouables : les « énigmes principales » (celles de la v1,
+  /// 70 zones et 350 énigmes en 2.1).
+  Iterable<MapZone> get _mainZones => map.zones.where((z) => z.isWritten && !z.isReserve && _hasRiddles(z));
+  int get mainZoneCount => _mainZones.length;
+  int get mainRiddleCount => _mainZones.fold(0, (n, z) => n + riddleCount(z.id));
+
+  /// Toutes les énigmes principales trouvées : chaque zone écrite conquise.
+  bool get mainRiddlesComplete {
+    final zones = _mainZones.toList();
+    return zones.isNotEmpty && zones.every((z) => conquered.contains(z.id));
+  }
+
+  /// Toute la carte : chaque zone jouable conquise (Storyboards et mini-zones
+  /// fun comprises ; les zones « Bientôt » ne comptent pas).
+  bool get mapComplete {
+    final zones = map.zones.where((z) => !z.isReserve && _hasRiddles(z)).toList();
+    return zones.isNotEmpty && zones.every((z) => conquered.contains(z.id));
+  }
+
   /// Part du continent conquise (zones conquises / zones jouables), 0-1.
   double get continentShare {
     final playable = map.zones.where((z) => !z.isReserve && _hasRiddles(z)).length;
@@ -258,12 +277,22 @@ class RecordEffect {
 
   /// Régions qui viennent d'être terminées à 100 %.
   final Set<int> completedRegions;
+
+  /// Cette énigme vient de finir toutes les énigmes principales (les zones
+  /// écrites) : vrai une seule fois, au moment où le joueur les finit. Une
+  /// progression reprise de la v1, déjà complète, ne le déclenche pas.
+  final bool mainRiddlesCompleted;
+
+  /// Cette énigme vient de finir toute la carte.
+  final bool mapCompleted;
   const RecordEffect({
     required this.zoneConquered,
     required this.newZones,
     required this.newRegions,
     required this.starGained,
     this.completedRegions = const {},
+    this.mainRiddlesCompleted = false,
+    this.mapCompleted = false,
   });
 
   static RecordEffect diff(ContinentRules before, ContinentRules after, int zoneId) => RecordEffect(
@@ -275,5 +304,7 @@ class RecordEffect {
           for (final r in after.map.regions)
             if (!r.reserve && after.regionComplete(r.id) && !before.regionComplete(r.id)) r.id
         },
+        mainRiddlesCompleted: !before.mainRiddlesComplete && after.mainRiddlesComplete,
+        mapCompleted: !before.mapComplete && after.mapComplete,
       );
 }
