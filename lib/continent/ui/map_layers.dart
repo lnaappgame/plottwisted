@@ -19,7 +19,16 @@ class MapLayers {
   final bool continent;
   final ui.Rect rect;
 
-  MapLayers({required this.imageAsset, required this.maskAsset, required this.continent, required this.rect});
+  /// Toile du soir du gros plan (null pour toutes les régions sauf celles qui
+  /// en ont une, voir MapRegion.dusk). Chargée seulement quand il fait soir.
+  final String? duskAsset;
+
+  MapLayers(
+      {required this.imageAsset,
+      required this.maskAsset,
+      required this.continent,
+      required this.rect,
+      this.duskAsset});
 
   factory MapLayers.continentOf(ContinentMap map) => MapLayers(
         imageAsset: MapAssets.continentImage,
@@ -33,9 +42,11 @@ class MapLayers {
         maskAsset: MapAssets.regionMask(r.id),
         continent: false,
         rect: r.frame!,
+        duskAsset: r.dusk ? MapAssets.regionDuskImage(r.id) : null,
       );
 
   ui.Image? image;
+  ui.Image? dusk;
   IdMask? mask;
   ui.Image? overlay;
   String? _signature;
@@ -54,6 +65,13 @@ class MapLayers {
     ]);
     image = results[0] as ui.Image;
     mask = results[1] as IdMask;
+  }
+
+  /// Charge la toile du soir si la région en a une (une seule fois).
+  Future<void> loadDusk(AssetBundle bundle) async {
+    final asset = duskAsset;
+    if (asset == null || dusk != null) return;
+    dusk = await MapAssets.image(bundle, asset);
   }
 
   /// Recalcule le calque si nécessaire ; vrai s'il a changé.
@@ -80,10 +98,19 @@ class MapLayers {
   }
 
   /// La couche à peindre (null tant que l'image n'est pas chargée).
-  MapLayer? layer({bool feather = false}) {
+  /// [duskOpacity] : part de la toile du soir par-dessus celle du jour (0 à 1),
+  /// sans effet tant que la toile du soir n'est pas chargée.
+  MapLayer? layer({bool feather = false, double duskOpacity = 0}) {
     final img = image;
     if (img == null) return null;
-    return MapLayer(image: img, overlay: overlay, rect: rect, feather: feather);
+    final night = duskOpacity > 0 ? dusk : null;
+    return MapLayer(
+        image: img,
+        overlay: overlay,
+        rect: rect,
+        feather: feather,
+        dusk: night,
+        duskOpacity: night == null ? 0 : duskOpacity.clamp(0.0, 1.0));
   }
 
   /// Id de zone sous un point de la carte (0 = mer ou hors du rectangle).

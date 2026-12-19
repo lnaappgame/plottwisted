@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ import '../data/continent_data.dart';
 import '../data/continent_map.dart';
 import '../logic/ad_policy.dart';
 import '../logic/continent_rules.dart';
+import '../logic/island_light.dart';
 import '../logic/map_progress.dart';
 import 'common.dart';
 import 'indicators.dart';
@@ -39,7 +42,7 @@ class RegionScreen extends StatefulWidget {
   State<RegionScreen> createState() => _RegionScreenState();
 }
 
-class _RegionScreenState extends State<RegionScreen> {
+class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   late final MapProgress _progress = context.read<MapProgress>();
   late final MapLayers _continent = MapLayers.continentOf(_map);
   final MapViewController _controller = MapViewController();
@@ -57,6 +60,12 @@ class _RegionScreenState extends State<RegionScreen> {
   /// Zone qui joue son animation de conquête (une fois).
   int? _celebrate;
 
+  /// Lumière du gros plan, pour une région qui a une toile du soir (l'Île
+  /// Prime Time, voir IslandLight) : part du soir affichée, de 0 (jour) à 1
+  /// (soir). Reste à 0, sans minuteur, pour toutes les autres régions.
+  late final AnimationController _dusk;
+  Timer? _lightTimer;
+
   ContinentGame get _game => context.read<ContinentGame>();
   ContinentMap get _map => _game.data.map;
   MapRegion get _region => _map.regionById[_regionId]!;
@@ -64,6 +73,11 @@ class _RegionScreenState extends State<RegionScreen> {
   @override
   void initState() {
     super.initState();
+    _dusk = AnimationController(vsync: this)
+      ..addListener(() {
+        if (mounted) setState(() {});
+      });
+    WidgetsBinding.instance.addObserver(this);
     _progress.addListener(_onProgress);
     // Reprise au prochain lancement : on reviendra sur ce gros plan.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -75,18 +89,70 @@ class _RegionScreenState extends State<RegionScreen> {
 
   @override
   void dispose() {
+    _lightTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _dusk.dispose();
     _progress.removeListener(_onProgress);
     super.dispose();
+  }
+
+  /// Retour dans l'appli : l'heure a pu beaucoup changer.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncLight();
   }
 
   Future<void> _load() async {
     final close = MapLayers.regionOf(_region);
     await Future.wait([_continent.load(rootBundle), close.load(rootBundle)]);
+    // S'il fait soir, la toile du soir est là dès le premier affichage (pas
+    // d'éclair de jour à l'arrivée).
+    final light = _duskTarget(close);
+    if (light > 0) await close.loadDusk(rootBundle);
+    if (!mounted) return;
+    // Réglée avant que le gros plan soit affichable (l'écran montre encore
+    // l'attente) : jamais une image de jour suivie d'un saut au soir.
+    if (_dusk.value != light) _dusk.value = light;
     _close = close;
     await _refreshOverlays();
     if (!mounted) return;
     setState(() {});
+    _watchLight();
     _continueIfAsked();
+  }
+
+  /// Part du soir voulue pour le gros plan [close], maintenant (0 pour une
+  /// région sans toile du soir).
+  double _duskTarget(MapLayers close) => close.duskAsset == null ? 0 : IslandLight.duskAt(IslandLight.now());
+
+  /// Une région à deux lumières se remet à l'heure chaque minute (et son
+  /// sous-titre « Les lumières s'allument dans… » avec) ; les autres n'ont
+  /// aucun minuteur.
+  void _watchLight() {
+    _lightTimer?.cancel();
+    _lightTimer = null;
+    if (_close?.duskAsset == null) return;
+    _lightTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (!mounted) return;
+      setState(() {});
+      _syncLight();
+    });
+  }
+
+  /// Met la lumière du gros plan à l'heure : fondu de 2 s si elle a changé
+  /// de façon visible (retour dans l'appli après des heures), sinon d'un coup
+  /// (d'une minute à l'autre, le fondu d'une heure avance de 1/60).
+  Future<void> _syncLight() async {
+    final close = _close;
+    if (close == null || close.duskAsset == null) return;
+    final target = _duskTarget(close);
+    if (target > 0) await close.loadDusk(rootBundle);
+    if (!mounted || close != _close) return;
+    if ((_dusk.value - target).abs() < 0.05) {
+      if (_dusk.value != target) _dusk.value = target;
+    } else {
+      _dusk.animateTo(target, duration: const Duration(seconds: 2), curve: Curves.easeInOut);
+    }
   }
 
   /// « Continuer » (continent) : la prochaine énigme de la zone demandée, une
@@ -131,8 +197,12 @@ class _RegionScreenState extends State<RegionScreen> {
     final close = MapLayers.regionOf(r);
     await close.load(rootBundle);
     await close.refresh(_map, _game.rules, _progress.newZones);
+    final light = _duskTarget(close);
+    if (light > 0) await close.loadDusk(rootBundle);
     if (!mounted || token != _switchToken) return;
+    if (_dusk.value != light) _dusk.value = light;
     setState(() => _close = close);
+    _watchLight();
   }
 
   /// Fin d'un glissement : le gros plan suit la région au centre de l'écran.
@@ -345,7 +415,7 @@ class _RegionScreenState extends State<RegionScreen> {
     final region = _region;
     final en = isEn(context);
     final base = _continent.layer();
-    final close = _close?.layer(feather: true);
+    final close = _close?.layer(feather: true, duskOpacity: _dusk.value);
     final previous = _map.zoneById[_previousZone ?? -1];
 
     return Scaffold(
@@ -418,6 +488,16 @@ class _RegionScreenState extends State<RegionScreen> {
                           ),
                         ],
                       ),
+                      if (region.dusk)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 44),
+                          child: Text(islandLightLine(context, IslandLight.now()),
+                              key: const ValueKey('islandLightLine'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.body(size: 12, weight: FontWeight.w600, color: const Color(0xFFECE3D2))
+                                  .copyWith(shadows: const [Shadow(color: Colors.black, blurRadius: 6)])),
+                        ),
                       if (previous != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 6, left: 44),

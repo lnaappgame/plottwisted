@@ -7,6 +7,7 @@ import '../../services/game_state.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/joker_style.dart';
 import '../data/continent_data.dart';
+import '../logic/island_light.dart';
 
 /// Textes du Continent : français et anglais côte à côte (v0 — à passer dans
 /// les fichiers ARB quand les écrans seront stabilisés).
@@ -14,6 +15,17 @@ String tr(BuildContext context, String fr, String en) =>
     Localizations.localeOf(context).languageCode == 'en' ? en : fr;
 
 bool isEn(BuildContext context) => Localizations.localeOf(context).languageCode == 'en';
+
+/// Sous-titre d'une région à deux lumières (l'Île Prime Time) à l'heure
+/// [now] : le temps qu'il reste avant 20 h, ou « allumées » de 20 h à 6 h.
+String islandLightLine(BuildContext context, DateTime now) {
+  final left = IslandLight.untilLightsOn(now);
+  if (left == null) return tr(context, 'Les lumières sont allumées', 'The lights are on');
+  final t = left.inHours >= 1
+      ? tr(context, '${left.inHours} h', '${left.inHours}h')
+      : '${left.inMinutes.clamp(1, 59)} min';
+  return tr(context, "Les lumières s'allument dans $t", 'The lights come on in $t');
+}
 
 /// Nombre avec virgule décimale à la française.
 String frNumber(double v, BuildContext context, {int digits = 1}) {

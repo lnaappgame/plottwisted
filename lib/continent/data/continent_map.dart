@@ -45,6 +45,11 @@ class MapRegion {
   /// les régions de réserve, qui n'ont pas de gros plan.
   final Rect? frame;
 
+  /// La région a une seconde toile, « du soir » (`"soir": true` dans
+  /// map.json) : son gros plan change de lumière avec l'heure (voir
+  /// IslandLight). Seule l'Île Prime Time en a une (2.2.0).
+  final bool dusk;
+
   const MapRegion({
     required this.id,
     required this.nom,
@@ -56,6 +61,7 @@ class MapRegion {
     required this.neighbors,
     required this.zoneIds,
     required this.frame,
+    this.dusk = false,
   });
 
   String nameFor(String locale) => locale == 'en' && nomUs.isNotEmpty ? nomUs : nom;
@@ -74,6 +80,7 @@ class MapRegion {
       neighbors: _ints(j['v']),
       zoneIds: _ints(j['zones']),
       frame: cadre != null && cadre.length == 4 ? Rect.fromLTRB(cadre[0], cadre[1], cadre[2], cadre[3]) : null,
+      dusk: j['soir'] == true,
     );
   }
 }

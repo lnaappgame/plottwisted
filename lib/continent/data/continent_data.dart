@@ -461,6 +461,10 @@ class MapAssets {
   static const String continentImage = 'assets/continent/continent.webp';
   static const String continentMask = 'assets/continent/continent_ids.png';
   static String regionImage(int id) => 'assets/continent/r$id.webp';
+
+  /// Toile du soir d'une région qui en a une (MapRegion.dusk) : même cadre,
+  /// même masque que la toile du jour.
+  static String regionDuskImage(int id) => 'assets/continent/r${id}_soir.webp';
   static String regionMask(int id) => 'assets/continent/r${id}_ids.png';
 }
 

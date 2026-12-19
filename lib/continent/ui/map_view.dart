@@ -155,7 +155,18 @@ class MapLayer {
   final ui.Image? overlay;
   final Rect rect;
   final bool feather;
-  const MapLayer({required this.image, required this.rect, this.overlay, this.feather = false});
+
+  /// Toile du soir, peinte sur l'image avec l'opacité [duskOpacity] (0 à 1),
+  /// sous le calque d'état : le gros plan passe du jour au soir en fondu.
+  final ui.Image? dusk;
+  final double duskOpacity;
+  const MapLayer(
+      {required this.image,
+      required this.rect,
+      this.overlay,
+      this.feather = false,
+      this.dusk,
+      this.duskOpacity = 0});
 
   @override
   bool operator ==(Object other) =>
@@ -163,10 +174,12 @@ class MapLayer {
       other.image == image &&
       other.overlay == overlay &&
       other.rect == rect &&
-      other.feather == feather;
+      other.feather == feather &&
+      other.dusk == dusk &&
+      other.duskOpacity == duskOpacity;
 
   @override
-  int get hashCode => Object.hash(image, overlay, rect, feather);
+  int get hashCode => Object.hash(image, overlay, rect, feather, dusk, duskOpacity);
 }
 
 /// Carte inclinée (perspective 15°), glisser pour explorer, pincer (ou + / −)
@@ -1130,6 +1143,17 @@ class _MapPainter extends CustomPainter {
   void _drawLayer(Canvas canvas, MapLayer l) {
     final img = l.image;
     canvas.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), l.rect, _image);
+    final d = l.dusk;
+    if (d != null && l.duskOpacity > 0) {
+      // L'alpha de la couleur du pinceau règle l'opacité de l'image peinte.
+      canvas.drawImageRect(
+          d,
+          Rect.fromLTWH(0, 0, d.width.toDouble(), d.height.toDouble()),
+          l.rect,
+          Paint()
+            ..filterQuality = FilterQuality.medium
+            ..color = Color.fromRGBO(0, 0, 0, l.duskOpacity.clamp(0.0, 1.0)));
+    }
     final o = l.overlay;
     if (o != null) {
       canvas.drawImageRect(o, Rect.fromLTWH(0, 0, o.width.toDouble(), o.height.toDouble()), l.rect, _image);
