@@ -125,7 +125,10 @@ void main() {
       // 26/11 (reprises 19-20) : 141 Storyboards, 140 placés (28 zones de 5), 1 en réserve ; plus aucune
       // zone « Bientôt » (une zone incomplète le resterait : elle ne se
       // conquerrait jamais).
-      expect(data.pictos, hasLength(141));
+      // 19/12 (2.2.0) : + 31 Storyboards de la tournée 10, validés par Damien le
+      // 18/12, tous en réserve en attendant leurs zones de l'Île Prime Time :
+      // 172, toujours 140 placés.
+      expect(data.pictos, hasLength(172));
       final zones = data.map.zones.where((z) => z.isPictos).toList();
       expect(zones.where(data.isComingSoon), isEmpty);
       for (final z in zones.where((z) => !data.isComingSoon(z))) {

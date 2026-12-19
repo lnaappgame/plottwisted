@@ -1408,5 +1408,315 @@
   "texte": "un lapin en uniforme de police → un renard roux avec une glace à l'eau géante → un paresseux derrière un guichet → une ville de gratte-ciel peuplée d'animaux",
   "texteUs": "a rabbit in a police uniform → a red fox with a giant popsicle → a sloth behind a counter → a city of skyscrapers full of animals",
   "image": "zootopie.webp"
+ },
+ {
+  "film": "apocalypse",
+  "pid": "apocalypse-H40",
+  "fmt": "H4",
+  "titre": "Apocalypse Now",
+  "titreUs": "Apocalypse Now",
+  "texte": "des hélicoptères devant un énorme soleil couchant, au-dessus des palmiers → un petit bateau de patrouille qui remonte un fleuve dans la jungle → une planche de surf plantée dans le sable, de la fumée derrière → une tête peinte de boue qui sort lentement de l'eau, la nuit",
+  "texteUs": "helicopters in front of a huge setting sun, above the palm trees → a small patrol boat heading up a river through the jungle → a surfboard planted in the sand, smoke behind it → a mud-painted head slowly rising out of the water at night",
+  "image": "apocalypse.webp"
+ },
+ {
+  "film": "autant",
+  "pid": "autant-H40",
+  "fmt": "H4",
+  "titre": "Autant en emporte le vent",
+  "titreUs": "Gone with the Wind",
+  "texte": "une grande maison blanche à colonnes, entre de vieux chênes → une robe de velours vert, des embrasses de rideau en guise de ceinture → une charrette qui fuit devant une ville en flammes → une femme seule sous un grand arbre, le poing levé, dans un coucher de soleil rouge",
+  "texteUs": "a big white mansion with columns, among old oak trees → a green velvet dress, with curtain tiebacks for a belt → a cart fleeing a city in flames → a woman alone under a big tree, fist raised, against a red sunset",
+  "image": "autant.webp"
+ },
+ {
+  "film": "blackswan",
+  "pid": "blackswan-H40",
+  "fmt": "H4",
+  "titre": "Black Swan",
+  "titreUs": "Black Swan",
+  "texte": "une ballerine en tutu blanc, des ailes de plumes derrière elle → des chaussons de pointe roses → le miroir à ampoules d'une loge → un tutu de plumes noires",
+  "texteUs": "a ballerina in a white tutu, feathered wings behind her → pink pointe shoes → a dressing-room mirror ringed with light bulbs → a tutu of black feathers",
+  "image": "blackswan.webp"
+ },
+ {
+  "film": "bluesbrothers",
+  "pid": "bluesbrothers-H40",
+  "fmt": "H4",
+  "titre": "The Blues Brothers",
+  "titreUs": "The Blues Brothers",
+  "texte": "deux hommes en costume noir, chapeau noir et lunettes noires → une vieille voiture de police noire et blanche → une mallette, un harmonica et des menottes → des voitures de police empilées en pleine rue",
+  "texteUs": "two men in black suits, black hats and dark glasses → an old black-and-white police car → a briefcase, a harmonica and handcuffs → police cars piled up in the middle of the street",
+  "image": "bluesbrothers.webp"
+ },
+ {
+  "film": "bohemian",
+  "pid": "bohemian-H40",
+  "fmt": "H4",
+  "titre": "Bohemian Rhapsody",
+  "titreUs": "Bohemian Rhapsody",
+  "texte": "un micro sur un pied tronqué → une couronne et une cape royale rouge bordée d'hermine → un piano à queue sur une scène → un chanteur en débardeur blanc, les bras levés devant un stade plein",
+  "texteUs": "a microphone on a sawn-off stand → a crown and a red royal cape trimmed with ermine → a grand piano on a stage → a singer in a white tank top, arms raised in front of a packed stadium",
+  "image": "bohemian.webp"
+ },
+ {
+  "film": "budapest",
+  "pid": "budapest-H40",
+  "fmt": "H4",
+  "titre": "The Grand Budapest Hotel",
+  "titreUs": "The Grand Budapest Hotel",
+  "texte": "un grand hôtel rose à flanc de montagne, sous la neige → un jeune groom en uniforme violet, petit calot sur la tête → une boîte à pâtisserie nouée d'un ruban bleu, des choux à la crème → le tableau d'un jeune garçon qui tient une pomme",
+  "texteUs": "a big pink hotel on a mountainside, under the snow → a young lobby boy in a purple uniform, a little cap on his head → a pastry box tied with a blue ribbon, cream puffs → the painting of a young boy holding an apple",
+  "image": "budapest.webp"
+ },
+ {
+  "film": "casablanca",
+  "pid": "casablanca-H40",
+  "fmt": "H4",
+  "titre": "Casablanca",
+  "titreUs": "Casablanca",
+  "texte": "un café aux arches blanches, dans une ville du Maroc, la nuit → un piano droit dans un bar enfumé → un homme en imperméable et chapeau face à une femme en chapeau, sur un aérodrome noyé de brouillard → un avion à hélices qui décolle dans la brume",
+  "texteUs": "a café with white arches in a Moroccan city, at night → an upright piano in a smoky bar → a man in a trench coat and hat facing a woman in a hat, on an airfield drowned in fog → a propeller plane taking off into the mist",
+  "image": "casablanca.webp"
+ },
+ {
+  "film": "dawson",
+  "pid": "dawson-H40",
+  "fmt": "H4",
+  "titre": "Dawson",
+  "titreUs": "Dawson's Creek",
+  "texte": "un ponton de bois sur une crique, au coucher du soleil → une barque à rames → une échelle appuyée sous la fenêtre d'une chambre → une chambre d'ado aux murs couverts d'affiches",
+  "texteUs": "a wooden dock on a creek at sunset → a rowboat → a ladder leaning under a bedroom window → a teenager's bedroom, its walls covered with posters",
+  "image": "dawson.webp"
+ },
+ {
+  "film": "desperate",
+  "pid": "desperate-H40",
+  "fmt": "H4",
+  "titre": "Desperate Housewives",
+  "titreUs": "Desperate Housewives",
+  "texte": "une rue de banlieue trop parfaite, maisons pastel et barrières blanches → une pomme rouge → un panier de muffins posé devant une porte → des voisines attablées autour d'un café",
+  "texteUs": "a suburban street that looks too perfect, pastel houses and white picket fences → a red apple → a basket of muffins left at a front door → neighbors sitting around a table over coffee",
+  "image": "desperate.webp"
+ },
+ {
+  "film": "dexter",
+  "pid": "dexter-H40",
+  "fmt": "H4",
+  "titre": "Dexter",
+  "titreUs": "Dexter",
+  "texte": "une goutte de sang, vue au microscope → une trousse de couteaux en cuir → un bateau seul en mer, la nuit → un petit déjeuner : œufs, jambon et orange sanguine",
+  "texteUs": "a drop of blood seen under a microscope → a leather knife roll → a boat alone at sea, at night → a breakfast: eggs, ham and a blood orange",
+  "image": "dexter.webp"
+ },
+ {
+  "film": "everything",
+  "pid": "everything-H40",
+  "fmt": "H4",
+  "titre": "Everything Everywhere All at Once",
+  "titreUs": "Everything Everywhere All at Once",
+  "texte": "une laverie automatique et ses rangées de machines → une femme en gilet rose, en posture de kung-fu → un énorme bagel noir → deux cailloux aux yeux en plastique, dans un désert de roches",
+  "texteUs": "a laundromat and its rows of machines → a woman in a pink cardigan, in a kung fu stance → a huge black bagel → two rocks with googly eyes, in a rocky desert",
+  "image": "everything.webp"
+ },
+ {
+  "film": "fantomeopera",
+  "pid": "fantomeopera-H40",
+  "fmt": "H4",
+  "titre": "Le Fantôme de l'Opéra",
+  "titreUs": "The Phantom of the Opera",
+  "texte": "un masque blanc → un immense lustre de cristal au-dessus des fauteuils rouges d'un opéra → une barque sur un lac souterrain, une lanterne à la proue → une rose rouge nouée d'un ruban, sur une partition",
+  "texteUs": "a white mask → a huge crystal chandelier above the red seats of an opera house → a boat on an underground lake, a lantern at the bow → a red rose tied with a ribbon, lying on sheet music",
+  "image": "fantomeopera.webp"
+ },
+ {
+  "film": "fargo",
+  "pid": "fargo-H40",
+  "fmt": "H4",
+  "titre": "Fargo",
+  "titreUs": "Fargo",
+  "texte": "une voiture sur une route droite noyée de neige → une policière en parka, près de sa voiture → un repère rouge planté dans la neige, au pied d'une clôture sans fin → une broyeuse à bois près d'un chalet, au bord d'un lac gelé",
+  "texteUs": "a car on a straight road buried in snow → a policewoman in a parka, next to her car → a red marker stuck in the snow, at the foot of an endless fence → a wood chipper near a cabin, beside a frozen lake",
+  "image": "fargo.webp"
+ },
+ {
+  "film": "histoiresansfin",
+  "pid": "histoiresansfin-H40",
+  "fmt": "H4",
+  "titre": "L'Histoire sans fin",
+  "titreUs": "The NeverEnding Story",
+  "texte": "un garçon qui lit un gros livre sous une couverture, à la bougie → la couverture du livre : deux serpents enlacés → un cheval blanc dans un marais → un dragon blanc dans les nuages, un enfant sur son dos",
+  "texteUs": "a boy reading a big book under a blanket, by candlelight → the cover of the book: two intertwined snakes → a white horse in a swamp → a white dragon in the clouds, a child on its back",
+  "image": "histoiresansfin.webp"
+ },
+ {
+  "film": "lawrence",
+  "pid": "lawrence-H40",
+  "fmt": "H4",
+  "titre": "Lawrence d'Arabie",
+  "titreUs": "Lawrence of Arabia",
+  "texte": "un homme tout en blanc sur un dromadaire, au sommet d'une dune → un cavalier minuscule dans l'immensité du désert → un train à vapeur en plein désert → des cavaliers à dos de dromadaire devant un port, au bord de la mer",
+  "texteUs": "a man all in white on a camel, at the top of a dune → a tiny rider in the vastness of the desert → a steam train in the middle of the desert → riders on camels in front of a port, by the sea",
+  "image": "lawrence.webp"
+ },
+ {
+  "film": "lebowski",
+  "pid": "lebowski-H40",
+  "fmt": "H4",
+  "titre": "The Big Lebowski",
+  "titreUs": "The Big Lebowski",
+  "texte": "un grand barbu aux cheveux longs, en peignoir, dans un supermarché → un tapis persan au milieu d'un salon → une boule sur une piste de bowling → un cocktail blanc",
+  "texteUs": "a tall bearded man with long hair, in a bathrobe, in a supermarket → a Persian rug in the middle of a living room → a ball on a bowling lane → a white cocktail",
+  "image": "lebowski.webp"
+ },
+ {
+  "film": "magnum",
+  "pid": "magnum-H40",
+  "fmt": "H4",
+  "titre": "Magnum",
+  "titreUs": "Magnum, P.I.",
+  "texte": "une voiture de sport rouge sur une route côtière d'Hawaï → une chemise hawaïenne rouge à fleurs → deux dobermans devant le portail d'une grande propriété → un petit hélicoptère rayé au-dessus de la plage",
+  "texteUs": "a red sports car on a Hawaiian coastal road → a red flowered Hawaiian shirt → two Dobermans in front of the gate of a large estate → a small striped helicopter above the beach",
+  "image": "magnum.webp"
+ },
+ {
+  "film": "misery",
+  "pid": "misery-H40",
+  "fmt": "H4",
+  "titre": "Misery",
+  "titreUs": "Misery",
+  "texte": "une voiture renversée dans la neige, en pleine tempête → une ferme isolée sous la neige → une vieille machine à écrire sur une tablette, près d'un lit → une masse et une cale de bois posées au pied du lit",
+  "texteUs": "a car flipped over in the snow, in the middle of a blizzard → an isolated farmhouse under the snow → an old typewriter on a tray table, next to a bed → a sledgehammer and a block of wood at the foot of the bed",
+  "image": "misery.webp"
+ },
+ {
+  "film": "oitnb",
+  "pid": "oitnb-H40",
+  "fmt": "H4",
+  "titre": "Orange Is the New Black",
+  "titreUs": "Orange Is the New Black",
+  "texte": "une combinaison orange de détenue → un téléphone mural dans un couloir → une poule qui se promène derrière le grillage → une grande cuisine de cantine",
+  "texteUs": "an orange inmate jumpsuit → a wall phone in a hallway → a chicken wandering behind the fence → a big cafeteria kitchen",
+  "image": "oitnb.webp"
+ },
+ {
+  "film": "orientexpress",
+  "pid": "orientexpress-H40",
+  "fmt": "H4",
+  "titre": "Le Crime de l'Orient-Express",
+  "titreUs": "Murder on the Orient Express",
+  "texte": "un train à vapeur bloqué par la neige sur un viaduc de montagne → un petit homme en chapeau melon, la moustache en pointes → un kimono rouge brodé d'un dragon, pendu dans un compartiment → un wagon-restaurant, tous les voyageurs assis en rang",
+  "texteUs": "a steam train stuck in the snow on a mountain viaduct → a small man in a bowler hat, his mustache waxed into points → a red kimono embroidered with a dragon, hanging in a compartment → a dining car, all the passengers seated in a row",
+  "image": "orientexpress.webp"
+ },
+ {
+  "film": "satc",
+  "pid": "satc-H40",
+  "fmt": "H4",
+  "titre": "Sex and the City",
+  "titreUs": "Sex and the City",
+  "texte": "une paire d'escarpins bleus à boucle → un cocktail rose dans un verre à martini → une femme en tutu rose éclaboussée par un bus → le perron d'un immeuble de briques brunes, à New York",
+  "texteUs": "a pair of blue pumps with a buckle → a pink cocktail in a martini glass → a woman in a pink tutu splashed by a bus → the stoop of a brownstone building, in New York",
+  "image": "satc.webp"
+ },
+ {
+  "film": "showman",
+  "pid": "showman-H40",
+  "fmt": "H4",
+  "titre": "The Greatest Showman",
+  "titreUs": "The Greatest Showman",
+  "texte": "un grand chapiteau rayé rouge et blanc, la nuit → un Monsieur Loyal en haut-de-forme, canne à la main → une trapéziste en plein vol → un éléphant dans les rues de la ville",
+  "texteUs": "a big red-and-white striped circus tent, at night → a ringmaster in a top hat, cane in hand → a trapeze artist in mid-flight → an elephant in the city streets",
+  "image": "showman.webp"
+ },
+ {
+  "film": "soprano",
+  "pid": "soprano-H40",
+  "fmt": "H4",
+  "titre": "Les Soprano",
+  "titreUs": "The Sopranos",
+  "texte": "une famille de canards dans la piscine d'une villa → un homme massif en peignoir blanc, dans l'allée de sa maison → deux fauteuils face à face dans le cabinet d'une psy → une boucherie à l'auvent rouge, un cochon en devanture",
+  "texteUs": "a family of ducks in the swimming pool of a villa → a heavyset man in a white bathrobe, in his driveway → two armchairs facing each other in a therapist's office → a butcher shop with a red awning, a pig on the storefront",
+  "image": "soprano.webp"
+ },
+ {
+  "film": "thelma",
+  "pid": "thelma-H40",
+  "fmt": "H4",
+  "titre": "Thelma et Louise",
+  "titreUs": "Thelma & Louise",
+  "texte": "une décapotable turquoise sur une route du désert, deux femmes en foulard et lunettes noires → les deux amies qui se prennent en photo avec un appareil instantané → une file de voitures de police dans un nuage de poussière → la décapotable arrêtée tout au bord d'un immense canyon",
+  "texteUs": "a turquoise convertible on a desert road, two women in headscarves and sunglasses → the two friends taking a picture of themselves with an instant camera → a line of police cars in a cloud of dust → the convertible stopped at the very edge of a huge canyon",
+  "image": "thelma.webp"
+ },
+ {
+  "film": "thirteen",
+  "pid": "thirteen-H40",
+  "fmt": "H4",
+  "titre": "13 Reasons Why",
+  "titreUs": "13 Reasons Why",
+  "texte": "une boîte laissée sur le pas d'une porte → des cassettes audio → un vieux lecteur de cassettes et son casque → un couloir de casiers de lycée, des fleurs déposées par terre",
+  "texteUs": "a box left on a doorstep → audio cassettes → an old cassette player and its headphones → a hallway of high school lockers, flowers laid on the floor",
+  "image": "thirteen.webp"
+ },
+ {
+  "film": "umbrella",
+  "pid": "umbrella-H40",
+  "fmt": "H4",
+  "titre": "Umbrella Academy",
+  "titreUs": "The Umbrella Academy",
+  "texte": "un grand manoir de briques en pleine ville → un enfant en uniforme d'écolier, un loup noir sur les yeux → un violon blanc sur un fauteuil → un chimpanzé en costume, canne à la main, dans une bibliothèque",
+  "texteUs": "a big brick mansion in the middle of the city → a child in a school uniform, a black domino mask over the eyes → a white violin on an armchair → a chimpanzee in a suit, cane in hand, in a library",
+  "image": "umbrella.webp"
+ },
+ {
+  "film": "vendredi13",
+  "pid": "vendredi13-H40",
+  "fmt": "H4",
+  "titre": "Vendredi 13",
+  "titreUs": "Friday the 13th",
+  "texte": "des cabanes en rondins au bord d'un lac → un canoë seul sur le lac, dans la brume → un masque de hockey posé sur le ponton → une silhouette massive entre les arbres, la nuit",
+  "texteUs": "log cabins by a lake → a canoe alone on the lake, in the mist → a hockey mask lying on the dock → a hulking figure among the trees, at night",
+  "image": "vendredi13.webp"
+ },
+ {
+  "film": "westside",
+  "pid": "westside-H40",
+  "fmt": "H4",
+  "titre": "West Side Story",
+  "titreUs": "West Side Story",
+  "texte": "deux bandes face à face sur un terrain de basket → des danseurs dans la rue, les bras levés → deux amoureux sur un escalier de secours, la nuit → une robe blanche à ceinture rouge",
+  "texteUs": "two gangs facing off on a basketball court → dancers in the street, arms raised → two lovers on a fire escape, at night → a white dress with a red sash",
+  "image": "westside.webp"
+ },
+ {
+  "film": "witcher",
+  "pid": "witcher-H40",
+  "fmt": "H4",
+  "titre": "The Witcher",
+  "titreUs": "The Witcher",
+  "texte": "un médaillon à tête de loup → un guerrier aux longs cheveux blancs, une épée dans le dos, sur son cheval → un barde au luth dans une taverne → une forêt brumeuse, une grande silhouette à bois de cerf entre les arbres",
+  "texteUs": "a wolf's-head medallion → a warrior with long white hair, a sword on his back, on his horse → a bard with a lute in a tavern → a misty forest, a tall figure with stag antlers among the trees",
+  "image": "witcher.webp"
+ },
+ {
+  "film": "you",
+  "pid": "you-H40",
+  "fmt": "H4",
+  "titre": "You",
+  "titreUs": "You",
+  "texte": "une librairie aux rayonnages de bois → une casquette de baseball sombre et un téléphone → une cage dans un sous-sol, entre des rayonnages de livres → un homme en casquette, de dos, qui observe les immeubles d'en face",
+  "texteUs": "a bookstore with wooden shelves → a dark baseball cap and a phone → a cage in a basement, between bookshelves → a man in a cap, seen from behind, watching the buildings across the street",
+  "image": "you.webp"
+ },
+ {
+  "film": "zorro",
+  "pid": "zorro-H40",
+  "fmt": "H4",
+  "titre": "Zorro",
+  "titreUs": "Zorro",
+  "texte": "un cavalier masqué, tout en noir, sur un cheval cabré au clair de lune → un chapeau noir à large bord, une étoffe et une bougie → une épée qui taillade un mur en trois traits → un gros sergent à moustache, en uniforme bleu",
+  "texteUs": "a masked rider, all in black, on a rearing horse in the moonlight → a wide-brimmed black hat, a piece of cloth and a candle → a sword slashing three strokes into a wall → a fat mustached sergeant in a blue uniform",
+  "image": "zorro.webp"
  }
 ]
