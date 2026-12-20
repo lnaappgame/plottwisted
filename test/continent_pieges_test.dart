@@ -61,9 +61,9 @@ void main() {
       }
     });
 
-    test('172 Storyboards, chacun avec 3 pièges en français et 3 en anglais', () {
-      expect(pictos, hasLength(172));
-      expect(traps, hasLength(172));
+    test('180 Storyboards, chacun avec 3 pièges en français et 3 en anglais', () {
+      expect(pictos, hasLength(180));
+      expect(traps, hasLength(180));
       expect(traps.keys.toSet(), pictos.map((p) => p.film).toSet());
       for (final p in pictos) {
         final entry = (traps[p.film] as Map).cast<String, dynamic>();

@@ -1718,5 +1718,85 @@
   "texte": "un cavalier masqué, tout en noir, sur un cheval cabré au clair de lune → un chapeau noir à large bord, une étoffe et une bougie → une épée qui taillade un mur en trois traits → un gros sergent à moustache, en uniforme bleu",
   "texteUs": "a masked rider, all in black, on a rearing horse in the moonlight → a wide-brimmed black hat, a piece of cloth and a candle → a sword slashing three strokes into a wall → a fat mustached sergeant in a blue uniform",
   "image": "zorro.webp"
+ },
+ {
+  "film": "chihiro",
+  "pid": "chihiro-H40",
+  "fmt": "H4",
+  "titre": "Le Voyage de Chihiro",
+  "titreUs": "Spirited Away",
+  "texte": "l'entrée d'un tunnel rouge dans la forêt, une petite statue de pierre devant → deux gros cochons attablés au comptoir d'une échoppe → un grand établissement de bains japonais, un pont rouge, des lanternes → un petit train qui glisse sur une mer peu profonde",
+  "texteUs": "the entrance of a red tunnel in the forest, a small stone statue in front → two fat pigs sitting at the counter of a food stall → a big Japanese bathhouse, a red bridge, lanterns → a little train gliding across a shallow sea",
+  "image": "chihiro.webp"
+ },
+ {
+  "film": "dragonball",
+  "pid": "dragonball-H40",
+  "fmt": "H4",
+  "titre": "Dragon Ball",
+  "titreUs": "Dragon Ball",
+  "texte": "sept boules orange marquées d'étoiles rouges, dans l'herbe → un petit nuage doré qui file dans le ciel → une petite maison rose sur un îlot, sous un palmier → un immense dragon vert dans un ciel noir",
+  "texteUs": "seven orange balls marked with red stars, in the grass → a little golden cloud speeding across the sky → a small pink house on a tiny island, under a palm tree → a huge green dragon in a black sky",
+  "image": "dragonball.webp"
+ },
+ {
+  "film": "flashdance",
+  "pid": "flashdance-H40",
+  "fmt": "H4",
+  "titre": "Flashdance",
+  "titreUs": "Flashdance",
+  "texte": "une soudeuse sous son masque, dans une gerbe d'étincelles → des jambières de laine → une danseuse renversée sur une chaise, sous une douche d'eau → une danseuse en plein saut devant un jury",
+  "texteUs": "a welder under her mask, in a shower of sparks → woolen leg warmers → a dancer leaning back on a chair, under a splash of water → a dancer in mid-leap in front of a panel of judges",
+  "image": "flashdance.webp"
+ },
+ {
+  "film": "ouest",
+  "pid": "ouest-H40",
+  "fmt": "H4",
+  "titre": "Il était une fois dans l'Ouest",
+  "titreUs": "Once Upon a Time in the West",
+  "texte": "trois hommes en long cache-poussière qui attendent sur le quai d'une gare perdue → une locomotive à vapeur qui arrive, un château d'eau → un harmonica au bout d'un cordon → deux hommes face à face pour un duel, dans la poussière",
+  "texteUs": "three men in long duster coats waiting on the platform of a remote station → a steam locomotive pulling in, a water tower → a harmonica hanging from a cord → two men facing each other for a duel, in the dust",
+  "image": "ouest.webp"
+ },
+ {
+  "film": "outlander",
+  "pid": "outlander-H40",
+  "fmt": "H4",
+  "titre": "Outlander",
+  "titreUs": "Outlander",
+  "texte": "un cercle de pierres dressées sur une colline d'Écosse → une femme en robe blanche qui touche la plus grande pierre → un cavalier en kilt dans la lande → un château de pierre grise dans la brume",
+  "texteUs": "a circle of standing stones on a Scottish hill → a woman in a white dress touching the tallest stone → a rider in a kilt on the moor → a grey stone castle in the mist",
+  "image": "outlander.webp"
+ },
+ {
+  "film": "rainman",
+  "pid": "rainman-H40",
+  "fmt": "H4",
+  "titre": "Rain Man",
+  "titreUs": "Rain Man",
+  "texte": "une vieille décapotable crème sur une route du désert → une boîte de cure-dents renversée sur le sol d'un diner → une table de blackjack à Las Vegas → deux frères en costume gris identique sur un escalator",
+  "texteUs": "an old cream convertible on a desert road → a box of toothpicks spilled on the floor of a diner → a blackjack table in Las Vegas → two brothers in identical grey suits on an escalator",
+  "image": "rainman.webp"
+ },
+ {
+  "film": "revenant",
+  "pid": "revenant-H40",
+  "fmt": "H4",
+  "titre": "The Revenant",
+  "titreUs": "The Revenant",
+  "texte": "des trappeurs dans une forêt inondée → une ourse grizzly → un trappeur barbu étendu dans la neige, laissé pour mort → un feu de camp minuscule dans une immense vallée gelée",
+  "texteUs": "trappers in a flooded forest → a grizzly bear → a bearded trapper lying in the snow, left for dead → a tiny campfire in a huge frozen valley",
+  "image": "revenant.webp"
+ },
+ {
+  "film": "ring",
+  "pid": "ring-H40",
+  "fmt": "H4",
+  "titre": "Le Cercle",
+  "titreUs": "The Ring",
+  "texte": "une cassette vidéo sans étiquette, devant une télé pleine de neige → un vieux puits de pierre dans une clairière → un téléphone qui sonne → une jeune fille aux très longs cheveux noirs, en robe blanche",
+  "texteUs": "an unlabeled videotape, in front of a TV full of static → an old stone well in a clearing → a ringing telephone → a girl with very long black hair, in a white dress",
+  "image": "ring.webp"
  }
 ]

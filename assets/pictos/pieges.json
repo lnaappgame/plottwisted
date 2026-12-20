@@ -170,5 +170,13 @@
   "westside": {"fr": ["Grease", "Roméo + Juliette", "Les Guerriers de la nuit"], "en": ["Grease", "Romeo + Juliet", "The Warriors"]},
   "witcher": {"fr": ["Game of Thrones", "Le Seigneur des anneaux : Les Anneaux de pouvoir", "Vikings"], "en": ["Game of Thrones", "The Lord of the Rings: The Rings of Power", "Vikings"]},
   "you": {"fr": ["Dexter", "Gone Girl", "Mindhunter"], "en": ["Dexter", "Gone Girl", "Mindhunter"]},
-  "zorro": {"fr": ["Les Trois Mousquetaires", "Le Bossu", "Robin des Bois"], "en": ["The Three Musketeers", "On Guard", "Robin Hood"]}
+  "zorro": {"fr": ["Les Trois Mousquetaires", "Le Bossu", "Robin des Bois"], "en": ["The Three Musketeers", "On Guard", "Robin Hood"]},
+  "chihiro": {"fr": ["Mon voisin Totoro", "Princesse Mononoké", "Le Château ambulant"], "en": ["My Neighbor Totoro", "Princess Mononoke", "Howl's Moving Castle"]},
+  "dragonball": {"fr": ["Naruto", "One Piece", "Pokémon"], "en": ["Naruto", "One Piece", "Pokémon"]},
+  "flashdance": {"fr": ["Footloose", "Fame", "Staying Alive"], "en": ["Footloose", "Fame", "Staying Alive"]},
+  "ouest": {"fr": ["Le Bon, la Brute et le Truand", "Django Unchained", "Impitoyable"], "en": ["The Good, the Bad and the Ugly", "Django Unchained", "Unforgiven"]},
+  "outlander": {"fr": ["Braveheart", "Highlander", "Rob Roy"], "en": ["Braveheart", "Highlander", "Rob Roy"]},
+  "rainman": {"fr": ["Las Vegas Parano", "Very Bad Trip", "Thelma et Louise"], "en": ["Fear and Loathing in Las Vegas", "The Hangover", "Thelma & Louise"]},
+  "revenant": {"fr": ["Danse avec les loups", "Into the Wild", "Le Dernier des Mohicans"], "en": ["Dances with Wolves", "Into the Wild", "The Last of the Mohicans"]},
+  "ring": {"fr": ["The Grudge", "Poltergeist", "Sinister"], "en": ["The Grudge", "Poltergeist", "Sinister"]}
 }
