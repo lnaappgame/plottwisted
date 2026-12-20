@@ -20,6 +20,7 @@ import 'package:cine_devinette/continent/data/continent_data.dart';
 import 'package:cine_devinette/continent/data/continent_map.dart';
 import 'package:cine_devinette/continent/data/fun_quiz.dart';
 import 'package:cine_devinette/continent/data/pictos.dart';
+import 'package:cine_devinette/continent/logic/ad_policy.dart';
 import 'package:cine_devinette/continent/logic/continent_rules.dart';
 import 'package:cine_devinette/continent/logic/map_progress.dart';
 import 'package:cine_devinette/continent/ui/welcome_offer_ui.dart';
@@ -839,6 +840,44 @@ void main() {
       // Une seule fois : la zone suivante ne la rouvre pas.
       await zone(tester);
       expect(find.byType(WelcomeOfferDialog), findsNothing);
+      await tearDownApp();
+
+      // 2 bis. Pas de pub plein écran juste avant la fenêtre : la carte le sait avant de l'ouvrir, et rien ne
+      // change tant qu'elle ne l'a pas ouverte. Le compteur de pubs n'est pas remis à zéro.
+      final fresh = WelcomeOffer(enabled: true);
+      final progress = _withZones(3);
+      final sinceAd = progress.riddlesSinceAd;
+      expect(sinceAd, 15, reason: 'une pub forcée serait due (5 énigmes au moins)');
+      await tester.pumpWidget(app(fresh, progress));
+      final ctx = tester.element(find.byKey(const ValueKey('zone')));
+      expect(welcomeOfferAboutToOpen(ctx, regionCelebrated: false), isTrue);
+      expect(
+          ContinentAdPolicy.shouldShowAfterConquest(
+              now: DateTime.utc(2027, 1, 10),
+              firstLaunchDay: DateTime.utc(2027, 1, 1),
+              riddlesFoundSinceLastAd: progress.riddlesSinceAd,
+              offerWindowNext: welcomeOfferAboutToOpen(ctx, regionCelebrated: false)),
+          isFalse);
+      expect(fresh.shownAt, isNull, reason: 'demander ne montre rien');
+      expect(progress.riddlesSinceAd, sinceAd, reason: 'le compteur de pubs n\'est pas touché');
+      // Une fois la fenêtre vue, la pub forcée reprend son cours normal à la conquête suivante.
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('offerLater')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(welcomeOfferAboutToOpen(ctx, regionCelebrated: false), isFalse);
+      expect(
+          ContinentAdPolicy.shouldShowAfterConquest(
+              now: DateTime.utc(2027, 1, 10),
+              firstLaunchDay: DateTime.utc(2027, 1, 1),
+              riddlesFoundSinceLastAd: progress.riddlesSinceAd,
+              offerWindowNext: welcomeOfferAboutToOpen(ctx, regionCelebrated: false)),
+          isTrue);
+      await tearDownApp();
+      // Offre éteinte : la pub n'est jamais retenue.
+      await tester.pumpWidget(app(WelcomeOffer(), _withZones(3)));
+      expect(welcomeOfferAboutToOpen(tester.element(find.byKey(const ValueKey('zone'))), regionCelebrated: false),
+          isFalse);
       await tearDownApp();
 
       // 3. Joueur déjà loin quand l'offre s'allume : à sa prochaine zone, avec l'autre phrase.

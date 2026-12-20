@@ -350,6 +350,14 @@ void main() {
           ContinentAdPolicy.shouldShowAfterConquest(
               now: DateTime.utc(2026, 11, 27, 9), firstLaunchDay: first, riddlesFoundSinceLastAd: 4),
           isFalse);
+      // 2.2.0 : jamais juste avant la fenêtre de l'offre de bienvenue, même si la pub était due.
+      expect(
+          ContinentAdPolicy.shouldShowAfterConquest(
+              now: DateTime.utc(2026, 11, 27, 9),
+              firstLaunchDay: first,
+              riddlesFoundSinceLastAd: 40,
+              offerWindowNext: true),
+          isFalse);
     });
 
     test('compteur d\'énigmes depuis la dernière pub, région et récompenses sauvegardées', () async {

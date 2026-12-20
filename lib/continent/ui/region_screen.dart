@@ -309,11 +309,16 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         // réglage : ContinentAdPolicy ; sans effet dans la version interne).
         // Jamais juste après une mini-zone fun, qui reste une pause (choix
         // par défaut D5 de la version de test).
+        // Ni juste avant la fenêtre de l'offre de bienvenue (cette conquête-là
+        // seulement : le compteur n'est pas touché), que la fête de la zone
+        // ou celle d'une région terminée l'ouvre.
         if (!(_map.zoneById[conquered]?.isFun ?? false) &&
             ContinentAdPolicy.shouldShowAfterConquest(
           now: DateTime.now(),
           firstLaunchDay: context.read<AppSettings>().firstLaunchDay,
           riddlesFoundSinceLastAd: _progress.riddlesSinceAd,
+          offerWindowNext:
+              welcomeOfferAboutToOpen(context, regionCelebrated: _game.regionCelebrations.isNotEmpty),
         )) {
           await context.read<GameState>().adService.showForcedAd();
           _progress.markForcedAdShown();

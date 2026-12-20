@@ -51,6 +51,18 @@ String welcomeLedeText(BuildContext context, WelcomeLede lede) {
   return tr(context, '$fr De quoi partir à l\'assaut des suivantes :', '$en Here is a boost for the next ones:');
 }
 
+/// La fenêtre de l'offre va-t-elle s'ouvrir à ce retour sur la carte ? Ne
+/// change rien : sert aussi à ne pas montrer de pub plein écran juste avant
+/// (voir ContinentAdPolicy).
+bool welcomeOfferAboutToOpen(BuildContext context, {required bool regionCelebrated}) {
+  final offer = context.read<WelcomeOffer?>();
+  final purchase = context.read<PurchaseService?>();
+  if (offer == null || purchase == null) return false;
+  final zones = context.read<ContinentGame?>()?.rules.conquered.length ?? 0;
+  return offer.isMoment(regionCelebrated: regionCelebrated, zonesConquered: zones) &&
+      offer.canShowWindow(productReady: purchase.isReady(kWelcomePack));
+}
+
 /// Ouvre la fenêtre de l'offre si elle peut l'être (voir
 /// [WelcomeOffer.canShowWindow]) : allumée à distance, article chargé depuis
 /// le store, jamais montrée, pas achetée, et si le moment est venu (voir
@@ -58,13 +70,10 @@ String welcomeLedeText(BuildContext context, WelcomeLede lede) {
 /// une énigme : après la fête d'une région terminée ([regionCelebrated]), ou
 /// au retour d'une zone tout juste conquise.
 Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool regionCelebrated}) async {
-  final offer = context.read<WelcomeOffer?>();
-  final purchase = context.read<PurchaseService?>();
-  if (offer == null || purchase == null) return;
+  if (!welcomeOfferAboutToOpen(context, regionCelebrated: regionCelebrated)) return;
+  final offer = context.read<WelcomeOffer>();
   final zones = context.read<ContinentGame?>()?.rules.conquered.length ?? 0;
   final regions = context.read<MapProgress?>()?.rewardedRegions.length ?? 0;
-  if (!offer.isMoment(regionCelebrated: regionCelebrated, zonesConquered: zones)) return;
-  if (!offer.canShowWindow(productReady: purchase.isReady(kWelcomePack))) return;
   final lede = offer.ledeFor(regionCelebrated: regionCelebrated, regionsDone: regions, zonesConquered: zones);
   offer.markShown(DateTime.now());
   _analytics(context)?.logOfferShown(offer: kWelcomePack.productId, place: 'window');
