@@ -19,6 +19,7 @@ import '../data/continent_map.dart';
 import '../logic/continent_rules.dart';
 import '../logic/map_progress.dart';
 import '../v1_reprise.dart';
+import 'carnet_screen.dart';
 import 'coach_marks.dart';
 import 'common.dart';
 import 'indicators.dart';
@@ -296,6 +297,10 @@ class _ContinentScreenState extends State<ContinentScreen> {
           (
             tr(context, '📖 Comment jouer', '📖 How to play'),
             () => showDialog(context: context, builder: (_) => const InstructionsScreen())
+          ),
+          (
+            tr(context, '🎞️ ${carnetName(context)} : mes films trouvés', '🎞️ ${carnetName(context)}: movies I found'),
+            () => CarnetScreen.open(context)
           ),
           (tr(context, '💬 Revoir les bulles d\'aide', '💬 Show the tips again'), () => setState(() => _coachIndex = 0)),
           (
@@ -709,10 +714,12 @@ class _TopBar extends StatelessWidget {
                       alignment: Alignment.centerLeft,
                       child: Row(
                         children: [
+                          // Un toucher ouvre le Carnet : les films déjà trouvés (2.2.0).
                           HudChip(
                               chipKey: const ValueKey('continentStars'),
                               leading: '★',
-                              text: '${rules.stars} / ${rules.totalStars}'),
+                              text: '${rules.stars} / ${rules.totalStars}',
+                              onTap: () => CarnetScreen.open(context)),
                           const SizedBox(width: 5),
                           HudChip(leading: '🗺️', text: '${frNumber(rules.continentShare * 100, context)} %'),
                           const SizedBox(width: 5),

@@ -150,6 +150,11 @@ class AnalyticsService {
   Future<void> logMapContinue({required int zone, required int region}) =>
       _log('map_continue', {'zone': zone, 'region': region});
 
+  /// Le joueur ouvre le Carnet (films déjà trouvés, 2.2.0) ; [films] = le
+  /// nombre de films qu'il y trouve, envoyé en texte (une dimension GA4 en
+  /// nombre s'affiche « (not set) »).
+  Future<void> logMapCarnetOpen({required int films}) => _log('map_carnet_open', {'films': '$films'});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 

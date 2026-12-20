@@ -31,23 +31,31 @@ class RiddleRunner extends StatefulWidget {
   final int startIndex;
   final ImageProvider? background;
 
+  /// Relecture seule (Carnet, 2.2.0) : on rouvre un film déjà trouvé, on ne
+  /// passe pas à l'énigme suivante, et le bouton ramène au Carnet.
+  final bool rereadOnly;
+
   const RiddleRunner({
     super.key,
     required this.zone,
     required this.riddles,
     required this.startIndex,
     this.background,
+    this.rereadOnly = false,
   });
 
-  /// Ouvre l'énigme [index] de [zone].
+  /// Ouvre l'énigme [index] de [zone]. Avec [rereadOnly] (Carnet), seulement
+  /// si elle est déjà trouvée : une énigme à faire ne s'ouvre jamais par là.
   static Future<void> open(BuildContext context,
-      {required MapZone zone, required int index, ImageProvider? background}) {
+      {required MapZone zone, required int index, ImageProvider? background, bool rereadOnly = false}) {
     final game = context.read<ContinentGame>();
     final riddles = game.data.riddlesOf(zone.id);
     if (index < 0 || index >= riddles.length) return Future.value();
+    if (rereadOnly && game.progress.statusOf(riddles[index].key) != RiddleStatus.found) return Future.value();
     _prepare(context, riddles[index], riddles.length, game.progress);
     return Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => RiddleRunner(zone: zone, riddles: riddles, startIndex: index, background: background),
+      builder: (_) => RiddleRunner(
+          zone: zone, riddles: riddles, startIndex: index, background: background, rereadOnly: rereadOnly),
     ));
   }
 
@@ -94,6 +102,7 @@ class _RiddleRunnerState extends State<RiddleRunner> {
 
   /// Prochaine énigme à jouer après la courante (null : la zone est finie).
   ZoneRiddle? _next({bool skipCurrent = true}) {
+    if (widget.rereadOnly) return null;
     final zone = widget.zone;
     if (zone == null) {
       return _index + 1 < widget.riddles.length ? widget.riddles[_index + 1] : null;
@@ -103,11 +112,13 @@ class _RiddleRunnerState extends State<RiddleRunner> {
     return next;
   }
 
-  String _nextLabel() => _next() == null
-      ? tr(context, 'RETOUR À LA CARTE', 'BACK TO THE MAP')
-      : _current is FunZoneRiddle
-          ? tr(context, 'QUESTION SUIVANTE', 'NEXT QUESTION')
-          : tr(context, 'ÉNIGME SUIVANTE', 'NEXT RIDDLE');
+  String _nextLabel() => widget.rereadOnly
+      ? tr(context, 'RETOUR AU CARNET', 'BACK TO THE NOTEBOOK')
+      : _next() == null
+          ? tr(context, 'RETOUR À LA CARTE', 'BACK TO THE MAP')
+          : _current is FunZoneRiddle
+              ? tr(context, 'QUESTION SUIVANTE', 'NEXT QUESTION')
+              : tr(context, 'ÉNIGME SUIVANTE', 'NEXT RIDDLE');
 
   void _goTo(ZoneRiddle r) {
     RiddleRunner._prepare(context, r, widget.riddles.length, widget.zone == null ? null : _progress);
@@ -133,6 +144,8 @@ class _RiddleRunnerState extends State<RiddleRunner> {
   }
 
   void _skip() {
+    // Relecture depuis le Carnet : rien à passer, on referme.
+    if (widget.rereadOnly) return _close();
     final zone = widget.zone;
     if (zone != null && _progress.statusOf(_current.key) == RiddleStatus.todo) {
       _game.record(zone, _current, RiddleStatus.skipped);
