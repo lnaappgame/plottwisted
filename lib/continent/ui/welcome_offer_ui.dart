@@ -12,6 +12,8 @@ import '../../services/purchase_service.dart';
 import '../../services/welcome_offer.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/joker_style.dart';
+import '../data/continent_data.dart';
+import '../logic/map_progress.dart';
 import 'common.dart';
 
 // L'offre de bienvenue (2.2.0) : sa fenêtre et son bandeau de la Boutique.
@@ -35,28 +37,48 @@ String _contents(BuildContext context) => tr(
     '$_mixed jokers · $_red jokers rouges · $_days jours sans pub plein écran',
     '$_mixed jokers · $_red red jokers · $_days days without full-screen ads');
 
+/// La phrase d'accroche de la fenêtre. « Tes premières zones sont conquises »
+/// est la phrase du réglage embarqué (validée par Damien le 20/12/2026, comme
+/// « Ta première région est conquise » de la maquette) ; les deux « Encore
+/// une… » en reprennent la tournure pour un joueur déjà plus loin.
+String welcomeLedeText(BuildContext context, WelcomeLede lede) {
+  final (fr, en) = switch (lede) {
+    WelcomeLede.firstRegion => ('Ta première région est conquise.', 'Your first region is conquered.'),
+    WelcomeLede.anotherRegion => ('Encore une région conquise.', 'Another region conquered.'),
+    WelcomeLede.firstZones => ('Tes premières zones sont conquises.', 'Your first zones are conquered.'),
+    WelcomeLede.anotherZone => ('Encore une zone conquise.', 'Another zone conquered.'),
+  };
+  return tr(context, '$fr De quoi partir à l\'assaut des suivantes :', '$en Here is a boost for the next ones:');
+}
+
 /// Ouvre la fenêtre de l'offre si elle peut l'être (voir
 /// [WelcomeOffer.canShowWindow]) : allumée à distance, article chargé depuis
-/// le store, jamais montrée, pas achetée. Appelée juste après la fête d'une
-/// région terminée. [firstRegion] : c'est la toute première du joueur.
-Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool firstRegion}) async {
+/// le store, jamais montrée, pas achetée, et si le moment est venu (voir
+/// [WelcomeOffer.isMoment]). Appelée sur la carte seulement, jamais pendant
+/// une énigme : après la fête d'une région terminée ([regionCelebrated]), ou
+/// au retour d'une zone tout juste conquise.
+Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool regionCelebrated}) async {
   final offer = context.read<WelcomeOffer?>();
   final purchase = context.read<PurchaseService?>();
   if (offer == null || purchase == null) return;
+  final zones = context.read<ContinentGame?>()?.rules.conquered.length ?? 0;
+  final regions = context.read<MapProgress?>()?.rewardedRegions.length ?? 0;
+  if (!offer.isMoment(regionCelebrated: regionCelebrated, zonesConquered: zones)) return;
   if (!offer.canShowWindow(productReady: purchase.isReady(kWelcomePack))) return;
+  final lede = offer.ledeFor(regionCelebrated: regionCelebrated, regionsDone: regions, zonesConquered: zones);
   offer.markShown(DateTime.now());
   _analytics(context)?.logOfferShown(offer: kWelcomePack.productId, place: 'window');
   await showDialog<void>(
     context: context,
-    builder: (_) => WelcomeOfferDialog(firstRegion: firstRegion),
+    builder: (_) => WelcomeOfferDialog(lede: lede),
   );
 }
 
 /// La fenêtre de l'offre. « Plus tard » (ou le retour du téléphone) la ferme
 /// pour de bon ; l'offre reste 48 heures dans la Boutique.
 class WelcomeOfferDialog extends StatefulWidget {
-  final bool firstRegion;
-  const WelcomeOfferDialog({super.key, this.firstRegion = true});
+  final WelcomeLede lede;
+  const WelcomeOfferDialog({super.key, this.lede = WelcomeLede.firstRegion});
 
   @override
   State<WelcomeOfferDialog> createState() => _WelcomeOfferDialogState();
@@ -147,14 +169,8 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
                             textAlign: TextAlign.center,
                             style: AppTextStyles.display(size: 30, color: AppColors.goldBright)),
                         const SizedBox(height: 6),
-                        Text(
-                            widget.firstRegion
-                                ? tr(
-                                    context,
-                                    'Ta première région est conquise. De quoi partir à l\'assaut des suivantes :',
-                                    'Your first region is conquered. Here is a boost for the next ones:')
-                                : tr(context, 'Encore une région conquise. De quoi partir à l\'assaut des suivantes :',
-                                    'Another region conquered. Here is a boost for the next ones:'),
+                        Text(welcomeLedeText(context, widget.lede),
+                            key: const ValueKey('offerLede'),
                             textAlign: TextAlign.center,
                             style:
                                 AppTextStyles.body(size: 12.5, color: const Color(0xFFCFC3AE)).copyWith(height: 1.4)),

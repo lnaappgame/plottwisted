@@ -4,6 +4,8 @@
 // puis 48 heures en tête de la Boutique. Éteinte tant que Remote Config ne
 // l'allume pas.
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
@@ -14,6 +16,12 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:cine_devinette/continent/data/continent_data.dart';
+import 'package:cine_devinette/continent/data/continent_map.dart';
+import 'package:cine_devinette/continent/data/fun_quiz.dart';
+import 'package:cine_devinette/continent/data/pictos.dart';
+import 'package:cine_devinette/continent/logic/continent_rules.dart';
+import 'package:cine_devinette/continent/logic/map_progress.dart';
 import 'package:cine_devinette/continent/ui/welcome_offer_ui.dart';
 import 'package:cine_devinette/l10n/app_localizations.dart';
 import 'package:cine_devinette/models/joker.dart';
@@ -79,8 +87,14 @@ class _FakeStore extends PurchaseService {
   Future<ProductDetailsResponse> queryStoreProducts(Set<String> ids) async {
     queried = ids;
     return ProductDetailsResponse(
-      productDetails: [for (final p in catalog) if (ids.contains(p.id)) p],
-      notFoundIDs: [for (final id in ids) if (!catalog.any((p) => p.id == id)) id],
+      productDetails: [
+        for (final p in catalog)
+          if (ids.contains(p.id)) p
+      ],
+      notFoundIDs: [
+        for (final id in ids)
+          if (!catalog.any((p) => p.id == id)) id
+      ],
     );
   }
 
@@ -106,12 +120,40 @@ class _FakeStore extends PurchaseService {
   void ready({bool withOffer = true, String currency = 'EUR'}) {
     available = true;
     products = {
-      'jokers_pack_10': _product('jokers_pack_10', currency == 'EUR' ? '2,99 €' : r'$2.79', currency == 'EUR' ? 2.99 : 2.79,
+      'jokers_pack_10': _product(
+          'jokers_pack_10', currency == 'EUR' ? '2,99 €' : r'$2.79', currency == 'EUR' ? 2.99 : 2.79,
           currency: currency),
       if (withOffer)
-        kWelcomePack.storeId: _product(kWelcomePack.storeId, currency == 'EUR' ? '1,99 €' : r'$1.99', 1.99, currency: currency),
+        kWelcomePack.storeId:
+            _product(kWelcomePack.storeId, currency == 'EUR' ? '1,99 €' : r'$1.99', 1.99, currency: currency),
     };
   }
+}
+
+ContinentData? _mapData;
+
+/// La vraie carte du jeu (pour compter les zones conquises).
+ContinentData _map() => _mapData ??= ContinentData(
+      map: ContinentMap.parse(File('assets/continent/map.json').readAsStringSync(),
+          english: File('assets/continent/noms_en.json').readAsStringSync()),
+      islands: MapIsland.parseList(File('assets/continent/iles.json').readAsStringSync()),
+      pictos: PictoRiddle.parseList(File('assets/pictos/pictos.json').readAsStringSync()),
+      fun: FunQuiz.parse([
+        for (final f in (jsonDecode(File(FunQuiz.indexPath).readAsStringSync()) as Map)['fichiers'] as List)
+          File('assets/fun/$f').readAsStringSync()
+      ]),
+    );
+
+/// Une progression où [n] zones écrites sont conquises.
+MapProgress _withZones(int n) {
+  final progress = MapProgress()..coachDone = true;
+  final data = _map();
+  for (final z in data.map.zones.where((z) => z.isWritten).take(n)) {
+    for (final r in data.riddlesOf(z.id)) {
+      progress.setStatus(r.key, RiddleStatus.found);
+    }
+  }
+  return progress;
 }
 
 void main() {
@@ -159,7 +201,8 @@ void main() {
         final store = _FakeStore()..catalog = [_product(id, '1,99 €', 1.99)];
         await store.init();
         expect(store.queried.contains(id), isTrue, reason: '$platform');
-        expect(store.queried.where((q) => q.contains('welcome')), [id], reason: '$platform : un seul identifiant demandé');
+        expect(store.queried.where((q) => q.contains('welcome')), [id],
+            reason: '$platform : un seul identifiant demandé');
         expect(store.isReady(kWelcomePack), isTrue);
         expect(store.priceFor(kWelcomePack), '1,99 €');
         final delivered = <String>[];
@@ -281,7 +324,8 @@ void main() {
       expect(s.store.acknowledged, ['GPA.10']);
       expect(s.store.consumed, isEmpty, reason: 'achat unique : le consommer le rendrait rachetable');
       // Cas « déjà livré » : Google le renvoie (acquittement pas encore vu) : pas relivré.
-      await s.store.handlePurchaseUpdates([_android('welcome_pack', status: PurchaseStatus.purchased, orderId: 'GPA.10')]);
+      await s.store
+          .handlePurchaseUpdates([_android('welcome_pack', status: PurchaseStatus.purchased, orderId: 'GPA.10')]);
       expect(s.delivered, ['welcome_pack']);
       expect(s.restored, isEmpty);
     });
@@ -333,7 +377,8 @@ void main() {
       await s.store.buy(kWelcomePack);
       expect(s.store.boughtNonConsumable, ['welcome_pack'], reason: 'rien ne reste bloqué « en cours »');
       expect(s.store.boughtConsumable, isEmpty);
-      await s.store.handlePurchaseUpdates([_android('welcome_pack', status: PurchaseStatus.purchased, orderId: 'GPA.14')]);
+      await s.store
+          .handlePurchaseUpdates([_android('welcome_pack', status: PurchaseStatus.purchased, orderId: 'GPA.14')]);
       expect(s.delivered, ['welcome_pack']);
     });
 
@@ -366,7 +411,13 @@ void main() {
       final now = DateTime(2027, 1, 10, 21, 7);
       deliverPurchase(kWelcomePack,
           gameState: g.game, adService: g.ads, analytics: AnalyticsService(), welcomeOffer: g.offer, now: now);
-      for (final k in const [JokerKind.reveal, JokerKind.eliminate, JokerKind.actor, JokerKind.character, JokerKind.hint]) {
+      for (final k in const [
+        JokerKind.reveal,
+        JokerKind.eliminate,
+        JokerKind.actor,
+        JokerKind.character,
+        JokerKind.hint
+      ]) {
         expect(g.game.countOf(k), before[k]! + 6, reason: '$k');
       }
       expect(g.game.redJokerCount, red + 3);
@@ -382,7 +433,11 @@ void main() {
       final far = DateTime(2030);
       g.ads.adFreeUntil = far;
       deliverPurchase(kWelcomePack,
-          gameState: g.game, adService: g.ads, analytics: AnalyticsService(), welcomeOffer: g.offer, now: DateTime(2027));
+          gameState: g.game,
+          adService: g.ads,
+          analytics: AnalyticsService(),
+          welcomeOffer: g.offer,
+          now: DateTime(2027));
       expect(g.ads.adFreeUntil, far);
     });
 
@@ -412,15 +467,23 @@ void main() {
   });
 
   group('la fenêtre et le bandeau', () {
-    Widget app({required WelcomeOffer offer, required PurchaseService store, String lang = 'fr', required Widget home}) {
+    Widget app(
+        {required WelcomeOffer offer,
+        required PurchaseService store,
+        String lang = 'fr',
+        required Widget home,
+        MapProgress? progress}) {
       final save = SaveService();
       final settings = AppSettings(saveService: save);
       return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: settings),
-          ChangeNotifierProvider(create: (_) => GameState(adService: NoAdService(), saveService: save, settings: settings)),
+          ChangeNotifierProvider(
+              create: (_) => GameState(adService: NoAdService(), saveService: save, settings: settings)),
           ChangeNotifierProvider.value(value: offer),
           Provider<PurchaseService>.value(value: store),
+          ChangeNotifierProvider<MapProgress>.value(value: progress ??= _withZones(3)),
+          Provider<ContinentGame>.value(value: ContinentGame(progress, data: _map())),
         ],
         child: MaterialApp(
           locale: Locale(lang),
@@ -431,12 +494,12 @@ void main() {
       );
     }
 
-    Widget opener({bool firstRegion = true}) => Scaffold(
+    Widget opener({bool regionCelebrated = false}) => Scaffold(
           body: Builder(
             builder: (context) => Center(
               child: TextButton(
                 key: const ValueKey('ouvrir'),
-                onPressed: () => maybeShowWelcomeOffer(context, firstRegion: firstRegion),
+                onPressed: () => maybeShowWelcomeOffer(context, regionCelebrated: regionCelebrated),
                 child: const Text('ouvrir'),
               ),
             ),
@@ -467,7 +530,7 @@ void main() {
       for (final text in [
         'OFFRE DE BIENVENUE · UNE SEULE FOIS',
         'LE PACK DE BIENVENUE',
-        'Ta première région est conquise. De quoi partir à l\'assaut des suivantes :',
+        'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
         '30 jokers',
         '3 jokers rouges',
         'Chacun débloque un nom orange',
@@ -520,9 +583,8 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final offer = WelcomeOffer(enabled: true);
       final store = _FakeStore()..ready();
-      await tester.pumpWidget(app(offer: offer, store: store, home: opener(firstRegion: false)));
+      await tester.pumpWidget(app(offer: offer, store: store, home: opener()));
       await open(tester);
-      expect(find.text('Encore une région conquise. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('offerBuy')));
       await tester.pump();
       expect(store.boughtNonConsumable, ['welcome_pack']);
@@ -536,6 +598,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byType(WelcomeOfferDialog), findsNothing);
+      expect(find.text('30 jokers, 3 jokers rouges et 7 jours sans pub plein écran : c\'est à toi. Merci !'),
+          findsOneWidget);
       await tearDownApp(tester);
     });
 
@@ -548,7 +612,7 @@ void main() {
       for (final text in [
         'WELCOME OFFER · ONE TIME ONLY',
         'THE WELCOME PACK',
-        'Your first region is conquered. Here is a boost for the next ones:',
+        'Your first zones are conquered. Here is a boost for the next ones:',
         '3 red jokers',
         'Each one unlocks an orange name',
         '7 days without full-screen ads',
@@ -620,11 +684,172 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(412, 892));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final offer = WelcomeOffer()..markShown(DateTime.now());
-      await tester.pumpWidget(app(offer: offer, store: _FakeStore()..ready(), home: const Scaffold(body: ShopScreen())));
+      await tester
+          .pumpWidget(app(offer: offer, store: _FakeStore()..ready(), home: const Scaffold(body: ShopScreen())));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const ValueKey('offerBanner')), findsNothing);
       expect(find.text(kShopItems.first.label), findsOneWidget);
       await tearDownApp(tester);
+    });
+  });
+
+  group('le moment, réglable à distance', () {
+    test('valeur embarquée : 3 zones conquises ; réglée sur 0, seulement la fête d\'une région terminée', () {
+      expect(RemoteFlags.defaults[RemoteFlags.welcomeOfferAfterZones], 3);
+      expect(RemoteFlags.defaults[RemoteFlags.welcomeOffer], isFalse, reason: 'l\'interrupteur reste éteint');
+      final offer = WelcomeOffer(enabled: true);
+      expect(offer.afterZones, 3);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 2), isFalse);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 3), isTrue);
+      offer.afterZones = 0;
+      expect(offer.isMoment(regionCelebrated: true, zonesConquered: 0), isTrue);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 50), isFalse,
+          reason: 'une zone conquise ne suffit plus');
+    });
+
+    test('réglée sur 3 zones : dès la 3e zone conquise, et encore après', () {
+      final offer = WelcomeOffer(enabled: true);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 2), isFalse);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 3), isTrue);
+      expect(offer.isMoment(regionCelebrated: false, zonesConquered: 40), isTrue,
+          reason: 'joueur déjà loin à l\'allumage');
+      expect(offer.isMoment(regionCelebrated: true, zonesConquered: 12), isTrue,
+          reason: 'une région terminée compte aussi');
+      // Une valeur absurde venue de la console ne casse rien : comme 0.
+      offer.afterZones = -5;
+      expect(offer.afterZones, 0);
+    });
+
+    test('la phrase suit ce que le joueur vient de réussir', () {
+      final region = WelcomeOffer(enabled: true)..afterZones = 0;
+      expect(region.ledeFor(regionCelebrated: true, regionsDone: 1, zonesConquered: 12), WelcomeLede.firstRegion);
+      expect(region.ledeFor(regionCelebrated: true, regionsDone: 3, zonesConquered: 30), WelcomeLede.anotherRegion);
+      final zones = WelcomeOffer(enabled: true);
+      expect(zones.ledeFor(regionCelebrated: false, regionsDone: 0, zonesConquered: 3), WelcomeLede.firstZones);
+      expect(zones.ledeFor(regionCelebrated: false, regionsDone: 2, zonesConquered: 25), WelcomeLede.anotherZone);
+      expect(zones.ledeFor(regionCelebrated: true, regionsDone: 1, zonesConquered: 12), WelcomeLede.firstRegion);
+    });
+
+    testWidgets('les quatre phrases, en français et en anglais', (tester) async {
+      for (final (lang, expected) in [
+        (
+          'fr',
+          [
+            'Ta première région est conquise. De quoi partir à l\'assaut des suivantes :',
+            'Encore une région conquise. De quoi partir à l\'assaut des suivantes :',
+            'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
+            'Encore une zone conquise. De quoi partir à l\'assaut des suivantes :',
+          ]
+        ),
+        (
+          'en',
+          [
+            'Your first region is conquered. Here is a boost for the next ones:',
+            'Another region conquered. Here is a boost for the next ones:',
+            'Your first zones are conquered. Here is a boost for the next ones:',
+            'Another zone conquered. Here is a boost for the next ones:',
+          ]
+        ),
+      ]) {
+        await tester.pumpWidget(MaterialApp(
+          locale: Locale(lang),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+                builder: (context) =>
+                    ListView(children: [for (final l in WelcomeLede.values) Text(welcomeLedeText(context, l))])),
+          ),
+        ));
+        await tester.pump();
+        expect([for (final w in tester.widgetList<Text>(find.byType(Text))) w.data], expected, reason: lang);
+      }
+    });
+
+    testWidgets('au retour d\'une zone conquise : rien à 0, la fenêtre dès que le nombre de zones est atteint',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(412, 892));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      Widget opener() => Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  key: const ValueKey('zone'),
+                  onPressed: () => maybeShowWelcomeOffer(context, regionCelebrated: false),
+                  child: const Text('zone conquise'),
+                ),
+              ),
+            ),
+          );
+      Future<void> zone(WidgetTester tester) async {
+        await tester.tap(find.byKey(const ValueKey('zone')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      final save = SaveService();
+      Widget app(WelcomeOffer offer, MapProgress progress) {
+        final settings = AppSettings(saveService: save);
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: settings),
+            ChangeNotifierProvider(
+                create: (_) => GameState(adService: NoAdService(), saveService: save, settings: settings)),
+            ChangeNotifierProvider.value(value: offer),
+            Provider<PurchaseService>.value(value: _FakeStore()..ready()),
+            ChangeNotifierProvider<MapProgress>.value(value: progress),
+            Provider<ContinentGame>.value(value: ContinentGame(progress, data: _map())),
+          ],
+          child: MaterialApp(
+            locale: const Locale('fr'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: opener(),
+          ),
+        );
+      }
+
+      Future<void> tearDownApp() async {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 5));
+      }
+
+      // 1. Réglée sur 0 (la fête de région seulement) : une zone conquise n'ouvre rien, même avec 5 zones.
+      final byRegion = WelcomeOffer(enabled: true)..afterZones = 0;
+      await tester.pumpWidget(app(byRegion, _withZones(5)));
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsNothing);
+      expect(byRegion.shownAt, isNull);
+      await tearDownApp();
+
+      // 2. Valeur embarquée (3) : rien à 2 zones, la fenêtre à 3, avec la phrase des premières zones.
+      final early = WelcomeOffer(enabled: true);
+      await tester.pumpWidget(app(early, _withZones(2)));
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsNothing);
+      expect(early.shownAt, isNull);
+      await tearDownApp();
+      await tester.pumpWidget(app(early, _withZones(3)));
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsOneWidget);
+      expect(
+          find.text('Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('offerLater')));
+      await tester.pump(const Duration(milliseconds: 400));
+      // Une seule fois : la zone suivante ne la rouvre pas.
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsNothing);
+      await tearDownApp();
+
+      // 3. Joueur déjà loin quand l'offre s'allume : à sa prochaine zone, avec l'autre phrase.
+      final late = WelcomeOffer(enabled: true);
+      await tester.pumpWidget(app(late, _withZones(9)));
+      await zone(tester);
+      expect(find.byType(WelcomeOfferDialog), findsOneWidget);
+      expect(find.text('Encore une zone conquise. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('offerLater')));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tearDownApp();
     });
   });
 }

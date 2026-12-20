@@ -63,7 +63,12 @@ class _ExampleStore extends PurchaseService {
   _ExampleStore(String locale) {
     final eur = locale == 'fr';
     ProductDetails p(String id, String fr, String en, double rawFr, double rawEn) => ProductDetails(
-        id: id, title: id, description: '', price: eur ? fr : en, rawPrice: eur ? rawFr : rawEn, currencyCode: eur ? 'EUR' : 'USD');
+        id: id,
+        title: id,
+        description: '',
+        price: eur ? fr : en,
+        rawPrice: eur ? rawFr : rawEn,
+        currencyCode: eur ? 'EUR' : 'USD');
     available = true;
     products = {
       'remove_ads': p('remove_ads', '4,99 €', r'$4.99', 4.99, 4.99),
@@ -118,22 +123,26 @@ class _Harness {
           locale: Locale(locale),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: withVitrineFallback(buildAppTheme(isLight: settings.isLightTheme, dyslexicMode: settings.dyslexicMode)),
-          builder: (context, child) => vitrineFrame(shotKey: shotKey, settings: settings, context: context, child: child!),
+          theme:
+              withVitrineFallback(buildAppTheme(isLight: settings.isLightTheme, dyslexicMode: settings.dyslexicMode)),
+          builder: (context, child) =>
+              vitrineFrame(shotKey: shotKey, settings: settings, context: context, child: child!),
           home: const ContinentHome(),
         ),
       );
 
-  /// Une partie où la première région vient d'être terminée.
+  /// Une partie où la 3e zone vient d'être conquise : la zone de départ, les
+  /// premières images, puis une autre zone écrite de la première région.
   void seed() {
     final map = _shared.map;
-    final region = map.startZone.regionId;
-    for (final z in map.zonesOf(region)) {
+    final start = map.startZone, premiere = map.premiereZone!;
+    final third = map.zonesOf(start.regionId).firstWhere((z) => z.isWritten && z.id != start.id);
+    for (final z in [start, premiere, third]) {
       for (final r in _shared.riddlesOf(z.id)) {
         progress.setStatus(r.key, RiddleStatus.found);
       }
     }
-    progress.claimRegionReward(region);
+    progress.setLastZone(third.id);
   }
 }
 
@@ -165,8 +174,9 @@ void main() {
             shotKey: h.shotKey, d: d, out: '$_out/${d.name}/$locale/$name', label: '${d.name} $locale $name');
         final ctx = tester.element(find.byType(ContinentScreen, skipOffstage: false));
 
-        // 1. La fenêtre, sur la carte.
-        unawaited(maybeShowWelcomeOffer(ctx, firstRegion: true));
+        // 1. La fenêtre, sur la carte, au retour de la 3e zone conquise.
+        expect(h.continent.rules.conquered.length, 3);
+        unawaited(maybeShowWelcomeOffer(ctx, regionCelebrated: false));
         await tester.pump();
         await _waitFor(tester, find.byType(WelcomeOfferDialog));
         expect(find.byType(WelcomeOfferDialog), findsOneWidget);

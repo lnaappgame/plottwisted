@@ -206,7 +206,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
     if (!mounted || !celebrated) return;
     // Offre de bienvenue (2.2.0) : une seule fois, juste après la fête d'une
     // région terminée, et seulement si elle est allumée à distance.
-    await maybeShowWelcomeOffer(context, firstRegion: _progress.rewardedRegions.length <= 1);
+    await maybeShowWelcomeOffer(context, regionCelebrated: true);
   }
 
   /// Régions terminées à 100 % : bannière et région en or sur le continent.
