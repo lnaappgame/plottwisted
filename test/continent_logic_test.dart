@@ -129,7 +129,8 @@ void main() {
       // 18/12, tous en réserve en attendant leurs zones de l'Île Prime Time :
       // 172, toujours 140 placés.
       // 20/12 : + 8 Storyboards repris (reprises 10d), validés par Damien le 20/12, en réserve eux aussi : 180.
-      expect(data.pictos, hasLength(180));
+      // 20/12 : + 6 Storyboards de la tournée 11 (Sabrina, Flash, The Artist, Amadeus, Ben-Hur, Le Pont de la rivière Kwaï), validés par Damien le 20/12, en réserve : 186.
+      expect(data.pictos, hasLength(186));
       final zones = data.map.zones.where((z) => z.isPictos).toList();
       expect(zones.where(data.isComingSoon), isEmpty);
       for (final z in zones.where((z) => !data.isComingSoon(z))) {

@@ -178,5 +178,11 @@
   "outlander": {"fr": ["Braveheart", "Highlander", "Rob Roy"], "en": ["Braveheart", "Highlander", "Rob Roy"]},
   "rainman": {"fr": ["Las Vegas Parano", "Very Bad Trip", "Thelma et Louise"], "en": ["Fear and Loathing in Las Vegas", "The Hangover", "Thelma & Louise"]},
   "revenant": {"fr": ["Danse avec les loups", "Into the Wild", "Le Dernier des Mohicans"], "en": ["Dances with Wolves", "Into the Wild", "The Last of the Mohicans"]},
-  "ring": {"fr": ["The Grudge", "Poltergeist", "Sinister"], "en": ["The Grudge", "Poltergeist", "Sinister"]}
+  "ring": {"fr": ["The Grudge", "Poltergeist", "Sinister"], "en": ["The Grudge", "Poltergeist", "Sinister"]},
+  "amadeus": {"fr": ["Barry Lyndon", "Les Liaisons dangereuses", "Farinelli"], "en": ["Barry Lyndon", "Dangerous Liaisons", "Immortal Beloved"]},
+  "benhur": {"fr": ["Gladiator", "Les Dix Commandements", "Quo Vadis"], "en": ["Gladiator", "The Ten Commandments", "Quo Vadis"]},
+  "flash": {"fr": ["Smallville", "Daredevil", "Les Indestructibles"], "en": ["Smallville", "Daredevil", "The Incredibles"]},
+  "kwai": {"fr": ["La Grande Évasion", "Les Canons de Navarone", "Apocalypse Now"], "en": ["The Great Escape", "The Guns of Navarone", "Apocalypse Now"]},
+  "sabrina": {"fr": ["Charmed", "Ma sorcière bien-aimée", "Buffy contre les vampires"], "en": ["Charmed", "Bewitched", "Buffy the Vampire Slayer"]},
+  "theartist": {"fr": ["Chantons sous la pluie", "Hugo Cabret", "OSS 117 : Le Caire, nid d'espions"], "en": ["Singin' in the Rain", "Hugo", "The Great Gatsby"]}
 }

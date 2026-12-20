@@ -1798,5 +1798,65 @@
   "texte": "une cassette vidéo sans étiquette, devant une télé pleine de neige → un vieux puits de pierre dans une clairière → un téléphone qui sonne → une jeune fille aux très longs cheveux noirs, en robe blanche",
   "texteUs": "an unlabeled videotape, in front of a TV full of static → an old stone well in a clearing → a ringing telephone → a girl with very long black hair, in a white dress",
   "image": "ring.webp"
+ },
+ {
+  "film": "amadeus",
+  "pid": "amadeus-H40",
+  "fmt": "H4",
+  "titre": "Amadeus",
+  "titreUs": "Amadeus",
+  "texte": "un buste coiffé d'une perruque poudrée, posé sur un clavecin → un opéra du XVIIIe siècle : rideaux rouges et balcons dorés → une haute silhouette en cape noire et masque blanc, devant une porte → des partitions et une plume d'oie sur une table de billard",
+  "texteUs": "a bust wearing a powdered wig, set on a harpsichord → an 18th-century opera house: red curtains and gilded balconies → a tall figure in a black cloak and a white mask, standing at a door → sheet music and a quill pen on a billiard table",
+  "image": "amadeus.webp"
+ },
+ {
+  "film": "benhur",
+  "pid": "benhur-H40",
+  "fmt": "H4",
+  "titre": "Ben-Hur",
+  "titreUs": "Ben-Hur",
+  "texte": "des chars tirés par des chevaux blancs, lancés à pleine vitesse dans l'arène → une galère antique et ses rames, sur une mer calme → un casque romain doré à crête rouge, sur un socle de marbre → un immense cirque romain vu d'en haut, la foule dans les gradins",
+  "texteUs": "chariots pulled by white horses, racing at full speed in the arena → an ancient galley and its oars, on a calm sea → a golden Roman helmet with a red crest, on a marble base → a huge Roman circus seen from above, the crowd in the stands",
+  "image": "benhur.webp"
+ },
+ {
+  "film": "flash",
+  "pid": "flash-H40",
+  "fmt": "H4",
+  "titre": "Flash",
+  "titreUs": "The Flash",
+  "texte": "un éclair et des traînées rouges dans une rue, la nuit → une tornade, un éclair rouge qui s'enroule à son pied → un grand bâtiment rond au bord de l'eau, sous un ciel d'orage → la foudre qui frappe un laboratoire à travers la verrière",
+  "texteUs": "a lightning bolt and red streaks in a street at night → a tornado, a red lightning bolt coiling around its base → a large round building by the water, under a stormy sky → lightning striking a laboratory through the skylight",
+  "image": "flash.webp"
+ },
+ {
+  "film": "kwai",
+  "pid": "kwai-H40",
+  "fmt": "H4",
+  "titre": "Le Pont de la rivière Kwaï",
+  "titreUs": "The Bridge on the River Kwai",
+  "texte": "un grand pont de bois au-dessus d'une rivière, en pleine jungle → une colonne de soldats qui marchent au pas entre les bambous → un détonateur à poignée sur la berge, un fil qui s'en va → un train à vapeur sur le pont de bois, une explosion derrière lui",
+  "texteUs": "a big wooden bridge over a river, deep in the jungle → a column of soldiers marching in step among the bamboo → a plunger detonator on the riverbank, a wire trailing away → a steam train on the wooden bridge, an explosion behind it",
+  "image": "kwai.webp"
+ },
+ {
+  "film": "sabrina",
+  "pid": "sabrina-H40",
+  "fmt": "H4",
+  "titre": "Sabrina, l'apprentie sorcière",
+  "titreUs": "Sabrina the Teenage Witch",
+  "texte": "un chat noir assis sur le plan de travail de la cuisine, près du grille-pain → un placard à linge entrouvert d'où sortent des éclairs → une vieille maison victorienne à tourelle, dans une banlieue tranquille → un gros grimoire ouvert, des étincelles au-dessus des pages",
+  "texteUs": "a black cat sitting on the kitchen counter, next to the toaster → a linen closet left ajar, lightning bolts shooting out of it → an old Victorian house with a turret, in a quiet suburb → a thick spell book lying open, sparks rising from its pages",
+  "image": "sabrina.webp"
+ },
+ {
+  "film": "theartist",
+  "pid": "theartist-H40",
+  "fmt": "H4",
+  "titre": "The Artist",
+  "titreUs": "The Artist",
+  "texte": "une grosse caméra des années 20 sur son trépied, un fauteuil de metteur en scène → un petit chien blanc et brun, assis bien droit → un smoking, un haut-de-forme et des chaussures de claquettes → un homme en smoking, fine moustache, et une femme en robe du soir qui dansent",
+  "texteUs": "a big 1920s film camera on its tripod, a director's chair → a small white and brown dog, sitting up straight → a tuxedo, a top hat and a pair of tap shoes → a man in a tuxedo with a thin mustache and a woman in an evening gown, dancing",
+  "image": "theartist.webp"
  }
 ]
