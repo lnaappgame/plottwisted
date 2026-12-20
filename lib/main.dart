@@ -36,11 +36,14 @@ import 'services/multiplayer_state.dart';
 import 'services/notification_service.dart';
 import 'services/progress_leaderboard.dart';
 import 'services/progress_leaderboard_firestore.dart';
+import 'services/purchase_delivery.dart';
 import 'services/purchase_service.dart';
+import 'services/remote_flags.dart';
 import 'services/review_service.dart';
 import 'services/save_service.dart';
 import 'services/sound_service.dart';
 import 'services/streak_state.dart';
+import 'services/welcome_offer.dart';
 import 'theme/app_theme.dart';
 import 'widgets/blurred_backdrop.dart';
 import 'widgets/tablet_scale.dart';
@@ -204,38 +207,18 @@ Future<void> main() async {
         () => runV1Reprise(game: gameState, progress: mapProgress, data: data, analytics: analytics));
   }
 
+  // Offre de bienvenue (2.2.0) : son état sur cet appareil. Éteinte tant que
+  // Remote Config ne l'allume pas (voir _initBackgroundServices).
+  final welcomeOffer = WelcomeOffer();
+  await welcomeOffer.restore();
+
   final purchaseService = PurchaseService();
-  purchaseService.onPurchaseComplete = (item) {
-    if (item.jokers.total > 0) {
-      gameState.grantJokers(
-        reveal: item.jokers.reveal,
-        eliminate: item.jokers.eliminate,
-        actor: item.jokers.actor,
-        character: item.jokers.character,
-        hint: item.jokers.hint,
-        redJoker: item.jokers.redJoker,
-        skip: item.jokers.skip,
-      );
-    }
-    if (item.removesAdsForever) {
-      adService.isAdFree = true;
-    } else if (item.removeAdsForHours > 0) {
-      final until = DateTime.now().add(Duration(hours: item.removeAdsForHours));
-      if (adService.adFreeUntil == null || until.isAfter(adService.adFreeUntil!)) {
-        adService.adFreeUntil = until;
-      }
-    }
-    gameState.flushSave();
-    analytics.logPurchase(productId: item.productId);
-  };
+  purchaseService.onPurchaseComplete = (item) => deliverPurchase(item,
+      gameState: gameState, adService: adService, analytics: analytics, welcomeOffer: welcomeOffer);
   // Achat restauré : le retrait des pubs revient, les jokers non (déjà
   // accordés lors de l'achat d'origine).
-  purchaseService.onPurchaseRestored = (item) {
-    if (item.removesAdsForever && !adService.isAdFree) {
-      adService.isAdFree = true;
-      gameState.flushSave();
-    }
-  };
+  purchaseService.onPurchaseRestored = (item) =>
+      restorePurchase(item, gameState: gameState, adService: adService, welcomeOffer: welcomeOffer);
   // Comme Firebase/pubs/notifications plus bas : touche le réseau (Play
   // Billing/App Store) et peut être lent, en particulier tant que Play
   // Console n'a pas encore les produits configurés (voir PurchaseService) —
@@ -260,6 +243,7 @@ Future<void> main() async {
     progressLeaderboard: progressLeaderboard,
     mapProgress: mapProgress,
     continentData: continentData,
+    welcomeOffer: welcomeOffer,
   ));
 
   // Tout ce qui suit touche le réseau (RGPD/pubs, Firebase, permission de
@@ -285,6 +269,7 @@ Future<void> _initBackgroundServices({
   required DefiState defiState,
   required bool alreadySucceeded,
   ProgressLeaderboard? progressLeaderboard,
+  WelcomeOffer? welcomeOffer,
 }) async {
   if (adsSupported) {
     // Classement de L'énigme de la semaine — jamais bloquant : une erreur
@@ -335,6 +320,9 @@ Future<void> _initBackgroundServices({
     // Classement sur l'avancée : interrupteur (1 lecture), retrait en attente,
     // rattrapage d'un envoi manqué. Non attendu, jamais bloquant.
     if (progressLeaderboard != null) unawaited(progressLeaderboard.startup());
+    // Interrupteurs à distance (offre de bienvenue) : non attendus, éteints
+    // tant que Firebase n'a pas répondu.
+    if (welcomeOffer != null) unawaited(loadRemoteFlags(welcomeOffer));
 
     // RGPD (UMP) — obligatoire pour les utilisateurs UE/UK/Suisse avant
     // toute requête publicitaire (détecté automatiquement par Google via
@@ -404,6 +392,9 @@ class CineDevinetteApp extends StatelessWidget {
   /// progression vide est créée et la carte charge ses données.
   final MapProgress? mapProgress;
   final ContinentData? continentData;
+
+  /// Offre de bienvenue. Facultative : à défaut (tests), une offre éteinte.
+  final WelcomeOffer? welcomeOffer;
   const CineDevinetteApp({
     super.key,
     required this.adService,
@@ -421,6 +412,7 @@ class CineDevinetteApp extends StatelessWidget {
     this.progressLeaderboard,
     this.mapProgress,
     this.continentData,
+    this.welcomeOffer,
   });
 
   @override
@@ -441,6 +433,7 @@ class CineDevinetteApp extends StatelessWidget {
         Provider.value(value: cloudSyncService),
         if (progressLeaderboard != null) ChangeNotifierProvider<ProgressLeaderboard>.value(value: progressLeaderboard!),
         ChangeNotifierProvider<MapProgress>(create: (_) => mapProgress ?? MapProgress()),
+        ChangeNotifierProvider<WelcomeOffer>(create: (_) => welcomeOffer ?? WelcomeOffer()),
         // La langue du jeu suit le réglage : la carte anglaise masque les
         // mini-zones fun sans question en anglais (sortie 2.0.0, B4).
         ProxyProvider2<MapProgress, AppSettings, ContinentGame>(
@@ -620,6 +613,7 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
       defiState: context.read<DefiState>(),
       alreadySucceeded: game.hasWonAPuzzle,
       progressLeaderboard: context.read<ProgressLeaderboard?>(),
+      welcomeOffer: context.read<WelcomeOffer?>(),
     ));
   }
 

@@ -61,6 +61,20 @@ class AnalyticsService {
 
   Future<void> logPurchase({required String productId}) => _log('purchase_completed', {'product_id': productId});
 
+  /// Offre ponctuelle (2.2.0 : l'offre de bienvenue, [offer] = identifiant de
+  /// l'article). Montrée : [place] = `window` (la fenêtre, une seule fois) ou
+  /// `shop` (le bandeau de la Boutique, une fois par ouverture). Tous les
+  /// paramètres sont du texte (règle GA4 du studio).
+  Future<void> logOfferShown({required String offer, required String place}) =>
+      _log('offer_shown', {'offer': offer, 'place': place});
+
+  /// Offre refermée par « Plus tard » (ou le retour du téléphone).
+  Future<void> logOfferDismissed({required String offer, required String place}) =>
+      _log('offer_dismissed', {'offer': offer, 'place': place});
+
+  /// Offre achetée et livrée.
+  Future<void> logOfferPurchased({required String offer}) => _log('offer_purchased', {'offer': offer});
+
   /// Un pitch de l'event Halloween trouvé ([pitch] = index de 0 à 29, [solved] = total trouvé).
   Future<void> logHalloweenPitchSolved({required int pitch, required int solved}) =>
       _log('halloween_pitch_solved', {'pitch': pitch, 'solved': solved});

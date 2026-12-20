@@ -29,6 +29,7 @@ import 'map_view.dart';
 import 'region_screen.dart';
 import 'riddle_runner.dart';
 import 'web_test_panel.dart';
+import 'welcome_offer_ui.dart';
 
 /// Paliers de zoom du continent (zoom relatif au cadrage d'arrivée) : jusqu'à
 /// 1,2 la vue d'ensemble, sans noms de régions ; puis les noms ; au-delà de
@@ -199,24 +200,32 @@ class _ContinentScreenState extends State<ContinentScreen> {
     // Retour au continent : dézoom animé jusqu'au cadrage d'ensemble.
     await _controller.zoomHome();
     if (!mounted) return;
-    await _celebrateRegions();
+    final celebrated = await _celebrateRegions();
     if (!mounted) return;
     await showPendingMapEvents(context, _game);
+    if (!mounted || !celebrated) return;
+    // Offre de bienvenue (2.2.0) : une seule fois, juste après la fête d'une
+    // région terminée, et seulement si elle est allumée à distance.
+    await maybeShowWelcomeOffer(context, firstRegion: _progress.rewardedRegions.length <= 1);
   }
 
   /// Régions terminées à 100 % : bannière et région en or sur le continent.
-  Future<void> _celebrateRegions() async {
+  /// Vrai si au moins une fête a été jouée.
+  Future<bool> _celebrateRegions() async {
+    var celebrated = false;
     while (_game.regionCelebrations.isNotEmpty && mounted) {
       final c = _game.regionCelebrations.removeAt(0);
       final r = _game.data.map.regionById[c.regionId];
       if (r == null) continue;
       await _controller.panTo(r.label);
-      if (!mounted) return;
+      if (!mounted) return celebrated;
       final done = Completer<void>();
       setState(() => _banner = (region: r, reward: c.reward, done: done));
       await done.future;
+      celebrated = true;
       if (mounted) setState(() => _banner = null);
     }
+    return celebrated;
   }
 
   void _onRegionTap(MapRegion r) {

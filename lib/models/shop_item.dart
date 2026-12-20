@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
+
 /// Quantité de chaque joker accordée par un article de la boutique.
 class JokerGrant {
   final int reveal;
@@ -33,6 +35,12 @@ class JokerGrant {
 /// modifier [kShopItems] ci-dessous, rien d'autre à toucher.
 class ShopItem {
   final String productId; // doit correspondre à l'ID configuré dans Play Console / App Store Connect
+
+  /// Identifiant de l'article sur l'App Store quand il diffère de celui de
+  /// Google Play. Chez Apple, un identifiant d'achat est unique dans toute
+  /// l'équipe : règle du studio depuis le 23/11, les nouveaux articles y sont
+  /// préfixés par le jeu (les articles d'origine de PT gardent leur nom court).
+  final String? productIdIos;
   final String label;
   final String? subtitle;
   // Prix barré affiché à côté (effet promo) : somme des prix réels de ces
@@ -42,23 +50,36 @@ class ShopItem {
   final bool removesAdsForever;
   final int removeAdsForHours; // 0 = pas de retrait temporaire de pub
 
+  /// Article qui ne s'achète qu'une fois par compte (offre de bienvenue) :
+  /// non consommable, même s'il ne retire pas les pubs pour toujours.
+  final bool oneTime;
+
   // Équivalents anglais (périmètre bilingue V1 — voir base de données US).
   final String labelUs;
   final String? subtitleUs;
 
   const ShopItem({
     required this.productId,
+    this.productIdIos,
     required this.label,
     this.subtitle,
     this.compareAtProductIds = const [],
     this.jokers = const JokerGrant(),
     this.removesAdsForever = false,
     this.removeAdsForHours = 0,
+    this.oneTime = false,
     required this.labelUs,
     this.subtitleUs,
   });
 
-  bool get isConsumable => !removesAdsForever; // rachetable (jokers, ou retrait temporaire)
+  /// Rachetable (jokers, ou retrait temporaire) ; faux pour le retrait
+  /// définitif des pubs et pour un article à achat unique.
+  bool get isConsumable => !removesAdsForever && !oneTime;
+
+  /// Identifiant à demander au store de cette plateforme.
+  String storeIdOn(TargetPlatform platform) =>
+      platform == TargetPlatform.iOS && productIdIos != null ? productIdIos! : productId;
+  String get storeId => storeIdOn(defaultTargetPlatform);
 
   String labelFor(String locale) => locale == 'en' ? labelUs : label;
   String? subtitleFor(String locale) => locale == 'en' ? subtitleUs : subtitle;
@@ -111,3 +132,22 @@ final List<ShopItem> kShopItems = [
     subtitleUs: 'Solves the current level for you',
   ),
 ];
+
+/// L'offre de bienvenue (2.2.0, validée par Damien le 20/12/2026) : 30 jokers
+/// mixtes, 3 jokers rouges et 7 jours sans pub plein écran (les vidéos à
+/// bonus restent proposées), une seule fois par compte. Elle n'est pas dans
+/// la liste de la boutique ([kShopItems]) : elle a sa fenêtre et son bandeau
+/// (voir WelcomeOffer). Le prix vient toujours du store.
+const ShopItem kWelcomePack = ShopItem(
+  productId: 'welcome_pack',
+  productIdIos: 'plottwisted_welcome_pack',
+  label: '🎁 Pack de bienvenue',
+  labelUs: '🎁 Welcome pack',
+  jokers: JokerGrant(reveal: 6, eliminate: 6, actor: 6, character: 6, hint: 6, redJoker: 3),
+  removeAdsForHours: 7 * 24,
+  oneTime: true,
+);
+
+/// Tous les articles que le jeu sait vendre et livrer : la boutique, plus
+/// l'offre de bienvenue.
+final List<ShopItem> kAllShopItems = [...kShopItems, kWelcomePack];

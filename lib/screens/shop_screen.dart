@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../continent/ui/welcome_offer_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../models/shop_item.dart';
 import '../services/app_settings.dart';
@@ -84,7 +85,10 @@ class _ShopScreenState extends State<ShopScreen> {
             Flexible(
               child: SingleChildScrollView(
                 child: Column(
-                  children: kShopItems.map((item) {
+                  children: [
+                    // L'offre de bienvenue, en tête pendant ses 48 heures (rien sinon).
+                    const WelcomeOfferBanner(),
+                    ...kShopItems.map((item) {
                     final purchasable = purchase.available && purchase.products.containsKey(item.productId);
                     final compareAtPrice = purchase.compareAtPriceFor(item);
                     return Container(
@@ -148,7 +152,8 @@ class _ShopScreenState extends State<ShopScreen> {
                         ],
                       ),
                     );
-                  }).toList(),
+                  }),
+                  ],
                 ),
               ),
             ),
