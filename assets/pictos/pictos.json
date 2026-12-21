@@ -1415,8 +1415,8 @@
   "fmt": "H4",
   "titre": "Apocalypse Now",
   "titreUs": "Apocalypse Now",
-  "texte": "des hélicoptères devant un énorme soleil couchant, au-dessus des palmiers → un petit bateau de patrouille qui remonte un fleuve dans la jungle → une planche de surf plantée dans le sable, de la fumée derrière → une tête peinte de boue qui sort lentement de l'eau, la nuit",
-  "texteUs": "helicopters in front of a huge setting sun, above the palm trees → a small patrol boat heading up a river through the jungle → a surfboard planted in the sand, smoke behind it → a mud-painted head slowly rising out of the water at night",
+  "texte": "des hélicoptères devant un énorme soleil couchant, au-dessus des palmiers → un petit bateau de patrouille qui remonte un fleuve dans la jungle → une planche de surf plantée dans le sable, entre deux palmiers, au soleil couchant → une tête peinte de boue qui sort lentement de l'eau, la nuit",
+  "texteUs": "helicopters in front of a huge setting sun, above the palm trees → a small patrol boat heading up a river through the jungle → a surfboard planted in the sand between two palm trees, at sunset → a mud-painted head slowly rising out of the water at night",
   "image": "apocalypse.webp"
  },
  {
@@ -1425,8 +1425,8 @@
   "fmt": "H4",
   "titre": "Autant en emporte le vent",
   "titreUs": "Gone with the Wind",
-  "texte": "une grande maison blanche à colonnes, entre de vieux chênes → une robe de velours vert, des embrasses de rideau en guise de ceinture → une charrette qui fuit devant une ville en flammes → une femme seule sous un grand arbre, le poing levé, dans un coucher de soleil rouge",
-  "texteUs": "a big white mansion with columns, among old oak trees → a green velvet dress, with curtain tiebacks for a belt → a cart fleeing a city in flames → a woman alone under a big tree, fist raised, against a red sunset",
+  "texte": "une grande maison à colonnes blanches, entre de vieux chênes → une robe de velours vert, des embrasses de rideau en guise de ceinture → une charrette qui fuit devant une ville en flammes → une femme seule sous un grand arbre, les bras grands ouverts, dans un coucher de soleil rouge",
+  "texteUs": "a big mansion with white columns, among old oak trees → a green velvet dress, with curtain tiebacks for a belt → a cart fleeing a city in flames → a woman alone under a big tree, arms spread wide, against a red sunset",
   "image": "autant.webp"
  },
  {
@@ -1436,7 +1436,7 @@
   "titre": "Black Swan",
   "titreUs": "Black Swan",
   "texte": "une ballerine en tutu blanc, des ailes de plumes derrière elle → des chaussons de pointe roses → le miroir à ampoules d'une loge → un tutu de plumes noires",
-  "texteUs": "a ballerina in a white tutu, feathered wings behind her → pink pointe shoes → a dressing-room mirror ringed with light bulbs → a tutu of black feathers",
+  "texteUs": "a ballerina in a white tutu, feathered wings behind her → pink pointe shoes → a dressing-room mirror ringed with light bulbs → a tutu of dark feathers",
   "image": "blackswan.webp"
  },
  {
@@ -1455,8 +1455,8 @@
   "fmt": "H4",
   "titre": "Bohemian Rhapsody",
   "titreUs": "Bohemian Rhapsody",
-  "texte": "un micro sur un pied tronqué → une couronne et une cape royale rouge bordée d'hermine → un piano à queue sur une scène → un chanteur en débardeur blanc, les bras levés devant un stade plein",
-  "texteUs": "a microphone on a sawn-off stand → a crown and a red royal cape trimmed with ermine → a grand piano on a stage → a singer in a white tank top, arms raised in front of a packed stadium",
+  "texte": "un micro ancien sur un petit trépied → une couronne et une cape royale rouge bordée d'hermine → un piano à queue sur une scène → un chanteur en débardeur blanc, les bras levés devant un stade plein",
+  "texteUs": "a vintage microphone on a short tripod stand → a crown and a red royal cape trimmed with ermine → a grand piano on a stage → a singer in a white tank top, arms raised in front of a packed stadium",
   "image": "bohemian.webp"
  },
  {
@@ -1465,8 +1465,8 @@
   "fmt": "H4",
   "titre": "The Grand Budapest Hotel",
   "titreUs": "The Grand Budapest Hotel",
-  "texte": "un grand hôtel rose à flanc de montagne, sous la neige → un jeune groom en uniforme violet, petit calot sur la tête → une boîte à pâtisserie nouée d'un ruban bleu, des choux à la crème → le tableau d'un jeune garçon qui tient une pomme",
-  "texteUs": "a big pink hotel on a mountainside, under the snow → a young lobby boy in a purple uniform, a little cap on his head → a pastry box tied with a blue ribbon, cream puffs → the painting of a young boy holding an apple",
+  "texte": "un palace rose à flanc de montagne, sous la neige → un jeune groom en uniforme violet, petit calot sur la tête → une boîte à pâtisserie nouée d'un ruban bleu, des choux à la crème → le tableau d'un jeune garçon qui tient une pomme",
+  "texteUs": "a pink luxury resort on a snowy mountainside → a young lobby boy in a purple uniform, a little cap on his head → a pastry box tied with a blue ribbon, cream puffs → the painting of a young boy holding an apple",
   "image": "budapest.webp"
  },
  {
@@ -1475,8 +1475,8 @@
   "fmt": "H4",
   "titre": "Casablanca",
   "titreUs": "Casablanca",
-  "texte": "un café aux arches blanches, dans une ville du Maroc, la nuit → un piano droit dans un bar enfumé → un homme en imperméable et chapeau face à une femme en chapeau, sur un aérodrome noyé de brouillard → un avion à hélices qui décolle dans la brume",
-  "texteUs": "a café with white arches in a Moroccan city, at night → an upright piano in a smoky bar → a man in a trench coat and hat facing a woman in a hat, on an airfield drowned in fog → a propeller plane taking off into the mist",
+  "texte": "une porte à arche mauresque blanche et des palmiers, dans une ville du Maroc → un piano droit dans une salle aux grandes baies en arc → un homme en imperméable et chapeau face à une femme en chapeau, sur un aérodrome noyé de brouillard → un avion à hélices qui décolle dans la brume",
+  "texteUs": "a white Moorish archway and palm trees, in a Moroccan city → an upright piano in a room with tall arched windows → a man in a trench coat and hat facing a woman in a hat, on an airfield drowned in fog → a propeller plane taking off into the mist",
   "image": "casablanca.webp"
  },
  {
@@ -1486,7 +1486,7 @@
   "titre": "Dawson",
   "titreUs": "Dawson's Creek",
   "texte": "un ponton de bois sur une crique, au coucher du soleil → une barque à rames → une échelle appuyée sous la fenêtre d'une chambre → une chambre d'ado aux murs couverts d'affiches",
-  "texteUs": "a wooden dock on a creek at sunset → a rowboat → a ladder leaning under a bedroom window → a teenager's bedroom, its walls covered with posters",
+  "texteUs": "a wooden dock on a quiet inlet at sunset → a rowboat → a ladder leaning under a bedroom window → a teenager's bedroom, its walls covered with posters",
   "image": "dawson.webp"
  },
  {
@@ -1515,8 +1515,8 @@
   "fmt": "H4",
   "titre": "Everything Everywhere All at Once",
   "titreUs": "Everything Everywhere All at Once",
-  "texte": "une laverie automatique et ses rangées de machines → une femme en gilet rose, en posture de kung-fu → un énorme bagel noir → deux cailloux aux yeux en plastique, dans un désert de roches",
-  "texteUs": "a laundromat and its rows of machines → a woman in a pink cardigan, in a kung fu stance → a huge black bagel → two rocks with googly eyes, in a rocky desert",
+  "texte": "une laverie automatique et ses rangées de machines → une femme en gilet rose, les deux mains levées, prête à se battre → un énorme bagel noir → deux cailloux aux yeux en plastique, dans un désert de roches",
+  "texteUs": "a laundromat and its rows of machines → a woman in a pink cardigan, both hands raised, ready to fight → a huge black bagel → two rocks with googly eyes, in a rocky desert",
   "image": "everything.webp"
  },
  {
@@ -1525,8 +1525,8 @@
   "fmt": "H4",
   "titre": "Le Fantôme de l'Opéra",
   "titreUs": "The Phantom of the Opera",
-  "texte": "un masque blanc → un immense lustre de cristal au-dessus des fauteuils rouges d'un opéra → une barque sur un lac souterrain, une lanterne à la proue → une rose rouge nouée d'un ruban, sur une partition",
-  "texteUs": "a white mask → a huge crystal chandelier above the red seats of an opera house → a boat on an underground lake, a lantern at the bow → a red rose tied with a ribbon, lying on sheet music",
+  "texte": "un masque blanc → un immense lustre de cristal au-dessus des fauteuils rouges d'une grande salle de spectacle → une barque sur un lac noyé de brume, une lanterne sur un îlot → une rose rouge nouée d'un ruban, sur une partition",
+  "texteUs": "a white mask → a huge crystal chandelier above the red seats of a grand theater → a rowboat on a misty lake, a lantern on a small island → a red rose tied with a ribbon, lying on sheet music",
   "image": "fantomeopera.webp"
  },
  {
@@ -1535,8 +1535,8 @@
   "fmt": "H4",
   "titre": "Fargo",
   "titreUs": "Fargo",
-  "texte": "une voiture sur une route droite noyée de neige → une policière en parka, près de sa voiture → un repère rouge planté dans la neige, au pied d'une clôture sans fin → une broyeuse à bois près d'un chalet, au bord d'un lac gelé",
-  "texteUs": "a car on a straight road buried in snow → a policewoman in a parka, next to her car → a red marker stuck in the snow, at the foot of an endless fence → a wood chipper near a cabin, beside a frozen lake",
+  "texte": "une voiture sur une route droite noyée de neige → une femme en parka à col de fourrure et un policier en uniforme, devant une voiture de patrouille enneigée → un repère rouge planté dans la neige, au pied d'une clôture sans fin → une broyeuse à bois près d'un chalet, au bord d'un lac gelé",
+  "texteUs": "a car on a straight road buried in snow → a woman in a fur-collared parka and a uniformed policeman, in front of a snow-covered patrol car → a red marker stuck in the snow, at the foot of an endless fence → a wood chipper near a cabin, beside a frozen lake",
   "image": "fargo.webp"
  },
  {
@@ -1575,8 +1575,8 @@
   "fmt": "H4",
   "titre": "Magnum",
   "titreUs": "Magnum, P.I.",
-  "texte": "une voiture de sport rouge sur une route côtière d'Hawaï → une chemise hawaïenne rouge à fleurs → deux dobermans devant le portail d'une grande propriété → un petit hélicoptère rayé au-dessus de la plage",
-  "texteUs": "a red sports car on a Hawaiian coastal road → a red flowered Hawaiian shirt → two Dobermans in front of the gate of a large estate → a small striped helicopter above the beach",
+  "texte": "une voiture de sport rouge sur une route côtière d'Hawaï → une chemise hawaïenne rouge à fleurs → deux dobermans devant le portail d'une grande propriété → un petit hélicoptère orange à bande bleue, posé sur la plage",
+  "texteUs": "a red sports car on a Hawaiian coastal road → a red flowered Hawaiian shirt → two Dobermans in front of the gate of a large estate → a small orange helicopter with a blue stripe, parked on the beach",
   "image": "magnum.webp"
  },
  {
@@ -1585,8 +1585,8 @@
   "fmt": "H4",
   "titre": "Misery",
   "titreUs": "Misery",
-  "texte": "une voiture renversée dans la neige, en pleine tempête → une ferme isolée sous la neige → une vieille machine à écrire sur une tablette, près d'un lit → une masse et une cale de bois posées au pied du lit",
-  "texteUs": "a car flipped over in the snow, in the middle of a blizzard → an isolated farmhouse under the snow → an old typewriter on a tray table, next to a bed → a sledgehammer and a block of wood at the foot of the bed",
+  "texte": "une vieille voiture sortie de la route, plantée dans la neige → une ferme isolée sous la neige → une vieille machine à écrire sur une petite table, une feuille engagée → une masse et une cale de bois posées sur le lit",
+  "texteUs": "an old car run off the road, stuck in the snow → an isolated farmhouse under the snow → an old typewriter on a small table, a sheet of paper in it → a sledgehammer and a block of wood lying on the bed",
   "image": "misery.webp"
  },
  {
@@ -1595,8 +1595,8 @@
   "fmt": "H4",
   "titre": "Orange Is the New Black",
   "titreUs": "Orange Is the New Black",
-  "texte": "une combinaison orange de détenue → un téléphone mural dans un couloir → une poule qui se promène derrière le grillage → une grande cuisine de cantine",
-  "texteUs": "an orange inmate jumpsuit → a wall phone in a hallway → a chicken wandering behind the fence → a big cafeteria kitchen",
+  "texte": "une combinaison de détenue, de couleur vive → un téléphone mural dans un couloir → une poule qui se promène derrière le grillage → une grande cuisine de cantine",
+  "texteUs": "a brightly colored inmate jumpsuit → a wall phone in a hallway → a chicken wandering behind the fence → a big cafeteria kitchen",
   "image": "oitnb.webp"
  },
  {
@@ -1605,8 +1605,8 @@
   "fmt": "H4",
   "titre": "Le Crime de l'Orient-Express",
   "titreUs": "Murder on the Orient Express",
-  "texte": "un train à vapeur bloqué par la neige sur un viaduc de montagne → un petit homme en chapeau melon, la moustache en pointes → un kimono rouge brodé d'un dragon, pendu dans un compartiment → un wagon-restaurant, tous les voyageurs assis en rang",
-  "texteUs": "a steam train stuck in the snow on a mountain viaduct → a small man in a bowler hat, his mustache waxed into points → a red kimono embroidered with a dragon, hanging in a compartment → a dining car, all the passengers seated in a row",
+  "texte": "un train à vapeur en pleine montagne, entre des congères → un petit homme en chapeau melon, la moustache en pointes → un kimono rouge pendu dans un compartiment, des dragons dorés derrière lui → un wagon-restaurant, tous les voyageurs assis en rang",
+  "texteUs": "a steam train in the mountains, between snowdrifts → a small man in a bowler hat, his mustache waxed into points → a red kimono hanging in a compartment, golden dragons behind it → a dining car, all the passengers seated in a row",
   "image": "orientexpress.webp"
  },
  {
@@ -1645,8 +1645,8 @@
   "fmt": "H4",
   "titre": "Thelma et Louise",
   "titreUs": "Thelma & Louise",
-  "texte": "une décapotable turquoise sur une route du désert, deux femmes en foulard et lunettes noires → les deux amies qui se prennent en photo avec un appareil instantané → une file de voitures de police dans un nuage de poussière → la décapotable arrêtée tout au bord d'un immense canyon",
-  "texteUs": "a turquoise convertible on a desert road, two women in headscarves and sunglasses → the two friends taking a picture of themselves with an instant camera → a line of police cars in a cloud of dust → the convertible stopped at the very edge of a huge canyon",
+  "texte": "une décapotable turquoise sur une route du désert, entre des buttes rouges → les deux amies qui se prennent en photo avec un appareil instantané → une file de voitures de police dans un nuage de poussière → la décapotable arrêtée tout au bord d'un immense canyon",
+  "texteUs": "a turquoise convertible on a desert road, between red buttes → the two friends taking a picture of themselves with an instant camera → a line of police cars in a cloud of dust → the convertible stopped at the very edge of a huge canyon",
   "image": "thelma.webp"
  },
  {
@@ -1655,8 +1655,8 @@
   "fmt": "H4",
   "titre": "13 Reasons Why",
   "titreUs": "13 Reasons Why",
-  "texte": "une boîte laissée sur le pas d'une porte → des cassettes audio → un vieux lecteur de cassettes et son casque → un couloir de casiers de lycée, des fleurs déposées par terre",
-  "texteUs": "a box left on a doorstep → audio cassettes → an old cassette player and its headphones → a hallway of high school lockers, flowers laid on the floor",
+  "texte": "une boîte laissée sur le pas d'une porte → une cassette audio → un vieux lecteur de cassettes et son casque → un couloir de casiers de lycée, des fleurs déposées par terre",
+  "texteUs": "a box left on a doorstep → an audio cassette → an old cassette player and its headphones → a hallway of high school lockers, flowers laid on the floor",
   "image": "thirteen.webp"
  },
  {
@@ -1665,8 +1665,8 @@
   "fmt": "H4",
   "titre": "Umbrella Academy",
   "titreUs": "The Umbrella Academy",
-  "texte": "un grand manoir de briques en pleine ville → un enfant en uniforme d'écolier, un loup noir sur les yeux → un violon blanc sur un fauteuil → un chimpanzé en costume, canne à la main, dans une bibliothèque",
-  "texteUs": "a big brick mansion in the middle of the city → a child in a school uniform, a black domino mask over the eyes → a white violin on an armchair → a chimpanzee in a suit, cane in hand, in a library",
+  "texte": "un grand manoir de briques en pleine ville → un enfant en uniforme d'écolier, un loup noir sur les yeux → un violon blanc appuyé contre un fauteuil → un chimpanzé en costume, canne à la main, dans une bibliothèque",
+  "texteUs": "a big brick mansion in the middle of the city → a child in a school uniform, a black domino mask over the eyes → a white violin leaning against an armchair → a chimpanzee in a suit, cane in hand, in a library",
   "image": "umbrella.webp"
  },
  {
@@ -1695,8 +1695,8 @@
   "fmt": "H4",
   "titre": "The Witcher",
   "titreUs": "The Witcher",
-  "texte": "un médaillon à tête de loup → un guerrier aux longs cheveux blancs, une épée dans le dos, sur son cheval → un barde au luth dans une taverne → une forêt brumeuse, une grande silhouette à bois de cerf entre les arbres",
-  "texteUs": "a wolf's-head medallion → a warrior with long white hair, a sword on his back, on his horse → a bard with a lute in a tavern → a misty forest, a tall figure with stag antlers among the trees",
+  "texte": "un médaillon à tête de loup → un guerrier aux longs cheveux blancs, une épée dans le dos, sur son cheval → un barde au luth dans une taverne → une forêt brumeuse, un grand cerf et son faon entre les arbres",
+  "texteUs": "a wolf's-head medallion → a warrior with long white hair, a sword on his back, on his horse → a bard with a lute in a tavern → a misty forest, a tall stag and a fawn among the trees",
   "image": "witcher.webp"
  },
  {
@@ -1725,8 +1725,8 @@
   "fmt": "H4",
   "titre": "Le Voyage de Chihiro",
   "titreUs": "Spirited Away",
-  "texte": "l'entrée d'un tunnel rouge dans la forêt, une petite statue de pierre devant → deux gros cochons attablés au comptoir d'une échoppe → un grand établissement de bains japonais, un pont rouge, des lanternes → un petit train qui glisse sur une mer peu profonde",
-  "texteUs": "the entrance of a red tunnel in the forest, a small stone statue in front → two fat pigs sitting at the counter of a food stall → a big Japanese bathhouse, a red bridge, lanterns → a little train gliding across a shallow sea",
+  "texte": "l'entrée d'un tunnel rouge dans la forêt, entre de gros rochers moussus → deux gros cochons attablés au comptoir d'une échoppe → un grand établissement de bains japonais, un pont rouge, des lanternes → un petit train qui glisse sur une mer peu profonde",
+  "texteUs": "the entrance of a red tunnel in the forest, between big mossy boulders → two fat pigs sitting at the counter of a food stall → a big Japanese bathhouse, a red bridge, lanterns → a little train gliding across a shallow sea",
   "image": "chihiro.webp"
  },
  {
@@ -1735,8 +1735,8 @@
   "fmt": "H4",
   "titre": "Dragon Ball",
   "titreUs": "Dragon Ball",
-  "texte": "sept boules orange marquées d'étoiles rouges, dans l'herbe → un petit nuage doré qui file dans le ciel → une petite maison rose sur un îlot, sous un palmier → un immense dragon vert dans un ciel noir",
-  "texteUs": "seven orange balls marked with red stars, in the grass → a little golden cloud speeding across the sky → a small pink house on a tiny island, under a palm tree → a huge green dragon in a black sky",
+  "texte": "sept boules orange marquées d'étoiles rouges, dans l'herbe → un petit nuage doré qui file dans le ciel → une petite maison rose sur un îlot, sous un palmier → une immense créature verte au corps de serpent, dans un ciel noir",
+  "texteUs": "seven orange orbs marked with red stars, in the grass → a little golden cloud speeding across the sky → a small pink house on a tiny island, under a palm tree → a huge green serpent-bodied creature in a black sky",
   "image": "dragonball.webp"
  },
  {
@@ -1755,8 +1755,8 @@
   "fmt": "H4",
   "titre": "Il était une fois dans l'Ouest",
   "titreUs": "Once Upon a Time in the West",
-  "texte": "trois hommes en long cache-poussière qui attendent sur le quai d'une gare perdue → une locomotive à vapeur qui arrive, un château d'eau → un harmonica au bout d'un cordon → deux hommes face à face pour un duel, dans la poussière",
-  "texteUs": "three men in long duster coats waiting on the platform of a remote station → a steam locomotive pulling in, a water tower → a harmonica hanging from a cord → two men facing each other for a duel, in the dust",
+  "texte": "trois hommes en long cache-poussière, de dos, près d'une éolienne, en plein désert → une locomotive à vapeur qui arrive, un château d'eau → un harmonica → deux hommes face à face pour un duel, dans la poussière",
+  "texteUs": "three men in long duster coats, seen from behind, by a windmill in the middle of the desert → a steam locomotive pulling in, a water tower → a harmonica → two men facing each other for a duel, in the dust",
   "image": "ouest.webp"
  },
  {
@@ -1766,7 +1766,7 @@
   "titre": "Outlander",
   "titreUs": "Outlander",
   "texte": "un cercle de pierres dressées sur une colline d'Écosse → une femme en robe blanche qui touche la plus grande pierre → un cavalier en kilt dans la lande → un château de pierre grise dans la brume",
-  "texteUs": "a circle of standing stones on a Scottish hill → a woman in a white dress touching the tallest stone → a rider in a kilt on the moor → a grey stone castle in the mist",
+  "texteUs": "a circle of standing stones on a Scottish hill → a woman in a white dress touching the tallest stone → a rider in a kilt on the moor → a gray stone castle in the mist",
   "image": "outlander.webp"
  },
  {
@@ -1776,7 +1776,7 @@
   "titre": "Rain Man",
   "titreUs": "Rain Man",
   "texte": "une vieille décapotable crème sur une route du désert → une boîte de cure-dents renversée sur le sol d'un diner → une table de blackjack à Las Vegas → deux frères en costume gris identique sur un escalator",
-  "texteUs": "an old cream convertible on a desert road → a box of toothpicks spilled on the floor of a diner → a blackjack table in Las Vegas → two brothers in identical grey suits on an escalator",
+  "texteUs": "an old cream convertible on a desert road → a box of toothpicks spilled on the floor of a diner → a blackjack table in Las Vegas → two brothers in identical gray suits on an escalator",
   "image": "rainman.webp"
  },
  {
@@ -1785,8 +1785,8 @@
   "fmt": "H4",
   "titre": "The Revenant",
   "titreUs": "The Revenant",
-  "texte": "des trappeurs dans une forêt inondée → une ourse grizzly → un trappeur barbu étendu dans la neige, laissé pour mort → un feu de camp minuscule dans une immense vallée gelée",
-  "texteUs": "trappers in a flooded forest → a grizzly bear → a bearded trapper lying in the snow, left for dead → a tiny campfire in a huge frozen valley",
+  "texte": "un trappeur, de dos, dans une forêt inondée → une ourse grizzly → un trappeur barbu étendu dans la neige, laissé pour mort → un feu de camp minuscule dans une immense vallée gelée",
+  "texteUs": "a trapper, seen from behind, wading through a flooded forest → a grizzly bear → a bearded trapper lying in the snow, left for dead → a tiny campfire in a huge frozen valley",
   "image": "revenant.webp"
  },
  {
@@ -1795,8 +1795,8 @@
   "fmt": "H4",
   "titre": "Le Cercle",
   "titreUs": "The Ring",
-  "texte": "une cassette vidéo sans étiquette, devant une télé pleine de neige → un vieux puits de pierre dans une clairière → un téléphone qui sonne → une jeune fille aux très longs cheveux noirs, en robe blanche",
-  "texteUs": "an unlabeled videotape, in front of a TV full of static → an old stone well in a clearing → a ringing telephone → a girl with very long black hair, in a white dress",
+  "texte": "une cassette vidéo sans étiquette, devant une télé pleine de neige → un vieux puits de pierre dans une clairière → un vieux téléphone à cadran qui sonne → une jeune fille aux très longs cheveux noirs, en robe blanche",
+  "texteUs": "an unlabeled videotape, in front of a TV full of static → an old stone well in a clearing → an old rotary phone going off → a girl with very long black hair, in a white dress",
   "image": "ring.webp"
  },
  {
@@ -1805,8 +1805,8 @@
   "fmt": "H4",
   "titre": "Amadeus",
   "titreUs": "Amadeus",
-  "texte": "un buste coiffé d'une perruque poudrée, posé sur un clavecin → un opéra du XVIIIe siècle : rideaux rouges et balcons dorés → une haute silhouette en cape noire et masque blanc, devant une porte → des partitions et une plume d'oie sur une table de billard",
-  "texteUs": "a bust wearing a powdered wig, set on a harpsichord → an 18th-century opera house: red curtains and gilded balconies → a tall figure in a black cloak and a white mask, standing at a door → sheet music and a quill pen on a billiard table",
+  "texte": "un buste coiffé d'une perruque poudrée, posé sur un clavecin → un opéra du XVIIIe siècle : rideaux rouges et balcons dorés → une haute silhouette en cape noire, tricorne et masque sombre, devant une porte → des partitions et une plume d'oie sur une table de billard",
+  "texteUs": "a bust wearing a powdered wig, set on a harpsichord → an 18th-century opera house: red curtains and gilded balconies → a tall figure in a black cloak, a tricorn hat and a dark mask, standing at a door → sheet music and a quill pen on a billiard table",
   "image": "amadeus.webp"
  },
  {
@@ -1815,8 +1815,8 @@
   "fmt": "H4",
   "titre": "Ben-Hur",
   "titreUs": "Ben-Hur",
-  "texte": "des chars tirés par des chevaux blancs, lancés à pleine vitesse dans l'arène → une galère antique et ses rames, sur une mer calme → un casque romain doré à crête rouge, sur un socle de marbre → un immense cirque romain vu d'en haut, la foule dans les gradins",
-  "texteUs": "chariots pulled by white horses, racing at full speed in the arena → an ancient galley and its oars, on a calm sea → a golden Roman helmet with a red crest, on a marble base → a huge Roman circus seen from above, the crowd in the stands",
+  "texte": "un char tiré par des chevaux blancs, lancé à pleine vitesse dans l'arène → une barque antique à deux rames, sur une mer calme → un casque romain doré à crête rouge, sur un socle de marbre → un immense cirque romain vu d'en haut, la foule dans les gradins",
+  "texteUs": "a chariot pulled by white horses, racing at full speed in the arena → an ancient rowboat with two oars, on a calm sea → a golden Roman helmet with a red crest, on a marble base → a huge Roman circus seen from above, the crowd in the stands",
   "image": "benhur.webp"
  },
  {
@@ -1835,8 +1835,8 @@
   "fmt": "H4",
   "titre": "Le Pont de la rivière Kwaï",
   "titreUs": "The Bridge on the River Kwai",
-  "texte": "un grand pont de bois au-dessus d'une rivière, en pleine jungle → une colonne de soldats qui marchent au pas entre les bambous → un détonateur à poignée sur la berge, un fil qui s'en va → un train à vapeur sur le pont de bois, une explosion derrière lui",
-  "texteUs": "a big wooden bridge over a river, deep in the jungle → a column of soldiers marching in step among the bamboo → a plunger detonator on the riverbank, a wire trailing away → a steam train on the wooden bridge, an explosion behind it",
+  "texte": "un grand ouvrage de bois qui enjambe un cours d'eau, en pleine jungle → une colonne de soldats qui marchent au pas entre les bambous → un détonateur à poignée sur la berge, un fil qui s'en va → un train à vapeur sur l'ouvrage de bois, une explosion derrière lui",
+  "texteUs": "a big wooden trestle spanning a stream, deep in the jungle → a column of soldiers marching in step among the bamboo → a plunger detonator on the bank, a wire trailing away → a steam train on the wooden trestle, an explosion behind it",
   "image": "kwai.webp"
  },
  {
@@ -1855,8 +1855,8 @@
   "fmt": "H4",
   "titre": "The Artist",
   "titreUs": "The Artist",
-  "texte": "une grosse caméra des années 20 sur son trépied, un fauteuil de metteur en scène → un petit chien blanc et brun, assis bien droit → un smoking, un haut-de-forme et des chaussures de claquettes → un homme en smoking, fine moustache, et une femme en robe du soir qui dansent",
-  "texteUs": "a big 1920s film camera on its tripod, a director's chair → a small white and brown dog, sitting up straight → a tuxedo, a top hat and a pair of tap shoes → a man in a tuxedo with a thin mustache and a woman in an evening gown, dancing",
+  "texte": "une grosse caméra des années 20 sur son trépied, un fauteuil de metteur en scène → un petit chien blanc et brun, assis bien droit → un smoking, un chapeau et des chaussures de claquettes → un homme en smoking, fine moustache, et une femme en robe du soir qui dansent",
+  "texteUs": "a big 1920s film camera on its tripod, a director's chair → a small white and brown dog, sitting up straight → a tuxedo, a hat and a pair of tap shoes → a man in a tuxedo with a thin mustache and a woman in an evening gown, dancing",
   "image": "theartist.webp"
  },
  {
@@ -1875,8 +1875,8 @@
   "fmt": "H4",
   "titre": "À couteaux tirés",
   "titreUs": "Knives Out",
-  "texte": "un grand manoir au fond d'un parc d'automne → un vieux fauteuil devant un immense soleil de lames et de poignards → un gros pull blanc à torsades → une jeune femme au balcon du manoir, une tasse à la main",
-  "texteUs": "a large manor at the far end of an autumn park → an old armchair in front of a huge sunburst of blades and daggers → a thick white cable-knit sweater → a young woman on the manor's balcony, a mug in her hand",
+  "texte": "un grand manoir au fond d'un parc d'automne → un vieux fauteuil devant un immense soleil de lames et de poignards → un gros pull blanc à torsades → une jeune femme de dos, au balcon du manoir",
+  "texteUs": "a large manor at the far end of an autumn park → an old armchair in front of a huge sunburst of blades and daggers → a thick white cable-knit sweater → a young woman seen from behind, on the manor's balcony",
   "image": "couteaux.webp"
  },
  {
@@ -1895,8 +1895,8 @@
   "fmt": "H4",
   "titre": "Power Rangers",
   "titreUs": "Power Rangers",
-  "texte": "des casques de couleur à visière, alignés sur des étagères → un robot géant multicolore, une épée à la main, en pleine ville → un petit robot rouge et or devant un grand tube lumineux → des héros en combinaison, chacun sa couleur, devant une explosion",
-  "texteUs": "colored helmets with visors, lined up on shelves → a giant multicolored robot, sword in hand, in the middle of a city → a little red and gold robot in front of a large glowing tube → heroes in suits, each in their own color, in front of an explosion",
+  "texte": "des casques de couleur, deux trous pour les yeux, alignés sur des étagères → un robot géant multicolore, une épée à la main, en pleine ville → un petit robot rouge et or devant un grand tube lumineux → des héros en combinaison de couleur vive, devant une explosion",
+  "texteUs": "colored helmets with two eyeholes, lined up on shelves → a giant multicolored robot, sword in hand, in the middle of a city → a little red and gold robot in front of a large glowing tube → heroes in brightly colored suits, in front of an explosion",
   "image": "powerrangers.webp"
  },
  {
@@ -1905,8 +1905,8 @@
   "fmt": "H4",
   "titre": "Monty Python : Sacré Graal !",
   "titreUs": "Monty Python and the Holy Grail",
-  "texte": "deux moitiés de noix de coco, dans un pré → un chevalier noir qui garde un petit pont → un immense lapin de bois sur une plate-forme à roues, devant la porte d'un château → un petit lapin blanc devant une grotte jonchée d'os",
-  "texteUs": "two coconut halves in a meadow → a black knight guarding a small bridge → a huge wooden rabbit on a wheeled platform, in front of a castle gate → a little white rabbit in front of a cave littered with bones",
+  "texte": "deux moitiés de noix de coco, dans un pré → un chevalier en armure qui garde un petit pont → un immense lapin de bois sur une plate-forme de bois, devant la porte d'un château → un petit lapin blanc devant l'entrée d'une grotte",
+  "texteUs": "two coconut halves in a meadow → a knight in armor guarding a small bridge → a huge wooden rabbit on a wooden platform, in front of a castle gate → a little white rabbit at the mouth of a cave",
   "image": "sacregraal.webp"
  },
  {
@@ -1916,7 +1916,7 @@
   "titre": "The Office",
   "titreUs": "The Office",
   "texte": "une agrafeuse prise dans une gelée jaune → un bureau sous des piles de papier, une tasse au milieu → un homme à lunettes, chemise moutarde et cravate, fier dans son champ de betteraves → une statuette dorée d'homme d'affaires, posée sur un bureau",
-  "texteUs": "a stapler set in yellow jelly → a desk buried under piles of paper, a mug in the middle → a man in glasses, a mustard shirt and a tie, standing proudly in his beet field → a golden businessman statuette standing on a desk",
+  "texteUs": "a stapler set in yellow gelatin → a desk buried under piles of paper, a mug in the middle → a man in glasses, a mustard shirt and a tie, standing proudly in his beet field → a golden businessman statuette standing on a desk",
   "image": "theoffice.webp"
  },
  {
@@ -1926,7 +1926,7 @@
   "titre": "La vie est belle",
   "titreUs": "Life Is Beautiful",
   "texte": "un homme à vélo dans une rue d'Italie, un petit garçon avec lui → une petite librairie au store rayé, un vélo contre le mur → un homme en habit et haut-de-forme sur un cheval peint en vert, dans une salle de bal → un char d'assaut dans une cour, un petit garçon devant",
-  "texteUs": "a man on a bicycle in an Italian street, a little boy with him → a small bookshop with a striped awning, a bicycle against the wall → a man in tails and a top hat riding a horse painted green, in a ballroom → a tank in a courtyard, a little boy in front of it",
+  "texteUs": "a man on a bicycle in an Italian street, a little boy with him → a small bookstore with a striped awning, a bicycle against the wall → a man in tails and a top hat riding a horse painted green, in a ballroom → a tank in a courtyard, a little boy in front of it",
   "image": "vieestbelle.webp"
  },
  {
@@ -1935,8 +1935,8 @@
   "fmt": "H4",
   "titre": "Carrie au bal du diable",
   "titreUs": "Carrie",
-  "texte": "un gymnase de lycée décoré pour le bal : des étoiles en papier, une scène, deux trônes → un seau en métal suspendu à une corde, très haut au-dessus de la scène → une jeune fille en robe rose pâle, de dos, un diadème sur la tête et un bouquet dans les bras, sous un projecteur → une petite maison blanche, la nuit, une bougie à chaque fenêtre",
-  "texteUs": "a high school gym decorated for the prom: paper stars, a stage, two thrones → a metal bucket hanging from a rope, high above the stage → a young woman in a pale pink dress, seen from behind, a tiara on her head and a bouquet in her arms, under a spotlight → a small white house at night, a candle in every window",
+  "texte": "un gymnase de lycée décoré pour la fête de fin d'année, des étoiles en papier au plafond → un seau en métal suspendu à une corde, très haut au-dessus de la scène → une jeune fille en robe rose pâle, de dos, un diadème sur la tête, entre deux bouquets de roses, sous un projecteur → une petite maison blanche, la nuit, toutes les fenêtres rougeoyantes",
+  "texteUs": "a high school gym decorated for the prom, paper stars hanging from the ceiling → a metal bucket hanging from a rope, high above the stage → a young woman in a pale pink dress, seen from behind, a tiara on her head, between two bouquets of roses, under a spotlight → a small white house at night, every window glowing red",
   "image": "carrie.webp"
  },
  {
@@ -1945,8 +1945,8 @@
   "fmt": "H4",
   "titre": "Les Griffes de la nuit",
   "titreUs": "A Nightmare on Elm Street",
-  "texte": "un pull rayé rouge et vert et un chapeau marron accrochés au mur d'une chaufferie → un gant de cuir aux quatre longues lames, posé sur un établi → une chaufferie sombre : des tuyaux, de la vapeur, un four rougeoyant → une maison de banlieue à la porte rouge, la nuit ; trois fillettes sautent à la corde dans la brume",
-  "texteUs": "a red and green striped sweater and a brown hat hanging on the wall of a boiler room → a leather glove with four long blades, lying on a workbench → a dark boiler room: pipes, steam, a glowing furnace → a suburban house with a red door at night; three little girls jumping rope in the fog",
+  "texte": "un pull rayé rouge et vert et un chapeau marron accrochés à un mur → un gant de cuir et un couteau, posés sur un établi → une chaufferie sombre : des tuyaux, de la vapeur, un four rougeoyant → une maison de banlieue à la porte rouge, au crépuscule ; des fillettes jouent à la corde à sauter sur la pelouse",
+  "texteUs": "a red and green striped sweater and a brown hat hanging on a wall → a leather glove and a knife, lying on a workbench → a dark boiler room: pipes, steam, a glowing furnace → a suburban house with a red door at dusk; little girls playing with a jump rope on the lawn",
   "image": "griffesnuit.webp"
  },
  {
@@ -1955,8 +1955,8 @@
   "fmt": "H4",
   "titre": "Lucifer",
   "titreUs": "Lucifer",
-  "texte": "un piano à queue noir sur la scène d'une boîte de nuit luxueuse → deux grandes ailes d'ange blanches, déployées sur une plage au coucher du soleil → un insigne d'inspecteur de police et une pièce d'argent, à côté d'un verre de whisky → une décapotable noire ancienne sur un boulevard de Los Angeles bordé de palmiers, la nuit",
-  "texteUs": "a black grand piano on the stage of a luxurious nightclub → two large white angel wings spread out on a beach at sunset → a police detective badge and a silver coin next to a glass of whisky → an old black convertible on a palm-lined Los Angeles boulevard at night",
+  "texte": "un piano à queue noir sur la scène d'une boîte de nuit luxueuse → deux grandes ailes d'ange blanches, déployées sur une plage au coucher du soleil → un insigne d'inspecteur de police et une pièce d'argent, à côté d'un verre de whisky → une décapotable ancienne sur un boulevard de Los Angeles bordé de palmiers, la nuit",
+  "texteUs": "a black grand piano on the stage of a luxurious nightclub → two large white angel wings spread out on a beach at sunset → a police detective badge and a silver coin next to a glass of whiskey → a vintage convertible on a palm-lined Los Angeles boulevard at night",
   "image": "lucifer.webp"
  },
  {
@@ -1965,8 +1965,8 @@
   "fmt": "H4",
   "titre": "Poltergeist",
   "titreUs": "Poltergeist",
-  "texte": "une petite fille blonde en pyjama, assise devant une télé pleine de neige, les mains sur l'écran → des chaises de cuisine empilées en pyramide sur la table → un clown en peluche au grand sourire, assis sur un fauteuil au pied d'un lit d'enfant → un vieil arbre tordu devant la fenêtre d'une chambre, en plein orage",
-  "texteUs": "a little blonde girl in pajamas sitting in front of a TV full of static, her hands on the screen → kitchen chairs stacked in a pyramid on the table → a plush clown with a big grin, sitting in an armchair at the foot of a child's bed → an old twisted tree outside a bedroom window, in a thunderstorm",
+  "texte": "une petite fille blonde en pyjama, de dos, assise par terre devant un gros téléviseur → une cuisine déserte, des chaises de travers autour de la table → un clown en peluche au grand sourire, dans un fauteuil à bascule, dans une chambre d'enfant → un vieil arbre tordu, en plein orage",
+  "texteUs": "a little blonde girl in pajamas, seen from behind, sitting on the floor in front of a big TV set → an empty kitchen, chairs askew around the table → a clown doll with a big grin, in a rocking chair in a child's bedroom → an old twisted tree in a thunderstorm",
   "image": "poltergeist.webp"
  }
 ]
