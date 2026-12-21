@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform, protected, visibleForTesting;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'account_deletion.dart';
+import 'cloud_backup_codec.dart';
 import 'internal_build.dart';
 
 export 'account_deletion.dart' show AccountDeletionOutcome, AccountDeletionReport;
@@ -125,36 +126,60 @@ class CloudSyncService {
   /// Jamais pendant la suppression du compte : la sauvegarde automatique (app
   /// mise en arrière-plan, par exemple par le sélecteur de compte Google)
   /// recréerait `backups/{uid}` juste après sa suppression.
+  ///
+  /// Le document part dans la forme que Firestore accepte (voir
+  /// [encodeBackupForFirestore]) : une liste placée directement dans une
+  /// liste (tuiles et essais d'une grille en cours) faisait refuser toute la
+  /// copie, en silence.
   Future<bool> backup(Map<String, dynamic> allLocalData) async {
     if (!_supported || _deletingAccount) return false;
     try {
-      await _ensureFirebaseReady();
-      final uid = FirebaseAuth.instance.currentUser?.uid;
-      if (uid == null) return false;
-      await FirebaseFirestore.instance.collection('backups').doc(uid).set({
-        ...allLocalData,
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
-      return true;
+      return await sendBackupDocument(encodeBackupForFirestore(allLocalData));
     } catch (_) {
       return false;
     }
   }
 
+  /// L'écriture Firestore seule, à part pour les tests : [document] est déjà
+  /// dans la forme envoyée. Faux sans compte.
+  @protected
+  @visibleForTesting
+  Future<bool> sendBackupDocument(Map<String, dynamic> document) async {
+    await _ensureFirebaseReady();
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return false;
+    await FirebaseFirestore.instance.collection('backups').doc(uid).set({
+      ...document,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    return true;
+  }
+
   /// Récupère la dernière sauvegarde connue pour le compte actuellement
   /// connecté, ou `null` si aucune (nouveau joueur, ou pas encore de backup).
+  /// Elle est rendue dans la forme de la copie locale (voir
+  /// [decodeBackupFromFirestore]), prête pour SaveService.writeAllFromBackup.
   Future<Map<String, dynamic>?> restore() async {
     if (!_supported) return null;
     try {
-      await _ensureFirebaseReady();
-      final uid = FirebaseAuth.instance.currentUser?.uid;
-      if (uid == null) return null;
-      final doc = await FirebaseFirestore.instance.collection('backups').doc(uid).get();
-      if (!doc.exists) return null;
-      return doc.data();
+      final document = await fetchBackupDocument();
+      return document == null ? null : decodeBackupFromFirestore(document);
     } catch (_) {
       return null;
     }
+  }
+
+  /// La lecture Firestore seule, à part pour les tests : le document tel
+  /// qu'il est stocké, ou `null` sans compte ni copie.
+  @protected
+  @visibleForTesting
+  Future<Map<String, dynamic>?> fetchBackupDocument() async {
+    await _ensureFirebaseReady();
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return null;
+    final doc = await FirebaseFirestore.instance.collection('backups').doc(uid).get();
+    if (!doc.exists) return null;
+    return doc.data();
   }
 
   bool _deletingAccount = false;

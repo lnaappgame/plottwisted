@@ -194,8 +194,63 @@ void main() {
       for (var d = 0; d < 300; d += 3) {
         s.solve(d, d);
       }
-      expect((s.toJson()['runs'] as List).length, lessThanOrEqualTo(3));
+      // 3 suites au plus, deux nombres (début, fin) par suite
+      expect((s.toJson()['runs'] as List).length, lessThanOrEqualTo(2 * 3));
       expect(s.totalSolved, 100);
+    });
+
+    // Relecture 2.2.0, constat 1 : Firestore refuse une liste placée directement dans une liste, et refusait donc
+    // toute la copie de secours en ligne dès la première énigme du jour trouvée.
+    test('les suites sont écrites à plat : jamais une liste dans une liste', () {
+      final s = DailyStreak();
+      for (final d in [40, 41, 44, 46]) {
+        s.solve(d, d);
+      }
+      final runs = s.toJson()['runs'] as List;
+      expect(runs, [40, 41, 44, 44, 46, 46]);
+      expect(runs.whereType<List>(), isEmpty);
+      final back = DailyStreak.fromJson(jsonDecode(jsonEncode(s.toJson())));
+      expect([for (var d = 38; d <= 47; d++) back.isSolved(d)],
+          [false, false, true, true, false, false, true, false, true, false]);
+      expect((back.currentStreak(46), back.best, back.totalSolved), (1, 2, 4));
+      expect(back.toJson(), s.toJson());
+    });
+
+    test('l\'ancienne forme en couples (téléphones de test) est toujours lue, puis réécrite à plat', () {
+      final old = DailyStreak.fromJson({
+        'runs': [
+          [40, 41],
+          [44, 44],
+          [46, 46],
+        ],
+        'best': 2,
+        'total': 4,
+      });
+      expect([for (var d = 38; d <= 47; d++) old.isSolved(d)],
+          [false, false, true, true, false, false, true, false, true, false]);
+      expect(old.toJson()['runs'], [40, 41, 44, 44, 46, 46]);
+      expect(old.solve(47, 47)!.streak, 2);
+      expect(old.toJson()['runs'], [40, 41, 44, 44, 46, 47]);
+    });
+
+    test('forme à plat abîmée : les couples lisibles sont gardés, jamais d\'erreur', () {
+      // fin avant le début, valeur qui n'est pas un nombre, nombre de valeurs impair
+      final s = DailyStreak.fromJson({
+        'runs': [10, 12, 9, 3, 'x', 20, 30, 31, 40],
+      });
+      expect([for (final d in [10, 12, 3, 9, 20, 30, 31, 40]) s.isSolved(d)],
+          [true, true, false, false, false, true, true, false]);
+      // les deux formes mêlées
+      final mixed = DailyStreak.fromJson({
+        'runs': [
+          1,
+          2,
+          [5, 6],
+          9,
+          9,
+        ],
+      });
+      expect([for (final d in [1, 2, 3, 5, 6, 9]) mixed.isSolved(d)], [true, true, false, true, true, true]);
     });
   });
 }
