@@ -152,10 +152,23 @@ class _DailyScreenState extends State<DailyScreen> {
     final game = context.read<GameState>();
     final notifications = context.read<NotificationService?>();
     final loc = isEn(context) ? 'en' : 'fr';
+    final messenger = ScaffoldMessenger.of(context);
     setState(() => _reminderDone = true);
     await daily.answerReminder(accepted: accepted, hour: _hour);
-    game.analytics.logReminderOptin(accepted: accepted, hour: _hour, place: 'daily');
-    if (accepted) await notifications?.enableDailyRiddleReminder(locale: loc);
+    var blocked = false;
+    if (accepted) {
+      // Le téléphone refuse les notifications : « oui » ne doit pas laisser croire que le rappel est posé.
+      final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
+      if (!granted) {
+        blocked = true;
+        await daily.setReminder(on: false);
+        messenger.showSnackBar(SnackBar(
+            key: const ValueKey('dailyReminderBlocked'),
+            duration: const Duration(seconds: 6),
+            content: Text(dailyReminderBlockedMessage(loc))));
+      }
+    }
+    game.analytics.logReminderOptin(accepted: accepted, hour: _hour, place: 'daily', systemBlocked: blocked);
   }
 
   @override

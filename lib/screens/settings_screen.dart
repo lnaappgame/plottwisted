@@ -797,14 +797,25 @@ class _DailyReminderRow extends StatelessWidget {
     final notifications = context.read<NotificationService?>();
     final game = context.read<GameState>();
     final defiDone = context.read<DefiState>().officielFaitAujourdhui;
+    final messenger = ScaffoldMessenger.of(context);
     await daily.setReminder(on: on, hour: hour);
-    game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings');
     final loc = en ? 'en' : 'fr';
+    var blocked = false;
     if (on) {
-      await notifications?.enableDailyRiddleReminder(locale: loc);
+      // Le téléphone refuse les notifications : l'interrupteur ne doit pas rester allumé pour rien.
+      final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
+      if (!granted) {
+        blocked = true;
+        await daily.setReminder(on: false);
+        messenger.showSnackBar(SnackBar(
+            key: const ValueKey('settingsReminderBlocked'),
+            duration: const Duration(seconds: 6),
+            content: Text(dailyReminderBlockedMessage(loc))));
+      }
     } else {
       await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone);
     }
+    game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings', systemBlocked: blocked);
   }
 
   @override

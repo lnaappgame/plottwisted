@@ -183,8 +183,16 @@ class AnalyticsService {
 
   /// Réponse à la proposition de rappel (ou changement dans les Réglages) ;
   /// [hour] = l'heure choisie, 0 à 23.
-  Future<void> logReminderOptin({required bool accepted, required int hour, required String place}) =>
-      _log('reminder_optin', {'accepted': accepted ? 'oui' : 'non', 'hour': '$hour', 'place': place});
+  ///
+  /// [systemBlocked] : le joueur a dit oui mais le téléphone refuse les notifications ; `accepted` vaut alors
+  /// `refus_systeme` (texte), à part des vrais oui.
+  Future<void> logReminderOptin(
+          {required bool accepted, required int hour, required String place, bool systemBlocked = false}) =>
+      _log('reminder_optin', {
+        'accepted': systemBlocked ? 'refus_systeme' : (accepted ? 'oui' : 'non'),
+        'hour': '$hour',
+        'place': place,
+      });
 
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});

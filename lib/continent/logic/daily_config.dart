@@ -64,3 +64,9 @@ Map<JokerKind, int> dailyJokerKinds(int day, DailySolve r, {DailyRewards rewards
 /// Question 5, le rappel : 19 h proposé d'abord (recommandé), et les autres heures au choix.
 const int kDailyReminderDefaultHour = 19;
 const List<int> kDailyReminderHours = [8, 12, 19, 21];
+
+/// Ce que lit le joueur quand il dit « oui » au rappel mais que le téléphone refuse les notifications (le rappel
+/// n'est alors pas posé et le réglage reste éteint).
+String dailyReminderBlockedMessage(String locale) => locale == 'en'
+    ? 'Notifications are turned off for Plot Twist(ed). Turn them on in your phone settings.'
+    : 'Les notifications sont coupées pour Plot Twist(ed). Active-les dans les réglages du téléphone.';
