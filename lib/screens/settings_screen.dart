@@ -19,6 +19,7 @@ import '../services/progress_leaderboard.dart';
 import '../services/save_service.dart';
 import '../services/streak_state.dart';
 import '../services/share_service.dart';
+import '../services/welcome_offer.dart';
 import '../theme/app_theme.dart';
 import 'progress_leaderboard_screen.dart';
 
@@ -385,11 +386,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final t = AppLocalizations.of(context);
     setState(() => _syncing = true);
 
+    // Du choix du compte à la fin du rechargement, aucune sauvegarde automatique ne part (voir beginRestore).
+    cloudSync.beginRestore();
+    try {
+      await _linkAndRestore(context, cloudSync, saveService, t);
+    } finally {
+      cloudSync.endRestore();
+    }
+    if (mounted) setState(() => _syncing = false);
+  }
+
+  Future<void> _linkAndRestore(
+      BuildContext context, CloudSyncService cloudSync, SaveService saveService, AppLocalizations t) async {
     final result = await cloudSync.connectGoogleAccount();
     if (!context.mounted) return;
 
     switch (result) {
       case AccountLinkResult.linkedNew:
+        // Compte neuf : cette sauvegarde-ci doit partir.
+        cloudSync.endRestore();
         final data = await saveService.readAllForBackup();
         await cloudSync.backup(data);
         if (!context.mounted) return;
@@ -406,18 +421,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Tout l'état en mémoire reprend les données restaurées tout de
           // suite : la sauvegarde automatique (fermeture de l'app, puis
           // sauvegarde cloud) ne peut plus réécrire l'ancien état par-dessus.
+          // L'énigme du jour et l'offre de bienvenue (2.2.0) comprises : sans
+          // elles, l'énigme d'aujourd'hui déjà trouvée se rejouait (un joker de
+          // plus) et sa série écrasait celle de la copie (relecture 2.2.0,
+          // constat 2).
           await context.read<AppSettings>().reloadFromSave();
           if (!context.mounted) return;
+          final daily = context.read<DailyRiddleState?>();
+          final offer = context.read<WelcomeOffer?>();
           await Future.wait([
             context.read<GameState>().reloadFromSave(),
             context.read<EnigmeState>().reloadFromSave(),
             context.read<DefiState>().reloadFromSave(),
             context.read<MultiplayerState>().reloadFromSave(),
             context.read<StreakState>().reloadFromSave(),
+            if (daily != null) daily.load(),
+            if (offer != null) offer.restore(),
           ]);
           if (!context.mounted) return;
           await _reloadContinent(context);
           if (!context.mounted) return;
+          // Les rappels suivent l'état restauré (heure du rappel, énigme du
+          // jour déjà trouvée ou non, Défi fait ou non).
+          final notifications = context.read<NotificationService?>();
+          if (notifications != null) {
+            await notifications.refreshOnResume(
+                locale: context.read<AppSettings>().locale,
+                advent: context.read<GameState>().advent,
+                defiFaitAujourdhui: context.read<DefiState>().officielFaitAujourdhui);
+          }
+          if (!context.mounted) return;
+          cloudSync.endRestore();
           await _showRestoreDialog(context);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -433,7 +467,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         );
         break;
     }
-    if (mounted) setState(() => _syncing = false);
   }
 
   /// Sauvegarde manuelle à la demande, pour un compte déjà lié.

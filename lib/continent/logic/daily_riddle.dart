@@ -196,20 +196,33 @@ class DailyStreak {
     );
   }
 
+  /// Les suites sont écrites à plat, `[début1, fin1, début2, fin2, …]` : Firestore refuse une liste placée
+  /// directement dans une liste, et la forme d'avant (`[[début, fin], …]`) faisait échouer toute la copie de secours en
+  /// ligne dès la première énigme du jour trouvée (relecture 2.2.0, constat 1).
   Map<String, dynamic> toJson() => {
-        'runs': [for (final r in _runs) [r[0], r[1]]],
+        'runs': [for (final r in _runs) ...[r[0], r[1]]],
         'best': best,
         'total': totalSolved,
       };
 
-  /// Une sauvegarde illisible donne une série vide, jamais une erreur.
+  /// Une sauvegarde illisible donne une série vide, jamais une erreur. Les deux formes de `runs` sont lues : à plat
+  /// (voir [toJson]) et en couples `[[début, fin], …]`, écrite par les premières versions de test de la 2.2.0.
   static DailyStreak fromJson(Object? json) {
     if (json is! Map) return DailyStreak();
     final runs = <List<int>>[];
+    void add(Object? start, Object? end) {
+      if (start is int && end is int && start <= end) runs.add([start, end]);
+    }
+
     final raw = json['runs'];
     if (raw is List) {
-      for (final r in raw) {
-        if (r is List && r.length == 2 && r[0] is int && r[1] is int && r[0] <= r[1]) runs.add([r[0] as int, r[1] as int]);
+      for (var i = 0; i < raw.length; i++) {
+        final e = raw[i];
+        if (e is List) {
+          if (e.length == 2) add(e[0], e[1]); // ancienne forme : un couple
+        } else if (i + 1 < raw.length && raw[i + 1] is! List) {
+          add(e, raw[++i]); // à plat : le début, puis la fin
+        }
       }
     }
     runs.sort((a, b) => a[0].compareTo(b[0]));
