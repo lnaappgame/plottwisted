@@ -10,6 +10,7 @@ import '../../screens/instructions_screen.dart';
 import '../../screens/settings_screen.dart';
 import '../../screens/shop_screen.dart';
 import '../../services/app_settings.dart';
+import '../../services/daily_riddle_state.dart';
 import '../../services/game_state.dart';
 import '../../services/internal_build.dart';
 import '../../theme/app_theme.dart';
@@ -17,11 +18,13 @@ import '../../widgets/avatar_view.dart';
 import '../data/continent_data.dart';
 import '../data/continent_map.dart';
 import '../logic/continent_rules.dart';
+import '../logic/daily_config.dart';
 import '../logic/map_progress.dart';
 import '../v1_reprise.dart';
 import 'carnet_screen.dart';
 import 'coach_marks.dart';
 import 'common.dart';
+import 'daily_banner.dart';
 import 'indicators.dart';
 import 'islands.dart';
 import 'map_layers.dart';
@@ -41,6 +44,11 @@ const List<double> kContinentZoomSteps = [1.2, 1.85];
 /// au-dessus de la ligne « Prochaine région » (64 dp sans lui) : la carte et
 /// ses repères restent au-dessus.
 const double kContinentBottomWithContinue = 122;
+
+/// L'énigme du jour a son bandeau sous la barre du haut (2.2.0, voir daily_config.dart) : seulement si son état est
+/// fourni et chargé (les tests qui montent la carte sans lui n'ont pas de bandeau).
+bool _dailyBannerShown(BuildContext context) =>
+    kDailyPlace == DailyPlace.banner && context.watch<DailyRiddleState?>()?.loaded == true;
 
 /// Accueil de Plot Twisted 2 : charge les données du Continent si besoin,
 /// puis montre la carte.
@@ -130,7 +138,10 @@ class _ContinentScreenState extends State<ContinentScreen> {
       // Reprise : l'appli revient sur le dernier gros plan ouvert (le continent
       // reste à un toucher, bouton retour).
       final last = _game.data.map.regionById[_progress.lastRegionId ?? -1];
-      if (last != null && !last.reserve && last.frame != null && _game.rules.regionOpen(last.id)) {
+      // Énigme du jour pas encore trouvée : l'appli reste sur le continent, où son bandeau se voit dès l'arrivée.
+      final daily = context.read<DailyRiddleState?>();
+      final holdForDaily = kDailyHoldsLaunchOnContinent && daily != null && daily.loaded && !daily.solvedToday;
+      if (!holdForDaily && last != null && !last.reserve && last.frame != null && _game.rules.regionOpen(last.id)) {
         _enterRegion(last, animate: false);
       } else {
         showPendingMapEvents(context, _game);
@@ -432,6 +443,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
     // Zone de la flèche « ICI » et du bouton « Continuer » (null : tout est
     // conquis dans les régions ouvertes).
     final recommended = rules.recommendedZone(lastZoneId: progress.lastZoneId);
+    final dailyBand = _dailyBannerShown(context) ? kDailyBannerHeight : 0.0;
 
     return Scaffold(
       backgroundColor: const Color(0xFF11315D),
@@ -448,7 +460,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
                 tiltDeg: data.map.tilt,
                 controller: _controller,
                 // Barre du haut (+ ruban « version de test » en interne).
-                topInset: MediaQuery.paddingOf(context).top + (kInternalBuild ? 72 : 56),
+                topInset: MediaQuery.paddingOf(context).top + (kInternalBuild ? 72 : 56) + dailyBand,
                 // Bas : la ligne « Prochaine région », et au-dessus le bouton
                 // « Continuer » quand il y a une zone à jouer.
                 bottomInset: recommended == null ? 64 : kContinentBottomWithContinue,
@@ -469,7 +481,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
           Positioned(top: 0, left: 0, right: 0, child: _TopBar(onTestTools: _openTestTools, onHelp: _openHelp)),
           if (_banner case final b?)
             Positioned(
-              top: MediaQuery.paddingOf(context).top + 64,
+              top: MediaQuery.paddingOf(context).top + 64 + dailyBand,
               left: 16,
               right: 16,
               child: _RegionCompleteBanner(
@@ -776,6 +788,9 @@ class _TopBar extends StatelessWidget {
                     ),
                   ),
                 ),
+              // L'énigme du jour (2.2.0) : le rendez-vous, sous la barre.
+              if (_dailyBannerShown(context))
+                const Padding(padding: EdgeInsets.only(top: 8), child: DailyBanner()),
             ],
           ),
         ),

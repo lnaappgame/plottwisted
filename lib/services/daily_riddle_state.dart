@@ -4,11 +4,9 @@
 // VwGSvgNpxDWbRh89GnV9Z3. La récompense d'une énigme trouvée est rendue à l'appelant (DailySolve), qui la crédite.
 import 'package:flutter/foundation.dart';
 
+import '../continent/logic/daily_config.dart';
 import '../continent/logic/daily_riddle.dart';
 import 'save_service.dart';
-
-/// Heure proposée d'abord pour le rappel (question 5 de la maquette : 19 h, en attente de Damien).
-const int kDailyReminderDefaultHour = 19;
 
 class DailyRiddleState extends ChangeNotifier {
   final SaveService saveService;
@@ -67,7 +65,7 @@ class DailyRiddleState extends ChangeNotifier {
   Future<void> _save() => saveService.saveDaily(toJson());
 
   /// Le joueur trouve l'énigme du jour [day] (aujourd'hui, ou hier en rattrapage). Null si ce jour ne se joue pas.
-  Future<DailySolve?> solve(int day, {DailyRewards rewards = const DailyRewards()}) async {
+  Future<DailySolve?> solve(int day, {DailyRewards rewards = kDailyRewards}) async {
     final r = streak.solve(day, today, rewards: rewards);
     if (r == null) return null;
     notifyListeners();

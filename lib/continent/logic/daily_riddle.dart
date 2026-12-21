@@ -11,6 +11,7 @@
 import 'dart:math' as math;
 
 import 'daily_calendar_data.dart';
+import 'daily_config.dart';
 
 /// Une énigme du jeu : le numéro de monde de kWorlds et le niveau (à partir de 1).
 class DailyPuzzleRef {
@@ -46,8 +47,12 @@ class DailyCalendar {
     return math.max(0, date.difference(_epoch).inDays);
   }
 
-  /// L'énigme du jour [day].
-  static DailyPuzzleRef puzzleFor(int day) => DailyPuzzleRef.parse(kDailyIds[kDailyOrder[day % kDailyOrder.length]]);
+  /// L'énigme du jour [day] : celle de la page web, ou (énigme propre à l'appli) celle de la page
+  /// [kDailyAppOnlyOffset] jours plus tard.
+  static DailyPuzzleRef puzzleFor(int day, {DailySource source = kDailySource}) {
+    final n = source == DailySource.webCalendar ? day : day + kDailyAppOnlyOffset;
+    return DailyPuzzleRef.parse(kDailyIds[kDailyOrder[n % kDailyOrder.length]]);
+  }
 
   /// Le numéro affiché (« n° 71 ») : le jour + 1, comme sur la page web.
   static int numberFor(int day) => day + 1;

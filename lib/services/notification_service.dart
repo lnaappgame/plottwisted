@@ -20,6 +20,18 @@ class NotificationService {
   static const int _idDefiDuJour = 1;
   static const int _idEnigmeSemaine = 2;
 
+  /// Rappel de l'énigme du jour (2.2.0) : le prochain (avec la série du joueur), puis, à partir du lendemain, une
+  /// répétition quotidienne sans chiffre (une série écrite d'avance pourrait être fausse le jour venu).
+  static const int _idEnigmeDuJour = 3;
+  static const int _idEnigmeDuJourSuite = 4;
+
+  /// Le rappel de l'énigme du jour tel que le joueur l'a choisi, lu au moment de planifier : null tant qu'il ne l'a
+  /// pas accepté (ou s'il l'a coupé). Accepté, il REMPLACE le rappel du Défi de 18 h : jamais deux notifications le
+  /// même jour. Branché par main.dart sur DailyRiddleState.
+  ({int hour, bool solvedToday, int streak})? Function()? dailyRiddleReminder;
+
+  ({int hour, bool solvedToday, int streak})? get _daily => dailyRiddleReminder?.call();
+
   /// Rappels du calendrier de l'Avent : un par case, id = base + jour.
   static const int _idAventBase = 100;
 
@@ -54,9 +66,89 @@ class NotificationService {
     final granted = await requestPermission();
     if (!granted) return;
     remindersArmed = true;
-    await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui);
     await scheduleWeeklyEnigmeReminder(locale: locale);
     await scheduleAdventReminders(advent.reminderTimes(), locale: locale);
+  }
+
+  /// Le rappel quotidien : celui de l'énigme du jour si le joueur l'a accepté, sinon celui du Défi.
+  Future<void> _scheduleDailyOrDefi({required String locale, required bool defiFaitAujourdhui}) async {
+    final daily = _daily;
+    if (daily == null) {
+      await cancelReminder(_idEnigmeDuJour);
+      await cancelReminder(_idEnigmeDuJourSuite);
+      await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+    } else {
+      await cancelReminder(_idDefiDuJour);
+      await _scheduleDailyRiddle(daily, locale: locale);
+    }
+  }
+
+  /// Le joueur accepte le rappel de l'énigme du jour (ou le rallume dans les Réglages) : permission, puis rappel posé
+  /// à la place de celui du Défi. Faux si la permission est refusée (rien n'est posé).
+  Future<bool> enableDailyRiddleReminder({required String locale}) async {
+    await init();
+    if (!await requestPermission()) return false;
+    remindersArmed = true;
+    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: false);
+    return true;
+  }
+
+  /// Rappel de l'énigme du jour coupé (Réglages) : le rappel du Défi revient.
+  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false}) async {
+    await cancelReminder(_idEnigmeDuJour);
+    await cancelReminder(_idEnigmeDuJourSuite);
+    if (remindersArmed) await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+  }
+
+  /// L'énigme du jour vient d'être trouvée (ou l'heure a changé) : le rappel est reposé, à partir de demain si
+  /// celle d'aujourd'hui est trouvée.
+  Future<void> refreshDailyRiddleReminder({required String locale}) async {
+    final daily = _daily;
+    if (!remindersArmed || daily == null) return;
+    await cancelReminder(_idEnigmeDuJour);
+    await cancelReminder(_idEnigmeDuJourSuite);
+    await _scheduleDailyRiddle(daily, locale: locale);
+  }
+
+  Future<void> _scheduleDailyRiddle(({int hour, bool solvedToday, int streak}) daily, {required String locale}) async {
+    if (!_supported) return;
+    final first = prochaineOccurrenceLocale(DateTime.now(), heure: daily.hour, apresAujourdhui: daily.solvedToday);
+    final texts = dailyRiddleTexts(locale, daily.streak);
+    try {
+      await _plugin.zonedSchedule(
+        id: _idEnigmeDuJour,
+        title: texts.title,
+        body: texts.body,
+        scheduledDate: tz.TZDateTime.from(first, tz.local),
+        notificationDetails: _details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+      final generic = dailyRiddleTexts(locale, 0);
+      await _plugin.zonedSchedule(
+        id: _idEnigmeDuJourSuite,
+        title: generic.title,
+        body: generic.body,
+        scheduledDate: tz.TZDateTime.from(first.add(const Duration(days: 1)), tz.local),
+        notificationDetails: _details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (_) {}
+  }
+
+  /// Textes du rappel de l'énigme du jour (maquette du 21/12) ; la série seulement si elle compte au moins un jour.
+  @visibleForTesting
+  static ({String title, String body}) dailyRiddleTexts(String locale, int streak) {
+    final en = locale == 'en';
+    final title = en ? "🎬 Today's riddle is waiting" : "🎬 L'énigme du jour t'attend";
+    if (streak <= 0) {
+      return (title: title, body: en ? 'The same for every player. 30 seconds.' : 'La même pour tous les joueurs. 30 secondes.');
+    }
+    return (
+      title: title,
+      body: en ? 'Your streak: $streak ${streak == 1 ? 'day' : 'days'}.' : 'Ta série : $streak ${streak == 1 ? 'jour' : 'jours'}.'
+    );
   }
 
   /// Vrai une fois la permission accordée et les rappels posés. Tant qu'il est
@@ -105,10 +197,12 @@ class NotificationService {
     final advents = advent.reminderTimes();
     await cancelReminder(_idDefiDuJour);
     await cancelReminder(_idEnigmeSemaine);
+    await cancelReminder(_idEnigmeDuJour);
+    await cancelReminder(_idEnigmeDuJourSuite);
     for (final day in advents.keys) {
       await cancelReminder(_idAventBase + day);
     }
-    await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui);
     await scheduleWeeklyEnigmeReminder(locale: locale);
     await scheduleAdventReminders(advents, locale: locale);
   }
@@ -249,7 +343,8 @@ class NotificationService {
   /// Le défi officiel du jour vient d'être terminé : le rappel de 18 h est
   /// reposé à partir de demain. Sans effet si les rappels ne sont pas armés.
   Future<void> reporterRappelDefi({required String locale}) async {
-    if (!remindersArmed) return;
+    // Rappel de l'énigme du jour accepté : il n'y a plus de rappel du Défi à reporter.
+    if (!remindersArmed || _daily != null) return;
     await cancelReminder(_idDefiDuJour);
     await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: true);
   }

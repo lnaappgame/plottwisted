@@ -1,0 +1,724 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../models/joker.dart';
+import '../../models/puzzle.dart';
+import '../../services/app_settings.dart';
+import '../../services/daily_riddle_state.dart';
+import '../../services/game_state.dart';
+import '../../services/notification_service.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/joker_style.dart';
+import '../data/continent_data.dart' show MapAssets;
+import '../logic/daily_config.dart';
+import '../logic/daily_qcm.dart';
+import '../logic/daily_riddle.dart';
+import 'common.dart';
+import 'qcm_widgets.dart';
+
+// L'énigme du jour (2.2.0), d'après la maquette https://claude.ai/artifact/VwGSvgNpxDWbRh89GnV9Z3 : la même énigme pour
+// tous (celle de la page web), le pitch avec ses noms piégés et 4 titres au choix, la semaine du joueur, le rattrapage
+// d'hier, la révélation, la récompense et, après la 2e énigme trouvée, la proposition de rappel. Les choix encore ouverts
+// sont dans lib/continent/logic/daily_config.dart.
+
+const _kMuted = Color(0xFF9C8D78);
+const _kCream = Color(0xFFECE3D2);
+
+String _weekdayLong(BuildContext context, DateTime d) => tr(
+    context,
+    const ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'][d.weekday - 1],
+    const ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][d.weekday - 1]);
+
+String _weekdayShort(BuildContext context, DateTime d) => tr(context,
+    const ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'][d.weekday - 1], const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d.weekday - 1]);
+
+String _month(BuildContext context, DateTime d) => tr(
+    context,
+    const ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1],
+    const ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.month - 1]);
+
+/// « jeudi 14 janvier » / « Thursday, January 14 ».
+String dailyDateLine(BuildContext context, int day) {
+  final d = DailyCalendar.dateOf(day);
+  return tr(context, '${_weekdayLong(context, d)} ${d.day} ${_month(context, d)}',
+      '${_weekdayLong(context, d)}, ${_month(context, d)} ${d.day}');
+}
+
+/// « 15 h 48 » / « 15h 48m » avant le prochain changement d'énigme (minuit, heure du téléphone).
+String dailyCountdown(BuildContext context, DateTime now) {
+  final left = DailyCalendar.nextChange(now).difference(now);
+  final h = left.inHours, m = left.inMinutes % 60;
+  final mm = m.toString().padLeft(2, '0');
+  if (h == 0) return tr(context, '$m min', '${m}m');
+  return tr(context, '$h h $mm', '${h}h ${mm}m');
+}
+
+/// « INDICE » -> « Indice » (les noms de jokers sont écrits en capitales pour les boutons).
+String _capitalized(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1).toLowerCase();
+
+String _days(BuildContext context, int n) => tr(context, n > 1 ? '$n jours' : '$n jour', n == 1 ? '$n day' : '$n days');
+
+class DailyScreen extends StatefulWidget {
+  /// Le jour à jouer en arrivant : celui d'aujourd'hui (ou, s'il est trouvé, sa révélation).
+  final int? startDay;
+  const DailyScreen({super.key, this.startDay});
+
+  static Future<void> open(BuildContext context, {int? day}) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DailyScreen(startDay: day)));
+
+  @override
+  State<DailyScreen> createState() => _DailyScreenState();
+}
+
+class _DailyScreenState extends State<DailyScreen> {
+  late int _day;
+  late DailyQcm _qcm;
+  final Set<int> _struck = {};
+  DailySolve? _result;
+  bool _busy = false;
+  int _hour = kDailyReminderDefaultHour;
+  bool _reminderDone = false;
+  final Set<int> _shownLogged = {};
+
+  DailyRiddleState get _daily => context.read<DailyRiddleState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _setDay(widget.startDay ?? context.read<DailyRiddleState>().today);
+  }
+
+  void _setDay(int day) {
+    _day = day;
+    _qcm = DailyQcm.forDay(day);
+    _struck.clear();
+    _result = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _logShown());
+  }
+
+  void _logShown() {
+    if (!mounted) return;
+    final daily = _daily;
+    if (daily.streak.isSolved(_day) || !_shownLogged.add(_day)) return;
+    context
+        .read<GameState>()
+        .analytics
+        .logDailyShown(number: DailyCalendar.numberFor(_day), catchUp: _day != daily.today);
+  }
+
+  Future<void> _tap(int i) async {
+    if (_busy || _struck.contains(i)) return;
+    if (i != _qcm.answer) {
+      setState(() => _struck.add(i));
+      return;
+    }
+    _busy = true;
+    try {
+      final daily = _daily;
+      final r = await daily.solve(_day);
+      if (!mounted || r == null) return;
+      final game = context.read<GameState>();
+      final kinds = dailyJokerKinds(_day, r);
+      game.grantJokers(
+        hint: kinds[JokerKind.hint] ?? 0,
+        reveal: kinds[JokerKind.reveal] ?? 0,
+        eliminate: kinds[JokerKind.eliminate] ?? 0,
+        actor: kinds[JokerKind.actor] ?? 0,
+        character: kinds[JokerKind.character] ?? 0,
+        redJoker: r.redJokers,
+      );
+      game.analytics.logDailySolved(number: DailyCalendar.numberFor(_day), streak: r.streak, catchUp: r.catchUp);
+      final loc = isEn(context) ? 'en' : 'fr';
+      context.read<NotificationService?>()?.refreshDailyRiddleReminder(locale: loc);
+      setState(() => _result = r);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<void> _answerReminder(bool accepted) async {
+    final daily = _daily;
+    final game = context.read<GameState>();
+    final notifications = context.read<NotificationService?>();
+    final loc = isEn(context) ? 'en' : 'fr';
+    setState(() => _reminderDone = true);
+    await daily.answerReminder(accepted: accepted, hour: _hour);
+    game.analytics.logReminderOptin(accepted: accepted, hour: _hour, place: 'daily');
+    if (accepted) await notifications?.enableDailyRiddleReminder(locale: loc);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final daily = context.watch<DailyRiddleState>();
+    final today = daily.today;
+    final solved = daily.streak.isSolved(_day);
+    final catchUp = daily.catchUpDay;
+    final streak = daily.currentStreak;
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const _Backdrop(),
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: ListView(
+                  key: const ValueKey('dailyList'),
+                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 20),
+                  children: [
+                    Row(
+                      children: [
+                        HudIconButton(
+                          buttonKey: const ValueKey('dailyBack'),
+                          icon: Icons.arrow_back,
+                          tooltip: tr(context, 'Retour à la carte', 'Back to the map'),
+                          onTap: () => Navigator.of(context).maybePop(),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(tr(context, 'ÉNIGME DU JOUR', 'DAILY RIDDLE'),
+                                style: AppTextStyles.display(size: 30, color: AppColors.goldBright)),
+                          ),
+                        ),
+                        if (streak > 0) HudChip(chipKey: const ValueKey('dailyStreak'), leading: '🔥', text: _days(context, streak)),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      tr(context, 'n° ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · la même pour tous les joueurs',
+                          'No. ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · the same for every player'),
+                      key: const ValueKey('dailyLine'),
+                      style: AppTextStyles.body(size: 12, color: const Color(0xFFCFC3AE)),
+                    ),
+                    const SizedBox(height: 10),
+                    _WeekRow(today: today, playing: _day, daily: daily),
+                    if (catchUp != null && _day == today) ...[
+                      const SizedBox(height: 10),
+                      _CatchUpCard(onTap: () => setState(() => _setDay(catchUp))),
+                    ],
+                    if (_day != today) ...[
+                      const SizedBox(height: 10),
+                      QcmInfoBox(
+                          icon: '↩',
+                          text: tr(context, "Rattrapage : l'énigme d'hier. Trouve-la et ta série continue.",
+                              "Catch-up: yesterday's riddle. Solve it and your streak goes on.")),
+                    ],
+                    const SizedBox(height: 12),
+                    if (!solved) ..._riddle(context) else ..._solved(context, daily),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _riddle(BuildContext context) {
+    final settings = context.watch<AppSettings>();
+    final colors = AppColors(settings.isLightTheme, colorblind: settings.colorblindMode);
+    final loc = isEn(context) ? 'en' : 'fr';
+    final titles = _qcm.titles(loc);
+    return [
+      _Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr(context, "DE QUEL FILM S'AGIT-IL ?", 'WHICH MOVIE IS IT?'),
+                style: AppTextStyles.body(size: 11.5, weight: FontWeight.w800, color: AppColors.goldBright)
+                    .copyWith(letterSpacing: 1.2)),
+            const SizedBox(height: 8),
+            Text.rich(
+              TextSpan(children: dailyPitchSpans(_qcm.puzzle, loc, colors, colorblind: settings.colorblindMode)),
+              key: const ValueKey('dailyPitch'),
+              style: AppTextStyles.body(size: 17, color: _kCream).copyWith(height: 1.4),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      for (var i = 0; i < titles.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: QcmChoiceTile(
+            key: ValueKey('dailyChoice$i'),
+            label: titles[i],
+            state: _struck.contains(i) ? QcmTileState.trap : QcmTileState.idle,
+            onTap: () => _tap(i),
+          ),
+        ),
+      const SizedBox(height: 4),
+      Text.rich(
+        TextSpan(children: [
+          TextSpan(text: tr(context, 'Récompense : ', 'Reward: ')),
+          TextSpan(
+              text: tr(context, '1 joker', '1 joker'),
+              style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.goldBright)),
+          TextSpan(text: tr(context, ' · au 7e jour d\'affilée : ', ' · on the 7th day in a row: ')),
+          TextSpan(
+              text: tr(context, '3 jokers + 1 joker rouge', '3 jokers + 1 red joker'),
+              style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.goldBright)),
+        ]),
+        key: const ValueKey('dailyRewardLine'),
+        textAlign: TextAlign.center,
+        style: AppTextStyles.body(size: 11.5, color: _kMuted),
+      ),
+    ];
+  }
+
+  List<Widget> _solved(BuildContext context, DailyRiddleState daily) {
+    final settings = context.watch<AppSettings>();
+    final colors = AppColors(settings.isLightTheme, colorblind: settings.colorblindMode);
+    final loc = isEn(context) ? 'en' : 'fr';
+    final p = _qcm.puzzle;
+    final r = _result;
+    final t = AppLocalizations.of(context);
+    final now = daily.clock();
+    final streak = daily.currentStreak;
+    final every = kDailyRewards.weeklyEvery;
+    return [
+      _Panel(
+        child: Column(
+          children: [
+            Text(p.titleFor(loc),
+                key: const ValueKey('dailyAnswer'),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.display(size: 34, color: AppColors.goldBright)),
+            Text(p.year, style: AppTextStyles.body(size: 12.5, color: _kMuted)),
+            const SizedBox(height: 10),
+            Text.rich(
+              TextSpan(children: dailyRevealSpans(context, p, loc, colors, colorblind: settings.colorblindMode)),
+              key: const ValueKey('dailyReveal'),
+              style: AppTextStyles.body(size: 14, color: _kCream).copyWith(height: 1.45),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 10),
+      if (r != null)
+        // Les deux cartes à la même hauteur (dans une liste, la hauteur n'est pas bornée sans IntrinsicHeight).
+        IntrinsicHeight(
+          child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: _SmallCard(
+                key: const ValueKey('dailyRewardCard'),
+                title: tr(context, '+${r.jokers} joker${r.jokers > 1 ? 's' : ''}', '+${r.jokers} joker${r.jokers > 1 ? 's' : ''}') +
+                    (r.redJokers > 0 ? tr(context, ' +${r.redJokers} rouge', ' +${r.redJokers} red') : ''),
+                text: r.weeklyBonuses > 0
+                    ? tr(context, 'dont le bonus de la semaine', 'weekly bonus included')
+                    : '${dailyJokerOf(_day).icon} ${_capitalized(jokerName(dailyJokerOf(_day), t))}',
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _SmallCard(
+                key: const ValueKey('dailyStreakCard'),
+                title: '🔥 ${_days(context, streak)}',
+                text: r.weeklyBonuses > 0
+                    ? tr(context, 'bonus de la semaine gagné !', 'weekly bonus won!')
+                    : streak == 1 && daily.streak.best > 1
+                        ? tr(context, 'Nouvelle série ! Ta meilleure : ${_days(context, daily.streak.best)}.',
+                            'New streak! Your best: ${_days(context, daily.streak.best)}.')
+                        : _weeklyLeft(context, streak, every),
+              ),
+            ),
+          ],
+        ),
+        ),
+      if (r != null) const SizedBox(height: 10),
+      Text(
+        tr(context, '✓ Trouvée · la suivante dans ${dailyCountdown(context, now)}',
+            '✓ Solved · next one in ${dailyCountdown(context, now)}'),
+        key: const ValueKey('dailyNext'),
+        textAlign: TextAlign.center,
+        style: AppTextStyles.body(size: 12.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE)),
+      ),
+      // Rattrapage d'hier trouvé : l'énigme d'aujourd'hui, si elle reste à jouer.
+      if (_day != daily.today && !daily.solvedToday) ...[
+        const SizedBox(height: 10),
+        Center(
+          child: OutlinedButton(
+            key: const ValueKey('dailyToToday'),
+            onPressed: () => setState(() => _setDay(daily.today)),
+            style: OutlinedButton.styleFrom(side: const BorderSide(color: AppColors.goldBright)),
+            child: Text(tr(context, "L'ÉNIGME D'AUJOURD'HUI", "TODAY'S RIDDLE"),
+                style: AppTextStyles.body(size: 12.5, weight: FontWeight.w800, color: AppColors.goldBright)),
+          ),
+        ),
+      ],
+      if (r != null && !_reminderDone && daily.shouldOfferReminder) ...[
+        const SizedBox(height: 12),
+        _ReminderCard(
+          hour: _hour,
+          onHour: (h) => setState(() => _hour = h),
+          onYes: () => _answerReminder(true),
+          onNo: () => _answerReminder(false),
+        ),
+      ],
+    ];
+  }
+
+  String _weeklyLeft(BuildContext context, int streak, int every) {
+    final left = every - streak % every;
+    if (streak > 0 && streak % every == 0) return tr(context, 'bonus de la semaine gagné !', 'weekly bonus won!');
+    return tr(context, 'encore ${_days(context, left)} pour le bonus de la semaine',
+        '${_days(context, left)} more for the weekly bonus');
+  }
+}
+
+/// Le pitch avec les noms de l'énigme, dans leur couleur de départ (comme dans le jeu).
+List<InlineSpan> dailyPitchSpans(Puzzle p, String loc, AppColors colors, {bool colorblind = false}) {
+  InlineSpan name(PersonRef person, NameColor c) {
+    final text = person.displayFor(c, loc);
+    return TextSpan(
+        text: colorblind ? '${AppColors.symbolForNameColor(c)} $text' : text,
+        style: TextStyle(color: colors.forNameColor(c), fontWeight: FontWeight.w800));
+  }
+
+  return _fill(p.pitchTemplateFor(loc), {
+    '{p1}': name(p.p1, p.p1InitialColor),
+    if (p.hasP2) '{p2}': name(p.p2, p.p2InitialColor),
+  });
+}
+
+/// La révélation, une phrase par nom : « Michael Corleone, c'est Al Pacino, qui joue ici Vincent Hanna. »
+List<InlineSpan> dailyRevealSpans(BuildContext context, Puzzle p, String loc, AppColors colors, {bool colorblind = false}) {
+  TextSpan colored(String text, NameColor c) => TextSpan(
+      text: colorblind ? '${AppColors.symbolForNameColor(c)} $text' : text,
+      style: TextStyle(color: colors.forNameColor(c), fontWeight: FontWeight.w800));
+  List<InlineSpan> one(PersonRef person, NameColor c) {
+    final shown = person.displayFor(c, loc), actor = person.actorFor(loc), real = person.realFor(loc);
+    final realSpan = colored(real, NameColor.green), actorSpan = colored(actor, NameColor.blue);
+    if (actor.trim().isEmpty || c == NameColor.green || c == NameColor.violet || shown.trim().isEmpty) {
+      if (actor.trim().isEmpty) return [realSpan, const TextSpan(text: '.')];
+      return [realSpan, TextSpan(text: tr(context, ', joué par ', ', played by ')), actorSpan, const TextSpan(text: '.')];
+    }
+    return switch (c) {
+      NameColor.blue => [actorSpan, TextSpan(text: tr(context, ' joue ici ', ' plays ')), realSpan, TextSpan(text: tr(context, '.', ' here.'))],
+      NameColor.orange => [
+          colored(shown, c),
+          TextSpan(text: tr(context, ' a aussi joué ce rôle ; ici, c\'est ', ' also played this part; here, it is ')),
+          actorSpan,
+          TextSpan(text: tr(context, ' qui joue ', ' who plays ')),
+          realSpan,
+          const TextSpan(text: '.'),
+        ],
+      _ => [
+          colored(shown, c),
+          TextSpan(text: tr(context, ', c\'est ', ' is ')),
+          actorSpan,
+          TextSpan(text: tr(context, ', qui joue ici ', ', who plays ')),
+          realSpan,
+          TextSpan(text: tr(context, '.', ' here.')),
+        ],
+    };
+  }
+
+  return [
+    ...one(p.p1, p.p1InitialColor),
+    if (p.hasP2) ...[const TextSpan(text: ' '), ...one(p.p2, p.p2InitialColor)],
+  ];
+}
+
+List<InlineSpan> _fill(String template, Map<String, InlineSpan> tokens) {
+  final out = <InlineSpan>[];
+  var rest = template;
+  while (rest.isNotEmpty) {
+    var at = -1;
+    String? key;
+    for (final k in tokens.keys) {
+      final i = rest.indexOf(k);
+      if (i != -1 && (at == -1 || i < at)) {
+        at = i;
+        key = k;
+      }
+    }
+    if (key == null) {
+      out.add(TextSpan(text: rest));
+      break;
+    }
+    if (at > 0) out.add(TextSpan(text: rest.substring(0, at)));
+    out.add(tokens[key]!);
+    rest = rest.substring(at + key.length);
+  }
+  return out;
+}
+
+/// La semaine du joueur : les 6 jours d'avant et aujourd'hui (✓ trouvé, ? à rattraper, ★ aujourd'hui).
+class _WeekRow extends StatelessWidget {
+  final int today;
+  final int playing;
+  final DailyRiddleState daily;
+  const _WeekRow({required this.today, required this.playing, required this.daily});
+
+  @override
+  Widget build(BuildContext context) {
+    final catchUp = daily.catchUpDay;
+    return Row(
+      key: const ValueKey('dailyWeek'),
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        for (var d = today - 6; d <= today; d++)
+          if (d >= 0)
+            Column(
+              children: [
+                _DayDot(
+                  solved: daily.streak.isSolved(d),
+                  catchUp: d == catchUp,
+                  today: d == today,
+                  playing: d == playing,
+                ),
+                const SizedBox(height: 3),
+                Text(d == today ? tr(context, 'auj.', 'today') : _weekdayShort(context, DailyCalendar.dateOf(d)),
+                    style: AppTextStyles.body(size: 10.5, weight: FontWeight.w600, color: _kMuted)),
+              ],
+            ),
+      ],
+    );
+  }
+}
+
+class _DayDot extends StatelessWidget {
+  final bool solved, catchUp, today, playing;
+  const _DayDot({required this.solved, required this.catchUp, required this.today, required this.playing});
+
+  @override
+  Widget build(BuildContext context) {
+    final (fill, border, text, color) = solved
+        ? (AppColors.gold, AppColors.goldBright, '✓', const Color(0xFF241A10))
+        : catchUp
+            ? (Colors.transparent, AppColors.goldBright, '?', AppColors.goldBright)
+            : today
+                ? (const Color(0x33C9A24B), AppColors.goldBright, '★', AppColors.goldBright)
+                : (Colors.transparent, const Color(0x44C9A24B), '', _kMuted);
+    return Container(
+      width: 34,
+      height: 34,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fill,
+        shape: BoxShape.circle,
+        border: Border.all(color: border, width: playing ? 2.5 : 1.2),
+      ),
+      // « ★ » en demi-gras (600) : la police n'a pas ce signe en graisse normale.
+      child: Text(text, style: AppTextStyles.body(size: 15, weight: FontWeight.w700, color: color)),
+    );
+  }
+}
+
+class _CatchUpCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _CatchUpCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('dailyCatchUp'),
+      padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+      decoration: BoxDecoration(
+        color: AppColors.gold.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+                tr(context, "Hier t'attend encore. Rattrape-le aujourd'hui : ta série continue.",
+                    'Yesterday is still waiting. Catch up today and your streak goes on.'),
+                style: AppTextStyles.body(size: 12.5, color: _kCream).copyWith(height: 1.35)),
+          ),
+          const SizedBox(width: 8),
+          OutlinedButton(
+            key: const ValueKey('dailyCatchUpButton'),
+            onPressed: onTap,
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: AppColors.goldBright),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            ),
+            child: Text(tr(context, 'RATTRAPER HIER', 'CATCH UP'),
+                style: AppTextStyles.body(size: 11.5, weight: FontWeight.w800, color: AppColors.goldBright)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Panel extends StatelessWidget {
+  final Widget child;
+  const _Panel({required this.child});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        decoration: BoxDecoration(
+          color: const Color(0xE6120D09),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+        ),
+        child: child,
+      );
+}
+
+class _SmallCard extends StatelessWidget {
+  final String title;
+  final String text;
+  const _SmallCard({super.key, required this.title, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xCC120D09),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+        ),
+        child: Column(
+          children: [
+            Text(title,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.body(size: 16, weight: FontWeight.w800, color: AppColors.goldBright)),
+            const SizedBox(height: 3),
+            Text(text,
+                textAlign: TextAlign.center, style: AppTextStyles.body(size: 11.5, color: const Color(0xFFCFC3AE))),
+          ],
+        ),
+      );
+}
+
+class _ReminderCard extends StatelessWidget {
+  final int hour;
+  final ValueChanged<int> onHour;
+  final VoidCallback onYes;
+  final VoidCallback onNo;
+  const _ReminderCard({required this.hour, required this.onHour, required this.onYes, required this.onNo});
+
+  @override
+  Widget build(BuildContext context) {
+    String h(int x) => tr(context, '$x h', x == 12 ? '12 pm' : (x < 12 ? '$x am' : '${x - 12} pm'));
+    return Container(
+      key: const ValueKey('dailyReminder'),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xF0120D09),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.goldBright, width: 1.5),
+      ),
+      child: Column(
+        children: [
+          Text(tr(context, 'UN RAPPEL CHAQUE JOUR ?', 'A DAILY REMINDER?'),
+              textAlign: TextAlign.center, style: AppTextStyles.display(size: 22, color: AppColors.goldBright)),
+          const SizedBox(height: 6),
+          Text(
+              tr(context, "Une notification quand la nouvelle énigme t'attend. Une par jour, pas plus.",
+                  'A notification when the new riddle is waiting. One a day, no more.'),
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(size: 12.5, color: _kCream).copyWith(height: 1.35)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final x in kDailyReminderHours)
+                ChoiceChip(
+                  key: ValueKey('dailyHour$x'),
+                  label: Text(h(x)),
+                  selected: x == hour,
+                  onSelected: (_) => onHour(x),
+                  showCheckmark: false,
+                  labelStyle: AppTextStyles.body(
+                      size: 12.5, weight: FontWeight.w800, color: x == hour ? const Color(0xFF241A10) : AppColors.goldBright),
+                  selectedColor: AppColors.goldBright,
+                  backgroundColor: const Color(0xCC120D09),
+                  side: BorderSide(color: AppColors.gold.withValues(alpha: 0.5)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              key: const ValueKey('dailyReminderYes'),
+              onPressed: onYes,
+              style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.gold,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+              child: Text(tr(context, 'OUI, VERS ${h(hour).toUpperCase()}', 'YES, AROUND ${h(hour).toUpperCase()}'),
+                  style: AppTextStyles.display(size: 19, color: const Color(0xFF241A10))),
+            ),
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              key: const ValueKey('dailyReminderNo'),
+              onPressed: onNo,
+              style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.goldBright),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+              child: Text(tr(context, 'Non merci', 'No thanks'),
+                  style: AppTextStyles.body(size: 13.5, weight: FontWeight.w800, color: AppColors.goldBright)),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(tr(context, 'Tu pourras le changer ou le couper dans les Réglages.', 'You can change it or turn it off in Settings.'),
+              textAlign: TextAlign.center, style: AppTextStyles.body(size: 11, color: _kMuted)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Fond : le continent flouté et assombri, comme le Carnet.
+class _Backdrop extends StatelessWidget {
+  const _Backdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: Color(0xFF0C0906)),
+        ClipRect(
+          child: RepaintBoundary(
+            child: ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7, tileMode: TileMode.clamp),
+              child: Image(
+                image: const ResizeImage(AssetImage(MapAssets.continentImage), width: 480, policy: ResizeImagePolicy.fit),
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.low,
+                gaplessPlayback: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xE60C0906), Color(0xB30C0906), Color(0xCC0C0906)],
+              stops: [0, 0.25, 1],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

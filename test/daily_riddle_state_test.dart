@@ -3,8 +3,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:cine_devinette/continent/logic/daily_config.dart';
 import 'package:cine_devinette/continent/logic/daily_riddle.dart';
 import 'package:cine_devinette/services/daily_riddle_state.dart';
+import 'package:cine_devinette/services/notification_service.dart';
 import 'package:cine_devinette/services/save_service.dart';
 
 void main() {
@@ -109,6 +111,14 @@ void main() {
     final t = fresh();
     await t.load();
     expect((t.currentStreak, t.reminderHour, t.reminderOn), (0, kDailyReminderDefaultHour, false));
+  });
+
+  test('textes du rappel : la série seulement quand elle compte', () {
+    expect(NotificationService.dailyRiddleTexts('fr', 6).body, 'Ta série : 6 jours.');
+    expect(NotificationService.dailyRiddleTexts('fr', 1).body, 'Ta série : 1 jour.');
+    expect(NotificationService.dailyRiddleTexts('fr', 0).body, isNot(contains('série')));
+    expect(NotificationService.dailyRiddleTexts('en', 6).body, 'Your streak: 6 days.');
+    expect(NotificationService.dailyRiddleTexts('fr', 3).title, "🎬 L'énigme du jour t'attend");
   });
 
   test('la série de l\'énigme du jour part dans la sauvegarde en ligne, et en revient', () async {

@@ -4,14 +4,17 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../continent/data/continent_data.dart';
+import '../continent/logic/daily_config.dart';
 import '../continent/logic/map_progress.dart';
 import '../continent/v1_reprise.dart';
 import '../services/app_settings.dart';
 import '../services/cloud_sync_service.dart';
+import '../services/daily_riddle_state.dart';
 import '../services/defi_state.dart';
 import '../services/enigme_state.dart';
 import '../services/game_state.dart';
 import '../services/multiplayer_state.dart';
+import '../services/notification_service.dart';
 import '../services/progress_leaderboard.dart';
 import '../services/save_service.dart';
 import '../services/streak_state.dart';
@@ -119,6 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             _LanguageRow(colors: colors, settings: settings, t: t),
             _InputModeRow(colors: colors, settings: settings, t: t),
+            _DailyReminderRow(colors: colors),
             const SizedBox(height: 10),
             Builder(
               builder: (buttonContext) => OutlinedButton(
@@ -778,6 +782,62 @@ class _SettingsRow extends StatelessWidget {
           Switch(value: value, onChanged: onChanged, activeColor: AppColors.crimson),
         ],
       ),
+    );
+  }
+}
+
+/// Rappel de l'énigme du jour (2.2.0) : le couper, le rallumer, changer son heure. Allumé, il remplace le rappel du
+/// Défi de 18 h (une notification par jour au plus). Absent si l'énigme du jour n'est pas fournie (tests).
+class _DailyReminderRow extends StatelessWidget {
+  final AppColors colors;
+  const _DailyReminderRow({required this.colors});
+
+  Future<void> _set(BuildContext context, DailyRiddleState daily, {required bool on, int? hour}) async {
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    final notifications = context.read<NotificationService?>();
+    final game = context.read<GameState>();
+    final defiDone = context.read<DefiState>().officielFaitAujourdhui;
+    await daily.setReminder(on: on, hour: hour);
+    game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings');
+    final loc = en ? 'en' : 'fr';
+    if (on) {
+      await notifications?.enableDailyRiddleReminder(locale: loc);
+    } else {
+      await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final daily = context.watch<DailyRiddleState?>();
+    if (daily == null || !daily.loaded) return const SizedBox.shrink();
+    final en = Localizations.localeOf(context).languageCode == 'en';
+    String h(int x) => en ? (x == 12 ? '12 pm' : (x < 12 ? '$x am' : '${x - 12} pm')) : '$x h';
+    return Column(
+      key: const ValueKey('settingsDailyReminder'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SettingsRow(
+          label: en ? 'Daily riddle reminder' : "Rappel de l'énigme du jour",
+          colors: colors,
+          value: daily.reminderOn,
+          onChanged: (on) => _set(context, daily, on: on),
+        ),
+        if (daily.reminderOn)
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final x in kDailyReminderHours)
+                ChoiceChip(
+                  key: ValueKey('settingsDailyHour$x'),
+                  label: Text(h(x)),
+                  selected: daily.reminderHour == x,
+                  showCheckmark: false,
+                  onSelected: (_) => _set(context, daily, on: true, hour: x),
+                ),
+            ],
+          ),
+      ],
     );
   }
 }

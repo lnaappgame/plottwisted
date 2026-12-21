@@ -34,6 +34,7 @@ import 'services/leaderboard_service.dart';
 import 'services/multiplayer_matchmaking_service.dart';
 import 'services/multiplayer_state.dart';
 import 'services/notification_service.dart';
+import 'services/daily_riddle_state.dart';
 import 'services/progress_leaderboard.dart';
 import 'services/progress_leaderboard_firestore.dart';
 import 'services/purchase_delivery.dart';
@@ -181,6 +182,12 @@ Future<void> main() async {
   multiplayerState.streakState = streakState;
 
   final notificationService = NotificationService();
+  // Énigme du jour (2.2.0) : la série du joueur et son rappel. Rappel accepté : il remplace celui du Défi de 18 h.
+  final dailyRiddle = DailyRiddleState(saveService: saveService);
+  await dailyRiddle.load();
+  notificationService.dailyRiddleReminder = () => dailyRiddle.reminderOn
+      ? (hour: dailyRiddle.reminderHour, solvedToday: dailyRiddle.solvedToday, streak: dailyRiddle.currentStreak)
+      : null;
   // Case du calendrier de l'Avent trouvée le jour même : son rappel de 18 h
   // n'a plus lieu d'être.
   gameState.advent.onSolvedOnTime = notificationService.cancelAdventReminder;
@@ -244,6 +251,7 @@ Future<void> main() async {
     mapProgress: mapProgress,
     continentData: continentData,
     welcomeOffer: welcomeOffer,
+    dailyRiddle: dailyRiddle,
   ));
 
   // Tout ce qui suit touche le réseau (RGPD/pubs, Firebase, permission de
@@ -395,6 +403,9 @@ class CineDevinetteApp extends StatelessWidget {
 
   /// Offre de bienvenue. Facultative : à défaut (tests), une offre éteinte.
   final WelcomeOffer? welcomeOffer;
+
+  /// Énigme du jour (2.2.0). Facultative : à défaut (tests), pas de bandeau sur la carte.
+  final DailyRiddleState? dailyRiddle;
   const CineDevinetteApp({
     super.key,
     required this.adService,
@@ -413,6 +424,7 @@ class CineDevinetteApp extends StatelessWidget {
     this.mapProgress,
     this.continentData,
     this.welcomeOffer,
+    this.dailyRiddle,
   });
 
   @override
@@ -434,6 +446,7 @@ class CineDevinetteApp extends StatelessWidget {
         if (progressLeaderboard != null) ChangeNotifierProvider<ProgressLeaderboard>.value(value: progressLeaderboard!),
         ChangeNotifierProvider<MapProgress>(create: (_) => mapProgress ?? MapProgress()),
         ChangeNotifierProvider<WelcomeOffer>(create: (_) => welcomeOffer ?? WelcomeOffer()),
+        if (dailyRiddle != null) ChangeNotifierProvider<DailyRiddleState>.value(value: dailyRiddle!),
         // La langue du jeu suit le réglage : la carte anglaise masque les
         // mini-zones fun sans question en anglais (sortie 2.0.0, B4).
         ProxyProvider2<MapProgress, AppSettings, ContinentGame>(
