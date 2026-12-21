@@ -169,6 +169,23 @@ class AnalyticsService {
   /// nombre s'affiche « (not set) »).
   Future<void> logMapCarnetOpen({required int films}) => _log('map_carnet_open', {'films': '$films'});
 
+  // ─── Énigme du jour (2.2.0) : mesures demandées par PT prime le 21/12. Les
+  // valeurs partent en texte (une dimension GA4 en nombre s'affiche
+  // « (not set) »). [number] = le numéro affiché (« n° 71 »). ───
+
+  /// L'énigme du jour est montrée ; [catchUp] = c'est le rattrapage d'hier.
+  Future<void> logDailyShown({required int number, required bool catchUp}) =>
+      _log('daily_shown', {'number': '$number', 'catch_up': catchUp ? 'oui' : 'non'});
+
+  /// L'énigme du jour est trouvée ; [streak] = la série juste après.
+  Future<void> logDailySolved({required int number, required int streak, required bool catchUp}) =>
+      _log('daily_solved', {'number': '$number', 'streak': '$streak', 'catch_up': catchUp ? 'oui' : 'non'});
+
+  /// Réponse à la proposition de rappel (ou changement dans les Réglages) ;
+  /// [hour] = l'heure choisie, 0 à 23.
+  Future<void> logReminderOptin({required bool accepted, required int hour, required String place}) =>
+      _log('reminder_optin', {'accepted': accepted ? 'oui' : 'non', 'hour': '$hour', 'place': place});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 

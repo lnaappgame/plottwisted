@@ -34,6 +34,12 @@ class SaveService {
   Future<void> saveStreak(Map<String, dynamic> data) => _write(_streakKey, data);
   Future<Map<String, dynamic>?> loadStreak() => _read(_streakKey);
 
+  // Énigme du jour (2.2.0) : sa série (distincte de la série de connexion
+  // ci-dessus) et la réponse du joueur au rappel. Voir DailyRiddleState.
+  static const _dailyKey = 'cine_devinette_daily_v1';
+  Future<void> saveDaily(Map<String, dynamic> data) => _write(_dailyKey, data);
+  Future<Map<String, dynamic>?> loadDaily() => _read(_dailyKey);
+
   // Classement sur l'avancée (1.0.16) : participation, dernier envoi,
   // interrupteur en cache. Volontairement hors de la sauvegarde cloud : il
   // dépend de l'identifiant Firebase de CE téléphone ; un document retrouvé
@@ -55,6 +61,9 @@ class SaveService {
     // Continent (étude de migration § 4.4) : la progression sur la carte. Une
     // v1 qui restaure cette sauvegarde ignore cette clé.
     'map': MapProgress.storageKey,
+    // Énigme du jour (2.2.0) : la série et le rappel. Les versions d'avant
+    // ignorent cette clé.
+    'daily': _dailyKey,
   };
 
   Future<Map<String, dynamic>> readAllForBackup() async {
