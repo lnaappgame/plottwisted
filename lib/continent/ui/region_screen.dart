@@ -19,6 +19,7 @@ import 'map_layers.dart';
 import 'map_tap.dart';
 import 'map_view.dart';
 import 'riddle_runner.dart';
+import 'welcome_offer_ui.dart';
 import 'zone_sheet.dart';
 
 /// Gros plan d'une région, avec navigation libre sur tout le continent : on
@@ -308,11 +309,16 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         // réglage : ContinentAdPolicy ; sans effet dans la version interne).
         // Jamais juste après une mini-zone fun, qui reste une pause (choix
         // par défaut D5 de la version de test).
+        // Ni juste avant la fenêtre de l'offre de bienvenue (cette conquête-là
+        // seulement : le compteur n'est pas touché), que la fête de la zone
+        // ou celle d'une région terminée l'ouvre.
         if (!(_map.zoneById[conquered]?.isFun ?? false) &&
             ContinentAdPolicy.shouldShowAfterConquest(
           now: DateTime.now(),
           firstLaunchDay: context.read<AppSettings>().firstLaunchDay,
           riddlesFoundSinceLastAd: _progress.riddlesSinceAd,
+          offerWindowNext:
+              welcomeOfferAboutToOpen(context, regionCelebrated: _game.regionCelebrations.isNotEmpty),
         )) {
           await context.read<GameState>().adService.showForcedAd();
           _progress.markForcedAdShown();
@@ -335,6 +341,13 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
         _busy = false;
         Navigator.of(context).maybePop();
         return;
+      }
+      // Offre de bienvenue (2.2.0), quand son moment est réglé à distance sur
+      // un nombre de zones : au retour d'une zone tout juste conquise, après
+      // son message de récompense. Une seule fois.
+      if (conquered != null) {
+        await maybeShowWelcomeOffer(context, regionCelebrated: false);
+        if (!mounted) return;
       }
     }
     _busy = false;

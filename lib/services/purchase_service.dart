@@ -106,7 +106,7 @@ class PurchaseService {
       return;
     }
     try {
-      final response = await queryStoreProducts(kShopItems.map((i) => i.productId).toSet());
+      final response = await queryStoreProducts(kAllShopItems.map((i) => i.storeId).toSet());
       // Réponse vide ou en erreur : les prix déjà connus restent, et le
       // prochain essai redemande.
       if (response.productDetails.isNotEmpty) {
@@ -152,7 +152,10 @@ class PurchaseService {
 
   // Prix renvoyé par le store, déjà dans la devise du joueur ; jamais de prix
   // codé en dur (un joueur américain ne doit pas voir d'euros).
-  String priceFor(ShopItem item) => products[item.productId]?.price ?? '…';
+  String priceFor(ShopItem item) => products[item.storeId]?.price ?? '…';
+
+  /// L'article est chargé depuis le store : il a un prix, on peut l'acheter.
+  bool isReady(ShopItem item) => available && products.containsKey(item.storeId);
 
   /// Prix barré de [item] : somme des articles équivalents achetés
   /// séparément, null si l'un d'eux n'est pas chargé ou si les devises diffèrent.
@@ -174,6 +177,17 @@ class PurchaseService {
     return formatLikeStorePrice(products[item.productId]!.price, total);
   }
 
+  /// Prix de [count] fois l'article [item], écrit comme les prix du store
+  /// (« 8,97 € » pour trois packs à « 2,99 € »). Null si l'article n'est pas
+  /// chargé, ou si sa devise n'est pas celle de [sameCurrencyAs] : on ne
+  /// compare jamais deux devises.
+  String? priceTimes(ShopItem item, int count, {ShopItem? sameCurrencyAs}) {
+    final p = products[item.storeId];
+    if (p == null) return null;
+    if (sameCurrencyAs != null && products[sameCurrencyAs.storeId]?.currencyCode != p.currencyCode) return null;
+    return formatLikeStorePrice(p.price, p.rawPrice * count);
+  }
+
   /// Écrit [amount] en reprenant la forme d'un prix déjà formaté par le store
   /// ([template], ex. « $8.99 » ou « 9,99 € ») : seul le nombre change.
   @visibleForTesting
@@ -189,7 +203,7 @@ class PurchaseService {
   }
 
   Future<void> buy(ShopItem item) async {
-    final product = products[item.productId];
+    final product = products[item.storeId];
     if (product == null) return;
     final param = PurchaseParam(productDetails: product);
     if (item.isConsumable) {
@@ -201,9 +215,14 @@ class PurchaseService {
       // transaction n'y est terminée qu'après la livraison.
       await buyConsumableOnStore(param, autoConsume: defaultTargetPlatform != TargetPlatform.android);
     } else {
-      await _iap.buyNonConsumable(purchaseParam: param);
+      await buyNonConsumableOnStore(param);
     }
   }
+
+  /// Lance l'achat d'un non-consommable (retrait des pubs, packs « sans pub »,
+  /// offre de bienvenue). Remplacé par un faux dans les tests.
+  @visibleForTesting
+  Future<bool> buyNonConsumableOnStore(PurchaseParam param) => _iap.buyNonConsumable(purchaseParam: param);
 
   /// Lance l'achat d'un consommable. Remplacé par un faux dans les tests.
   @visibleForTesting
@@ -284,8 +303,8 @@ class PurchaseService {
         continue;
       }
       ShopItem? item;
-      for (final candidate in kShopItems) {
-        if (candidate.productId == purchase.productID) {
+      for (final candidate in kAllShopItems) {
+        if (candidate.storeId == purchase.productID) {
           item = candidate;
           break;
         }
