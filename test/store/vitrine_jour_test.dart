@@ -21,6 +21,7 @@ import 'package:cine_devinette/continent/logic/daily_qcm.dart';
 import 'package:cine_devinette/continent/logic/map_progress.dart';
 import 'package:cine_devinette/continent/ui/continent_screen.dart';
 import 'package:cine_devinette/continent/ui/daily_screen.dart';
+import 'package:cine_devinette/continent/ui/region_screen.dart';
 import 'package:cine_devinette/l10n/app_localizations.dart';
 import 'package:cine_devinette/services/app_settings.dart';
 import 'package:cine_devinette/services/daily_riddle_state.dart';
@@ -171,10 +172,25 @@ void main() {
             await tester.pump(const Duration(milliseconds: 700));
             expect(find.byKey(const ValueKey('dailyReminder')), findsOneWidget);
             await shot('3-trouvee');
+            // Le bas de l'écran « Trouvée » : le rappel répondu, le bouton « Continuer l'aventure ».
+            await tester.tap(find.byKey(const ValueKey('dailyReminderNo')));
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+            await vitrineSettle(tester);
+            await tester.ensureVisible(find.byKey(const ValueKey('dailyContinue')));
+            await vitrineSettle(tester);
+            await shot('6-continuer');
             await tester.tap(find.byKey(const ValueKey('dailyBack')));
             await vitrineSettle(tester);
             expect(find.byKey(const ValueKey('dailyBannerLine')), findsOneWidget);
             await shot('5-carte-apres');
+            // « Continuer l'aventure » fait comme CONTINUER : la région de la zone conseillée s'ouvre.
+            await tester.tap(find.byKey(const ValueKey('dailyBanner')));
+            await _waitFor(tester, find.byType(DailyScreen));
+            await vitrineSettle(tester);
+            await tester.ensureVisible(find.byKey(const ValueKey('dailyContinue')));
+            await tester.tap(find.byKey(const ValueKey('dailyContinue')));
+            await _waitFor(tester, find.byType(RegionScreen));
+            expect(find.byType(RegionScreen), findsOneWidget, reason: 'Continuer l\'aventure ouvre la région conseillée');
           }
 
           await tester.pumpWidget(const SizedBox());

@@ -64,10 +64,15 @@ String _days(BuildContext context, int n) => tr(context, n > 1 ? '$n jours' : '$
 class DailyScreen extends StatefulWidget {
   /// Le jour à jouer en arrivant : celui d'aujourd'hui (ou, s'il est trouvé, sa révélation).
   final int? startDay;
-  const DailyScreen({super.key, this.startDay});
 
-  static Future<void> open(BuildContext context, {int? day}) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DailyScreen(startDay: day)));
+  /// Bouton « Continuer l'aventure » sur l'écran « Trouvée » (demande de PT prime, 21/12) : l'écran se ferme avec
+  /// `true` et la carte fait comme son bouton CONTINUER. Faux quand il n'y a rien à continuer (tout est conquis).
+  final bool canContinue;
+  const DailyScreen({super.key, this.startDay, this.canContinue = false});
+
+  /// Ouvre l'énigme du jour ; `true` au retour : le joueur a touché « Continuer l'aventure ».
+  static Future<bool?> open(BuildContext context, {int? day, bool canContinue = false}) => Navigator.of(context)
+      .push(MaterialPageRoute<bool>(builder: (_) => DailyScreen(startDay: day, canContinue: canContinue)));
 
   @override
   State<DailyScreen> createState() => _DailyScreenState();
@@ -365,6 +370,26 @@ class _DailyScreenState extends State<DailyScreen> {
           onHour: (h) => setState(() => _hour = h),
           onYes: () => _answerReminder(true),
           onNo: () => _answerReminder(false),
+        ),
+      ],
+      // Retour dans la partie : l'énigme du jour ne doit pas faire venir le joueur pour 30 secondes seulement.
+      if (widget.canContinue) ...[
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            key: const ValueKey('dailyContinue'),
+            onPressed: () => Navigator.of(context).pop(true),
+            icon: const Icon(Icons.play_arrow, color: Colors.white, size: 26),
+            label: Text(tr(context, "CONTINUER L'AVENTURE", 'CONTINUE THE ADVENTURE'),
+                style: AppTextStyles.display(size: 21, color: Colors.white)),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.crimson,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.goldBright)),
+            ),
+          ),
         ),
       ],
     ];

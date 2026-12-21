@@ -167,6 +167,41 @@ void main() {
     expect(find.text('bonus de la semaine gagné !'), findsOneWidget);
   });
 
+  testWidgets('« Continuer l\'aventure » ferme l\'écran avec true ; sans rien à continuer, pas de bouton', (tester) async {
+    bool? result;
+    final home = Builder(
+      builder: (context) => Scaffold(
+        body: Column(children: [
+          TextButton(
+              key: const ValueKey('openWith'),
+              onPressed: () async => result = await DailyScreen.open(context, canContinue: true),
+              child: const Text('avec')),
+          TextButton(
+              key: const ValueKey('openWithout'),
+              onPressed: () async => result = await DailyScreen.open(context),
+              child: const Text('sans')),
+        ]),
+      ),
+    );
+    await _pump(tester, home: home);
+    await tester.tap(find.byKey(const ValueKey('openWithout')));
+    await tester.pumpAndSettle();
+    await _tapTitle(tester, 'HEAT');
+    expect(find.byKey(const ValueKey('dailyContinue')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('dailyBack')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('openWith')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dailyAnswer')), findsOneWidget, reason: 'déjà trouvée : la révélation');
+    await tester.ensureVisible(find.byKey(const ValueKey('dailyContinue')));
+    expect(find.text("CONTINUER L'AVENTURE"), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dailyContinue')));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+    expect(find.byType(DailyScreen), findsNothing);
+  });
+
   testWidgets('en anglais', (tester) async {
     await _pump(tester, locale: 'en');
     expect(find.text('DAILY RIDDLE'), findsOneWidget);

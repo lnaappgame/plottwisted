@@ -14,7 +14,15 @@ const double kDailyBannerHeight = 68;
 /// Le rendez-vous en haut de la carte (maquette VwGSvgNpxDWbRh89GnV9Z3) : l'énigme du jour, sa série, et la pastille
 /// « ! » tant qu'elle reste à trouver (ou que la veille attend son rattrapage). Un toucher ouvre l'énigme.
 class DailyBanner extends StatelessWidget {
-  const DailyBanner({super.key});
+  /// Ce que fait le bouton CONTINUER de la carte ; proposé sur l'écran « Trouvée » (« Continuer l'aventure »).
+  /// Null : rien à continuer, pas de bouton.
+  final VoidCallback? onContinue;
+  const DailyBanner({super.key, this.onContinue});
+
+  Future<void> _open(BuildContext context) async {
+    final go = await DailyScreen.open(context, canContinue: onContinue != null);
+    if (go == true) onContinue?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +46,7 @@ class DailyBanner extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             key: const ValueKey('dailyBanner'),
-            onTap: () => DailyScreen.open(context),
+            onTap: () => _open(context),
             borderRadius: BorderRadius.circular(12),
             child: Container(
               height: 58,

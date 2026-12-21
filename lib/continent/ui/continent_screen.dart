@@ -478,7 +478,15 @@ class _ContinentScreenState extends State<ContinentScreen> {
                 markers: _markers(data, rules, progress),
               ),
             ),
-          Positioned(top: 0, left: 0, right: 0, child: _TopBar(onTestTools: _openTestTools, onHelp: _openHelp)),
+          Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: _TopBar(
+                  onTestTools: _openTestTools,
+                  onHelp: _openHelp,
+                  // « Continuer l'aventure » de l'énigme du jour : comme le bouton CONTINUER.
+                  onContinue: img != null && recommended != null ? _continue : null)),
           if (_banner case final b?)
             Positioned(
               top: MediaQuery.paddingOf(context).top + 64 + dailyBand,
@@ -704,7 +712,8 @@ class _RegionLabel extends StatelessWidget {
 class _TopBar extends StatelessWidget {
   final VoidCallback onTestTools;
   final VoidCallback onHelp;
-  const _TopBar({required this.onTestTools, required this.onHelp});
+  final VoidCallback? onContinue;
+  const _TopBar({required this.onTestTools, required this.onHelp, this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -790,7 +799,7 @@ class _TopBar extends StatelessWidget {
                 ),
               // L'énigme du jour (2.2.0) : le rendez-vous, sous la barre.
               if (_dailyBannerShown(context))
-                const Padding(padding: EdgeInsets.only(top: 8), child: DailyBanner()),
+                Padding(padding: const EdgeInsets.only(top: 8), child: DailyBanner(onContinue: onContinue)),
             ],
           ),
         ),
