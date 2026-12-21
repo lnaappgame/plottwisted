@@ -33,7 +33,7 @@ class DailyBanner extends StatelessWidget {
     final streak = daily.currentStreak;
     final alert = !solved || catchUp != null;
     final subtitle = !solved
-        ? tr(context, "n° ${DailyCalendar.numberFor(today)} · à jouer aujourd'hui",
+        ? tr(context, "N° ${DailyCalendar.numberFor(today)} · à jouer aujourd'hui",
             'No. ${DailyCalendar.numberFor(today)} · ready to play')
         : catchUp != null
             ? tr(context, "✓ Trouvée · hier t'attend encore", '✓ Solved · yesterday is still waiting')

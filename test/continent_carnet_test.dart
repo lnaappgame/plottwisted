@@ -256,7 +256,7 @@ void main() {
         await openCarnet(tester);
         expect(find.byKey(const ValueKey('carnetEmpty')), findsOneWidget);
         expect(find.byKey(const ValueKey('carnetList')), findsNothing);
-        expect(_plain(tester, const ValueKey('carnetLede')), '0 film retrouvé sur ${h.carnet().total}');
+        expect(_plain(tester, const ValueKey('carnetLede')), '0 film trouvé sur ${h.carnet().total}');
         await tester.tap(find.byKey(const ValueKey('carnetBack')));
         await _waitGone(tester, find.byType(CarnetScreen));
         expect(find.byType(CarnetScreen), findsNothing, reason: 'la flèche ramène à la carte');
@@ -277,7 +277,7 @@ void main() {
         final starsBefore = h.continent.rules.stars;
         await openCarnet(tester);
 
-        expect(_plain(tester, const ValueKey('carnetLede')), '7 films retrouvés sur ${h.carnet().total}');
+        expect(_plain(tester, const ValueKey('carnetLede')), '7 films trouvés sur ${h.carnet().total}');
         expect(find.byKey(const ValueKey('carnetStarsLine')), findsNothing, reason: '7 ★ = 7 films : rien à expliquer');
         // Chaque film trouvé a sa ligne ou sa vignette.
         for (final r in h.data.riddlesOf(start.id)) {
@@ -351,7 +351,7 @@ void main() {
         await pumpContinent(tester, h);
         expect(h.continent.rules.stars, 7);
         await openCarnet(tester);
-        expect(_plain(tester, const ValueKey('carnetLede')), '5 films retrouvés sur ${h.carnet().total}');
+        expect(_plain(tester, const ValueKey('carnetLede')), '5 films trouvés sur ${h.carnet().total}');
         expect(_plain(tester, const ValueKey('carnetStarsLine')), '7 ★ en tout : 5 films + 2 questions des pauses fun');
         await tearDownApp(tester);
       }

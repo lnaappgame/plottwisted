@@ -108,9 +108,14 @@ class _CarnetScreenState extends State<CarnetScreen> {
                             onTap: () => Navigator.of(context).maybePop(),
                           ),
                           const SizedBox(width: 10),
+                          // Rétrécit plutôt que de se couper en plein mot (petit écran, grand texte, police dyslexie).
                           Expanded(
-                            child: Text(carnetName(context).toUpperCase(),
-                                style: AppTextStyles.display(size: 30, color: AppColors.goldBright)),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(carnetName(context).toUpperCase(),
+                                  style: AppTextStyles.display(size: 30, color: AppColors.goldBright)),
+                            ),
                           ),
                           HudChip(chipKey: const ValueKey('carnetCount'), leading: '🎬', text: _films(context, carnet.films)),
                         ],
@@ -126,7 +131,7 @@ class _CarnetScreenState extends State<CarnetScreen> {
                                 TextSpan(
                                   text: tr(
                                       context,
-                                      carnet.films > 1 ? '${carnet.films} films retrouvés' : '${carnet.films} film retrouvé',
+                                      carnet.films > 1 ? '${carnet.films} films trouvés' : '${carnet.films} film trouvé',
                                       carnet.films == 1 ? '1 movie found' : '${carnet.films} movies found'),
                                   style: AppTextStyles.body(size: 12.5, weight: FontWeight.w800, color: AppColors.goldBright),
                                 ),
@@ -184,7 +189,7 @@ class _CarnetScreenState extends State<CarnetScreen> {
                                     padding: const EdgeInsets.only(top: 10),
                                     child: Text(
                                         tr(context, '🔒 Les films pas encore trouvés restent secrets.',
-                                            '🔒 Movies you have not found yet stay secret.'),
+                                            "🔒 Movies you haven't found yet stay secret."),
                                         textAlign: TextAlign.center,
                                         style: AppTextStyles.body(size: 11, color: const Color(0xFF9C8D78))),
                                   ),
@@ -262,8 +267,8 @@ class _EmptyCarnet extends StatelessWidget {
                 style: AppTextStyles.display(size: 22, color: AppColors.goldBright)),
             const SizedBox(height: 6),
             Text(
-                tr(context, 'Chaque film trouvé sur la carte vient se ranger ici. Tu pourras le relire quand tu veux.',
-                    'Every movie you find on the map is filed here. You can read it again any time.'),
+                tr(context, 'Chaque film trouvé sur la carte vient se ranger ici. Tu pourras le revoir quand tu veux.',
+                    'Every movie you find on the map is saved here. Revisit it anytime.'),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body(size: 13, color: const Color(0xFFCFC3AE)).copyWith(height: 1.4)),
           ],
@@ -346,24 +351,33 @@ class _ZoneBlock extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(2, 2, 2, 5),
             child: Row(
               children: [
-                Flexible(
-                  child: Text(name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.body(size: 11.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE))),
-                ),
-                // « Premières images » ne dit pas son genre : on l'ajoute.
-                if (pictos && !name.contains(kStoryboardName)) ...[
-                  const SizedBox(width: 7),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-                    decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(4)),
-                    child: Text(kStoryboardName.toUpperCase(),
-                        style: AppTextStyles.body(size: 9, weight: FontWeight.w800, color: const Color(0xFF2A1A08))
-                            .copyWith(letterSpacing: 0.8)),
+                // Le nom prend toute la place jusqu'au compteur, qui reste collé au bord droit : avec un Spacer
+                // à côté d'un Flexible, le nom n'avait droit qu'à la moitié de la ligne et perdait son numéro.
+                Expanded(
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                AppTextStyles.body(size: 11.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE))),
+                      ),
+                      // « Premières images » ne dit pas son genre : on l'ajoute.
+                      if (pictos && !name.contains(kStoryboardName)) ...[
+                        const SizedBox(width: 7),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                          decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(4)),
+                          child: Text(kStoryboardName.toUpperCase(),
+                              style: AppTextStyles.body(size: 9, weight: FontWeight.w800, color: const Color(0xFF2A1A08))
+                                  .copyWith(letterSpacing: 0.8)),
+                        ),
+                      ],
+                    ],
                   ),
-                ],
-                const Spacer(),
+                ),
+                const SizedBox(width: 8),
                 Text('${zone.found.length} / ${zone.total} ★',
                     style: AppTextStyles.body(size: 11.5, weight: FontWeight.w700, color: AppColors.gold)),
               ],
@@ -422,8 +436,9 @@ class _FilmRow extends StatelessWidget {
                 height: 24,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.goldBright),
+                // Graisse 700 : jamais plus de 800 dans le jeu, et « ★ » en 600 ou 700.
                 child: const Text('★',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Color(0xFF2A1A08))),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF2A1A08))),
               ),
               const SizedBox(width: 9),
               Expanded(
@@ -485,7 +500,7 @@ class _PictoThumb extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(picto.titleFor(locale),
-              maxLines: 3,
+              maxLines: 4,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: AppTextStyles.body(size: 10, weight: FontWeight.w700, color: const Color(0xFFECE3D2))

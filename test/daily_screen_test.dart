@@ -79,7 +79,7 @@ void main() {
   testWidgets('l\'énigme du jour : n° 71 du jeudi 14 janvier, le pitch et 4 titres', (tester) async {
     await _pump(tester);
     expect(find.text('ÉNIGME DU JOUR'), findsOneWidget);
-    expect(find.textContaining('n° 71 · jeudi 14 janvier · la même pour tous les joueurs'), findsOneWidget);
+    expect(find.textContaining('N° 71 · jeudi 14 janvier · la même pour tous les joueurs'), findsOneWidget);
     expect(find.byKey(const ValueKey('dailyPitch')), findsOneWidget);
     final q = DailyQcm.forDay(_today);
     for (final t in q.titles('fr')) {
@@ -145,7 +145,7 @@ void main() {
     expect(find.byKey(const ValueKey('dailyStreak')), findsOneWidget, reason: 'la série de 2 jours attend son rattrapage');
     await tester.tap(find.byKey(const ValueKey('dailyCatchUpButton')));
     await tester.pump();
-    expect(find.textContaining('n° 70 · mercredi 13 janvier'), findsOneWidget);
+    expect(find.textContaining('N° 70 · mercredi 13 janvier'), findsOneWidget);
     final y = DailyQcm.forDay(_today - 1);
     await _tapTitle(tester, y.titles('fr')[y.answer]);
     expect(h.daily.streak.isSolved(_today - 1), isTrue);
@@ -205,13 +205,13 @@ void main() {
   testWidgets('en anglais', (tester) async {
     await _pump(tester, locale: 'en');
     expect(find.text('DAILY RIDDLE'), findsOneWidget);
-    expect(find.textContaining('No. 71 · Thursday, January 14 · the same for every player'), findsOneWidget);
-    expect(find.text('WHICH MOVIE IS IT?'), findsOneWidget);
+    expect(find.textContaining('No. 71 · Thursday, January 14 · same for everyone'), findsOneWidget);
+    expect(find.text('PICK THE RIGHT TITLE'), findsOneWidget);
   });
 
   testWidgets('le bandeau : à jouer avec sa pastille, puis trouvée avec le compte à rebours', (tester) async {
     final h = await _pump(tester, home: const Scaffold(body: Padding(padding: EdgeInsets.all(12), child: DailyBanner())));
-    expect(find.text("n° 71 · à jouer aujourd'hui"), findsOneWidget);
+    expect(find.text("N° 71 · à jouer aujourd'hui"), findsOneWidget);
     expect(find.text('!'), findsOneWidget);
     await tester.runAsync(() => h.daily.solve(_today));
     await tester.pump();

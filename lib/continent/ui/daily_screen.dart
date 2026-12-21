@@ -40,19 +40,22 @@ String _month(BuildContext context, DateTime d) => tr(
     const ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1],
     const ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.month - 1]);
 
-/// « jeudi 14 janvier » / « Thursday, January 14 ».
+/// « jeudi 14 janvier » / « Thursday, January 14 » ; le premier du mois s'écrit « 1er » en français.
 String dailyDateLine(BuildContext context, int day) {
   final d = DailyCalendar.dateOf(day);
-  return tr(context, '${_weekdayLong(context, d)} ${d.day} ${_month(context, d)}',
+  final jour = d.day == 1 ? '1er' : '${d.day}';
+  return tr(context, '${_weekdayLong(context, d)} $jour ${_month(context, d)}',
       '${_weekdayLong(context, d)}, ${_month(context, d)} ${d.day}');
 }
 
-/// « 15 h 48 » / « 15h 48m » avant le prochain changement d'énigme (minuit, heure du téléphone).
+/// « 15 h 48 » / « 15h 48m » avant le prochain changement d'énigme (minuit, heure du téléphone) ; « 12 min » sous
+/// l'heure. Arrondi à la minute supérieure, comme le compte à rebours de l'offre : jamais « 0 min ».
 String dailyCountdown(BuildContext context, DateTime now) {
   final left = DailyCalendar.nextChange(now).difference(now);
-  final h = left.inHours, m = left.inMinutes % 60;
+  final minutes = left.inSeconds <= 0 ? 1 : (left.inSeconds + 59) ~/ 60;
+  final h = minutes ~/ 60, m = minutes % 60;
   final mm = m.toString().padLeft(2, '0');
-  if (h == 0) return tr(context, '$m min', '${m}m');
+  if (h == 0) return '$m min';
   return tr(context, '$h h $mm', '${h}h ${mm}m');
 }
 
@@ -199,8 +202,8 @@ class _DailyScreenState extends State<DailyScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      tr(context, 'n° ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · la même pour tous les joueurs',
-                          'No. ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · the same for every player'),
+                      tr(context, 'N° ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · la même pour tous les joueurs',
+                          'No. ${DailyCalendar.numberFor(_day)} · ${dailyDateLine(context, _day)} · same for everyone'),
                       key: const ValueKey('dailyLine'),
                       style: AppTextStyles.body(size: 12, color: const Color(0xFFCFC3AE)),
                     ),
@@ -210,12 +213,13 @@ class _DailyScreenState extends State<DailyScreen> {
                       const SizedBox(height: 10),
                       _CatchUpCard(onTap: () => setState(() => _setDay(catchUp))),
                     ],
-                    if (_day != today) ...[
+                    // Seulement tant qu'elle reste à trouver : une fois rattrapée, l'encadré n'a plus rien à demander.
+                    if (_day != today && !solved) ...[
                       const SizedBox(height: 10),
                       QcmInfoBox(
                           icon: '↩',
                           text: tr(context, "Rattrapage : l'énigme d'hier. Trouve-la et ta série continue.",
-                              "Catch-up: yesterday's riddle. Solve it and your streak goes on.")),
+                              "Catch-up: yesterday's riddle. Solve it to keep your streak going.")),
                     ],
                     const SizedBox(height: 12),
                     if (!solved) ..._riddle(context) else ..._solved(context, daily),
@@ -239,7 +243,8 @@ class _DailyScreenState extends State<DailyScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr(context, "DE QUEL FILM S'AGIT-IL ?", 'WHICH MOVIE IS IT?'),
+            // « Titre », pas « film » : un jour sur cinq, l'énigme du calendrier est une série.
+            Text(tr(context, 'QUEL EST LE BON TITRE ?', 'PICK THE RIGHT TITLE'),
                 style: AppTextStyles.body(size: 11.5, weight: FontWeight.w800, color: AppColors.goldBright)
                     .copyWith(letterSpacing: 1.2)),
             const SizedBox(height: 8),
@@ -269,9 +274,10 @@ class _DailyScreenState extends State<DailyScreen> {
           TextSpan(
               text: tr(context, '1 joker', '1 joker'),
               style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.goldBright)),
-          TextSpan(text: tr(context, ' · au 7e jour d\'affilée : ', ' · on the 7th day in a row: ')),
+          // Le bonus revient tous les 7 jours d'affilée et s'ajoute au joker du jour.
+          TextSpan(text: tr(context, ' · tous les 7 jours d\'affilée : ', ' · every 7 days in a row: ')),
           TextSpan(
-              text: tr(context, '3 jokers + 1 joker rouge', '3 jokers + 1 red joker'),
+              text: tr(context, '+3 jokers et 1 joker rouge', '+3 jokers and 1 red joker'),
               style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.goldBright)),
         ]),
         key: const ValueKey('dailyRewardLine'),
@@ -332,7 +338,7 @@ class _DailyScreenState extends State<DailyScreen> {
                 key: const ValueKey('dailyStreakCard'),
                 title: '🔥 ${_days(context, streak)}',
                 text: r.weeklyBonuses > 0
-                    ? tr(context, 'bonus de la semaine gagné !', 'weekly bonus won!')
+                    ? tr(context, 'bonus de la semaine gagné !', 'weekly bonus earned!')
                     : streak == 1 && daily.streak.best > 1
                         ? tr(context, 'Nouvelle série ! Ta meilleure : ${_days(context, daily.streak.best)}.',
                             'New streak! Your best: ${_days(context, daily.streak.best)}.')
@@ -344,8 +350,11 @@ class _DailyScreenState extends State<DailyScreen> {
         ),
       if (r != null) const SizedBox(height: 10),
       Text(
-        tr(context, '✓ Trouvée · la suivante dans ${dailyCountdown(context, now)}',
-            '✓ Solved · next one in ${dailyCountdown(context, now)}'),
+        // Rattrapage d'hier trouvé alors que celle d'aujourd'hui reste à jouer : pas de compte à rebours, elle est là.
+        _day != daily.today && !daily.solvedToday
+            ? tr(context, "✓ Rattrapée · celle d'aujourd'hui t'attend", "✓ Caught up · today's riddle is waiting")
+            : tr(context, '✓ Trouvée · la suivante dans ${dailyCountdown(context, now)}',
+                '✓ Solved · next one in ${dailyCountdown(context, now)}'),
         key: const ValueKey('dailyNext'),
         textAlign: TextAlign.center,
         style: AppTextStyles.body(size: 12.5, weight: FontWeight.w700, color: const Color(0xFFCFC3AE)),
@@ -397,9 +406,9 @@ class _DailyScreenState extends State<DailyScreen> {
 
   String _weeklyLeft(BuildContext context, int streak, int every) {
     final left = every - streak % every;
-    if (streak > 0 && streak % every == 0) return tr(context, 'bonus de la semaine gagné !', 'weekly bonus won!');
+    if (streak > 0 && streak % every == 0) return tr(context, 'bonus de la semaine gagné !', 'weekly bonus earned!');
     return tr(context, 'encore ${_days(context, left)} pour le bonus de la semaine',
-        '${_days(context, left)} more for the weekly bonus');
+        left == 1 ? '1 more day until the weekly bonus' : '$left more days until the weekly bonus');
   }
 }
 
@@ -428,15 +437,16 @@ List<InlineSpan> dailyRevealSpans(BuildContext context, Puzzle p, String loc, Ap
     final realSpan = colored(real, NameColor.green), actorSpan = colored(actor, NameColor.blue);
     if (actor.trim().isEmpty || c == NameColor.green || c == NameColor.violet || shown.trim().isEmpty) {
       if (actor.trim().isEmpty) return [realSpan, const TextSpan(text: '.')];
-      return [realSpan, TextSpan(text: tr(context, ', joué par ', ', played by ')), actorSpan, const TextSpan(text: '.')];
+      // « rôle tenu par » : s'accorde avec un personnage masculin comme féminin (« Marion Crane, rôle tenu par… »).
+      return [realSpan, TextSpan(text: tr(context, ', rôle tenu par ', ', played by ')), actorSpan, const TextSpan(text: '.')];
     }
     return switch (c) {
       NameColor.blue => [actorSpan, TextSpan(text: tr(context, ' joue ici ', ' plays ')), realSpan, TextSpan(text: tr(context, '.', ' here.'))],
       NameColor.orange => [
           colored(shown, c),
-          TextSpan(text: tr(context, ' a aussi joué ce rôle ; ici, c\'est ', ' also played this part; here, it is ')),
+          TextSpan(text: tr(context, ' a aussi joué ce rôle ; ici, c\'est ', ' also played this role; here, ')),
           actorSpan,
-          TextSpan(text: tr(context, ' qui joue ', ' who plays ')),
+          TextSpan(text: tr(context, ' qui joue ', ' plays ')),
           realSpan,
           const TextSpan(text: '.'),
         ],
@@ -562,7 +572,7 @@ class _CatchUpCard extends StatelessWidget {
           Expanded(
             child: Text(
                 tr(context, "Hier t'attend encore. Rattrape-le aujourd'hui : ta série continue.",
-                    'Yesterday is still waiting. Catch up today and your streak goes on.'),
+                    "Yesterday's riddle is still open. Solve it today to keep your streak going."),
                 style: AppTextStyles.body(size: 12.5, color: _kCream).copyWith(height: 1.35)),
           ),
           const SizedBox(width: 8),
@@ -633,7 +643,7 @@ class _ReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String h(int x) => tr(context, '$x h', x == 12 ? '12 pm' : (x < 12 ? '$x am' : '${x - 12} pm'));
+    String h(int x) => tr(context, '$x h', x == 12 ? '12 PM' : (x < 12 ? '$x AM' : '${x - 12} PM'));
     return Container(
       key: const ValueKey('dailyReminder'),
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
@@ -701,7 +711,8 @@ class _ReminderCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(tr(context, 'Tu pourras le changer ou le couper dans les Réglages.', 'You can change it or turn it off in Settings.'),
+          // « Paramètres » : le nom de l'écran dans le jeu (app_fr.arb).
+          Text(tr(context, 'Tu pourras le changer ou le couper dans les Paramètres.', 'You can change it or turn it off in Settings.'),
               textAlign: TextAlign.center, style: AppTextStyles.body(size: 11, color: _kMuted)),
         ],
       ),
