@@ -184,5 +184,16 @@
   "flash": {"fr": ["Smallville", "Daredevil", "Les Indestructibles"], "en": ["Smallville", "Daredevil", "The Incredibles"]},
   "kwai": {"fr": ["La Grande Évasion", "Les Canons de Navarone", "Apocalypse Now"], "en": ["The Great Escape", "The Guns of Navarone", "Apocalypse Now"]},
   "sabrina": {"fr": ["Charmed", "Ma sorcière bien-aimée", "Buffy contre les vampires"], "en": ["Charmed", "Bewitched", "Buffy the Vampire Slayer"]},
-  "theartist": {"fr": ["Chantons sous la pluie", "Hugo Cabret", "OSS 117 : Le Caire, nid d'espions"], "en": ["Singin' in the Rain", "Hugo", "The Great Gatsby"]}
+  "theartist": {"fr": ["Chantons sous la pluie", "Hugo Cabret", "OSS 117 : Le Caire, nid d'espions"], "en": ["Singin' in the Rain", "Hugo", "The Great Gatsby"]},
+  "arrow": {"fr": ["Rebelle", "Hunger Games", "Lost"], "en": ["Brave", "The Hunger Games", "Lost"]},
+  "couteaux": {"fr": ["Cluedo", "Le Crime de l'Orient-Express", "Mort sur le Nil"], "en": ["Clue", "Murder on the Orient Express", "Death on the Nile"]},
+  "hulk": {"fr": ["L'Homme qui valait trois milliards", "Le Fugitif", "Docteur Jekyll et M. Hyde"], "en": ["The Six Million Dollar Man", "The Fugitive", "Dr. Jekyll and Mr. Hyde"]},
+  "powerrangers": {"fr": ["Bioman", "Les Tortues Ninja", "Transformers"], "en": ["Voltron", "Teenage Mutant Ninja Turtles", "Transformers"]},
+  "sacregraal": {"fr": ["Kaamelott", "Excalibur", "Sacré Robin des Bois"], "en": ["Robin Hood: Men in Tights", "Excalibur", "A Knight's Tale"]},
+  "theoffice": {"fr": ["Parks and Recreation", "Brooklyn Nine-Nine", "Caméra Café"], "en": ["Parks and Recreation", "Brooklyn Nine-Nine", "Superstore"]},
+  "vieestbelle": {"fr": ["Cinema Paradiso", "Le Garçon au pyjama rayé", "Le Pianiste"], "en": ["Cinema Paradiso", "The Boy in the Striped Pajamas", "The Pianist"]},
+  "carrie": {"fr": ["Christine", "Simetierre", "Le Bal de l'horreur"], "en": ["Christine", "Pet Sematary", "Prom Night"]},
+  "griffesnuit": {"fr": ["Halloween", "Jeu d'enfant", "Candyman"], "en": ["Halloween", "Child's Play", "Candyman"]},
+  "lucifer": {"fr": ["Supernatural", "Good Omens", "Castle"], "en": ["Supernatural", "Good Omens", "Castle"]},
+  "poltergeist": {"fr": ["Amityville, la maison du diable", "Paranormal Activity", "Insidious"], "en": ["The Amityville Horror", "Paranormal Activity", "Insidious"]}
 }
