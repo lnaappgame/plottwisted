@@ -13417,7 +13417,7 @@ final List<GameWorld> kWorlds = [
     title: 'CONTAGION',
     titleUs: 'CONTAGION',
     year: '2011',
-    pitchTemplate: '{p1}, épidémiologiste du gouvernement, tente d\'endiguer la propagation fulgurante d\'un virus mortel inconnu, tandis que {p2}, une blogueuse, sème la panique en ligne.',
+    pitchTemplate: '{p1}, épidémiologiste du gouvernement, tente d\'endiguer la propagation fulgurante d\'un virus mortel inconnu, tandis que {p2}, un blogueur, sème la panique en ligne.',
     pitchTemplateUs: '{p1}, a government epidemiologist, tries to contain the explosive spread of an unknown deadly virus, while {p2}, a blogger, spreads panic online.',
     allocineUrl: 'https://www.google.com/search?q=CONTAGION%20film%20allocine',
     imdbUrl: 'https://www.imdb.com/find/?q=Contagion%202011',
