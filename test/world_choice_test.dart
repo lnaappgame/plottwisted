@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cine_devinette/services/ad_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
@@ -7,10 +8,16 @@ import 'package:cine_devinette/services/save_service.dart';
 
 GameState _game() {
   final saveService = SaveService();
-  return GameState(adService: AdService(), saveService: saveService, settings: AppSettings(saveService: saveService));
+  final game = GameState(adService: AdService(), saveService: saveService, settings: AppSettings(saveService: saveService));
+  // une sauvegarde programmée (600 ms) ne doit pas partir après la fin du test (voir red_joker_test)
+  addTearDown(game.dispose);
+  return game;
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   test('juste après le monde 1, le choix propose 2 et 3', () {
     final game = _game();
     game.worldIndex = 1;

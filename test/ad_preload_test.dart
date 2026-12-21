@@ -4,6 +4,7 @@
 // garde un filet : il redemande une interstitielle au début d'un niveau qui
 // en déclenchera une. Voir AdService.preload et AdService.prepareForcedAd.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cine_devinette/services/ad_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
 import 'package:cine_devinette/services/game_state.dart';
@@ -20,11 +21,15 @@ class _CountingAdService extends AdService {
 
 GameState _newGame(_CountingAdService ads) {
   final saveService = SaveService();
-  return GameState(adService: ads, saveService: saveService, settings: AppSettings(saveService: saveService));
+  final game = GameState(adService: ads, saveService: saveService, settings: AppSettings(saveService: saveService));
+  // la sauvegarde programmée par loadPuzzle() (600 ms) ne doit pas partir après la fin du test (voir red_joker_test)
+  addTearDown(game.dispose);
+  return game;
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('filet : interstitielle redemandée seulement aux niveaux qui en déclenchent une', () {
     final ads = _CountingAdService();

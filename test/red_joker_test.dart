@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cine_devinette/models/puzzle.dart';
 import 'package:cine_devinette/models/shop_item.dart';
@@ -10,6 +11,9 @@ import 'package:cine_devinette/services/save_service.dart';
 GameState _gameOnLevel(int world, int level) {
   final saveService = SaveService();
   final game = GameState(adService: AdService(), saveService: saveService, settings: AppSettings(saveService: saveService));
+  // loadPuzzle() programme une sauvegarde 600 ms plus tard : sans dispose(), elle partait après la fin du test, sur une
+  // machine chargée, et le faisait échouer après coup (« This test failed after it had already completed »).
+  addTearDown(game.dispose);
   game.enterWorld(world);
   game.currentLevelNumber = level;
   game.loadPuzzle();
@@ -17,6 +21,9 @@ GameState _gameOnLevel(int world, int level) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   test('currentPuzzleHasOrange reflète p1State/p2State', () {
     final game = _gameOnLevel(1, 10); // STAR WARS : p2 = orange (Obi-Wan Kenobi)
     expect(game.p2State, NameColor.orange);

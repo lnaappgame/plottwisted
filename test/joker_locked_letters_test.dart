@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cine_devinette/services/ad_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
@@ -8,6 +9,8 @@ import 'package:cine_devinette/services/save_service.dart';
 GameState _gameOnLevel(int world, int level) {
   final saveService = SaveService();
   final game = GameState(adService: AdService(), saveService: saveService, settings: AppSettings(saveService: saveService));
+  // la sauvegarde programmée par loadPuzzle() (600 ms) ne doit pas partir après la fin du test (voir red_joker_test)
+  addTearDown(game.dispose);
   game.enterWorld(world);
   game.currentLevelNumber = level;
   game.loadPuzzle();
@@ -15,6 +18,9 @@ GameState _gameOnLevel(int world, int level) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   test('une lettre révélée par le joker Révéler survit à une mauvaise réponse', () {
     final game = _gameOnLevel(1, 1);
     game.revealCount = 1;
