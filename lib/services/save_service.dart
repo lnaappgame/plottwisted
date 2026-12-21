@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../continent/logic/map_progress.dart';
+import 'welcome_offer.dart';
 
 /// Sauvegarde locale de la progression (monde/niveau/jokers), pour que le
 /// joueur retrouve exactement où il en était même après avoir complètement
@@ -64,7 +65,29 @@ class SaveService {
     // Énigme du jour (2.2.0) : la série et le rappel. Les versions d'avant
     // ignorent cette clé.
     'daily': _dailyKey,
+    // Offre de bienvenue (2.2.0) : montrée quand, et achetée. Chez Apple, le pack est un consommable : il ne revient
+    // jamais par « Restaurer les achats », et cette section est la seule trace de l'achat sur un autre téléphone.
+    // Fusionnée à la restauration, jamais écrasée (voir [mergeWelcomeOffer]). Les versions d'avant l'ignorent.
+    'offer': WelcomeOffer.storageKey,
   };
+
+  /// L'état de l'offre de bienvenue après une restauration : celui de ce téléphone [local] et celui de la copie
+  /// [remote] réunis. Un achat n'est jamais oublié (`owned` vrai d'un côté ou de l'autre) et l'offre ne repart pas de
+  /// zéro (`shownAt` : la date la plus ancienne des deux). Une copie sans cette section (version d'avant, ou joueur
+  /// qui n'a jamais vu l'offre) laisse l'état de ce téléphone tel quel : sur iPhone, l'oublier ferait reproposer, et
+  /// payer une 2e fois, un pack déjà acheté ici. En contrepartie, un autre compte lié sur ce téléphone hérite au pire
+  /// d'une offre « déjà vue » ou « déjà achetée » : elle ne lui est pas proposée, il ne paie rien.
+  static Map<String, dynamic> mergeWelcomeOffer(Map<String, dynamic>? local, Object? remote) {
+    int? at(Object? m) => m is Map && m['shownAt'] is num ? (m['shownAt'] as num).toInt() : null;
+    bool owned(Object? m) => m is Map && m['owned'] == true;
+    final times = [at(local), at(remote)].whereType<int>();
+    return {
+      ...?local,
+      'v': 1,
+      'shownAt': times.isEmpty ? null : times.reduce((a, b) => a < b ? a : b),
+      'owned': owned(local) || owned(remote),
+    };
+  }
 
   Future<Map<String, dynamic>> readAllForBackup() async {
     final result = <String, dynamic>{};
@@ -78,9 +101,21 @@ class SaveService {
   Future<void> writeAllFromBackup(Map<String, dynamic> backup) async {
     for (final entry in _toutesLesCles.entries) {
       final data = backup[entry.key];
+      if (entry.key == 'offer') {
+        final local = await _read(entry.value);
+        if (data is Map || local != null) await _write(entry.value, mergeWelcomeOffer(local, data));
+        continue;
+      }
       if (data is Map) {
         await _write(entry.value, Map<String, dynamic>.from(data));
       }
+    }
+    // Copie sans énigme du jour (écrite par une version d'avant, ou par un joueur qui n'en a jamais trouvé) : la
+    // série de ce téléphone est effacée. Sinon elle passait dans le compte restauré, puis partait dans sa copie en
+    // ligne à la sauvegarde suivante (relecture 2.2.0, constat 3).
+    if (backup['daily'] is! Map) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_dailyKey);
     }
     // Sauvegarde venue d'une v1 (sans carte) : la carte de cet appareil ne
     // correspond plus à la progression restaurée. Elle est effacée, puis

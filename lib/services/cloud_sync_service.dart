@@ -132,7 +132,7 @@ class CloudSyncService {
   /// liste (tuiles et essais d'une grille en cours) faisait refuser toute la
   /// copie, en silence.
   Future<bool> backup(Map<String, dynamic> allLocalData) async {
-    if (!_supported || _deletingAccount) return false;
+    if (!_supported || _deletingAccount || _restoring) return false;
     try {
       return await sendBackupDocument(encodeBackupForFirestore(allLocalData));
     } catch (_) {
@@ -183,6 +183,18 @@ class CloudSyncService {
   }
 
   bool _deletingAccount = false;
+
+  /// Liaison du compte Google et restauration en cours (du choix du compte à la fin du rechargement des états) :
+  /// aucune sauvegarde automatique ne part. Sinon, mettre l'appli en arrière-plan pendant la roue d'attente envoyait
+  /// la partie neuve de ce téléphone dans la copie du compte, juste avant qu'on la lise (relecture 2.2.0, constat 9).
+  bool _restoring = false;
+  bool get restoring => _restoring;
+
+  /// Début de la liaison ou de la restauration. Toujours suivi de [endRestore], dans un `finally`.
+  void beginRestore() => _restoring = true;
+
+  /// Fin de la liaison ou de la restauration : les sauvegardes repartent.
+  void endRestore() => _restoring = false;
 
   /// Suppression du compte en cours (aucune sauvegarde ne part).
   bool get deletingAccount => _deletingAccount;
