@@ -20,10 +20,16 @@ class NotificationService {
   static const int _idDefiDuJour = 1;
   static const int _idEnigmeSemaine = 2;
 
-  /// Rappel de l'énigme du jour (2.2.0) : le prochain (avec la série du joueur), puis, à partir du lendemain, une
-  /// répétition quotidienne sans chiffre (une série écrite d'avance pourrait être fausse le jour venu).
-  static const int _idEnigmeDuJour = 3;
-  static const int _idEnigmeDuJourSuite = 4;
+  /// Anciens identifiants du rappel de l'énigme du jour (2.2.0 d'essai : une notification datée + une répétée, ce
+  /// qui sonnait en double et le jour même d'une énigme trouvée). Annulés chez les joueurs qui mettent à jour.
+  static const int _idEnigmeDuJourAncien = 3;
+  static const int _idEnigmeDuJourSuiteAncien = 4;
+
+  /// Rappel de l'énigme du jour (2.2.0) : des rappels UNIQUES et datés, un par jour sur [dailyRiddleAhead] jours, aux
+  /// identifiants 30 à 43 (jour d'avance k = identifiant 30 + k). Jamais de répétition : le plugin jette la date d'une
+  /// notification répétée et la rejoue chaque jour à l'heure, énigme trouvée ou non.
+  static const int _idEnigmeDuJourBase = 30;
+  static const int dailyRiddleAhead = 14;
 
   /// Le rappel de l'énigme du jour tel que le joueur l'a choisi, lu au moment de planifier : null tant qu'il ne l'a
   /// pas accepté (ou s'il l'a coupé). Accepté, il REMPLACE le rappel du Défi de 18 h : jamais deux notifications le
@@ -37,6 +43,21 @@ class NotificationService {
 
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
+
+  /// L'heure du téléphone (remplaçable par les tests).
+  final DateTime Function() _clock;
+
+  NotificationService({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+
+  /// Les poses du rappel de l'énigme du jour passent l'une après l'autre : deux reposes qui se croisent (retour au
+  /// premier plan + énigme trouvée) laisseraient sinon un rappel périmé.
+  Future<void> _dailyQueue = Future<void>.value();
+
+  Future<T> _serial<T>(Future<T> Function() job) {
+    final done = _dailyQueue.then((_) => job());
+    _dailyQueue = done.then((_) {}, onError: (_) {});
+    return done;
+  }
 
   bool get _supported =>
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -72,17 +93,16 @@ class NotificationService {
   }
 
   /// Le rappel quotidien : celui de l'énigme du jour si le joueur l'a accepté, sinon celui du Défi.
-  Future<void> _scheduleDailyOrDefi({required String locale, required bool defiFaitAujourdhui}) async {
-    final daily = _daily;
-    if (daily == null) {
-      await cancelReminder(_idEnigmeDuJour);
-      await cancelReminder(_idEnigmeDuJourSuite);
-      await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
-    } else {
-      await cancelReminder(_idDefiDuJour);
-      await _scheduleDailyRiddle(daily, locale: locale);
-    }
-  }
+  Future<void> _scheduleDailyOrDefi({required String locale, required bool defiFaitAujourdhui}) => _serial(() async {
+        final daily = _daily;
+        if (daily == null) {
+          await _cancelDailyRiddle();
+          await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+        } else {
+          await cancelReminder(_idDefiDuJour);
+          await _scheduleDailyRiddle(daily, locale: locale);
+        }
+      });
 
   /// Le joueur accepte le rappel de l'énigme du jour (ou le rallume dans les Réglages) : permission, puis rappel posé
   /// à la place de celui du Défi. Faux si la permission est refusée (rien n'est posé).
@@ -95,44 +115,66 @@ class NotificationService {
   }
 
   /// Rappel de l'énigme du jour coupé (Réglages) : le rappel du Défi revient.
-  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false}) async {
-    await cancelReminder(_idEnigmeDuJour);
-    await cancelReminder(_idEnigmeDuJourSuite);
-    if (remindersArmed) await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
-  }
+  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false}) => _serial(() async {
+        await _cancelDailyRiddle();
+        if (remindersArmed) await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+      });
 
-  /// L'énigme du jour vient d'être trouvée (ou l'heure a changé) : le rappel est reposé, à partir de demain si
+  /// L'énigme du jour vient d'être trouvée (ou l'heure a changé) : les rappels sont reposés, à partir de demain si
   /// celle d'aujourd'hui est trouvée.
-  Future<void> refreshDailyRiddleReminder({required String locale}) async {
-    final daily = _daily;
-    if (!remindersArmed || daily == null) return;
-    await cancelReminder(_idEnigmeDuJour);
-    await cancelReminder(_idEnigmeDuJourSuite);
-    await _scheduleDailyRiddle(daily, locale: locale);
+  Future<void> refreshDailyRiddleReminder({required String locale}) => _serial(() async {
+        final daily = _daily;
+        if (!remindersArmed || daily == null) return;
+        await _scheduleDailyRiddle(daily, locale: locale);
+      });
+
+  Future<void> _cancelDailyRiddle() async {
+    await cancelReminder(_idEnigmeDuJourAncien);
+    await cancelReminder(_idEnigmeDuJourSuiteAncien);
+    for (var k = 0; k < dailyRiddleAhead; k++) {
+      await cancelReminder(_idEnigmeDuJourBase + k);
+    }
   }
 
+  /// Annule les rappels de l'énigme du jour déjà posés, puis pose ceux des [dailyRiddleAhead] prochains jours : le
+  /// premier avec la série du joueur, les suivants sans chiffre (une série écrite d'avance serait fausse le jour venu).
   Future<void> _scheduleDailyRiddle(({int hour, bool solvedToday, int streak}) daily, {required String locale}) async {
     if (!_supported) return;
-    final first = prochaineOccurrenceLocale(DateTime.now(), heure: daily.hour, apresAujourdhui: daily.solvedToday);
-    final texts = dailyRiddleTexts(locale, daily.streak);
+    await _cancelDailyRiddle();
+    final slots = dailyRiddleSlots(_clock(), hour: daily.hour, solvedToday: daily.solvedToday);
+    for (var i = 0; i < slots.length; i++) {
+      final texts = dailyRiddleTexts(locale, i == 0 ? daily.streak : 0);
+      await postDailyRiddleReminder(
+          id: _idEnigmeDuJourBase + slots[i].dayOffset, title: texts.title, body: texts.body, when: slots[i].when);
+    }
+  }
+
+  /// Les rappels à poser : un par jour de calendrier à [hour] h locale, aujourd'hui compris seulement si l'énigme
+  /// n'est pas trouvée et que l'heure n'est pas passée. Jours calculés en date de calendrier (`DateTime(a, m, j + k,
+  /// heure)`), jamais en ajoutant 24 h : un changement d'heure ne décale pas le rappel.
+  @visibleForTesting
+  static List<({int dayOffset, DateTime when})> dailyRiddleSlots(DateTime now, {required int hour, required bool solvedToday}) {
+    final out = <({int dayOffset, DateTime when})>[];
+    for (var k = 0; k < dailyRiddleAhead; k++) {
+      final when = DateTime(now.year, now.month, now.day + k, hour);
+      if (k == 0 && (solvedToday || !when.isAfter(now))) continue;
+      out.add((dayOffset: k, when: when));
+    }
+    return out;
+  }
+
+  /// Pose UN rappel unique daté (jamais répété). Séparé pour que les tests relèvent la liste des rappels posés.
+  @visibleForTesting
+  Future<void> postDailyRiddleReminder(
+      {required int id, required String title, required String body, required DateTime when}) async {
     try {
       await _plugin.zonedSchedule(
-        id: _idEnigmeDuJour,
-        title: texts.title,
-        body: texts.body,
-        scheduledDate: tz.TZDateTime.from(first, tz.local),
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: tz.TZDateTime.from(when, tz.local),
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
-      final generic = dailyRiddleTexts(locale, 0);
-      await _plugin.zonedSchedule(
-        id: _idEnigmeDuJourSuite,
-        title: generic.title,
-        body: generic.body,
-        scheduledDate: tz.TZDateTime.from(first.add(const Duration(days: 1)), tz.local),
-        notificationDetails: _details,
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        matchDateTimeComponents: DateTimeComponents.time,
       );
     } catch (_) {}
   }
@@ -197,8 +239,6 @@ class NotificationService {
     final advents = advent.reminderTimes();
     await cancelReminder(_idDefiDuJour);
     await cancelReminder(_idEnigmeSemaine);
-    await cancelReminder(_idEnigmeDuJour);
-    await cancelReminder(_idEnigmeDuJourSuite);
     for (final day in advents.keys) {
       await cancelReminder(_idAventBase + day);
     }
@@ -319,23 +359,26 @@ class NotificationService {
   /// pas tout seul et vaut UTC par défaut, ce qui décalerait l'heure si on
   /// construisait directement un TZDateTime dans ce fuseau).
   tz.TZDateTime _prochaineOccurrence({required int heure, int? jourSemaine, bool apresAujourdhui = false}) =>
-      tz.TZDateTime.from(prochaineOccurrenceLocale(DateTime.now(), heure: heure, jourSemaine: jourSemaine, apresAujourdhui: apresAujourdhui), tz.local);
+      tz.TZDateTime.from(prochaineOccurrenceLocale(_clock(), heure: heure, jourSemaine: jourSemaine, apresAujourdhui: apresAujourdhui), tz.local);
 
   /// Le calcul, en heure locale de l'appareil, séparé pour les tests.
   /// [apresAujourdhui] (rappel quotidien seulement) : jamais aujourd'hui,
   /// même si l'heure n'est pas encore passée.
   @visibleForTesting
   static DateTime prochaineOccurrenceLocale(DateTime now, {required int heure, int? jourSemaine, bool apresAujourdhui = false}) {
+    // Jours de calendrier (`DateTime(a, m, j + k, heure)`), jamais +24 h : la veille d'un changement d'heure, le
+    // rappel du lendemain tomberait à une heure de décalage.
+    DateTime jourSuivant(DateTime d, int n) => DateTime(d.year, d.month, d.day + n, heure);
     var candidat = DateTime(now.year, now.month, now.day, heure);
     if (jourSemaine != null) {
       while (candidat.weekday != jourSemaine) {
-        candidat = candidat.add(const Duration(days: 1));
+        candidat = jourSuivant(candidat, 1);
       }
     } else if (apresAujourdhui && !candidat.isBefore(now)) {
-      candidat = candidat.add(const Duration(days: 1));
+      candidat = jourSuivant(candidat, 1);
     }
     if (candidat.isBefore(now)) {
-      candidat = candidat.add(Duration(days: jourSemaine != null ? 7 : 1));
+      candidat = jourSuivant(candidat, jourSemaine != null ? 7 : 1);
     }
     return candidat;
   }
