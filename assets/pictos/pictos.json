@@ -84,7 +84,7 @@
   "pid": "avatar-H40",
   "fmt": "H4",
   "titre": "Avatar",
-  "titreUs": "AVATAR",
+  "titreUs": "Avatar",
   "texte": "un fauteuil roulant → des montagnes qui flottent dans le ciel → un corps bleu géant qui se réveille → l'arbre géant qui brûle",
   "texteUs": "a wheelchair → mountains floating in the sky → a giant blue body waking up → the giant tree burning",
   "image": "avatar.webp"
@@ -194,7 +194,7 @@
   "pid": "breaking-H40",
   "fmt": "H4",
   "titre": "Breaking Bad",
-  "titreUs": "BREAKING BAD",
+  "titreUs": "Breaking Bad",
   "texte": "un prof de chimie devant son tableau → un camping-car dans le désert → des cristaux bleus → des billets dans un baril enterré",
   "texteUs": "a chemistry teacher in front of his blackboard → an RV in the desert → blue crystals → bills in a buried barrel",
   "image": "breaking.webp"
@@ -214,7 +214,7 @@
   "pid": "bttf-H40",
   "fmt": "H4",
   "titre": "Retour vers le futur",
-  "titreUs": "BACK TO THE FUTURE",
+  "titreUs": "Back to the Future",
   "texte": "la voiture aux portes papillon → l'éclair sur l'horloge de la mairie → deux traînées de feu sur la route → les baskets à laçage automatique qui s'allument",
   "texteUs": "the car with gull-wing doors → lightning striking the town hall clock → two trails of fire on the road → self-lacing sneakers that light up",
   "image": "bttf.webp"
@@ -414,7 +414,7 @@
   "pid": "forrest-H40",
   "fmt": "H4",
   "titre": "Forrest Gump",
-  "titreUs": "FORREST GUMP",
+  "titreUs": "Forrest Gump",
   "texte": "un bus scolaire jaune → une raquette de ping-pong → un coureur à longue barbe suivi d'une foule → une plume sur un banc",
   "texteUs": "a yellow school bus → a ping-pong paddle → a long-bearded runner followed by a crowd → a feather on a bench",
   "image": "forrest.webp"
@@ -424,7 +424,7 @@
   "pid": "friends-EQ1",
   "fmt": "EQ",
   "titre": "Friends",
-  "titreUs": "FRIENDS",
+  "titreUs": "Friends",
   "texte": "un canapé orange dans un café + des parapluies autour d'une fontaine = ?",
   "texteUs": "an orange couch in a café + umbrellas around a fountain = ?",
   "image": "friends.webp"
@@ -434,7 +434,7 @@
   "pid": "frozen-H40",
   "fmt": "H4",
   "titre": "La Reine des neiges",
-  "titreUs": "FROZEN",
+  "titreUs": "Frozen",
   "texte": "deux petites sœurs font un bonhomme de neige → un palais de glace → un bonhomme à nez de carotte qui parle → un cœur gelé qui dégèle",
   "texteUs": "two little sisters building a snowman → an ice palace → a carrot-nosed snowman who talks → a frozen heart that thaws",
   "image": "frozen.webp"
@@ -464,7 +464,7 @@
   "pid": "gladiator-H40",
   "fmt": "H4",
   "titre": "Gladiator",
-  "titreUs": "GLADIATOR",
+  "titreUs": "Gladiator",
   "texte": "un général dans un champ de blé → vendu comme esclave → l'arène, pouce baissé → une main qui frôle les blés",
   "texteUs": "a general in a wheat field → sold as a slave → the arena, thumb down → a hand brushing the wheat",
   "image": "gladiator.webp"
@@ -494,7 +494,7 @@
   "pid": "got-EQ1",
   "fmt": "EQ",
   "titre": "Game of Thrones",
-  "titreUs": "GAME OF THRONES",
+  "titreUs": "Game of Thrones",
   "texte": "trône d'épées + dragon = ?",
   "texteUs": "throne of swords + dragon = ?",
   "image": "got.webp"
@@ -534,7 +534,7 @@
   "pid": "harry-H40",
   "fmt": "H4",
   "titre": "Harry Potter",
-  "titreUs": "HARRY POTTER AND THE SORCERER'S STONE",
+  "titreUs": "Harry Potter and the Sorcerer's Stone",
   "texte": "une lettre portée par un hibou → un train rouge sur un viaduc → une baguette qui s'allume → le château au bord du lac",
   "texteUs": "a letter carried by an owl → a red train on a viaduct → a wand lighting up → the castle by the lake",
   "image": "harry.webp"
@@ -574,7 +574,7 @@
   "pid": "inception-H40",
   "fmt": "H4",
   "titre": "Inception",
-  "titreUs": "INCEPTION",
+  "titreUs": "Inception",
   "texte": "des dormeurs reliés à une mallette → un train de marchandises lancé en pleine rue → une camionnette qui bascule d'un pont, figée en l'air → une toupie",
   "texteUs": "sleepers linked to a briefcase → a freight train barreling down a city street → a van tipping off a bridge, frozen in midair → a spinning top",
   "image": "inception.webp"
@@ -594,7 +594,7 @@
   "pid": "indiana-OC3",
   "fmt": "OC",
   "titre": "Indiana Jones",
-  "titreUs": "INDIANA JONES",
+  "titreUs": "Indiana Jones",
   "texte": "un homme au chapeau et au fouet qui court devant un rocher géant",
   "texteUs": "a man in a hat with a whip running in front of a giant boulder",
   "image": "indiana.webp"
@@ -674,7 +674,7 @@
   "pid": "jurassic-H40",
   "fmt": "H4",
   "titre": "Jurassic Park",
-  "titreUs": "JURASSIC PARK",
+  "titreUs": "Jurassic Park",
   "texte": "moustique dans l'ambre → double hélice d'ADN → l'œuf qui éclot → le T-rex derrière la clôture électrique",
   "texteUs": "a mosquito in amber → a DNA double helix → the egg hatching → the T. rex behind the electric fence",
   "image": "jurassic.webp"
@@ -764,7 +764,7 @@
   "pid": "lotr-EQ1",
   "fmt": "EQ",
   "titre": "Le Seigneur des anneaux",
-  "titreUs": "THE LORD OF THE RINGS",
+  "titreUs": "The Lord of the Rings",
   "texte": "anneau + volcan = ?",
   "texteUs": "ring + volcano = ?",
   "image": "lotr.webp"
@@ -834,7 +834,7 @@
   "pid": "matrix-H40",
   "fmt": "H4",
   "titre": "Matrix",
-  "titreUs": "THE MATRIX",
+  "titreUs": "The Matrix",
   "texte": "pilule rouge, pilule bleue → pluie de code vert → une cabine téléphonique → une foule en costumes noirs et une femme en robe rouge",
   "texteUs": "red pill, blue pill → rain of green code → a phone booth → a crowd in black suits and a woman in a red dress",
   "image": "matrix.webp"
@@ -1004,7 +1004,7 @@
   "pid": "pirates-H40",
   "fmt": "H4",
   "titre": "Pirates des Caraïbes",
-  "titreUs": "PIRATES OF THE CARIBBEAN",
+  "titreUs": "Pirates of the Caribbean",
   "texte": "un pirate qui accoste debout sur un bateau qui coule → un compas qui ne montre pas le nord → un équipage squelette au clair de lune → le kraken",
   "texteUs": "a pirate arriving at the dock standing on a sinking boat → a compass that doesn't point north → a skeleton crew in the moonlight → the kraken",
   "image": "pirates.webp"
@@ -1084,7 +1084,7 @@
   "pid": "ratatouille-H40",
   "fmt": "H4",
   "titre": "Ratatouille",
-  "titreUs": "RATATOUILLE",
+  "titreUs": "Ratatouille",
   "texte": "un rat qui hume une herbe → une toque trop grande → une casserole de légumes en spirale → un critique qui lâche sa fourchette",
   "texteUs": "a rat sniffing an herb → a chef's hat that's too big → a pot of vegetables arranged in a spiral → a critic dropping his fork",
   "image": "ratatouille.webp"
@@ -1094,7 +1094,7 @@
   "pid": "rocky-OC1",
   "fmt": "OC",
   "titre": "Rocky",
-  "titreUs": "ROCKY",
+  "titreUs": "Rocky",
   "texte": "une silhouette bras levés en haut d'un grand escalier, l'aube",
   "texteUs": "a silhouette with arms raised at the top of a big staircase, dawn",
   "image": "rocky.webp"
@@ -1104,7 +1104,7 @@
   "pid": "roilion-H40",
   "fmt": "H4",
   "titre": "Le Roi Lion",
-  "titreUs": "THE LION KING",
+  "titreUs": "The Lion King",
   "texte": "le lionceau présenté au sommet du rocher → la ruée des gnous dans la gorge → le phacochère et le suricate → le lion adulte qui rugit au sommet",
   "texteUs": "the lion cub held up at the top of the rock → the wildebeest stampede in the gorge → the warthog and the meerkat → the adult lion roaring at the summit",
   "image": "roilion.webp"
@@ -1154,7 +1154,7 @@
   "pid": "shrek-H40",
   "fmt": "H4",
   "titre": "Shrek",
-  "titreUs": "SHREK",
+  "titreUs": "Shrek",
   "texte": "un ogre vert dans son marais → un âne qui parle → une dragonne rose amoureuse → une princesse qui devient ogresse",
   "texteUs": "a green ogre in his swamp → a talking donkey → a pink dragon in love → a princess who becomes an ogress",
   "image": "shrek.webp"
@@ -1234,7 +1234,7 @@
   "pid": "stranger-H40",
   "fmt": "H4",
   "titre": "Stranger Things",
-  "titreUs": "STRANGER THINGS",
+  "titreUs": "Stranger Things",
   "texte": "quatre gamins à vélo la nuit → des guirlandes qui clignotent sur un mur → un monstre dont la tête s'ouvre comme une fleur → la même chambre envahie de lianes noires et de cendres",
   "texteUs": "four kids on bikes at night → string lights blinking on a wall → a monster whose head opens like a flower → the same bedroom overrun with black vines and ash",
   "image": "stranger.webp"
@@ -1274,7 +1274,7 @@
   "pid": "titanic-EQ2",
   "fmt": "EQ",
   "titre": "Titanic",
-  "titreUs": "TITANIC",
+  "titreUs": "Titanic",
   "texte": "paquebot à 4 cheminées + iceberg = ?",
   "texteUs": "four-funnel ocean liner + iceberg = ?",
   "image": "titanic.webp"
@@ -1304,7 +1304,7 @@
   "pid": "toystory-H40",
   "fmt": "H4",
   "titre": "Toy Story",
-  "titreUs": "TOY STORY",
+  "titreUs": "Toy Story",
   "texte": "un cow-boy de chiffon → un ranger de l'espace déballé → un monsieur Patate → un chien à ressort",
   "texteUs": "a rag-doll cowboy → a space ranger fresh out of the box → a Mr. Potato Head → a spring-bodied dog",
   "image": "toystory.webp"
