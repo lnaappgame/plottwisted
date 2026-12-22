@@ -50,8 +50,17 @@ class ShopItem {
   final bool removesAdsForever;
   final int removeAdsForHours; // 0 = pas de retrait temporaire de pub
 
-  /// Article qui ne s'achète qu'une fois par compte (offre de bienvenue) :
-  /// non consommable, même s'il ne retire pas les pubs pour toujours.
+  /// Article qui ne s'achète qu'une fois par compte (offre de bienvenue).
+  /// Google Play : produit NON CONSOMMABLE, jamais consommé ; le store refuse
+  /// le rachat et le rend à la restauration (« acheté » est alors noté).
+  /// App Store : produit CONSOMMABLE (Apple refuse en non-consommable un pack
+  /// sans avantage permanent ; le type ne se change plus). L'achat n'y revient
+  /// JAMAIS (ni « Restaurer », ni lancement) et un 2e achat est un vrai
+  /// paiement : la limite « une seule fois » repose sur l'état sauvegardé du
+  /// jeu (WelcomeOffer.markOwned, copie en ligne comprise). Côté code, l'article
+  /// reste achevé par `buyNonConsumable` (le plugin StoreKit envoie le même
+  /// appel pour `buyConsumable`) et n'est jamais « consommé » à la main sur
+  /// Android (voir [isConsumable]).
   final bool oneTime;
 
   // Équivalents anglais (périmètre bilingue V1 — voir base de données US).

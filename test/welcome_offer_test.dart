@@ -300,6 +300,9 @@ void main() {
 
     test('compte à rebours : heures et minutes, arrondi à la minute du dessus', () {
       expect(WelcomeOffer.countdown(const Duration(hours: 33, minutes: 25)), '33 h 25');
+      expect(WelcomeOffer.countdown(const Duration(hours: 33, minutes: 25), english: true), '33h 25m');
+      expect(WelcomeOffer.countdown(const Duration(hours: 1, seconds: 30), english: true), '1h 01m');
+      expect(WelcomeOffer.countdown(const Duration(minutes: 12, seconds: 10), english: true), '13 min');
       expect(WelcomeOffer.countdown(const Duration(hours: 48)), '48 h 00');
       expect(WelcomeOffer.countdown(const Duration(hours: 1, seconds: 30)), '1 h 01');
       expect(WelcomeOffer.countdown(const Duration(minutes: 12, seconds: 10)), '13 min');
@@ -409,7 +412,7 @@ void main() {
       final g = setUpGame();
       final before = {for (final k in JokerKind.values) k: g.game.countOf(k)};
       final red = g.game.redJokerCount, skip = g.game.skipJokerCount;
-      final now = DateTime(2027, 1, 10, 21, 7);
+      final now = DateTime.now();
       deliverPurchase(kWelcomePack,
           gameState: g.game, adService: g.ads, analytics: AnalyticsService(), welcomeOffer: g.offer, now: now);
       for (final k in const [
@@ -531,7 +534,7 @@ void main() {
       for (final text in [
         'OFFRE DE BIENVENUE · UNE SEULE FOIS',
         'LE PACK DE BIENVENUE',
-        'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
+        'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
         '30 jokers',
         '3 jokers rouges',
         'Chacun débloque un nom orange',
@@ -613,7 +616,7 @@ void main() {
       for (final text in [
         'WELCOME OFFER · ONE TIME ONLY',
         'THE WELCOME PACK',
-        'Your first zones are conquered. Here is a boost for the next ones:',
+        "You've conquered your first zones. Here's a boost for the next ones:",
         '3 red jokers',
         'Each one unlocks an orange name',
         '7 days without full-screen ads',
@@ -622,7 +625,7 @@ void main() {
         r'$1.99',
         r'The 30 jokers alone: $8.37 in packs of 10',
         'Later',
-        'It stays in the Shop for 48 hours, then it is gone.',
+        "It stays in the Shop for 48 hours, then it's gone.",
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);
       }
@@ -736,19 +739,19 @@ void main() {
         (
           'fr',
           [
-            'Ta première région est conquise. De quoi partir à l\'assaut des suivantes :',
-            'Encore une région conquise. De quoi partir à l\'assaut des suivantes :',
-            'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
-            'Encore une zone conquise. De quoi partir à l\'assaut des suivantes :',
+            'Ta première région est conquise. De quoi partir à l\'assaut des suivantes :',
+            'Encore une région conquise. De quoi partir à l\'assaut des suivantes :',
+            'Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :',
+            'Encore une zone conquise. De quoi partir à l\'assaut des suivantes :',
           ]
         ),
         (
           'en',
           [
-            'Your first region is conquered. Here is a boost for the next ones:',
-            'Another region conquered. Here is a boost for the next ones:',
-            'Your first zones are conquered. Here is a boost for the next ones:',
-            'Another zone conquered. Here is a boost for the next ones:',
+            "You've conquered your first region. Here's a boost for the next ones:",
+            "Another region conquered. Here's a boost for the next ones:",
+            "You've conquered your first zones. Here's a boost for the next ones:",
+            "Another zone conquered. Here's a boost for the next ones:",
           ]
         ),
       ]) {
@@ -834,7 +837,7 @@ void main() {
       await zone(tester);
       expect(find.byType(WelcomeOfferDialog), findsOneWidget);
       expect(
-          find.text('Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
+          find.text('Tes premières zones sont conquises. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('offerLater')));
       await tester.pump(const Duration(milliseconds: 400));
       // Une seule fois : la zone suivante ne la rouvre pas.
@@ -885,7 +888,7 @@ void main() {
       await tester.pumpWidget(app(late, _withZones(9)));
       await zone(tester);
       expect(find.byType(WelcomeOfferDialog), findsOneWidget);
-      expect(find.text('Encore une zone conquise. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
+      expect(find.text('Encore une zone conquise. De quoi partir à l\'assaut des suivantes :'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('offerLater')));
       await tester.pump(const Duration(milliseconds: 400));
       await tearDownApp();

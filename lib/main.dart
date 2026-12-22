@@ -15,6 +15,7 @@ import 'continent/v1_reprise.dart';
 import 'continent/ui/common.dart' show regionBackdrop;
 import 'continent/ui/continent_screen.dart';
 import 'continent/ui/daily_reminder_link.dart';
+import 'continent/ui/welcome_offer_ui.dart' show WelcomeThanksHost;
 import 'l10n/app_localizations.dart';
 import 'screens/intro_teaser_screen.dart';
 import 'services/ad_service.dart';
@@ -503,7 +504,7 @@ class CineDevinetteApp extends StatelessWidget {
                 ),
               ),
             ),
-            home: const _RootNavigator(),
+            home: const WelcomeThanksHost(child: _RootNavigator()),
           );
         },
       ),
@@ -566,6 +567,11 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
       // « Sans pub ») ; sur Android, un consommable livré dont la
       // consommation a échoué est reconsommé (jamais relivré).
       unawaited(context.read<PurchaseService>().reloadIfNeeded());
+      // Interrupteurs à distance : relus (au plus une fois par heure), pour
+      // qu'un interrupteur coupé ou allumé agisse sans attendre un lancement
+      // à froid. Rien dans la version interne (voir _startBackgroundServices).
+      final offer = context.read<WelcomeOffer?>();
+      if (offer != null && !kInternalBuild) unawaited(refreshRemoteFlags(offer));
     }
     // Filet de sécurité : force l'écriture immédiate de la sauvegarde quand
     // l'app passe en arrière-plan ou se ferme, sans attendre le débounce.

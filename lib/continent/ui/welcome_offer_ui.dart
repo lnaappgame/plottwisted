@@ -43,12 +43,13 @@ String _contents(BuildContext context) => tr(
 /// une… » en reprennent la tournure pour un joueur déjà plus loin.
 String welcomeLedeText(BuildContext context, WelcomeLede lede) {
   final (fr, en) = switch (lede) {
-    WelcomeLede.firstRegion => ('Ta première région est conquise.', 'Your first region is conquered.'),
+    WelcomeLede.firstRegion => ('Ta première région est conquise.', 'You\'ve conquered your first region.'),
     WelcomeLede.anotherRegion => ('Encore une région conquise.', 'Another region conquered.'),
-    WelcomeLede.firstZones => ('Tes premières zones sont conquises.', 'Your first zones are conquered.'),
+    WelcomeLede.firstZones => ('Tes premières zones sont conquises.', 'You\'ve conquered your first zones.'),
     WelcomeLede.anotherZone => ('Encore une zone conquise.', 'Another zone conquered.'),
   };
-  return tr(context, '$fr De quoi partir à l\'assaut des suivantes :', '$en Here is a boost for the next ones:');
+  // Espace insécable avant le deux-points : il ne passe jamais seul à la ligne.
+  return tr(context, '$fr De quoi partir à l\'assaut des suivantes\u00A0:', '$en Here\'s a boost for the next ones:');
 }
 
 /// La fenêtre de l'offre va-t-elle s'ouvrir à ce retour sur la carte ? Ne
@@ -71,6 +72,10 @@ bool welcomeOfferAboutToOpen(BuildContext context, {required bool regionCelebrat
 /// au retour d'une zone tout juste conquise.
 Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool regionCelebrated}) async {
   if (!welcomeOfferAboutToOpen(context, regionCelebrated: regionCelebrated)) return;
+  // Jamais par-dessus une autre fenêtre (Jokers, Boutique ouverts pendant
+  // l'animation de conquête) : reportée à la conquête suivante, SANS être
+  // marquée vue (les 48 heures ne partent pas).
+  if (ModalRoute.of(context)?.isCurrent == false) return;
   final offer = context.read<WelcomeOffer>();
   final zones = context.read<ContinentGame?>()?.rules.conquered.length ?? 0;
   final regions = context.read<MapProgress?>()?.rewardedRegions.length ?? 0;
@@ -81,6 +86,80 @@ Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool regionCe
     context: context,
     builder: (_) => WelcomeOfferDialog(lede: lede),
   );
+}
+
+/// Le merci de l'achat de l'offre (texte validé par Damien le 20/12/2026) :
+/// titre et phrase. Le même partout : fenêtre, Boutique, carte.
+(String, String) welcomeThanksText(BuildContext context) => (
+      kWelcomePack.labelFor(isEn(context) ? 'en' : 'fr'),
+      tr(
+          context,
+          '$_mixed jokers, $_red jokers rouges et $_days jours sans pub plein écran : c\'est à toi. Merci !',
+          '$_mixed jokers, $_red red jokers and $_days days without full-screen ads: all yours. Thank you!'),
+    );
+
+/// Dit le merci sur [context] (un contexte sous un ScaffoldMessenger). Si le
+/// jeu n'est pas au premier plan (la feuille de paiement du store couvre
+/// encore l'écran), attend le retour : sinon le bandeau de 3,2 s s'éteindrait
+/// avant que le joueur le voie.
+void showWelcomeThanks(BuildContext context, (String, String) thanks) {
+  final state = WidgetsBinding.instance.lifecycleState;
+  if (state == null || state == AppLifecycleState.resumed) {
+    showMapToast(context, thanks.$1, thanks.$2);
+    return;
+  }
+  WidgetsBinding.instance.addObserver(_ThanksOnResume(context, thanks));
+}
+
+class _ThanksOnResume with WidgetsBindingObserver {
+  final BuildContext context;
+  final (String, String) thanks;
+  _ThanksOnResume(this.context, this.thanks);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    WidgetsBinding.instance.removeObserver(this);
+    if (context.mounted) showMapToast(context, thanks.$1, thanks.$2);
+  }
+}
+
+/// Sous l'accueil : dit le merci d'un achat de l'offre livré hors de la
+/// fenêtre et de la Boutique (paiement lent abouti plus tard, achat livré au
+/// lancement suivant).
+class WelcomeThanksHost extends StatefulWidget {
+  final Widget child;
+  const WelcomeThanksHost({super.key, required this.child});
+
+  @override
+  State<WelcomeThanksHost> createState() => _WelcomeThanksHostState();
+}
+
+class _WelcomeThanksHostState extends State<WelcomeThanksHost> {
+  late final WelcomeOffer? _offer = context.read<WelcomeOffer?>();
+
+  @override
+  void initState() {
+    super.initState();
+    _offer?.addListener(_check);
+    // Livré avant que l'écran existe (lancement).
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  @override
+  void dispose() {
+    _offer?.removeListener(_check);
+    super.dispose();
+  }
+
+  void _check() {
+    final offer = _offer;
+    if (offer == null || !mounted || !offer.owned || offer.thanksWatchers > 0 || !offer.takeThanks()) return;
+    showWelcomeThanks(context, welcomeThanksText(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// La fenêtre de l'offre. « Plus tard » (ou le retour du téléphone) la ferme
@@ -100,27 +179,36 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
   @override
   void initState() {
     super.initState();
+    _offer.thanksWatchers++;
     _offer.addListener(_onOffer);
   }
 
   @override
   void dispose() {
     _offer.removeListener(_onOffer);
+    _offer.thanksWatchers--;
     super.dispose();
   }
 
-  /// Achat abouti pendant que la fenêtre est ouverte : elle se ferme et dit merci.
+  /// Achat abouti pendant que la fenêtre est ouverte : elle se ferme et dit
+  /// merci (voir [showWelcomeThanks] : pas sous la feuille de paiement). Offre
+  /// éteinte à distance pendant qu'elle est ouverte : elle se ferme sans achat.
+  /// Un achat en cours n'en dépend pas : il est livré de toute façon, et
+  /// remercié par la carte (WelcomeThanksHost).
   void _onOffer() {
-    if (!_offer.owned || _closed || !mounted) return;
+    if (_closed || !mounted) return;
+    if (!_offer.owned) {
+      if (!_offer.enabled) {
+        _closed = true;
+        Navigator.of(context).pop();
+      }
+      return;
+    }
     _closed = true;
-    final title = kWelcomePack.labelFor(isEn(context) ? 'en' : 'fr');
-    final body = tr(
-        context,
-        '$_mixed jokers, $_red jokers rouges et $_days jours sans pub plein écran : c\'est à toi. Merci !',
-        '$_mixed jokers, $_red red jokers and $_days days without full-screen ads: all yours. Thank you!');
+    final thanks = _offer.takeThanks() ? welcomeThanksText(context) : null;
     final messengerContext = Navigator.of(context, rootNavigator: true).context;
     Navigator.of(context).pop();
-    showMapToast(messengerContext, title, body);
+    if (thanks != null) showWelcomeThanks(messengerContext, thanks);
   }
 
   void _later() {
@@ -198,7 +286,7 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
                                 ])
                                   // Espace insécable : l'icône ne quitte jamais son nom en fin de ligne.
                                   '${k.icon}\u00A0${_capitalized(jokerName(k, t))}'
-                              ].join(' · '),
+                              ].join('\u00A0· '),
                         ),
                         _OfferLine(
                           icon: '🔴',
@@ -268,7 +356,7 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
                         const SizedBox(height: 9),
                         Text(
                             tr(context, 'Elle reste 48 h dans la Boutique, puis elle disparaît.',
-                                'It stays in the Shop for 48 hours, then it is gone.'),
+                                'It stays in the Shop for 48 hours, then it\'s gone.'),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(size: 11, color: const Color(0xFF9C8D78)).copyWith(height: 1.35)),
                       ],
@@ -287,9 +375,16 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
                         borderRadius: BorderRadius.circular(6),
                         boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 8, offset: Offset(0, 3))],
                       ),
-                      child: Text(tr(context, 'OFFRE DE BIENVENUE · UNE SEULE FOIS', 'WELCOME OFFER · ONE TIME ONLY'),
-                          style: AppTextStyles.body(size: 11, weight: FontWeight.w800, color: const Color(0xFFFBEFD6))
-                              .copyWith(letterSpacing: 1.2)),
+                      // Une seule ligne, quelle que soit la largeur ou la taille du texte.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(tr(context, 'OFFRE DE BIENVENUE · UNE SEULE FOIS', 'WELCOME OFFER · ONE TIME ONLY'),
+                            key: const ValueKey('offerRibbon'),
+                            maxLines: 1,
+                            softWrap: false,
+                            style: AppTextStyles.body(size: 11, weight: FontWeight.w800, color: const Color(0xFFFBEFD6))
+                                .copyWith(letterSpacing: 1.2)),
+                      ),
                     ),
                   ),
                 ),
@@ -389,7 +484,7 @@ class _WelcomeOfferBannerState extends State<WelcomeOfferBanner> {
           _logged = true;
           _analytics(context)?.logOfferShown(offer: kWelcomePack.productId, place: 'shop');
         }
-        final count = WelcomeOffer.countdown(left);
+        final count = WelcomeOffer.countdown(left, english: isEn(context));
         return Container(
           key: const ValueKey('offerBanner'),
           margin: const EdgeInsets.only(bottom: 10),
@@ -406,19 +501,31 @@ class _WelcomeOfferBannerState extends State<WelcomeOfferBanner> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(kWelcomePack.labelFor(isEn(context) ? 'en' : 'fr').toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.display(size: 22, color: AppColors.goldBright)),
+              // Rétrécit plutôt que de perdre des lettres (320 dp, grand texte).
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(kWelcomePack.labelFor(isEn(context) ? 'en' : 'fr').toUpperCase(),
+                    key: const ValueKey('offerBannerTitle'),
+                    maxLines: 1,
+                    softWrap: false,
+                    style: AppTextStyles.display(size: 22, color: AppColors.goldBright)),
+              ),
               const SizedBox(height: 5),
               Text(_contents(context),
                   style: AppTextStyles.body(size: 12.5, color: const Color(0xFFECE3D2)).copyWith(height: 1.4)),
               const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
+              // Le compte à rebours et le bouton côte à côte quand ils tiennent ;
+              // sinon le bouton passe sur sa ligne (jamais de texte coupé).
+              LayoutBuilder(
+                builder: (context, box) => Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: box.maxWidth),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
@@ -426,17 +533,20 @@ class _WelcomeOfferBannerState extends State<WelcomeOfferBanner> {
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.6)),
                         ),
-                        child: Text(tr(context, '⏳ encore $count', '⏳ $count left'),
-                            key: const ValueKey('offerCountdown'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.body(size: 11.5, weight: FontWeight.w800, color: AppColors.goldBright)
-                                .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(tr(context, '⏳ encore $count', '⏳ $count left'),
+                              key: const ValueKey('offerCountdown'),
+                              maxLines: 1,
+                              softWrap: false,
+                              style: AppTextStyles.body(size: 11.5, weight: FontWeight.w800, color: AppColors.goldBright)
+                                  .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  ElevatedButton(
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: box.maxWidth),
+                      child: ElevatedButton(
                     key: const ValueKey('offerBannerBuy'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.gold,
@@ -450,10 +560,17 @@ class _WelcomeOfferBannerState extends State<WelcomeOfferBanner> {
                         // Le store a refusé d'ouvrir l'achat : rien n'est perdu.
                       }
                     },
-                    child: Text(purchase.priceFor(kWelcomePack),
-                        style: AppTextStyles.body(size: 15, weight: FontWeight.w800, color: const Color(0xFF1A1410))),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(purchase.priceFor(kWelcomePack),
+                          maxLines: 1,
+                          softWrap: false,
+                          style: AppTextStyles.body(size: 15, weight: FontWeight.w800, color: const Color(0xFF1A1410))),
+                    ),
                   ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

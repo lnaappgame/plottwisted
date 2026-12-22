@@ -48,7 +48,10 @@ void deliverPurchase(
 /// restauration (réinstallation, autre appareil, « Restaurer mes achats ») :
 /// le retrait définitif des pubs revient ; les jokers et les jours sans pub
 /// ne sont jamais redonnés (déjà livrés à l'achat). Un article à achat unique
-/// est seulement noté acheté, pour que son offre ne revienne pas.
+/// est seulement noté acheté, pour que son offre ne revienne pas. Sur Google
+/// Play seulement : sur l'App Store l'offre est un consommable, que ni
+/// « Restaurer » ni le lancement ne rendent (voir [ShopItem.oneTime]) ; son
+/// état « acheté » vient de la partie et de la copie en ligne.
 void restorePurchase(
   ShopItem item, {
   required GameState gameState,
@@ -59,5 +62,6 @@ void restorePurchase(
     adService.isAdFree = true;
     gameState.flushSave();
   }
-  if (item.oneTime) welcomeOffer.markOwned();
+  // Retrouvé, pas acheté à l'instant : pas de remerciement.
+  if (item.oneTime) welcomeOffer.markOwned(thanks: false);
 }
