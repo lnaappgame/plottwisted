@@ -68,6 +68,37 @@ class NotificationService {
     return done;
   }
 
+  /// Charge utile des rappels de l'énigme du jour : les toucher ouvre l'énigme du jour.
+  static const String dailyReminderPayload = 'daily';
+
+  void Function({required bool cold})? _openDailyHandler;
+  bool? _pendingOpenCold;
+
+  /// L'interface qui ouvre l'énigme du jour quand le joueur touche un rappel (lancement à froid ou appli ouverte).
+  /// Une demande arrivée avant que l'interface soit prête attend ici.
+  set onOpenDaily(void Function({required bool cold})? handler) {
+    _openDailyHandler = handler;
+    final cold = _pendingOpenCold;
+    if (handler != null && cold != null) {
+      _pendingOpenCold = null;
+      handler(cold: cold);
+    }
+  }
+
+  void Function({required bool cold})? get onOpenDaily => _openDailyHandler;
+
+  /// Un rappel touché : seuls ceux de l'énigme du jour mènent quelque part.
+  @visibleForTesting
+  void handleNotificationPayload(String? payload, {required bool cold}) {
+    if (payload != dailyReminderPayload) return;
+    final h = _openDailyHandler;
+    if (h == null) {
+      _pendingOpenCold = cold;
+    } else {
+      h(cold: cold);
+    }
+  }
+
   bool get _supported =>
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
@@ -79,8 +110,17 @@ class NotificationService {
       // couleur du jeu : Android la peint en rond blanc dans le volet.
       const androidInit = AndroidInitializationSettings('ic_stat_clap');
       const iosInit = DarwinInitializationSettings();
-      await _plugin.initialize(settings: const InitializationSettings(android: androidInit, iOS: iosInit));
+      await _plugin.initialize(
+        settings: const InitializationSettings(android: androidInit, iOS: iosInit),
+        // Appli déjà ouverte (ou en arrière-plan) : le joueur touche un rappel de l'énigme du jour.
+        onDidReceiveNotificationResponse: (response) => handleNotificationPayload(response.payload, cold: false),
+      );
       _initialized = true;
+      // Appli fermée : c'est le rappel touché qui l'a lancée.
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp == true) {
+        handleNotificationPayload(launch?.notificationResponse?.payload, cold: true);
+      }
     } catch (_) {
       // Jamais bloquant pour le démarrage de l'app.
     }
@@ -203,6 +243,7 @@ class NotificationService {
         title: title,
         body: body,
         scheduledDate: tz.TZDateTime.from(when, tz.local),
+        payload: dailyReminderPayload,
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       );

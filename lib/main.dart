@@ -14,6 +14,7 @@ import 'continent/logic/map_progress.dart';
 import 'continent/v1_reprise.dart';
 import 'continent/ui/common.dart' show regionBackdrop;
 import 'continent/ui/continent_screen.dart';
+import 'continent/ui/daily_reminder_link.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/intro_teaser_screen.dart';
 import 'services/ad_service.dart';
@@ -632,7 +633,10 @@ class _RootNavigatorState extends State<_RootNavigator> with WidgetsBindingObser
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      DailyReminderLink(ready: _screen == _Screen.continent, child: _buildScreen());
+
+  Widget _buildScreen() {
     switch (_screen) {
       case _Screen.intro:
         return IntroTeaserScreen(onComplete: _onIntroComplete);

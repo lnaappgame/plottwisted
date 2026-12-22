@@ -194,6 +194,10 @@ class AnalyticsService {
         'place': place,
       });
 
+  /// Le joueur a touché un rappel de l'énigme du jour (qui a ouvert l'énigme) ; [cold] : l'appli était fermée.
+  /// `reminder_open` : le nom `notification_open` est réservé par Firebase (voir [isReservedName]).
+  Future<void> logReminderOpen({required bool cold}) => _log('reminder_open', {'launch': cold ? 'cold' : 'warm'});
+
   /// Le joueur sort du tutoriel avec « J'ai déjà joué ».
   Future<void> logTutorialSkip({required int seconds}) => _log('tutorial_skip', {'seconds': seconds});
 
