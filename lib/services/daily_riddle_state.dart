@@ -40,6 +40,12 @@ class DailyRiddleState extends ChangeNotifier {
 
   bool get solvedToday => streak.isSolved(today);
 
+  /// L'horloge du téléphone est revenue plus d'un jour avant le dernier jour trouvé.
+  bool get clockBehind {
+    final last = streak.lastSolvedDay;
+    return last != null && today < last - 1;
+  }
+
   /// Le jour d'hier à rattraper (il garde la série en vie), ou null.
   int? get catchUpDay => streak.catchUpDay(today);
 
@@ -72,6 +78,9 @@ class DailyRiddleState extends ChangeNotifier {
 
   /// Le joueur trouve l'énigme du jour [day] (aujourd'hui, ou hier en rattrapage). Null si ce jour ne se joue pas.
   Future<DailySolve?> solve(int day, {DailyRewards rewards = kDailyRewards}) async {
+    // Horloge du téléphone reculée de plus d'un jour : rejouer des énigmes déjà gagnées rapporterait des jokers à
+    // volonté. Un jour de retard reste permis (rattrapage de la veille, voyage d'un fuseau à l'autre).
+    if (clockBehind) return null;
     final r = streak.solve(day, today, rewards: rewards);
     if (r == null) return null;
     notifyListeners();

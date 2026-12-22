@@ -190,7 +190,15 @@ class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
       final r = await daily.solve(day);
       if (r == null) {
         // Une bonne réponse ne reste jamais sans effet : le jour n'est plus jouable, on le dit.
-        if (mounted && !_syncDay()) setState(() {});
+        if (mounted && !_syncDay()) {
+          setState(() {
+            if (daily.clockBehind) {
+              _notice = loc == 'en'
+                  ? "Your phone's clock is behind: set it right to play the daily riddle."
+                  : "L'horloge de ton téléphone est en retard : remets-la à l'heure pour jouer l'énigme du jour.";
+            }
+          });
+        }
         return;
       }
       final kinds = dailyJokerKinds(day, r);

@@ -119,6 +119,9 @@ class DailyStreak {
 
   bool isSolved(int day) => _runs.any((r) => r[0] <= day && day <= r[1]);
 
+  /// Le dernier jour trouvé (le plus récent des suites gardées), ou null s'il n'y en a aucun.
+  int? get lastSolvedDay => _runs.isEmpty ? null : _runs.last[1];
+
   int _runEndingAt(int day) {
     for (final r in _runs) {
       if (r[0] <= day && day <= r[1]) return day - r[0] + 1;
