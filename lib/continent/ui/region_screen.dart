@@ -19,6 +19,7 @@ import 'map_layers.dart';
 import 'map_tap.dart';
 import 'map_view.dart';
 import 'riddle_runner.dart';
+import 'daily_invite_ui.dart';
 import 'welcome_offer_ui.dart';
 import 'zone_sheet.dart';
 
@@ -346,8 +347,16 @@ class _RegionScreenState extends State<RegionScreen> with WidgetsBindingObserver
       // un nombre de zones : au retour d'une zone tout juste conquise, après
       // son message de récompense. Une seule fois.
       if (conquered != null) {
+        // L'offre garde la priorité : si elle est au programme de ce retour (même reportée parce qu'une autre fenêtre
+        // est ouverte), l'invitation à l'énigme du jour attend la conquête suivante.
+        final offerNext = welcomeOfferAboutToOpen(context, regionCelebrated: false);
         await maybeShowWelcomeOffer(context, regionCelebrated: false);
         if (!mounted) return;
+        // Invitation unique à l'énigme du jour, après la 2e zone conquise (voir daily_invite_ui.dart).
+        if (!offerNext) {
+          await maybeShowDailyInvite(context);
+          if (!mounted) return;
+        }
       }
     }
     _busy = false;

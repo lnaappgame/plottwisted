@@ -181,6 +181,10 @@ class AnalyticsService {
   Future<void> logDailySolved({required int number, required int streak, required bool catchUp}) =>
       _log('daily_solved', {'number': '$number', 'streak': '$streak', 'catch_up': catchUp ? 'oui' : 'non'});
 
+  /// L'invitation unique à l'énigme du jour (fenêtre après la 2e zone conquise) : [choice] = `play` ou `later`
+  /// (texte). `daily_invite` n'est pas un nom réservé par Firebase.
+  Future<void> logDailyInvite({required String choice}) => _log('daily_invite', {'choice': choice});
+
   /// Réponse à la proposition de rappel (ou changement dans les Réglages) ;
   /// [hour] = l'heure choisie, 0 à 23.
   ///

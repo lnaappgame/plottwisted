@@ -27,6 +27,9 @@ class DailyRiddleState extends ChangeNotifier {
   /// pas. Faux tant qu'il n'a jamais répondu, et après un « Non merci » (comportement d'avant).
   bool reminderCut = false;
 
+  /// L'invitation unique à l'énigme du jour (fenêtre après la 2e zone conquise) a déjà été montrée : jamais deux fois.
+  bool inviteShown = false;
+
   /// Nombre d'énigmes du jour trouvées avant de proposer le rappel : jamais au premier lancement, après la 2e.
   static const int reminderOfferAfter = 2;
 
@@ -60,6 +63,7 @@ class DailyRiddleState extends ChangeNotifier {
     reminderAnswered = data?['reminderAnswered'] == true;
     reminderOn = data?['reminderOn'] == true;
     reminderCut = data?['reminderCut'] == true;
+    inviteShown = data?['inviteShown'] == true; // absent d'une sauvegarde plus ancienne : pas encore montrée
     final h = data?['reminderHour'];
     reminderHour = h is int && h >= 0 && h <= 23 ? h : kDailyReminderDefaultHour;
     _loaded = true;
@@ -72,6 +76,7 @@ class DailyRiddleState extends ChangeNotifier {
         'reminderOn': reminderOn,
         'reminderCut': reminderCut,
         'reminderHour': reminderHour,
+        'inviteShown': inviteShown,
       };
 
   Future<void> _save() => saveService.saveDaily(toJson());
@@ -86,6 +91,14 @@ class DailyRiddleState extends ChangeNotifier {
     notifyListeners();
     await _save();
     return r;
+  }
+
+  /// L'invitation unique à l'énigme du jour vient d'être montrée : elle ne revient plus.
+  Future<void> markInviteShown() async {
+    if (inviteShown) return;
+    inviteShown = true;
+    notifyListeners();
+    await _save();
   }
 
   /// Réponse à la proposition de rappel ; [hour] seulement si le joueur l'accepte.
