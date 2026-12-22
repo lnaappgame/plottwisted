@@ -64,9 +64,11 @@
              sans lui l'alarme se déclenche sans jamais afficher la notification.
              Récepteur de redémarrage (README du plugin) : le téléphone redémarré, ou l'appli mise à jour, perd
              ses alarmes ; sans lui, le rappel de l'énigme du jour (fait pour le joueur absent) ne revenait
-             qu'à la prochaine ouverture de l'appli. -->
+             qu'à la prochaine ouverture de l'appli. Il passe par RappelsBootReceiver (MainActivity.kt à côté),
+             qui retire d'abord les rappels uniques passés depuis plus d'une heure (garde de PT prime, 22/12), puis
+             laisse le récepteur du plugin (ScheduledNotificationBootReceiver) tout reposer. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
-        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+        <receiver android:exported="false" android:name=".RappelsBootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>

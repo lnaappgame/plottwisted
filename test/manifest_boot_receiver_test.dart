@@ -12,7 +12,8 @@ void main() {
   });
 
   test('récepteur de redémarrage et de mise à jour déclaré, non exporté', () {
-    final m = RegExp(r'<receiver[^>]*ScheduledNotificationBootReceiver[^>]*>.*?</receiver>', dotAll: true).firstMatch(manifest);
+    // Le récepteur du jeu (garde des rappels périmés), qui passe ensuite la main à celui du plugin.
+    final m = RegExp(r'<receiver[^>]*\.RappelsBootReceiver[^>]*>.*?</receiver>', dotAll: true).firstMatch(manifest);
     expect(m, isNotNull);
     final block = m!.group(0)!;
     expect(block, contains('android:exported="false"'));
@@ -22,5 +23,15 @@ void main() {
 
   test('le récepteur d\'alarme (affichage du rappel) reste déclaré', () {
     expect(manifest, contains('com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver'));
+  });
+
+  test("la garde passe la main au récepteur du plugin, après avoir retiré les rappels passés depuis plus d'une heure", () {
+    final kt = File('android/app/src/main/kotlin/com/lnaapp/plottwisted/RappelsBootReceiver.kt').readAsStringSync();
+    expect(kt, contains('class RappelsBootReceiver : BroadcastReceiver()'));
+    expect(kt, contains('ScheduledNotificationBootReceiver().onReceive(context, intent)'));
+    expect(kt, contains('"scheduled_notifications"'));
+    expect(kt, contains('UNE_HEURE_MS = 60L * 60L * 1000L'));
+    expect(manifest, isNot(contains('android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"')),
+        reason: 'un seul récepteur de redémarrage : sinon le plugin reposerait les rappels périmés avant la garde');
   });
 }
