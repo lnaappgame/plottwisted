@@ -180,16 +180,20 @@ class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
     }
     _busy = true;
     try {
+      // Tout ce dont la récompense a besoin est pris AVANT l'attente : si l'écran se ferme pendant la sauvegarde de
+      // la série, les jokers sont quand même crédités (jamais une énigme trouvée sans sa récompense).
       final daily = _daily;
-      final r = await daily.solve(_day);
-      if (!mounted) return;
+      final game = context.read<GameState>();
+      final notifications = context.read<NotificationService?>();
+      final loc = isEn(context) ? 'en' : 'fr';
+      final day = _day;
+      final r = await daily.solve(day);
       if (r == null) {
         // Une bonne réponse ne reste jamais sans effet : le jour n'est plus jouable, on le dit.
-        if (!_syncDay()) setState(() {});
+        if (mounted && !_syncDay()) setState(() {});
         return;
       }
-      final game = context.read<GameState>();
-      final kinds = dailyJokerKinds(_day, r);
+      final kinds = dailyJokerKinds(day, r);
       game.grantJokers(
         hint: kinds[JokerKind.hint] ?? 0,
         reveal: kinds[JokerKind.reveal] ?? 0,
@@ -198,10 +202,12 @@ class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
         character: kinds[JokerKind.character] ?? 0,
         redJoker: r.redJokers,
       );
-      game.analytics.logDailySolved(number: DailyCalendar.numberFor(_day), streak: r.streak, catchUp: r.catchUp);
-      final loc = isEn(context) ? 'en' : 'fr';
-      context.read<NotificationService?>()?.refreshDailyRiddleReminder(locale: loc);
-      setState(() => _result = r);
+      game.analytics.logDailySolved(number: DailyCalendar.numberFor(day), streak: r.streak, catchUp: r.catchUp);
+      notifications?.refreshDailyRiddleReminder(locale: loc);
+      // Sans attendre les 600 ms de la sauvegarde habituelle, comme la livraison d'un achat : appli tuée juste
+      // après « trouvée », les jokers sont déjà sur le disque (et la série ne peut plus les redonner : elle est écrite).
+      await game.flushSave();
+      if (mounted) setState(() => _result = r);
     } finally {
       _busy = false;
     }
