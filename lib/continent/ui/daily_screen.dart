@@ -506,6 +506,9 @@ class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
 /// Le pitch avec les noms de l'énigme, dans leur couleur de départ (comme dans le jeu).
 List<InlineSpan> dailyPitchSpans(Puzzle p, String loc, AppColors colors, {bool colorblind = false}) {
   InlineSpan name(PersonRef person, NameColor c) {
+    // Même filet que dans le jeu (GameState._shownColors) : un nom vide dans la langue du joueur (contenu pas encore
+    // traduit) laisserait un trou dans le pitch ; il est alors montré en bleu, le nom de l'acteur, toujours renseigné.
+    if (person.displayFor(c, loc).trim().isEmpty) c = NameColor.blue;
     final text = person.displayFor(c, loc);
     return TextSpan(
         text: colorblind ? '${AppColors.symbolForNameColor(c)} $text' : text,
