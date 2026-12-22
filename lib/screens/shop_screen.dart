@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/shop_item.dart';
 import '../services/app_settings.dart';
 import '../services/purchase_service.dart';
+import '../services/welcome_offer.dart';
 import '../theme/app_theme.dart';
 
 class ShopScreen extends StatefulWidget {
@@ -21,9 +22,30 @@ class _ShopScreenState extends State<ShopScreen> {
   // de la boutique.
   String? _notice;
 
+  // Le pack de bienvenue acheté d'ici (bandeau) ou livré pendant que la
+  // boutique est ouverte : le même merci que la fenêtre de l'offre, dit dans
+  // la boutique (une SnackBar serait derrière le voile).
+  late final WelcomeOffer? _offer = context.read<WelcomeOffer?>();
+
+  void _onOffer() {
+    final offer = _offer;
+    if (offer == null || !offer.owned || !mounted || !offer.takeThanks()) return;
+    final (title, body) = welcomeThanksText(context);
+    setState(() => _notice = '$title\n$body');
+  }
+
+  @override
+  void dispose() {
+    _offer?.removeListener(_onOffer);
+    _offer?.thanksWatchers--;
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _offer?.thanksWatchers++;
+    _offer?.addListener(_onOffer);
     // Le store n'a pas répondu au lancement : nouvel essai à l'ouverture ;
     // les prix apparaissent dès qu'il répond, sans rouvrir la boutique.
     unawaited(context.read<PurchaseService>().reloadIfNeeded());
@@ -89,7 +111,7 @@ class _ShopScreenState extends State<ShopScreen> {
                     // L'offre de bienvenue, en tête pendant ses 48 heures (rien sinon).
                     const WelcomeOfferBanner(),
                     ...kShopItems.map((item) {
-                    final purchasable = purchase.available && purchase.products.containsKey(item.productId);
+                    final purchasable = purchase.isReady(item);
                     final compareAtPrice = purchase.compareAtPriceFor(item);
                     return Container(
                       margin: const EdgeInsets.only(bottom: 10),

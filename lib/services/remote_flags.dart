@@ -33,21 +33,65 @@ abstract final class RemoteFlags {
   };
 }
 
-void _apply(FirebaseRemoteConfig rc, WelcomeOffer offer) {
+/// Intervalle minimal entre deux lectures auprès de Firebase : au lancement
+/// et à chaque retour au premier plan (en deçà, Firebase répond depuis sa
+/// copie locale, sans réseau). Un interrupteur coupé s'éteint ainsi en une
+/// heure environ chez un joueur qui rouvre le jeu.
+const kRemoteFlagsFetchInterval = Duration(hours: 1);
+
+/// Source des valeurs (Firebase Remote Config ; un faux dans les tests).
+abstract class RemoteFlagSource {
+  Future<void> configure(Duration minimumFetchInterval);
+  Future<void> setDefaults(Map<String, dynamic> defaults);
+  Future<void> fetchAndActivate();
+  bool getBool(String key);
+  int getInt(String key);
+}
+
+class _FirebaseFlagSource implements RemoteFlagSource {
+  FirebaseRemoteConfig get _rc => FirebaseRemoteConfig.instance;
+  @override
+  Future<void> configure(Duration minimumFetchInterval) => _rc.setConfigSettings(
+      RemoteConfigSettings(fetchTimeout: const Duration(seconds: 10), minimumFetchInterval: minimumFetchInterval));
+  @override
+  Future<void> setDefaults(Map<String, dynamic> defaults) => _rc.setDefaults(defaults);
+  @override
+  Future<void> fetchAndActivate() => _rc.fetchAndActivate();
+  @override
+  bool getBool(String key) => _rc.getBool(key);
+  @override
+  int getInt(String key) => _rc.getInt(key);
+}
+
+void _apply(RemoteFlagSource rc, WelcomeOffer offer) {
   // Le moment d'abord : l'offre ne s'allume jamais avec un ancien réglage.
   offer.afterZones = rc.getInt(RemoteFlags.welcomeOfferAfterZones);
   offer.enabled = rc.getBool(RemoteFlags.welcomeOffer);
 }
 
+bool _flagsStarted = false;
+Future<void>? _flagsRunning;
+
 /// Lit les interrupteurs et les applique à [offer]. À appeler une fois
 /// Firebase prêt, sans attendre : jamais bloquant, jamais d'erreur vers le jeu.
-Future<void> loadRemoteFlags(WelcomeOffer offer) async {
+/// Une seule lecture à la fois. Éteindre ou allumer pendant qu'une fenêtre
+/// est ouverte ou qu'un achat est en cours ne touche ni la livraison ni la
+/// restauration (elles ne lisent pas l'interrupteur).
+Future<void> loadRemoteFlags(WelcomeOffer offer, {RemoteFlagSource? source}) {
+  _flagsStarted = true;
+  return _flagsRunning ??= _load(offer, source ?? _FirebaseFlagSource()).whenComplete(() => _flagsRunning = null);
+}
+
+/// Relecture au retour au premier plan : seulement une fois la première
+/// lecture lancée (Firebase prêt, pas de version interne).
+Future<void> refreshRemoteFlags(WelcomeOffer offer, {RemoteFlagSource? source}) async {
+  if (!_flagsStarted) return;
+  await loadRemoteFlags(offer, source: source);
+}
+
+Future<void> _load(WelcomeOffer offer, RemoteFlagSource rc) async {
   try {
-    final rc = FirebaseRemoteConfig.instance;
-    await rc.setConfigSettings(RemoteConfigSettings(
-      fetchTimeout: const Duration(seconds: 10),
-      minimumFetchInterval: const Duration(hours: 12),
-    ));
+    await rc.configure(kRemoteFlagsFetchInterval);
     await rc.setDefaults(RemoteFlags.defaults);
     // D'abord les valeurs déjà reçues à un lancement précédent, puis les
     // nouvelles si le réseau répond.

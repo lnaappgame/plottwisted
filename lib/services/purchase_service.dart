@@ -2,7 +2,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart'
     show Listenable, TargetPlatform, ValueNotifier, debugPrint, defaultTargetPlatform, kIsWeb, visibleForTesting;
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:in_app_purchase_android/billing_client_wrappers.dart' show BillingResponse, PurchaseStateWrapper;
+import 'package:in_app_purchase_android/billing_client_wrappers.dart'
+    show BillingResponse, BillingResultWrapper, PurchaseStateWrapper;
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/shop_item.dart';
@@ -51,6 +52,10 @@ class PurchaseService {
   Listenable get changes => _changes;
   final ValueNotifier<int> _changes = ValueNotifier(0);
 
+  /// Horloge du service (remplacée dans les tests).
+  @visibleForTesting
+  DateTime Function() clock = DateTime.now;
+
   bool _started = false; // flux d'achats branché, mémoire des achats relue
   Future<void>? _loading;
   bool _launchRestoreDone = false;
@@ -81,7 +86,7 @@ class PurchaseService {
   /// Réessaie aussi les consommations Android en échec.
   Future<void> reloadIfNeeded() async {
     if (!_started) return;
-    if (!available || products.isEmpty) {
+    if (!available || products.isEmpty || _restoreAtLaunchPending || _missingProductsDue) {
       final load = _loading ??= _load();
       _changes.value++;
       try {
@@ -94,7 +99,20 @@ class PurchaseService {
     await retryFailedConsumptions();
   }
 
+  bool get _restoreAtLaunchPending => !_launchRestoreDone && defaultTargetPlatform == TargetPlatform.android;
+
+  // Un produit du jeu manque dans une réponse non vide (créé plus tard côté
+  // store, réponse partielle) : redemandé, au plus toutes les 10 minutes.
+  DateTime? _lastProductQuery;
+  static const _missingProductsRetry = Duration(minutes: 10);
+  bool get _missingProductsDue =>
+      available &&
+      products.isNotEmpty &&
+      kAllShopItems.any((i) => !products.containsKey(i.storeId)) &&
+      (_lastProductQuery == null || clock().difference(_lastProductQuery!) >= _missingProductsRetry);
+
   Future<void> _load() async {
+    final queryProducts = !available || products.isEmpty || _missingProductsDue;
     try {
       available = await storeIsAvailable();
     } catch (e) {
@@ -106,6 +124,8 @@ class PurchaseService {
       return;
     }
     try {
+      if (!queryProducts) throw const _NoQuery();
+      _lastProductQuery = clock();
       final response = await queryStoreProducts(kAllShopItems.map((i) => i.storeId).toSet());
       // Réponse vide ou en erreur : les prix déjà connus restent, et le
       // prochain essai redemande.
@@ -117,6 +137,8 @@ class PurchaseService {
       lastError = response.notFoundIDs.isNotEmpty || products.isEmpty
           ? 'Produits non configurés côté store (voir README).'
           : null;
+    } on _NoQuery {
+      // Prix déjà connus : seule la restauration reste à faire.
     } catch (e) {
       debugPrint('Boutique : $e');
     }
@@ -127,7 +149,8 @@ class PurchaseService {
     // de 3 jours. Elle consomme aussi un consommable resté en suspens (voir
     // handlePurchaseUpdates). Une fois par lancement, dès que le store
     // répond. L'iPhone ne change pas : StoreKit renvoie de lui-même les
-    // transactions non terminées.
+    // transactions non terminées. (Et il ne rend JAMAIS l'offre de bienvenue,
+    // consommable chez Apple : voir ShopItem.oneTime.)
     if (!_launchRestoreDone && defaultTargetPlatform == TargetPlatform.android) {
       try {
         await restoreStorePurchases();
@@ -166,15 +189,23 @@ class PurchaseService {
   /// séparateur) : formaté selon la langue du jeu, il donnait « 12,96 $ » à
   /// côté de « $8.99 » quand le compte du joueur est américain.
   String? compareAtPriceFor(ShopItem item) {
-    if (item.compareAtProductIds.isEmpty || !products.containsKey(item.productId)) return null;
-    final parts = [for (final id in item.compareAtProductIds) products[id]];
+    if (item.compareAtProductIds.isEmpty || !products.containsKey(item.storeId)) return null;
+    final parts = [for (final id in item.compareAtProductIds) products[_storeIdOf(id)]];
     if (parts.any((p) => p == null)) return null;
     final currency = parts.first!.currencyCode;
-    if (parts.any((p) => p!.currencyCode != currency) || products[item.productId]!.currencyCode != currency) {
+    if (parts.any((p) => p!.currencyCode != currency) || products[item.storeId]!.currencyCode != currency) {
       return null;
     }
     final total = parts.fold<double>(0, (sum, p) => sum + p!.rawPrice);
-    return formatLikeStorePrice(products[item.productId]!.price, total);
+    return formatLikeStorePrice(products[item.storeId]!.price, total);
+  }
+
+  /// Identifiant de la plateforme de l'article d'identifiant Google [productId].
+  static String _storeIdOf(String productId) {
+    for (final i in kAllShopItems) {
+      if (i.productId == productId) return i.storeId;
+    }
+    return productId;
   }
 
   /// Prix de [count] fois l'article [item], écrit comme les prix du store
@@ -238,8 +269,16 @@ class PurchaseService {
   }
 
   /// Acquitte [purchase] auprès du store. Remplacé par un faux dans les tests.
+  /// Sur Android, le plugin répond par un code sans lever d'erreur quand
+  /// Google refuse l'acquittement : on le lit (la valeur de la réponse est
+  /// celle de la plateforme, même si la façade la déclare `void`) et on lève.
   @visibleForTesting
-  Future<void> completePurchase(PurchaseDetails purchase) => _iap.completePurchase(purchase);
+  Future<void> completePurchase(PurchaseDetails purchase) async {
+    final Object? result = await (_iap.completePurchase(purchase) as Future<Object?>);
+    if (result is BillingResultWrapper && result.responseCode != BillingResponse.ok) {
+      throw StateError('acquittement refusé (${result.responseCode})');
+    }
+  }
 
   /// Android : consomme [purchase] ; il pourra être racheté et ne reviendra
   /// plus, même après une réinstallation (la consommation vaut acquittement).
@@ -260,18 +299,25 @@ class PurchaseService {
   // livré et noté, attend chez Google d'être consommé.
   bool _consumptionRetryDue = false;
 
-  /// Android : réessaie les consommations qui ont échoué (retour au premier
+  // Android : un acquittement a échoué depuis la dernière restauration. Livré
+  // et noté, l'achat attend chez Google ; Google rembourse au bout de 3 jours.
+  bool _acknowledgeRetryDue = false;
+
+  /// Android : réessaie les consommations et les acquittements qui ont échoué (retour au premier
   /// plan, ouverture de la boutique : voir [reloadIfNeeded]). La
   /// restauration renvoie ces achats dans le flux ; déjà livrés et
   /// notés, ils y sont seulement consommés, jamais relivrés. Le lancement
   /// suivant les réessaie de toute façon (restauration de [init]).
   Future<void> retryFailedConsumptions() async {
-    if (!_consumptionRetryDue || !available) return;
+    if (!(_consumptionRetryDue || _acknowledgeRetryDue) || !available) return;
+    final consume = _consumptionRetryDue, acknowledge = _acknowledgeRetryDue;
     _consumptionRetryDue = false;
+    _acknowledgeRetryDue = false;
     try {
       await restoreStorePurchases();
     } catch (e) {
-      _consumptionRetryDue = true;
+      _consumptionRetryDue = consume;
+      _acknowledgeRetryDue = acknowledge;
       debugPrint('Boutique : $e');
     }
   }
@@ -308,6 +354,13 @@ class PurchaseService {
           item = candidate;
           break;
         }
+      }
+      // Article inconnu de cette version (acheté sur un autre appareil plus
+      // récent) : ni livré, ni mémorisé, ni acquitté, ni terminé. Il reste en
+      // attente chez le store pour la version qui saura le livrer.
+      if (item == null) {
+        debugPrint('Boutique : article inconnu ignoré (${purchase.productID})');
+        continue;
       }
       final restaure = purchase.status == PurchaseStatus.restored;
       final android = purchase is GooglePlayPurchaseDetails;
@@ -358,8 +411,21 @@ class PurchaseService {
         continue;
       }
       if (purchase.pendingCompletePurchase) {
-        await completePurchase(purchase);
+        try {
+          await completePurchase(purchase);
+        } catch (e) {
+          // Livré et noté : jamais relivré. Android : l'acquittement est
+          // retenté au retour au premier plan (restauration, voir
+          // [retryFailedConsumptions]) ; iPhone : la transaction revient au
+          // lancement suivant.
+          if (android) _acknowledgeRetryDue = true;
+          debugPrint('Boutique : $e');
+        }
       }
     }
   }
+}
+
+class _NoQuery implements Exception {
+  const _NoQuery();
 }

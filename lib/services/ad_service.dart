@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show ValueNotifier, kIsWeb, defaultTargetPlatform, TargetPlatform, debugPrint;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import '../models/shop_item.dart';
 import 'ad_click_guard.dart';
 import 'analytics_service.dart';
 import 'consent_flow.dart';
@@ -73,7 +74,23 @@ class AdService {
   bool isAdFree = false; // achat "retrait des pubs" (définitif)
   DateTime? adFreeUntil; // retrait temporaire (ex. pack "30 jokers + no ads 24h")
 
-  bool get isCurrentlyAdFree => isAdFree || (adFreeUntil != null && DateTime.now().isBefore(adFreeUntil!));
+  /// La plus longue durée de « sans pub » temporaire que le jeu vende (les 7
+  /// jours de l'offre de bienvenue), plus un jour de tolérance : la date est
+  /// sauvée en heure locale sans fuseau (voyage, heure d'été).
+  static final Duration maxTemporaryAdFree = Duration(
+      hours: kAllShopItems.map((i) => i.removeAdsForHours).fold(0, (a, b) => a > b ? a : b) + 24);
+
+  /// Sans pub : définitif, ou temporaire et encore valable. Une date de fin
+  /// plus lointaine que tout ce qui se vend (horloge du téléphone reculée)
+  /// ne compte pas ; elle n'est pas effacée, et revient valable si l'horloge
+  /// est remise à l'heure.
+  bool get isCurrentlyAdFree {
+    if (isAdFree) return true;
+    final until = adFreeUntil;
+    if (until == null) return false;
+    final left = until.difference(DateTime.now());
+    return left > Duration.zero && left <= maxTemporaryAdFree;
+  }
 
   InterstitialAd? _interstitialAd;
   RewardedAd? _rewardedAd;

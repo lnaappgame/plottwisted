@@ -111,11 +111,32 @@ class WelcomeOffer extends ChangeNotifier {
     _changed();
   }
 
-  /// Le pack est à ce joueur : l'offre ne se montre plus.
-  void markOwned() {
-    if (owned) return;
+  /// Le pack est à ce joueur : l'offre ne se montre plus. [thanks] : c'est un
+  /// achat qui vient d'être livré (jamais une restauration), le jeu doit dire
+  /// merci une fois (voir [takeThanks]).
+  void markOwned({bool thanks = true}) {
+    if (thanks) thanksDue = true;
+    if (owned) {
+      if (thanks) notifyListeners();
+      return;
+    }
     owned = true;
     _changed();
+  }
+
+  /// Un remerciement attend d'être dit (pas sauvegardé : il ne survit pas à
+  /// la fermeture du jeu). Dit par la fenêtre ou la Boutique si l'une d'elles
+  /// est ouverte ([thanksWatchers]), sinon par le jeu (WelcomeThanksHost).
+  bool thanksDue = false;
+
+  /// Nombre d'écrans ouverts qui disent le merci eux-mêmes.
+  int thanksWatchers = 0;
+
+  /// Prend le remerciement : vrai une seule fois par achat livré.
+  bool takeThanks() {
+    if (!thanksDue) return false;
+    thanksDue = false;
+    return true;
   }
 
   void _changed() {
@@ -130,9 +151,10 @@ class WelcomeOffer extends ChangeNotifier {
       };
 
   void applyJson(Map<String, dynamic> j) {
-    final at = (j['shownAt'] as num?)?.toInt();
-    shownAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at, isUtc: true);
+    // « Acheté » d'abord : un `shownAt` abîmé ne doit jamais le faire perdre.
     owned = j['owned'] == true;
+    final at = j['shownAt'];
+    shownAt = at is num && at.isFinite ? DateTime.fromMillisecondsSinceEpoch(at.toInt(), isUtc: true) : null;
   }
 
   Future<void> flushSave() async {
@@ -155,12 +177,14 @@ class WelcomeOffer extends ChangeNotifier {
     }
   }
 
-  /// Le compte à rebours du bandeau : « 33 h 25 », ou « 12 min » sous l'heure.
-  /// Arrondi à la minute supérieure (jamais « 0 min » tant qu'il reste du temps).
-  static String countdown(Duration left) {
+  /// Le compte à rebours du bandeau : « 33 h 25 » (en anglais « 33h 25m »),
+  /// ou « 12 min » sous l'heure. Arrondi à la minute supérieure (jamais
+  /// « 0 min » tant qu'il reste du temps).
+  static String countdown(Duration left, {bool english = false}) {
     final minutes = (left.inSeconds + 59) ~/ 60;
     final h = minutes ~/ 60, m = minutes % 60;
     if (h == 0) return '$m min';
-    return '$h h ${m.toString().padLeft(2, '0')}';
+    final mm = m.toString().padLeft(2, '0');
+    return english ? '${h}h ${mm}m' : '$h h $mm';
   }
 }
