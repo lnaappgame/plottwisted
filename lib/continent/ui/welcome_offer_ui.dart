@@ -32,10 +32,20 @@ int get _days => kWelcomePack.removeAdsForHours ~/ 24; // 7
 /// « RÉVÉLER » (libellé des boutons du jeu) -> « Révéler ».
 String _capitalized(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1).toLowerCase();
 
-String _contents(BuildContext context) => tr(
-    context,
-    '$_mixed jokers · $_red jokers rouges · $_days jours sans pub plein écran',
-    '$_mixed jokers · $_red red jokers · $_days days without full-screen ads');
+/// Le joueur a déjà retiré les pubs pour toujours (achat « Retirer les pubs » ou pack « sans pub ») : l'offre ne lui
+/// promet pas « 7 jours sans pub », qu'il a déjà (décision de PT prime du 22/12).
+bool _adFreeForever(BuildContext context) {
+  try {
+    return context.read<GameState?>()?.adService.isAdFree ?? false;
+  } catch (_) {
+    return false;
+  }
+}
+
+String _contents(BuildContext context) => _adFreeForever(context)
+    ? tr(context, '$_mixed jokers · $_red jokers rouges', '$_mixed jokers · $_red red jokers')
+    : tr(context, '$_mixed jokers · $_red jokers rouges · $_days jours sans pub plein écran',
+        '$_mixed jokers · $_red red jokers · $_days days without full-screen ads');
 
 /// La phrase d'accroche de la fenêtre. « Tes premières zones sont conquises »
 /// est la phrase du réglage embarqué (validée par Damien le 20/12/2026, comme
@@ -92,10 +102,13 @@ Future<void> maybeShowWelcomeOffer(BuildContext context, {required bool regionCe
 /// titre et phrase. Le même partout : fenêtre, Boutique, carte.
 (String, String) welcomeThanksText(BuildContext context) => (
       kWelcomePack.labelFor(isEn(context) ? 'en' : 'fr'),
-      tr(
-          context,
-          '$_mixed jokers, $_red jokers rouges et $_days jours sans pub plein écran : c\'est à toi. Merci !',
-          '$_mixed jokers, $_red red jokers and $_days days without full-screen ads: all yours. Thank you!'),
+      _adFreeForever(context)
+          ? tr(context, '$_mixed jokers et $_red jokers rouges : c\'est à toi. Merci !',
+              '$_mixed jokers and $_red red jokers: all yours. Thank you!')
+          : tr(
+              context,
+              '$_mixed jokers, $_red jokers rouges et $_days jours sans pub plein écran : c\'est à toi. Merci !',
+              '$_mixed jokers, $_red red jokers and $_days days without full-screen ads: all yours. Thank you!'),
     );
 
 /// Dit le merci sur [context] (un contexte sous un ScaffoldMessenger). Si le
@@ -293,13 +306,14 @@ class _WelcomeOfferDialogState extends State<WelcomeOfferDialog> {
                           title: tr(context, '$_red jokers rouges', '$_red red jokers'),
                           sub: tr(context, 'Chacun débloque un nom orange', 'Each one unlocks an orange name'),
                         ),
-                        _OfferLine(
-                          icon: '🚫',
-                          title:
-                              tr(context, '$_days jours sans pub plein écran', '$_days days without full-screen ads'),
-                          sub: tr(context, 'Les vidéos à bonus restent là si tu en veux',
-                              'Bonus videos stay available if you want them'),
-                        ),
+                        if (!_adFreeForever(context))
+                          _OfferLine(
+                            icon: '🚫',
+                            title: tr(
+                                context, '$_days jours sans pub plein écran', '$_days days without full-screen ads'),
+                            sub: tr(context, 'Les vidéos à bonus restent là si tu en veux',
+                                'Bonus videos stay available if you want them'),
+                          ),
                         const SizedBox(height: 4),
                         SizedBox(
                           height: 52,

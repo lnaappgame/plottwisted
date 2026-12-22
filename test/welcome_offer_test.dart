@@ -476,14 +476,16 @@ void main() {
         required PurchaseService store,
         String lang = 'fr',
         required Widget home,
-        MapProgress? progress}) {
+        MapProgress? progress,
+        bool adFreeForever = false}) {
       final save = SaveService();
       final settings = AppSettings(saveService: save);
       return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: settings),
           ChangeNotifierProvider(
-              create: (_) => GameState(adService: NoAdService(), saveService: save, settings: settings)),
+              create: (_) => GameState(
+                  adService: NoAdService()..isAdFree = adFreeForever, saveService: save, settings: settings)),
           ChangeNotifierProvider.value(value: offer),
           Provider<PurchaseService>.value(value: store),
           ChangeNotifierProvider<MapProgress>.value(value: progress ??= _withZones(3)),
@@ -520,6 +522,24 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5)); // sauvegardes différées, bandeau d'information
     }
+
+    // Décision de PT prime du 22/12 : un joueur déjà sans pub pour toujours ne se voit pas promettre 7 jours sans pub.
+    testWidgets('joueur déjà sans pub pour toujours : ni la ligne « 7 jours sans pub », ni dans le merci', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(412, 892));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final offer = WelcomeOffer(enabled: true);
+      final store = _FakeStore()..ready();
+      await tester.pumpWidget(app(offer: offer, store: store, home: opener(), adFreeForever: true));
+      await open(tester);
+      expect(find.byType(WelcomeOfferDialog), findsOneWidget);
+      expect(find.text('30 jokers'), findsOneWidget);
+      expect(find.text('3 jokers rouges'), findsOneWidget);
+      expect(find.text('7 jours sans pub plein écran'), findsNothing);
+      expect(find.text('Les vidéos à bonus restent là si tu en veux'), findsNothing);
+      final context = tester.element(find.byType(WelcomeOfferDialog));
+      expect(welcomeThanksText(context).$2, "30 jokers et 3 jokers rouges : c'est à toi. Merci !");
+      await tearDownApp(tester);
+    });
 
     testWidgets('fenêtre : textes validés, prix du store, « Plus tard » la ferme pour de bon', (tester) async {
       await tester.binding.setSurfaceSize(const Size(412, 892));
