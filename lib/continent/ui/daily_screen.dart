@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -81,7 +82,7 @@ class DailyScreen extends StatefulWidget {
   State<DailyScreen> createState() => _DailyScreenState();
 }
 
-class _DailyScreenState extends State<DailyScreen> {
+class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
   late int _day;
   late DailyQcm _qcm;
   final Set<int> _struck = {};
@@ -91,12 +92,36 @@ class _DailyScreenState extends State<DailyScreen> {
   bool _reminderDone = false;
   final Set<int> _shownLogged = {};
 
+  /// Le mot d'explication quand l'écran change de jour tout seul (minuit passé, horloge reculée).
+  String? _notice;
+  Timer? _ticker;
+
   DailyRiddleState get _daily => context.read<DailyRiddleState>();
 
   @override
   void initState() {
     super.initState();
     _setDay(widget.startDay ?? context.read<DailyRiddleState>().today);
+    // L'écran se remet à l'heure : au retour au premier plan et chaque minute (le compte à rebours aussi).
+    WidgetsBinding.instance.addObserver(this);
+    _ticker = Timer.periodic(const Duration(minutes: 1), (_) => _tick());
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _tick();
+  }
+
+  void _tick() {
+    if (!mounted) return;
+    if (!_syncDay()) setState(() {});
   }
 
   void _setDay(int day) {
@@ -104,7 +129,35 @@ class _DailyScreenState extends State<DailyScreen> {
     _qcm = DailyQcm.forDay(day);
     _struck.clear();
     _result = null;
+    _notice = null;
     WidgetsBinding.instance.addPostFrameCallback((_) => _logShown());
+  }
+
+  /// Le jour affiché ne peut plus rien rapporter : le futur (horloge reculée), ou un jour passé qui n'est ni le
+  /// rattrapage d'hier ni une récompense que le joueur est en train de lire.
+  bool _dayIsStale(DailyRiddleState daily) {
+    final today = daily.today;
+    if (_day == today) return false;
+    if (_day > today) return true;
+    if (_result != null) return false;
+    return !(daily.catchUpDay == _day && !daily.streak.isSolved(_day));
+  }
+
+  /// Minuit est passé (ou l'horloge a bougé) : l'écran passe à l'énigme d'aujourd'hui, avec un mot d'explication.
+  /// Vrai si le jour a changé.
+  bool _syncDay() {
+    final daily = _daily;
+    if (!_dayIsStale(daily)) return false;
+    final en = isEn(context);
+    final past = _day < daily.today;
+    setState(() {
+      _setDay(daily.today);
+      // Horloge reculée (jour affiché dans le futur) : on revient sans dire « minuit » à tort.
+      if (past) {
+        _notice = en ? "It's past midnight: here's today's riddle." : "Minuit est passé : voici l'énigme d'aujourd'hui.";
+      }
+    });
+    return true;
   }
 
   void _logShown() {
@@ -119,6 +172,8 @@ class _DailyScreenState extends State<DailyScreen> {
 
   Future<void> _tap(int i) async {
     if (_busy || _struck.contains(i)) return;
+    // Minuit est passé écran ouvert : l'énigme affichée ne rapporte plus rien, on passe à celle d'aujourd'hui.
+    if (_syncDay()) return;
     if (i != _qcm.answer) {
       setState(() => _struck.add(i));
       return;
@@ -127,7 +182,12 @@ class _DailyScreenState extends State<DailyScreen> {
     try {
       final daily = _daily;
       final r = await daily.solve(_day);
-      if (!mounted || r == null) return;
+      if (!mounted) return;
+      if (r == null) {
+        // Une bonne réponse ne reste jamais sans effet : le jour n'est plus jouable, on le dit.
+        if (!_syncDay()) setState(() {});
+        return;
+      }
       final game = context.read<GameState>();
       final kinds = dailyJokerKinds(_day, r);
       game.grantJokers(
@@ -222,12 +282,16 @@ class _DailyScreenState extends State<DailyScreen> {
                     ),
                     const SizedBox(height: 10),
                     _WeekRow(today: today, playing: _day, daily: daily),
+                    if (_notice != null) ...[
+                      const SizedBox(height: 10),
+                      QcmInfoBox(key: const ValueKey('dailyNotice'), icon: '🕛', text: _notice!),
+                    ],
                     if (catchUp != null && _day == today) ...[
                       const SizedBox(height: 10),
                       _CatchUpCard(onTap: () => setState(() => _setDay(catchUp))),
                     ],
                     // Seulement tant qu'elle reste à trouver : une fois rattrapée, l'encadré n'a plus rien à demander.
-                    if (_day != today && !solved) ...[
+                    if (_day != today && !solved && _day == catchUp) ...[
                       const SizedBox(height: 10),
                       QcmInfoBox(
                           icon: '↩',
