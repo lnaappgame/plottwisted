@@ -441,7 +441,8 @@ Future<List<String>> _scanCoach(WidgetTester tester) async {
     await tester.tapAt(Offset(size.width / 2, 12)); // bulle suivante
     await tester.pump();
   }
-  expect(shown, 4);
+  // Trois bulles avec le bandeau de l'énigme du jour ; ce banc n'en a pas (pas d'état fourni) : deux.
+  expect(shown, 2);
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 1)); // sauvegarde différée
   h.progress.dispose();
