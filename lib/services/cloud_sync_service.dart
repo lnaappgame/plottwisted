@@ -1,7 +1,10 @@
+import 'dart:async' show unawaited;
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform, protected, visibleForTesting;
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, defaultTargetPlatform, TargetPlatform, protected, visibleForTesting;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'account_deletion.dart';
 import 'cloud_backup_codec.dart';
@@ -135,9 +138,31 @@ class CloudSyncService {
     if (!_supported || _deletingAccount || _restoring) return false;
     try {
       return await sendBackupDocument(encodeBackupForFirestore(allLocalData));
-    } catch (_) {
+    } catch (e, stack) {
+      reportFailure('backup', e, stack);
       return false;
     }
+  }
+
+  /// Un échec de la copie de secours ne reste plus muet : erreur non fatale dans Crashlytics (hors consentement,
+  /// comme les plantages : intérêt légitime). Jamais de donnée de la partie ni d'identifiant : le type de l'erreur,
+  /// son code Firebase et son message, dont toute suite de 20 caractères ou plus (identifiant de compte, chemin
+  /// `backups/<uid>`) est masquée. Décision de PT prime du 22/12 : c'est ce silence qui a caché, depuis octobre, que
+  /// Firestore refusait la copie (aucune copie n'avait de partie en cours).
+  @protected
+  @visibleForTesting
+  void reportFailure(String stage, Object error, StackTrace stack) {
+    final code = error is FirebaseException ? error.code : '';
+    final raw = error is FirebaseException ? (error.message ?? '') : '$error';
+    var message = raw.replaceAll(RegExp(r'[A-Za-z0-9_\-]{20,}'), '<id>');
+    if (message.length > 200) message = '${message.substring(0, 200)}…';
+    debugPrint('Copie de secours en erreur ($stage, ${error.runtimeType} $code) : $message');
+    try {
+      unawaited(FirebaseCrashlytics.instance
+          .recordError(StateError('copie de secours $stage : ${error.runtimeType} $code : $message'), stack,
+              reason: 'copie de secours en ligne en erreur', fatal: false)
+          .catchError((Object _) {}));
+    } catch (_) {}
   }
 
   /// L'écriture Firestore seule, à part pour les tests : [document] est déjà
@@ -164,7 +189,8 @@ class CloudSyncService {
     try {
       final document = await fetchBackupDocument();
       return document == null ? null : decodeBackupFromFirestore(document);
-    } catch (_) {
+    } catch (e, stack) {
+      reportFailure('restore', e, stack);
       return null;
     }
   }
