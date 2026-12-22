@@ -830,9 +830,12 @@ class GameState extends ChangeNotifier implements TitleGrid {
     enterWorld(chosen);
   }
 
-  /// Efface toute la progression (monde, niveau, jokers, paliers) pour
-  /// repartir de zéro — action destructive déclenchée depuis les paramètres,
-  /// après double confirmation côté UI.
+  /// Efface la progression (monde, niveau, paliers) pour repartir de zéro —
+  /// action destructive déclenchée depuis les paramètres, après double
+  /// confirmation côté UI. Le stock de jokers est GARDÉ (décision de PT prime
+  /// du 22/12) : il peut venir d'un achat (packs, offre de bienvenue, qui ne
+  /// se rachète pas), et une remise à zéro ne doit jamais effacer un achat.
+  /// Le « sans pub » (adService) et l'offre achetée ne sont pas touchés ici.
   Future<void> resetProgress() async {
     _saveDebounce?.cancel();
     _v1Nav = null;
@@ -840,14 +843,6 @@ class GameState extends ChangeNotifier implements TitleGrid {
     worldIndex = 0;
     remainingLevels = [];
     currentLevelNumber = 1;
-    revealCount = 0;
-    eliminateCount = 0;
-    actorCount = 0;
-    characterCount = 0;
-    hintCount = 0;
-    revealWordCount = 0;
-    redJokerCount = 0;
-    skipJokerCount = 0;
     minorMilestoneCount = 0;
     majorMilestoneCount = 0;
     colorsSeen

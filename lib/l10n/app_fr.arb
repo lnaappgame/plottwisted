@@ -43,7 +43,7 @@
   "settingsUnderstood": "COMPRIS",
   "settingsNoPrivacyNeeded": "Rien à configurer pour votre région.",
   "settingsResetConfirm1Title": "⚠️ Réinitialiser la sauvegarde ?",
-  "settingsResetConfirm1Body": "Toute ta progression (mondes, niveaux, jokers) sera perdue.",
+  "settingsResetConfirm1Body": "Toute ta progression (mondes, niveaux, carte) sera perdue. Tes jokers et tes achats sont gardés.",
   "settingsResetConfirm1Cta": "Continuer",
   "settingsCancel": "Annuler",
   "settingsResetConfirm2Title": "⚠️ Es-tu bien sûr(e) ?",

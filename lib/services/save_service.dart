@@ -89,6 +89,33 @@ class SaveService {
     };
   }
 
+  /// Les stocks de jokers de la partie (`save`), tels qu'ils sont sauvegardés.
+  static const jokerStockKeys = [
+    'revealCount',
+    'eliminateCount',
+    'actorCount',
+    'characterCount',
+    'hintCount',
+    'revealWordCount',
+    'redJokerCount',
+    'skipJokerCount',
+  ];
+
+  /// La partie restaurée [remote], avec pour chaque joker le plus grand des deux stocks (ce téléphone [local] ou la
+  /// copie). Décision de PT prime du 22/12 : la restauration remplace la partie de ce téléphone sans confirmation, et
+  /// des jokers achetés ici (packs, offre de bienvenue, qui ne se rachète pas) ne doivent pas disparaître. Tout le
+  /// reste vient de la copie.
+  static Map<String, dynamic> mergeJokerStocks(Map<String, dynamic>? local, Map<dynamic, dynamic> remote) {
+    final out = <String, dynamic>{for (final e in remote.entries) '${e.key}': e.value};
+    if (local == null) return out;
+    for (final k in jokerStockKeys) {
+      final here = local[k];
+      final there = out[k];
+      if (here is int && (there is! int || here > there)) out[k] = here;
+    }
+    return out;
+  }
+
   Future<Map<String, dynamic>> readAllForBackup() async {
     final result = <String, dynamic>{};
     for (final entry in _toutesLesCles.entries) {
@@ -104,6 +131,10 @@ class SaveService {
       if (entry.key == 'offer') {
         final local = await _read(entry.value);
         if (data is Map || local != null) await _write(entry.value, mergeWelcomeOffer(local, data));
+        continue;
+      }
+      if (entry.key == 'save' && data is Map) {
+        await _write(entry.value, mergeJokerStocks(await _read(entry.value), data));
         continue;
       }
       if (data is Map) {

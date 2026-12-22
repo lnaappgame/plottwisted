@@ -39,7 +39,7 @@
   "settingsUnderstood": "GOT IT",
   "settingsNoPrivacyNeeded": "Nothing to configure for your region.",
   "settingsResetConfirm1Title": "⚠️ Reset save data?",
-  "settingsResetConfirm1Body": "All your progress (worlds, levels, jokers) will be lost.",
+  "settingsResetConfirm1Body": "All your progress (worlds, levels, map) will be lost. Your jokers and purchases are kept.",
   "settingsResetConfirm1Cta": "Continue",
   "settingsCancel": "Cancel",
   "settingsResetConfirm2Title": "⚠️ Are you sure?",
