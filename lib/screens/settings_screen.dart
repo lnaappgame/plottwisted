@@ -806,14 +806,14 @@ class _DailyReminderRow extends StatelessWidget {
       final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
       if (!granted) {
         blocked = true;
-        await daily.setReminder(on: false);
+        await daily.setReminder(on: false, byPlayer: false);
         messenger.showSnackBar(SnackBar(
             key: const ValueKey('settingsReminderBlocked'),
             duration: const Duration(seconds: 6),
             content: Text(dailyReminderBlockedMessage(loc))));
       }
     } else {
-      await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone);
+      await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone, advent: game.advent);
     }
     game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings', systemBlocked: blocked);
   }

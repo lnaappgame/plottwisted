@@ -9,6 +9,7 @@ import 'package:cine_devinette/continent/logic/daily_config.dart';
 import 'package:cine_devinette/continent/ui/daily_screen.dart';
 import 'package:cine_devinette/l10n/app_localizations.dart';
 import 'package:cine_devinette/screens/settings_screen.dart';
+import 'package:cine_devinette/services/advent_calendar.dart';
 import 'package:cine_devinette/services/analytics_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
 import 'package:cine_devinette/services/cloud_sync_service.dart';
@@ -34,7 +35,8 @@ class _Phone extends NotificationService {
   }
 
   @override
-  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false}) async {}
+  Future<void> disableDailyRiddleReminder(
+      {required String locale, bool defiFaitAujourdhui = false, AdventCalendar? advent}) async {}
 }
 
 class _Harness {

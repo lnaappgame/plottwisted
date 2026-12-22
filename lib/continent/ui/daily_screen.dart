@@ -227,7 +227,7 @@ class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
       final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
       if (!granted) {
         blocked = true;
-        await daily.setReminder(on: false);
+        await daily.setReminder(on: false, byPlayer: false);
         messenger.showSnackBar(SnackBar(
             key: const ValueKey('dailyReminderBlocked'),
             duration: const Duration(seconds: 6),

@@ -23,6 +23,10 @@ class DailyRiddleState extends ChangeNotifier {
   bool reminderOn = false;
   int reminderHour = kDailyReminderDefaultHour;
 
+  /// Le joueur a COUPÉ le rappel dans les Paramètres (après l'avoir allumé) : le rappel du Défi de 18 h ne revient
+  /// pas. Faux tant qu'il n'a jamais répondu, et après un « Non merci » (comportement d'avant).
+  bool reminderCut = false;
+
   /// Nombre d'énigmes du jour trouvées avant de proposer le rappel : jamais au premier lancement, après la 2e.
   static const int reminderOfferAfter = 2;
 
@@ -49,6 +53,7 @@ class DailyRiddleState extends ChangeNotifier {
     streak = DailyStreak.fromJson(data?['streak']);
     reminderAnswered = data?['reminderAnswered'] == true;
     reminderOn = data?['reminderOn'] == true;
+    reminderCut = data?['reminderCut'] == true;
     final h = data?['reminderHour'];
     reminderHour = h is int && h >= 0 && h <= 23 ? h : kDailyReminderDefaultHour;
     _loaded = true;
@@ -59,6 +64,7 @@ class DailyRiddleState extends ChangeNotifier {
         'streak': streak.toJson(),
         'reminderAnswered': reminderAnswered,
         'reminderOn': reminderOn,
+        'reminderCut': reminderCut,
         'reminderHour': reminderHour,
       };
 
@@ -77,15 +83,22 @@ class DailyRiddleState extends ChangeNotifier {
   Future<void> answerReminder({required bool accepted, int? hour}) async {
     reminderAnswered = true;
     reminderOn = accepted;
+    if (accepted) reminderCut = false;
     if (accepted && hour != null && hour >= 0 && hour <= 23) reminderHour = hour;
     notifyListeners();
     await _save();
   }
 
-  /// Le réglage : couper ou rallumer le rappel, changer son heure.
-  Future<void> setReminder({required bool on, int? hour}) async {
+  /// Le réglage : couper ou rallumer le rappel, changer son heure. [byPlayer] faux : le rappel est éteint parce que
+  /// le téléphone refuse les notifications (le joueur n'a rien coupé : le Défi de 18 h peut revenir).
+  Future<void> setReminder({required bool on, int? hour, bool byPlayer = true}) async {
     reminderAnswered = true;
     reminderOn = on;
+    if (on) {
+      reminderCut = false;
+    } else if (byPlayer) {
+      reminderCut = true;
+    }
     if (hour != null && hour >= 0 && hour <= 23) reminderHour = hour;
     notifyListeners();
     await _save();

@@ -38,6 +38,15 @@ class NotificationService {
 
   ({int hour, bool solvedToday, int streak})? get _daily => dailyRiddleReminder?.call();
 
+  /// Le joueur a coupé le rappel de l'énigme du jour dans les Paramètres : le Défi de 18 h ne revient pas (couper
+  /// veut dire couper). Faux tant qu'il n'a jamais répondu à la proposition (comportement d'avant : le Défi reste).
+  bool Function()? dailyRiddleReminderCut;
+
+  bool get _dailyCut => dailyRiddleReminderCut?.call() ?? false;
+
+  /// Plus grand numéro de case de l'Avent (id = 100 + jour) : de quoi les annuler toutes sans le calendrier.
+  static const int _adventMaxDay = 25;
+
   /// Rappels du calendrier de l'Avent : un par case, id = base + jour.
   static const int _idAventBase = 100;
 
@@ -87,38 +96,59 @@ class NotificationService {
     final granted = await requestPermission();
     if (!granted) return;
     remindersArmed = true;
-    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui);
-    await scheduleWeeklyEnigmeReminder(locale: locale);
-    await scheduleAdventReminders(advent.reminderTimes(), locale: locale);
+    await _scheduleAll(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui, advent: advent);
   }
 
-  /// Le rappel quotidien : celui de l'énigme du jour si le joueur l'a accepté, sinon celui du Défi.
-  Future<void> _scheduleDailyOrDefi({required String locale, required bool defiFaitAujourdhui}) => _serial(() async {
+  /// Tous les rappels quotidiens, d'un seul tenant (les poses passent l'une après l'autre).
+  ///
+  /// « Une par jour, pas plus » : avec le rappel de l'énigme du jour, ni le Défi de 18 h, ni l'énigme de la semaine,
+  /// ni les cases de l'Avent ne sont posés (ils sont annulés). Sans lui : le Défi de 18 h, sauf si le joueur a coupé le
+  /// rappel de l'énigme du jour dans les Paramètres (couper veut dire couper), puis la semaine et l'Avent comme
+  /// avant. Sans [advent] (appelant qui ne connaît pas le calendrier), la semaine et l'Avent ne sont pas touchés
+  /// quand le rappel est coupé.
+  Future<void> _scheduleAll({required String locale, required bool defiFaitAujourdhui, AdventCalendar? advent}) =>
+      _serial(() async {
         final daily = _daily;
-        if (daily == null) {
-          await _cancelDailyRiddle();
-          await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
-        } else {
+        if (daily != null) {
           await cancelReminder(_idDefiDuJour);
           await _scheduleDailyRiddle(daily, locale: locale);
+          await cancelReminder(_idEnigmeSemaine);
+          for (var d = 1; d <= _adventMaxDay; d++) {
+            await cancelReminder(_idAventBase + d);
+          }
+          return;
+        }
+        await _cancelDailyRiddle();
+        if (_dailyCut) {
+          await cancelReminder(_idDefiDuJour);
+        } else {
+          await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
+        }
+        if (advent != null) {
+          await scheduleWeeklyEnigmeReminder(locale: locale);
+          await scheduleAdventReminders(advent.reminderTimes(), locale: locale);
         }
       });
 
   /// Le joueur accepte le rappel de l'énigme du jour (ou le rallume dans les Réglages) : permission, puis rappel posé
-  /// à la place de celui du Défi. Faux si la permission est refusée (rien n'est posé).
+  /// à la place des autres rappels quotidiens. Faux si la permission est refusée (rien n'est posé).
   Future<bool> enableDailyRiddleReminder({required String locale}) async {
     await init();
     if (!await requestPermission()) return false;
     remindersArmed = true;
-    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: false);
+    await _scheduleAll(locale: locale, defiFaitAujourdhui: false);
     return true;
   }
 
-  /// Rappel de l'énigme du jour coupé (Réglages) : le rappel du Défi revient.
-  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false}) => _serial(() async {
-        await _cancelDailyRiddle();
-        if (remindersArmed) await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: defiFaitAujourdhui);
-      });
+  /// Rappel de l'énigme du jour coupé (Paramètres) : plus aucun rappel quotidien (le Défi de 18 h ne revient pas),
+  /// l'énigme de la semaine et l'Avent redeviennent ce qu'ils étaient.
+  Future<void> disableDailyRiddleReminder({required String locale, bool defiFaitAujourdhui = false, AdventCalendar? advent}) async {
+    if (!remindersArmed) {
+      await _serial(_cancelDailyRiddle);
+      return;
+    }
+    await _scheduleAll(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui, advent: advent);
+  }
 
   /// L'énigme du jour vient d'être trouvée (ou l'heure a changé) : les rappels sont reposés, à partir de demain si
   /// celle d'aujourd'hui est trouvée.
@@ -242,9 +272,7 @@ class NotificationService {
     for (final day in advents.keys) {
       await cancelReminder(_idAventBase + day);
     }
-    await _scheduleDailyOrDefi(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui);
-    await scheduleWeeklyEnigmeReminder(locale: locale);
-    await scheduleAdventReminders(advents, locale: locale);
+    await _scheduleAll(locale: locale, defiFaitAujourdhui: defiFaitAujourdhui, advent: advent);
   }
 
   /// Demande la permission d'envoyer des notifications (obligatoire à partir
@@ -386,8 +414,8 @@ class NotificationService {
   /// Le défi officiel du jour vient d'être terminé : le rappel de 18 h est
   /// reposé à partir de demain. Sans effet si les rappels ne sont pas armés.
   Future<void> reporterRappelDefi({required String locale}) async {
-    // Rappel de l'énigme du jour accepté : il n'y a plus de rappel du Défi à reporter.
-    if (!remindersArmed || _daily != null) return;
+    // Rappel de l'énigme du jour accepté (ou coupé par le joueur) : il n'y a plus de rappel du Défi à reporter.
+    if (!remindersArmed || _daily != null || _dailyCut) return;
     await cancelReminder(_idDefiDuJour);
     await scheduleDailyDefiReminder(locale: locale, sauterAujourdhui: true);
   }

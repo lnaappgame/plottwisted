@@ -188,6 +188,7 @@ Future<void> main() async {
   notificationService.dailyRiddleReminder = () => dailyRiddle.reminderOn
       ? (hour: dailyRiddle.reminderHour, solvedToday: dailyRiddle.solvedToday, streak: dailyRiddle.currentStreak)
       : null;
+  notificationService.dailyRiddleReminderCut = () => dailyRiddle.reminderCut;
   // Case du calendrier de l'Avent trouvée le jour même : son rappel de 18 h
   // n'a plus lieu d'être.
   gameState.advent.onSolvedOnTime = notificationService.cancelAdventReminder;
