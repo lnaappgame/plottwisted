@@ -830,14 +830,25 @@ class _DailyReminderRow extends StatelessWidget {
     final notifications = context.read<NotificationService?>();
     final game = context.read<GameState>();
     final defiDone = context.read<DefiState>().officielFaitAujourdhui;
+    final messenger = ScaffoldMessenger.of(context);
     await daily.setReminder(on: on, hour: hour);
-    game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings');
     final loc = en ? 'en' : 'fr';
+    var blocked = false;
     if (on) {
-      await notifications?.enableDailyRiddleReminder(locale: loc);
+      // Le téléphone refuse les notifications : l'interrupteur ne doit pas rester allumé pour rien.
+      final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
+      if (!granted) {
+        blocked = true;
+        await daily.setReminder(on: false, byPlayer: false);
+        messenger.showSnackBar(SnackBar(
+            key: const ValueKey('settingsReminderBlocked'),
+            duration: const Duration(seconds: 6),
+            content: Text(dailyReminderBlockedMessage(loc))));
+      }
     } else {
-      await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone);
+      await notifications?.disableDailyRiddleReminder(locale: loc, defiFaitAujourdhui: defiDone, advent: game.advent);
     }
+    game.analytics.logReminderOptin(accepted: on, hour: daily.reminderHour, place: 'settings', systemBlocked: blocked);
   }
 
   @override
@@ -845,13 +856,13 @@ class _DailyReminderRow extends StatelessWidget {
     final daily = context.watch<DailyRiddleState?>();
     if (daily == null || !daily.loaded) return const SizedBox.shrink();
     final en = Localizations.localeOf(context).languageCode == 'en';
-    String h(int x) => en ? (x == 12 ? '12 pm' : (x < 12 ? '$x am' : '${x - 12} pm')) : '$x h';
+    String h(int x) => en ? (x == 12 ? '12 PM' : (x < 12 ? '$x AM' : '${x - 12} PM')) : '$x h';
     return Column(
       key: const ValueKey('settingsDailyReminder'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SettingsRow(
-          label: en ? 'Daily riddle reminder' : "Rappel de l'énigme du jour",
+          label: en ? '🔔 Daily riddle reminder' : "🔔 Rappel de l'énigme du jour",
           colors: colors,
           value: daily.reminderOn,
           onChanged: (on) => _set(context, daily, on: on),

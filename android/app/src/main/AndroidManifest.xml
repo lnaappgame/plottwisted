@@ -2,6 +2,9 @@
     <!-- Rappels locaux (Défi du jour, L'énigme de la semaine) — obligatoire
          à partir d'Android 13 (API 33), demandée explicitement au runtime. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Remet les rappels en place après un redémarrage du téléphone (permission « normale » : aucune demande au
+         joueur) ; voir le récepteur ScheduledNotificationBootReceiver plus bas. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Mode Soirée : scan du QR code d'une soirée (mobile_scanner, qui la
          déclare aussi). Demandée seulement au toucher de « Scanner le QR
          code » ; facultative pour le Play Store : les appareils sans caméra
@@ -59,9 +62,18 @@
         <!-- Rappels planifiés (Défi du jour, énigme de la semaine) : depuis la
              v16, flutter_local_notifications ne déclare plus ce récepteur, et
              sans lui l'alarme se déclenche sans jamais afficher la notification.
-             Pas de récepteur de redémarrage : main.dart replanifie à chaque
-             ouverture. -->
+             Récepteur de redémarrage (README du plugin) : le téléphone redémarré, ou l'appli mise à jour, perd
+             ses alarmes ; sans lui, le rappel de l'énigme du jour (fait pour le joueur absent) ne revenait
+             qu'à la prochaine ouverture de l'appli. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

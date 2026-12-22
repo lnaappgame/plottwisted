@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -81,7 +82,7 @@ class DailyScreen extends StatefulWidget {
   State<DailyScreen> createState() => _DailyScreenState();
 }
 
-class _DailyScreenState extends State<DailyScreen> {
+class _DailyScreenState extends State<DailyScreen> with WidgetsBindingObserver {
   late int _day;
   late DailyQcm _qcm;
   final Set<int> _struck = {};
@@ -91,12 +92,36 @@ class _DailyScreenState extends State<DailyScreen> {
   bool _reminderDone = false;
   final Set<int> _shownLogged = {};
 
+  /// Le mot d'explication quand l'écran change de jour tout seul (minuit passé, horloge reculée).
+  String? _notice;
+  Timer? _ticker;
+
   DailyRiddleState get _daily => context.read<DailyRiddleState>();
 
   @override
   void initState() {
     super.initState();
     _setDay(widget.startDay ?? context.read<DailyRiddleState>().today);
+    // L'écran se remet à l'heure : au retour au premier plan et chaque minute (le compte à rebours aussi).
+    WidgetsBinding.instance.addObserver(this);
+    _ticker = Timer.periodic(const Duration(minutes: 1), (_) => _tick());
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _tick();
+  }
+
+  void _tick() {
+    if (!mounted) return;
+    if (!_syncDay()) setState(() {});
   }
 
   void _setDay(int day) {
@@ -104,7 +129,35 @@ class _DailyScreenState extends State<DailyScreen> {
     _qcm = DailyQcm.forDay(day);
     _struck.clear();
     _result = null;
+    _notice = null;
     WidgetsBinding.instance.addPostFrameCallback((_) => _logShown());
+  }
+
+  /// Le jour affiché ne peut plus rien rapporter : le futur (horloge reculée), ou un jour passé qui n'est ni le
+  /// rattrapage d'hier ni une récompense que le joueur est en train de lire.
+  bool _dayIsStale(DailyRiddleState daily) {
+    final today = daily.today;
+    if (_day == today) return false;
+    if (_day > today) return true;
+    if (_result != null) return false;
+    return !(daily.catchUpDay == _day && !daily.streak.isSolved(_day));
+  }
+
+  /// Minuit est passé (ou l'horloge a bougé) : l'écran passe à l'énigme d'aujourd'hui, avec un mot d'explication.
+  /// Vrai si le jour a changé.
+  bool _syncDay() {
+    final daily = _daily;
+    if (!_dayIsStale(daily)) return false;
+    final en = isEn(context);
+    final past = _day < daily.today;
+    setState(() {
+      _setDay(daily.today);
+      // Horloge reculée (jour affiché dans le futur) : on revient sans dire « minuit » à tort.
+      if (past) {
+        _notice = en ? "It's past midnight: here's today's riddle." : "Minuit est passé : voici l'énigme d'aujourd'hui.";
+      }
+    });
+    return true;
   }
 
   void _logShown() {
@@ -119,17 +172,36 @@ class _DailyScreenState extends State<DailyScreen> {
 
   Future<void> _tap(int i) async {
     if (_busy || _struck.contains(i)) return;
+    // Minuit est passé écran ouvert : l'énigme affichée ne rapporte plus rien, on passe à celle d'aujourd'hui.
+    if (_syncDay()) return;
     if (i != _qcm.answer) {
       setState(() => _struck.add(i));
       return;
     }
     _busy = true;
     try {
+      // Tout ce dont la récompense a besoin est pris AVANT l'attente : si l'écran se ferme pendant la sauvegarde de
+      // la série, les jokers sont quand même crédités (jamais une énigme trouvée sans sa récompense).
       final daily = _daily;
-      final r = await daily.solve(_day);
-      if (!mounted || r == null) return;
       final game = context.read<GameState>();
-      final kinds = dailyJokerKinds(_day, r);
+      final notifications = context.read<NotificationService?>();
+      final loc = isEn(context) ? 'en' : 'fr';
+      final day = _day;
+      final r = await daily.solve(day);
+      if (r == null) {
+        // Une bonne réponse ne reste jamais sans effet : le jour n'est plus jouable, on le dit.
+        if (mounted && !_syncDay()) {
+          setState(() {
+            if (daily.clockBehind) {
+              _notice = loc == 'en'
+                  ? "Your phone's clock is behind: set it right to play the daily riddle."
+                  : "L'horloge de ton téléphone est en retard : remets-la à l'heure pour jouer l'énigme du jour.";
+            }
+          });
+        }
+        return;
+      }
+      final kinds = dailyJokerKinds(day, r);
       game.grantJokers(
         hint: kinds[JokerKind.hint] ?? 0,
         reveal: kinds[JokerKind.reveal] ?? 0,
@@ -138,10 +210,12 @@ class _DailyScreenState extends State<DailyScreen> {
         character: kinds[JokerKind.character] ?? 0,
         redJoker: r.redJokers,
       );
-      game.analytics.logDailySolved(number: DailyCalendar.numberFor(_day), streak: r.streak, catchUp: r.catchUp);
-      final loc = isEn(context) ? 'en' : 'fr';
-      context.read<NotificationService?>()?.refreshDailyRiddleReminder(locale: loc);
-      setState(() => _result = r);
+      game.analytics.logDailySolved(number: DailyCalendar.numberFor(day), streak: r.streak, catchUp: r.catchUp);
+      notifications?.refreshDailyRiddleReminder(locale: loc);
+      // Sans attendre les 600 ms de la sauvegarde habituelle, comme la livraison d'un achat : appli tuée juste
+      // après « trouvée », les jokers sont déjà sur le disque (et la série ne peut plus les redonner : elle est écrite).
+      await game.flushSave();
+      if (mounted) setState(() => _result = r);
     } finally {
       _busy = false;
     }
@@ -152,10 +226,23 @@ class _DailyScreenState extends State<DailyScreen> {
     final game = context.read<GameState>();
     final notifications = context.read<NotificationService?>();
     final loc = isEn(context) ? 'en' : 'fr';
+    final messenger = ScaffoldMessenger.of(context);
     setState(() => _reminderDone = true);
     await daily.answerReminder(accepted: accepted, hour: _hour);
-    game.analytics.logReminderOptin(accepted: accepted, hour: _hour, place: 'daily');
-    if (accepted) await notifications?.enableDailyRiddleReminder(locale: loc);
+    var blocked = false;
+    if (accepted) {
+      // Le téléphone refuse les notifications : « oui » ne doit pas laisser croire que le rappel est posé.
+      final granted = await notifications?.enableDailyRiddleReminder(locale: loc) ?? true;
+      if (!granted) {
+        blocked = true;
+        await daily.setReminder(on: false, byPlayer: false);
+        messenger.showSnackBar(SnackBar(
+            key: const ValueKey('dailyReminderBlocked'),
+            duration: const Duration(seconds: 6),
+            content: Text(dailyReminderBlockedMessage(loc))));
+      }
+    }
+    game.analytics.logReminderOptin(accepted: accepted, hour: _hour, place: 'daily', systemBlocked: blocked);
   }
 
   @override
@@ -209,12 +296,16 @@ class _DailyScreenState extends State<DailyScreen> {
                     ),
                     const SizedBox(height: 10),
                     _WeekRow(today: today, playing: _day, daily: daily),
+                    if (_notice != null) ...[
+                      const SizedBox(height: 10),
+                      QcmInfoBox(key: const ValueKey('dailyNotice'), icon: '🕛', text: _notice!),
+                    ],
                     if (catchUp != null && _day == today) ...[
                       const SizedBox(height: 10),
                       _CatchUpCard(onTap: () => setState(() => _setDay(catchUp))),
                     ],
                     // Seulement tant qu'elle reste à trouver : une fois rattrapée, l'encadré n'a plus rien à demander.
-                    if (_day != today && !solved) ...[
+                    if (_day != today && !solved && _day == catchUp) ...[
                       const SizedBox(height: 10),
                       QcmInfoBox(
                           icon: '↩',
@@ -415,6 +506,9 @@ class _DailyScreenState extends State<DailyScreen> {
 /// Le pitch avec les noms de l'énigme, dans leur couleur de départ (comme dans le jeu).
 List<InlineSpan> dailyPitchSpans(Puzzle p, String loc, AppColors colors, {bool colorblind = false}) {
   InlineSpan name(PersonRef person, NameColor c) {
+    // Même filet que dans le jeu (GameState._shownColors) : un nom vide dans la langue du joueur (contenu pas encore
+    // traduit) laisserait un trou dans le pitch ; il est alors montré en bleu, le nom de l'acteur, toujours renseigné.
+    if (person.displayFor(c, loc).trim().isEmpty) c = NameColor.blue;
     final text = person.displayFor(c, loc);
     return TextSpan(
         text: colorblind ? '${AppColors.symbolForNameColor(c)} $text' : text,
