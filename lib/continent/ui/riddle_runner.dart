@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/joker.dart';
 import '../../models/puzzle.dart';
 import '../../screens/game_screen.dart';
+import '../../screens/single_riddle.dart';
 import '../../services/game_state.dart';
 import '../../widgets/joker_style.dart';
 import '../data/continent_data.dart';
@@ -96,6 +97,18 @@ class _RiddleRunnerState extends State<RiddleRunner> {
   /// montre celle qui vient d'être jouée).
   FunQuestion? _funQuestion;
 
+  /// L'énigme écrite courante vient d'être trouvée pour la première fois (étoile gagnée).
+  bool _freshFind = false;
+
+  /// Étoile et avancée de la zone pour la révélation (null : rien à montrer).
+  ZoneGain? _zoneGain() {
+    final zone = widget.zone;
+    if (!_freshFind || zone == null || widget.rereadOnly) return null;
+    final total = widget.riddles.length;
+    final found = widget.riddles.where((x) => _progress.statusOf(x.key) == RiddleStatus.found).length;
+    return ZoneGain(zoneName: _game.data.zoneName(zone, isEn(context) ? 'en' : 'fr'), found: found, total: total);
+  }
+
   ZoneRiddle get _current => widget.riddles[_index];
   ContinentGame get _game => context.read<ContinentGame>();
   MapProgress get _progress => context.read<MapProgress>();
@@ -125,6 +138,7 @@ class _RiddleRunnerState extends State<RiddleRunner> {
     setState(() {
       _index = r.index;
       _generation++;
+      _freshFind = false;
       _funQuestion = null;
     });
   }
@@ -284,8 +298,13 @@ class _RiddleRunnerState extends State<RiddleRunner> {
           onBackToMenu: _close,
           single: SingleRiddleSetup(
             background: widget.background,
-            onSolved: (result) => _record(RiddleStatus.found, attempts: result.attempts),
+            onSolved: (result) {
+              // Étoile à montrer sur la révélation : seulement pour une énigme de la carte tout juste trouvée.
+              _freshFind = zone != null && !widget.rereadOnly && _progress.statusOf(r.key) != RiddleStatus.found;
+              _record(RiddleStatus.found, attempts: result.attempts);
+            },
             interlude: (done) => _bonusFor(r, done),
+            gain: _zoneGain,
             nextLabel: _nextLabel,
             onNext: _goNext,
             onSkip: _skip,

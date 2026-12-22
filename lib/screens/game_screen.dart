@@ -933,7 +933,8 @@ class _GameScreenState extends State<GameScreen> {
             Positioned.fill(child: JokerFxLayer(fx: _fx)),
             if (_interlude != null) Positioned.fill(child: _interlude!),
             if (_showResult)
-              Positioned.fill(child: ResultOverlay(onNext: _onNextLevel, nextLabel: single?.nextLabel())),
+              Positioned.fill(
+                  child: ResultOverlay(onNext: _onNextLevel, nextLabel: single?.nextLabel(), gain: single?.gain?.call())),
             if (_miniPopup != null)
               MiniPopup(
                 text: _miniPopup!.text,
