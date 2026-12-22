@@ -64,7 +64,7 @@ final List<Puzzle> kTutorialPuzzles = [
     extraHintUs: 'The bout, set for the American bicentennial, is scheduled to take place in Philadelphia on New Year\'s Day.',
     revealNote: 'Le film a remporté l\'Oscar du meilleur film, une énorme surprise pour un petit film au budget modeste.',
     revealNoteUs: 'The film won the Oscar for Best Picture, a huge upset for such a low-budget underdog production.',
-    p1InitialColor: NameColor.green,
+    p1InitialColor: NameColor.blue, // tutoriel 0-2 : la règle parle du nom en bleu (choix de Damien, 22/12)
     p2InitialColor: NameColor.green,
     p1: PersonRef(
       real: 'Rocky Balboa',
