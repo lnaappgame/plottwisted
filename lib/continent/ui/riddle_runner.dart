@@ -113,7 +113,7 @@ class _RiddleRunnerState extends State<RiddleRunner> {
   }
 
   String _nextLabel() => widget.rereadOnly
-      ? tr(context, 'RETOUR AU CARNET', 'BACK TO THE NOTEBOOK')
+      ? tr(context, 'RETOUR AU CARNET', 'BACK TO THE JOURNAL')
       : _next() == null
           ? tr(context, 'RETOUR À LA CARTE', 'BACK TO THE MAP')
           : _current is FunZoneRiddle

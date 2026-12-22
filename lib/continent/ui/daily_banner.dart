@@ -36,7 +36,7 @@ class DailyBanner extends StatelessWidget {
         ? tr(context, "N° ${DailyCalendar.numberFor(today)} · à jouer aujourd'hui",
             'No. ${DailyCalendar.numberFor(today)} · ready to play')
         : catchUp != null
-            ? tr(context, "✓ Trouvée · hier t'attend encore", '✓ Solved · yesterday is still waiting')
+            ? tr(context, "✓ Trouvée · l'énigme d'hier t'attend", "✓ Solved · yesterday's riddle is still open")
             : tr(context, '✓ Trouvée · la suivante dans ${dailyCountdown(context, daily.clock())}',
                 '✓ Solved · next one in ${dailyCountdown(context, daily.clock())}');
     return Stack(

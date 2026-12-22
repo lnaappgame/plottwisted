@@ -363,7 +363,7 @@ void main() {
         h.find(h.data.riddlesOf(h.funBoth.id).first);
         await pumpContinent(tester, h);
         await openCarnet(tester);
-        expect(find.text('NOTEBOOK'), findsOneWidget);
+        expect(find.text('JOURNAL'), findsOneWidget);
         expect(_plain(tester, const ValueKey('carnetLede')), '5 movies found out of ${h.carnet('en').total}');
         expect(_plain(tester, const ValueKey('carnetStarsLine')), '6 ★ in all: 5 movies + 1 fun-break question');
         final w = h.data.riddlesOf(h.data.map.startZone.id).first as WrittenRiddle;

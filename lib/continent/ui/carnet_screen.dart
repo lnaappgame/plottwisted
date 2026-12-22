@@ -18,7 +18,7 @@ import 'riddle_runner.dart';
 
 /// Nom de l'écran, en français et en anglais (validé par Damien le 20/12/2026
 /// pour le français ; un seul endroit à changer).
-String carnetName(BuildContext context) => tr(context, 'Carnet', 'Notebook');
+String carnetName(BuildContext context) => tr(context, 'Carnet', 'Journal');
 
 String _films(BuildContext context, int n) => tr(context, n > 1 ? '$n films' : '$n film', n == 1 ? '$n movie' : '$n movies');
 
@@ -261,7 +261,7 @@ class _EmptyCarnet extends StatelessWidget {
           children: [
             const Text('🎬', style: TextStyle(fontSize: 40)),
             const SizedBox(height: 10),
-            Text(tr(context, 'TON CARNET EST VIDE', 'YOUR NOTEBOOK IS EMPTY'),
+            Text(tr(context, 'TON CARNET EST VIDE', 'YOUR JOURNAL IS EMPTY'),
                 key: const ValueKey('carnetEmpty'),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.display(size: 22, color: AppColors.goldBright)),

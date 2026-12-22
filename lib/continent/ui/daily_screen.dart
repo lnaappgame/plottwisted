@@ -665,7 +665,7 @@ class _CatchUpCard extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-                tr(context, "Hier t'attend encore. Rattrape-le aujourd'hui : ta série continue.",
+                tr(context, "L'énigme d'hier t'attend encore. Trouve-la aujourd'hui et ta série continue.",
                     "Yesterday's riddle is still open. Solve it today to keep your streak going."),
                 style: AppTextStyles.body(size: 12.5, color: _kCream).copyWith(height: 1.35)),
           ),
