@@ -85,7 +85,7 @@ void main() {
     expect(n.perDay()[today], 1);
     final first = n.pending[30]!;
     expect(first.when, DateTime(2026, 12, 22, 19));
-    expect(first.body, contains('Ta série : 3 jours'));
+    expect(first.body, contains('🔥 Ta série : 3 jours'));
     // les suivants sont génériques (une série écrite d'avance serait fausse)
     for (var k = 1; k < NotificationService.dailyRiddleAhead; k++) {
       expect(n.pending[30 + k]!.body, isNot(contains('série')), reason: 'jour +$k');
@@ -105,7 +105,7 @@ void main() {
     expect(n.perDay()[DateTime(2026, 12, 22)], isNull);
     expect(n.pending.containsKey(30), isFalse);
     expect(n.pending[31]!.when, DateTime(2026, 12, 23, 19));
-    expect(n.pending[31]!.body, contains('Ta série'), reason: 'le premier rappel cite la série');
+    expect(n.pending[31]!.body, startsWith('🔥 Ta série'), reason: 'le premier rappel cite la série');
     expect(n.perDay().values.every((c) => c == 1), isTrue);
   });
 

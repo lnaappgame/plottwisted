@@ -114,10 +114,10 @@ void main() {
   });
 
   test('textes du rappel : la série seulement quand elle compte', () {
-    expect(NotificationService.dailyRiddleTexts('fr', 6).body, 'Ta série : 6 jours.');
-    expect(NotificationService.dailyRiddleTexts('fr', 1).body, 'Ta série : 1 jour.');
+    expect(NotificationService.dailyRiddleTexts('fr', 6).body, '🔥 Ta série : 6 jours.');
+    expect(NotificationService.dailyRiddleTexts('fr', 1).body, '🔥 Ta série : 1 jour.');
     expect(NotificationService.dailyRiddleTexts('fr', 0).body, isNot(contains('série')));
-    expect(NotificationService.dailyRiddleTexts('en', 6).body, 'Your streak: 6 days.');
+    expect(NotificationService.dailyRiddleTexts('en', 6).body, '🔥 Your streak: 6 days.');
     expect(NotificationService.dailyRiddleTexts('fr', 3).title, "🎬 L'énigme du jour t'attend");
   });
 

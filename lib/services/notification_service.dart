@@ -256,11 +256,11 @@ class NotificationService {
     final en = locale == 'en';
     final title = en ? "🎬 Today's riddle is waiting" : "🎬 L'énigme du jour t'attend";
     if (streak <= 0) {
-      return (title: title, body: en ? 'The same for every player. 30 seconds.' : 'La même pour tous les joueurs. 30 secondes.');
+      return (title: title, body: en ? 'Same riddle for everyone. Takes 30 seconds.' : 'La même pour tous les joueurs. 30 secondes.');
     }
     return (
       title: title,
-      body: en ? 'Your streak: $streak ${streak == 1 ? 'day' : 'days'}.' : 'Ta série : $streak ${streak == 1 ? 'jour' : 'jours'}.'
+      body: en ? '🔥 Your streak: $streak ${streak == 1 ? 'day' : 'days'}.' : '🔥 Ta série : $streak ${streak == 1 ? 'jour' : 'jours'}.'
     );
   }
 
