@@ -31,7 +31,9 @@ class _FakeSource implements RemoteFlagSource {
   @override
   bool getBool(String key) => activatedOn ?? (RemoteFlags.defaults[key] as bool);
   @override
-  int getInt(String key) => activatedZones ?? (RemoteFlags.defaults[key] as int);
+  int getInt(String key) => key == RemoteFlags.welcomeOfferAfterZones
+      ? activatedZones ?? (RemoteFlags.defaults[key] as int)
+      : RemoteFlags.defaults[key] as int; // les jokers de bienvenue : voir test/quart_heure_jokers_test.dart
 }
 
 void main() {

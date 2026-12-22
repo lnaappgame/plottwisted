@@ -106,11 +106,11 @@ void main() {
     expect(find.text('+1 joker'), findsOneWidget);
     expect(h.game.countOf(kind), before + 1);
     expect(find.textContaining('✓ Trouvée · la suivante dans 15 h 48'), findsOneWidget);
-    expect(find.byKey(const ValueKey('dailyReminder')), findsNothing, reason: 'jamais à la première énigme');
+    expect(find.byKey(const ValueKey('dailyReminder')), findsOneWidget, reason: 'proposé dès la première énigme');
   });
 
-  testWidgets('après la 2e énigme trouvée : le rappel est proposé, 19 h d\'abord ; « Non merci » le range', (tester) async {
-    final h = await _pump(tester, solved: [_today - 1]);
+  testWidgets('dès la 1re énigme trouvée : le rappel est proposé, 19 h d\'abord ; « Non merci » le range', (tester) async {
+    final h = await _pump(tester);
     await _tapTitle(tester, 'HEAT');
     expect(find.byKey(const ValueKey('dailyReminder')), findsOneWidget);
     expect(find.text('OUI, VERS 19 H'), findsOneWidget);

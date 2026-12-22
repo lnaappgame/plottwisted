@@ -20,6 +20,7 @@ import '../widgets/blurred_backdrop.dart';
 import '../widgets/ask_friend_link.dart';
 import '../widgets/clapper_transition.dart';
 import '../widgets/input_mode_tip_dialog.dart';
+import '../widgets/joker_style.dart' show welcomeGiftLine;
 import '../widgets/joker_bar.dart';
 import '../widgets/joker_fx.dart';
 import '../widgets/letter_pool.dart';
@@ -619,8 +620,11 @@ class _GameScreenState extends State<GameScreen> {
       // Premier lancement : fin du tutoriel et rendez-vous du lendemain. C'est
       // ici, après un vrai succès, que la permission de notifications est
       // demandée (jamais pendant la prise en main).
+      // Une ligne de plus pour le cadeau de bienvenue crédité à l'instant (rien si le réglage à distance vaut 0).
+      final gift = game.welcomeGift;
+      final giftLine = gift == null ? '' : welcomeGiftLine(t, gift);
       _showTutorialDialog(
-        t.onboardDone,
+        giftLine.isEmpty ? t.onboardDone : '${t.onboardDone}\n\n$giftLine',
         buttonLabel: t.onboardContinue,
         onClose: () {
           game.enterWorld(1);

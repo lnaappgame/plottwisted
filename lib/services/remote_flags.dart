@@ -1,10 +1,12 @@
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 
+import 'welcome_jokers.dart';
 import 'welcome_offer.dart';
 
 /// Interrupteurs à distance (Firebase Remote Config, 2.2.0) : l'offre de
-/// bienvenue (allumée ou non) et son moment.
+/// bienvenue (allumée ou non) et son moment, et les jokers de bienvenue d'un
+/// joueur neuf (nombre de Révéler, Éliminer, Personnage ; embarqué : 1/1/1).
 ///
 /// Règles du studio :
 /// - la valeur embarquée est ÉTEINTE : sans réponse de Firebase (hors ligne,
@@ -27,9 +29,19 @@ abstract final class RemoteFlags {
   /// terminée.
   static const welcomeOfferAfterZones = 'welcome_offer_after_zones';
 
+  /// Clés Remote Config des jokers de bienvenue d'un joueur NEUF, crédités à la fin du tutoriel (entiers, valeur
+  /// embarquée : 1 de chaque ; 0 = pas de ce joker, tout à 0 = pas de cadeau ni de ligne dans le texte de fin de
+  /// tutoriel ; plafond : WelcomeJokers.maxEach). Voir WelcomeJokers.
+  static const welcomeJokersReveal = 'welcome_jokers_reveal';
+  static const welcomeJokersEliminate = 'welcome_jokers_eliminate';
+  static const welcomeJokersCharacter = 'welcome_jokers_character';
+
   static const Map<String, dynamic> defaults = {
     welcomeOffer: false,
     welcomeOfferAfterZones: WelcomeOffer.defaultAfterZones,
+    welcomeJokersReveal: 1,
+    welcomeJokersEliminate: 1,
+    welcomeJokersCharacter: 1,
   };
 }
 
@@ -67,6 +79,17 @@ void _apply(RemoteFlagSource rc, WelcomeOffer offer) {
   // Le moment d'abord : l'offre ne s'allume jamais avec un ancien réglage.
   offer.afterZones = rc.getInt(RemoteFlags.welcomeOfferAfterZones);
   offer.enabled = rc.getBool(RemoteFlags.welcomeOffer);
+  // Jokers de bienvenue : lecture tolérante (bornée de 0 à WelcomeJokers.maxEach) ; une erreur laisse les valeurs en
+  // vigueur (embarquées tant que rien n'a été reçu).
+  try {
+    WelcomeJokers.current = WelcomeJokers.tolerant(
+      rc.getInt(RemoteFlags.welcomeJokersReveal),
+      rc.getInt(RemoteFlags.welcomeJokersEliminate),
+      rc.getInt(RemoteFlags.welcomeJokersCharacter),
+    );
+  } catch (e) {
+    debugPrint('Jokers de bienvenue (réglage distant) : $e');
+  }
 }
 
 bool _flagsStarted = false;

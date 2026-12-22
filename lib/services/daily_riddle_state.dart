@@ -30,8 +30,9 @@ class DailyRiddleState extends ChangeNotifier {
   /// L'invitation unique à l'énigme du jour (fenêtre après la 2e zone conquise) a déjà été montrée : jamais deux fois.
   bool inviteShown = false;
 
-  /// Nombre d'énigmes du jour trouvées avant de proposer le rappel : jamais au premier lancement, après la 2e.
-  static const int reminderOfferAfter = 2;
+  /// Nombre d'énigmes du jour trouvées avant de proposer le rappel : dès la 1re (décision du 22/12/2026, pour que
+  /// le rappel puisse agir dès le jour 1 ; la maquette validée disait « après la 2e »).
+  static const int reminderOfferAfter = 1;
 
   bool _loaded = false;
   bool get loaded => _loaded;
@@ -54,7 +55,7 @@ class DailyRiddleState extends ChangeNotifier {
 
   int get currentStreak => streak.currentStreak(today);
 
-  /// Proposer le rappel maintenant : après la 2e énigme du jour trouvée, une seule fois.
+  /// Proposer le rappel maintenant : dès la 1re énigme du jour trouvée, une seule fois.
   bool get shouldOfferReminder => !reminderAnswered && streak.totalSolved >= reminderOfferAfter;
 
   Future<void> load() async {

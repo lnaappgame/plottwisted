@@ -209,6 +209,8 @@
   "onboardRule3": "The name in 🔴 red is a role the same actor played in another film. Green is still the real character.",
   "onboardAlreadyPlayed": "I've played before",
   "onboardDone": "Tutorial complete! The Continent of Cinema is now open to you.\n\nEvery day, a new daily riddle awaits you there.",
+  "onboardWelcomeGift": "{count, plural, =1{Welcome gift: 1 joker ({list}).} other{Welcome gift: {count} jokers ({list}).}}",
+  "@onboardWelcomeGift": {"placeholders": {"count": {"type": "int"}, "list": {"type": "String"}}},
   "onboardContinue": "CONTINUE",
 
   "homeStreakDays": "📅 {days} DAY STREAK!",

@@ -70,15 +70,14 @@ void main() {
     expect((await s.solve(s.today))!.streak, 3);
   });
 
-  test('le rappel est proposé après la 2e énigme trouvée, une seule fois', () async {
+  test('le rappel est proposé dès la 1re énigme trouvée, une seule fois', () async {
     final s = fresh();
     now = DateTime(2026, 12, 21, 9);
     await s.load();
+    expect(s.shouldOfferReminder, isFalse, reason: 'rien de trouvé : rien à proposer');
+    expect(DailyRiddleState.reminderOfferAfter, 1);
     await s.solve(s.today);
-    expect(s.shouldOfferReminder, isFalse, reason: 'jamais à la première');
-    now = DateTime(2026, 12, 22, 9);
-    await s.solve(s.today);
-    expect(s.shouldOfferReminder, isTrue);
+    expect(s.shouldOfferReminder, isTrue, reason: 'dès la première, le jour 1');
     await s.answerReminder(accepted: false);
     expect(s.shouldOfferReminder, isFalse);
     expect(s.reminderOn, isFalse);

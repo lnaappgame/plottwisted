@@ -100,6 +100,11 @@ class AnalyticsService {
   /// Fin du tutoriel ; [seconds] = temps de jeu au premier plan.
   Future<void> logTutorialComplete({required int seconds}) => _log('tutorial_complete', {'seconds': seconds});
 
+  /// Jokers de bienvenue crédités à la fin du tutoriel d'un joueur neuf (2.2.0) : le nombre de chaque joker, en
+  /// texte (règle GA4 du studio : une dimension en nombre s'affiche « (not set) »).
+  Future<void> logWelcomeJokers({required int reveal, required int eliminate, required int character}) =>
+      _log('welcome_jokers', {'reveal': '$reveal', 'eliminate': '$eliminate', 'character': '$character'});
+
   /// Reprise de la progression v1 sur la carte du Continent (une fois par
   /// appareil) : énigmes v1 reprises, ★ et zones conquises sur la carte.
   Future<void> logV1Migration({required int solved, required int stars, required int zones}) =>
