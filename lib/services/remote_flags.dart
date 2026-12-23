@@ -36,7 +36,15 @@ abstract final class RemoteFlags {
   static const welcomeJokersEliminate = 'welcome_jokers_eliminate';
   static const welcomeJokersCharacter = 'welcome_jokers_character';
 
+  /// Île Clint Eastwood (hommage, 2.2.0) : visible sur la carte (booléen ; embarqué : allumée). Coupable à
+  /// distance sans nouvelle version.
+  static const islandClint = 'island_clint_enabled';
+
+  /// Dernière valeur lue (embarquée : allumée).
+  static bool clintIslandEnabled = true;
+
   static const Map<String, dynamic> defaults = {
+    islandClint: true,
     welcomeOffer: false,
     welcomeOfferAfterZones: WelcomeOffer.defaultAfterZones,
     welcomeJokersReveal: 1,
@@ -79,6 +87,11 @@ void _apply(RemoteFlagSource rc, WelcomeOffer offer) {
   // Le moment d'abord : l'offre ne s'allume jamais avec un ancien réglage.
   offer.afterZones = rc.getInt(RemoteFlags.welcomeOfferAfterZones);
   offer.enabled = rc.getBool(RemoteFlags.welcomeOffer);
+  try {
+    RemoteFlags.clintIslandEnabled = rc.getBool(RemoteFlags.islandClint);
+  } catch (e) {
+    debugPrint('Île Clint (réglage distant) : $e');
+  }
   // Jokers de bienvenue : lecture tolérante (bornée de 0 à WelcomeJokers.maxEach) ; une erreur laisse les valeurs en
   // vigueur (embarquées tant que rien n'a été reçu).
   try {

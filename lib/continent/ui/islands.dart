@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../clint/clint_island_screen.dart';
+import '../../clint/clint_progress.dart';
 import '../../data/defis_data.dart';
 import '../../screens/advent_calendar_screen.dart';
 import '../../screens/defi_screen.dart';
@@ -14,6 +16,7 @@ import '../../services/enigme_service.dart';
 import '../../services/enigme_state.dart';
 import '../../services/game_state.dart';
 import '../../services/internal_build.dart';
+import '../../services/remote_flags.dart';
 import '../../soiree/party_config.dart' show kSoireeModeEnabled;
 import '../../theme/app_theme.dart';
 import '../../widgets/clapper_transition.dart';
@@ -116,6 +119,16 @@ IslandStatus islandStatus(BuildContext context, MapIsland island) {
             ? tr(context, 'Nouveau : soirée de Noël', 'New: Christmas evening')
             : tr(context, 'Jeu à plusieurs', 'Play together'),
       );
+    case 'clint':
+      // Hommage (2.2.0) : la pastille reste tant que les 40 questions ne sont pas faites.
+      final clint = ClintProgress.shared..ensureLoaded();
+      return IslandStatus(
+        actionable: !clint.finished,
+        locked: false,
+        subtitle: clint.finished
+            ? tr(context, 'Score : ${clint.score}/${clint.total}', 'Score: ${clint.score}/${clint.total}')
+            : tr(context, 'Hommage · ${clint.answered}/${clint.total}', 'Tribute · ${clint.answered}/${clint.total}'),
+      );
     default:
       return IslandStatus(actionable: false, locked: true, subtitle: tr(context, 'Bientôt', 'Soon'));
   }
@@ -134,6 +147,8 @@ bool christmasPartyIsNew(DateTime now) {
 /// encore de version anglaise.
 bool islandVisible(BuildContext context, MapIsland island) {
   if (island.id == 'soiree') return kSoireeModeEnabled && !isEn(context);
+  // Hommage à Clint Eastwood : coupé à distance (Remote Config island_clint_enabled).
+  if (island.id == 'clint') return RemoteFlags.clintIslandEnabled;
   return true;
 }
 
@@ -170,6 +185,13 @@ void openIsland(BuildContext context, MapIsland island) {
       }
     case 'soiree':
       push(const SoireeSetupScreen());
+    case 'clint':
+      try {
+        context.read<GameState>().analytics.logClintIsland(step: 'open', score: ClintProgress.shared.score);
+      } catch (_) {
+        // Sans mesure : rien.
+      }
+      push(const ClintIslandScreen());
     case 'frise':
       _soon(context, island,
           tr(context, 'Remonte le temps de décennie en décennie : bientôt.',
@@ -191,9 +213,17 @@ class IslandMarker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // La progression de l'hommage change le sous-titre de l'île Clint.
+    return ListenableBuilder(
+      listenable: island.id == 'clint' ? ClintProgress.shared : _noChange,
+      builder: (context, _) => _build(context),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final status = islandStatus(context, island);
     final far = MapZoom.of(context) == 0;
-    final symbolIsText = island.symbol.runes.every((r) => r < 0x2000);
+    final symbolIsText = island.symbol.runes.every((r) => r < 0x2000 || r == 0x2605);
     final medal = Container(
       width: 46,
       height: 46,
@@ -272,3 +302,6 @@ class IslandMarker extends StatelessWidget {
     );
   }
 }
+
+/// Écouteur sans changement (îles sans progression propre).
+final ValueNotifier<int> _noChange = ValueNotifier<int>(0);
