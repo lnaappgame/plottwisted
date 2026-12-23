@@ -22,7 +22,7 @@ import 'qcm_widgets.dart';
 
 // L'énigme du jour (2.2.0), d'après la maquette https://claude.ai/artifact/VwGSvgNpxDWbRh89GnV9Z3 : la même énigme pour
 // tous (celle de la page web), le pitch avec ses noms piégés et 4 titres au choix, la semaine du joueur, le rattrapage
-// d'hier, la révélation, la récompense et, après la 2e énigme trouvée, la proposition de rappel. Les choix encore ouverts
+// d'hier, la révélation, la récompense et, dès la 1re énigme trouvée, la proposition de rappel. Les choix encore ouverts
 // sont dans lib/continent/logic/daily_config.dart.
 
 const _kMuted = Color(0xFF9C8D78);

@@ -284,15 +284,19 @@ class _ContinentScreenState extends State<ContinentScreen> {
     }
 
     final heart = map.regionById[map.order.first]!;
-    final locked = _game.rules.nextLockedRegion()?.region;
-    final defi = _game.data.islands.where((i) => i.id == 'defi').firstOrNull;
+    // Bandeau de l'énigme du jour (sous la barre du haut), s'il est affiché : même condition que _dailyBannerShown,
+    // sans s'abonner (cette méthode sert aussi hors de build).
+    final dailyShown = kDailyPlace == DailyPlace.banner && context.read<DailyRiddleState?>()?.loaded == true;
+    final bannerY = MediaQuery.paddingOf(context).top + (kInternalBuild ? 72 : 56) + 8 + kDailyBannerHeight / 2;
+    final loc = isEn(context) ? 'en' : 'fr';
     return continentCoachSteps(
       context,
+      // Régions à conquérir et étoiles à gagner : lues dans les règles, jamais en dur.
+      regions: map.regions.where((r) => !r.reserve).length,
+      stars: _game.rules.totalStars,
+      startZoneName: _game.data.zoneName(map.startZone, loc),
       heart: frac('region-label-${heart.id}', heart.label),
-      lockedRegion: locked == null ? null : frac('region-label-${locked.id}', locked.label),
-      island: defi == null
-          ? null
-          : frac('island-${defi.id}', Offset(defi.at.dx * map.repereW, defi.at.dy * map.repereH)),
+      banner: dailyShown ? Offset(0.5, (bannerY / size.height).clamp(0.05, 0.95)) : null,
     );
   }
 
@@ -303,9 +307,12 @@ class _ContinentScreenState extends State<ContinentScreen> {
       setState(() => _coachIndex = i);
       return;
     }
+    // Première arrivée : le toucher de la dernière bulle lance la première énigme, comme CONTINUER. « Revoir les
+    // bulles » (aide, tutoriel déjà vu) se ferme sans rien lancer. « Comment jouer » reste derrière le « ? ».
+    final firstTime = !_progress.coachDone;
     setState(() => _coachIndex = null);
     _progress.setCoachDone();
-    showDialog(context: context, builder: (_) => const InstructionsScreen());
+    if (firstTime) _continue();
   }
 
   void _openHelp() {

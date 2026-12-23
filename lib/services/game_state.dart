@@ -12,6 +12,7 @@ import 'app_settings.dart';
 import 'consent_flow.dart';
 import 'halloween_event.dart';
 import 'save_service.dart';
+import 'welcome_jokers.dart';
 
 /// Traduit pour l'affichage un libellé de joker renvoyé par
 /// [GameState.grantMinorJoker]/[GameState.grantMajorJoker] (toujours en
@@ -1036,6 +1037,25 @@ class GameState extends ChangeNotifier implements TitleGrid {
     analytics.logTutorialComplete(seconds: _playSeconds());
     settings.endOnboarding();
     adService.adsHeld = false;
+    _creditWelcomeJokers();
+  }
+
+  /// Les jokers de bienvenue crédités à la fin du tutoriel (null : aucun, réglage à 0 ou joueur qui n'a pas fait
+  /// le tutoriel du premier lancement). Lu par l'écran de fin de tutoriel pour écrire sa ligne « Cadeau ».
+  WelcomeJokers? welcomeGift;
+
+  /// Cadeau de bienvenue d'un joueur NEUF, une seule fois : le premier lancement ne se termine qu'une fois
+  /// (`settings.onboardingActive` retombe à faux), et un joueur qui reprend une partie ou vient de la 1.0.x n'y
+  /// passe jamais. Le nombre de chaque joker vient de Remote Config (voir WelcomeJokers, valeur embarquée 1/1/1).
+  void _creditWelcomeJokers() {
+    final gift = WelcomeJokers.current;
+    if (gift.isEmpty) {
+      welcomeGift = null;
+      return;
+    }
+    welcomeGift = gift;
+    grantJokers(reveal: gift.reveal, eliminate: gift.eliminate, character: gift.character);
+    analytics.logWelcomeJokers(reveal: gift.reveal, eliminate: gift.eliminate, character: gift.character);
   }
 
   /// « J'ai déjà joué » : le joueur sort du tutoriel pour le monde 1. Sans

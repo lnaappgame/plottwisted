@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
-import '../naming.dart';
 import 'common.dart';
 
 /// Une bulle d'aide du premier lancement.
@@ -16,43 +15,39 @@ class CoachStep {
   const CoachStep({required this.icon, required this.text, required this.bubble, this.pointAt});
 }
 
-List<CoachStep> continentCoachSteps(BuildContext context, {Offset? heart, Offset? island, Offset? lockedRegion}) => [
+/// Les trois bulles de la première arrivée sur la carte (2.2.0) : le but, le rendez-vous du jour, la première
+/// zone. [regions] et [stars] viennent des règles du jeu ; [startZoneName] est le nom de la zone de départ ;
+/// [banner] est le point du bandeau de l'énigme du jour (null : pas de bandeau, la bulle est omise).
+/// Le toucher de la dernière bulle fait ce que fait CONTINUER (voir ContinentScreen._nextCoach).
+List<CoachStep> continentCoachSteps(BuildContext context,
+        {required int regions, required int stars, required String startZoneName, Offset? heart, Offset? banner}) =>
+    [
+      CoachStep(
+        icon: '🗺️',
+        text: tr(
+            context,
+            'Voici le Continent du cinéma : $regions régions, $stars étoiles à gagner. Ton but : le conquérir, zone par zone.',
+            'This is the Continent of Cinema: $regions regions, $stars stars to win. Your goal: conquer it, zone by zone.'),
+        bubble: const Alignment(0, 0.3),
+      ),
+      if (banner != null)
+        CoachStep(
+          icon: '📅',
+          text: tr(
+              context,
+              'Chaque jour, une énigme du jour ici, la même pour tous. 30 secondes, 1 joker, et une série à faire grandir.',
+              'Every day, a daily riddle here, the same for everyone. 30 seconds, 1 joker, and a streak to grow.'),
+          bubble: const Alignment(0, -0.1),
+          pointAt: banner,
+        ),
       CoachStep(
         icon: '👆',
         text: tr(
             context,
-            'Touche le Cœur du cinéma, au centre du continent : ta première zone, « Blockbusters · 1 », t\'y attend.',
-            'Tap the Heart of Cinema, in the middle of the continent: your first zone, “Blockbusters · 1”, is waiting there.'),
+            'Ta première zone : $startZoneName. 5 titres trouvés = 5 ★ = zone conquise. Touche pour commencer !',
+            'Your first zone: $startZoneName. 5 titles found = 5 ★ = zone conquered. Tap to start!'),
         bubble: const Alignment(0, 0.62),
         pointAt: heart,
-      ),
-      CoachStep(
-        icon: '★',
-        text: tr(
-            context,
-            'Une zone = 5 énigmes : 1 ★ par titre trouvé, 5 ★ = zone conquise. Ensuite, « Premières images » '
-                's\'ouvre : le $kStoryboardName, des films racontés en 4 images.',
-            'A zone = 5 riddles: 1 ★ per title found, 5 ★ = zone conquered. Then “First Frames” opens: '
-                'the $kStoryboardName, movies told in 4 pictures.'),
-        bubble: const Alignment(0, 0.55),
-      ),
-      CoachStep(
-        icon: '🔒',
-        text: tr(context, 'Tes étoiles ouvrent de nouvelles régions : le cadenas indique combien il en faut.',
-            'Your stars open new regions: the padlock shows how many you need.'),
-        bubble: const Alignment(0, 0.6),
-        pointAt: lockedRegion,
-      ),
-      CoachStep(
-        icon: '🏝️',
-        text: tr(
-            context,
-            'Les îles autour du continent sont les défis : défi du jour, énigme de la semaine, bobine, arène… '
-                'Une pastille rouge = quelque chose t\'attend !',
-            'The islands around the continent are the challenges: daily challenge, weekly riddle, reel, arena… '
-                'A red badge = something is waiting for you!'),
-        bubble: const Alignment(0, 0.25),
-        pointAt: island,
       ),
     ];
 
@@ -105,9 +100,17 @@ class CoachOverlay extends StatelessWidget {
                   children: [
                     Text(step.icon, style: const TextStyle(fontSize: 30, color: AppColors.goldBright)),
                     const SizedBox(height: 6),
-                    Text(step.text,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.body(size: 15, color: const Color(0xFFECE3D2)).copyWith(height: 1.45)),
+                    // « ★ » : la police du corps (400) ne le dessine pas, il faut une graisse 600 ou 700.
+                    Text.rich(
+                      TextSpan(children: [
+                        for (final part in RegExp('★|[^★]+').allMatches(step.text).map((m) => m[0]!))
+                          part == '★'
+                              ? TextSpan(text: part, style: const TextStyle(fontWeight: FontWeight.w700))
+                              : TextSpan(text: part),
+                      ]),
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.body(size: 15, color: const Color(0xFFECE3D2)).copyWith(height: 1.45),
+                    ),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

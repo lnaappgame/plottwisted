@@ -230,6 +230,14 @@ void main() {
       expect(find.text('Bien rattrapé ! +1 ★'), findsOneWidget);
     });
 
+    testWidgets('la consigne annonce les 2 essais avant le premier piège (FR et EN)', (tester) async {
+      await pump(tester);
+      expect(find.text('Quel film racontent ces images ? 2 essais.'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester, locale: 'en');
+      expect(find.text('Which movie do these pictures tell? 2 tries.'), findsOneWidget);
+    });
+
     testWidgets('deux pièges : le Storyboard est raté, la bonne réponse est montrée', (tester) async {
       final s = await pump(tester);
       final qcm = s.picto.qcmFor('fr');

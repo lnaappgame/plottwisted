@@ -225,7 +225,12 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 20),
               children: [
-                Text(tr(context, 'Quel film racontent ces images ?', 'Which movie do these pictures tell?'),
+                Text(
+                    _outcome == _Outcome.playing
+                        ? tr(context, 'Quel film racontent ces images ? $kPictoAttempts essais.',
+                            'Which movie do these pictures tell? $kPictoAttempts tries.')
+                        : tr(context, 'Quel film racontent ces images ?', 'Which movie do these pictures tell?'),
+                    key: const ValueKey('pictoQuestion'),
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body(size: 14, weight: FontWeight.w700, color: const Color(0xFFECE3D2))),
                 const SizedBox(height: 8),

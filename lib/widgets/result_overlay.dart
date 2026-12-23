@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../models/puzzle.dart';
+import '../screens/single_riddle.dart';
 import '../services/app_settings.dart';
 import '../services/game_state.dart';
 import '../services/share_service.dart';
@@ -14,7 +15,62 @@ class ResultOverlay extends StatelessWidget {
   /// Libellé du bouton principal (mode énigme seule du Continent : « ÉNIGME
   /// SUIVANTE » ou « RETOUR À LA CARTE ») ; par défaut « FILM SUIVANT ».
   final String? nextLabel;
-  const ResultOverlay({super.key, required this.onNext, this.nextLabel});
+
+  /// Étoile et avancée de la zone, en tête (énigme écrite de la carte tout
+  /// juste trouvée) ; null partout ailleurs.
+  final ZoneGain? gain;
+  const ResultOverlay({super.key, required this.onNext, this.nextLabel, this.gain});
+
+  Widget _gainBlock(ZoneGain g, AppColors colors, bool en) {
+    return Container(
+      key: const ValueKey('zoneGain'),
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.gold.withOpacity(0.10),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.gold.withOpacity(0.35)),
+      ),
+      child: Column(
+        children: [
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                  text: '★ ', style: AppTextStyles.body(size: 15, weight: FontWeight.w700, color: AppColors.goldBright)),
+              TextSpan(text: g.headline()),
+            ]),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.body(size: 14, weight: FontWeight.w700, color: colors.cream),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            key: const ValueKey('zoneGainStars'),
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < g.total; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: Text('★',
+                      style: AppTextStyles.body(
+                          size: 20,
+                          weight: FontWeight.w700,
+                          color: i < g.found ? AppColors.goldBright : colors.muted.withOpacity(0.45))),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(g.progressLine(en),
+              key: const ValueKey('zoneGainLine'),
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(
+                  size: 13,
+                  weight: g.conquered ? FontWeight.w700 : FontWeight.w400,
+                  color: g.conquered ? AppColors.goldBright : colors.muted)),
+        ],
+      ),
+    );
+  }
 
   List<InlineSpan> _personRevealSpans(BuildContext context, NameColor initial, PersonRef person, AppColors colors, bool colorblindMode, String locale) {
     String parenText;
@@ -117,6 +173,7 @@ class ResultOverlay extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (gain != null) _gainBlock(gain!, colors, game.locale == 'en'),
               Text(puzzle.titleFor(game.locale), textAlign: TextAlign.center, style: AppTextStyles.display(size: 28)),
               if (puzzle.extraAnswerFor(game.locale).isNotEmpty)
                 Text('+ ${puzzle.extraAnswerFor(game.locale)}',

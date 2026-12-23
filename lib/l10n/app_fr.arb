@@ -212,7 +212,9 @@
   "onboardRule2": "Le nom en 🔵 bleu est le vrai acteur de ce rôle. Le vert reste le vrai personnage.",
   "onboardRule3": "Le nom en 🔴 rouge est un rôle du même acteur dans un autre film. Le vert reste le vrai personnage.",
   "onboardAlreadyPlayed": "J'ai déjà joué",
-  "onboardDone": "Tutoriel terminé ! La carte du cinéma est à toi.\n\nUn nouveau défi t'attend chaque jour : reviens demain !",
+  "onboardDone": "Tutoriel terminé ! Le Continent du cinéma s'ouvre à toi.\n\nChaque jour, une nouvelle énigme du jour t'y attend.",
+  "onboardWelcomeGift": "{count, plural, =1{Cadeau de bienvenue : 1 joker ({list}).} other{Cadeau de bienvenue : {count} jokers ({list}).}}",
+  "@onboardWelcomeGift": {"placeholders": {"count": {"type": "int"}, "list": {"type": "String"}}},
   "onboardContinue": "CONTINUER",
 
   "homeStreakDays": "📅 {days} JOURS D'AFFILÉE !",

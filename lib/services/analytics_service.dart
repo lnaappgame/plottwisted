@@ -100,6 +100,11 @@ class AnalyticsService {
   /// Fin du tutoriel ; [seconds] = temps de jeu au premier plan.
   Future<void> logTutorialComplete({required int seconds}) => _log('tutorial_complete', {'seconds': seconds});
 
+  /// Jokers de bienvenue crédités à la fin du tutoriel d'un joueur neuf (2.2.0) : le nombre de chaque joker, en
+  /// texte (règle GA4 du studio : une dimension en nombre s'affiche « (not set) »).
+  Future<void> logWelcomeJokers({required int reveal, required int eliminate, required int character}) =>
+      _log('welcome_jokers', {'reveal': '$reveal', 'eliminate': '$eliminate', 'character': '$character'});
+
   /// Reprise de la progression v1 sur la carte du Continent (une fois par
   /// appareil) : énigmes v1 reprises, ★ et zones conquises sur la carte.
   Future<void> logV1Migration({required int solved, required int stars, required int zones}) =>
@@ -180,6 +185,10 @@ class AnalyticsService {
   /// L'énigme du jour est trouvée ; [streak] = la série juste après.
   Future<void> logDailySolved({required int number, required int streak, required bool catchUp}) =>
       _log('daily_solved', {'number': '$number', 'streak': '$streak', 'catch_up': catchUp ? 'oui' : 'non'});
+
+  /// L'invitation unique à l'énigme du jour (fenêtre après la 2e zone conquise) : [choice] = `play` ou `later`
+  /// (texte). `daily_invite` n'est pas un nom réservé par Firebase.
+  Future<void> logDailyInvite({required String choice}) => _log('daily_invite', {'choice': choice});
 
   /// Réponse à la proposition de rappel (ou changement dans les Réglages) ;
   /// [hour] = l'heure choisie, 0 à 23.
