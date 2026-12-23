@@ -16,10 +16,12 @@ import 'package:cine_devinette/continent/data/fun_quiz.dart';
 import 'package:cine_devinette/continent/data/pictos.dart';
 import 'package:cine_devinette/continent/logic/continent_rules.dart';
 import 'package:cine_devinette/continent/logic/map_progress.dart';
+import 'package:cine_devinette/continent/ui/coach_marks.dart';
 import 'package:cine_devinette/continent/ui/continent_screen.dart';
 import 'package:cine_devinette/continent/ui/riddle_runner.dart';
 import 'package:cine_devinette/continent/ui/zone_sheet.dart';
 import 'package:cine_devinette/l10n/app_localizations.dart';
+import 'package:cine_devinette/services/analytics_service.dart';
 import 'package:cine_devinette/services/app_settings.dart';
 import 'package:cine_devinette/services/defi_state.dart';
 import 'package:cine_devinette/services/enigme_state.dart';
@@ -58,12 +60,22 @@ class _HangingHttpClient implements HttpClient {
 
 final ContinentData _shared = _data();
 
+/// Compte les envois de `map_continue` (le toucher du bouton CONTINUER).
+class _CountingAnalytics extends AnalyticsService {
+  final continues = <(int, int)>[];
+
+  @override
+  Future<void> logMapContinue({required int zone, required int region}) async => continues.add((zone, region));
+}
+
 class _Harness {
   final SaveService save = SaveService();
   late final AppSettings settings = AppSettings(saveService: save)
     ..sfxOn = false
     ..vibrationsOn = false;
-  late final GameState game = GameState(adService: NoAdService(), saveService: save, settings: settings);
+  final _CountingAnalytics analytics = _CountingAnalytics();
+  late final GameState game =
+      GameState(adService: NoAdService(), saveService: save, settings: settings, analytics: analytics);
   final MapProgress progress = MapProgress()..coachDone = true;
   final ContinentData data = _shared;
   late final ContinentGame continent = ContinentGame(progress, data: data);
@@ -219,6 +231,36 @@ void main() {
       await pumpContinent(tester, h);
       expect(h.continent.rules.recommendedZone(lastZoneId: h.progress.lastZoneId), isNull);
       expect(find.byKey(_continue), findsNothing);
+      await tearDownApp(tester);
+    }
+  });
+
+  testWidgets('bulles d\'aide : la dernière lance la zone sans compter un toucher de CONTINUER ; le bouton le compte',
+      (tester) async {
+    // Joueur neuf : les bulles s'affichent ; la dernière lance la 1re énigme, sans `map_continue`.
+    {
+      final h = _Harness()..progress.coachDone = false;
+      await pumpContinent(tester, h);
+      for (var i = 0; i < 40 && find.byType(CoachOverlay).evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(CoachOverlay), findsOneWidget, reason: 'aucune zone conquise : les bulles s\'affichent');
+      for (var i = 0; i < 4 && find.byType(CoachOverlay).evaluate().isNotEmpty; i++) {
+        await tester.tap(find.byType(CoachOverlay));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await _waitFor(tester, find.byType(RiddleRunner));
+      expect(find.byType(RiddleRunner), findsOneWidget, reason: 'la dernière bulle lance la zone');
+      expect(h.analytics.continues, isEmpty, reason: 'une bulle n\'est pas un toucher de CONTINUER');
+      await tearDownApp(tester);
+    }
+    // Le bouton CONTINUER, lui, est bien compté.
+    {
+      final h = _Harness();
+      await pumpContinent(tester, h);
+      await tapContinue(tester);
+      expect(h.analytics.continues.length, 1);
       await tearDownApp(tester);
     }
   });
