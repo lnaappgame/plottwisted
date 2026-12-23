@@ -161,7 +161,6 @@ class ResultOverlay extends StatelessWidget {
       padding: EdgeInsets.all(gain != null ? 10 : 20),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),
-        child: SingleChildScrollView(
         child: Container(
           padding: gain != null ? const EdgeInsets.fromLTRB(20, 14, 20, 14) : const EdgeInsets.fromLTRB(22, 28, 22, 22),
           decoration: BoxDecoration(
@@ -170,7 +169,15 @@ class ResultOverlay extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.gold.withOpacity(0.35)),
           ),
+          // Le contenu défile si l'écran est petit (360 × 640 avec l'avancée de
+          // la zone) ; le bouton principal reste épinglé en bas, toujours
+          // visible et touchable. Sur grand écran, rien ne change.
           child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (gain != null) _gainBlock(gain!, colors, game.locale == 'en'),
@@ -248,6 +255,10 @@ class ResultOverlay extends StatelessWidget {
                 ),
                 SizedBox(height: gain != null ? 6 : 10),
               ],
+                    ],
+                  ),
+                ),
+              ),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -262,7 +273,6 @@ class ResultOverlay extends StatelessWidget {
               ),
             ],
           ),
-        ),
         ),
       ),
     );
