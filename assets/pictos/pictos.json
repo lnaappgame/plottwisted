@@ -1925,8 +1925,8 @@
   "fmt": "H4",
   "titre": "La vie est belle",
   "titreUs": "Life Is Beautiful",
-  "texte": "un homme à vélo dans une rue d'Italie, un petit garçon avec lui → une petite librairie au store rayé, un vélo contre le mur → un homme en habit et haut-de-forme sur un cheval peint en vert, dans une salle de bal → un char d'assaut dans une cour, un petit garçon devant",
-  "texteUs": "a man on a bicycle in an Italian street, a little boy with him → a small bookstore with a striped awning, a bicycle against the wall → a man in tails and a top hat riding a horse painted green, in a ballroom → a tank in a courtyard, a little boy in front of it",
+  "texte": "un jeune père en costume des années 30, à vélo dans une rue d'Italie, son petit garçon à côté de lui → une petite librairie au store rayé, un vélo contre le mur → un homme en habit et haut-de-forme sur un cheval peint en vert, dans une salle de bal → un char d'assaut dans une cour, un petit garçon devant",
+  "texteUs": "a young father in a 1930s suit riding a bicycle down an Italian street, his little boy beside him → a small bookstore with a striped awning, a bicycle against the wall → a man in tails and a top hat riding a horse painted green, in a ballroom → a tank in a courtyard, a little boy in front of it",
   "image": "vieestbelle.webp"
  },
  {
@@ -1968,5 +1968,15 @@
   "texte": "une petite fille blonde en pyjama, de dos, assise par terre devant un gros téléviseur → une cuisine déserte, des chaises de travers autour de la table → un clown en peluche au grand sourire, dans un fauteuil à bascule, dans une chambre d'enfant → un vieil arbre tordu, en plein orage",
   "texteUs": "a little blonde girl in pajamas, seen from behind, sitting on the floor in front of a big TV set → an empty kitchen, chairs askew around the table → a clown doll with a big grin, in a rocking chair in a child's bedroom → an old twisted tree in a thunderstorm",
   "image": "poltergeist.webp"
+ },
+ {
+  "film": "blackmirror",
+  "pid": "blackmirror-H40",
+  "fmt": "H4",
+  "titre": "Black Mirror",
+  "titreUs": "Black Mirror",
+  "texte": "un téléphone à l'écran noir fendu, posé sur une table blanche → un chien-robot à quatre pattes qui court dans une lande grise → un homme qui pédale sur un vélo d'appartement, dans une pièce aux murs d'écrans → une minuscule abeille mécanique au-dessus d'une fleur",
+  "texteUs": "a phone with a cracked black screen, lying on a white table → a four-legged robot dog running across a gray moor → a man pedaling an exercise bike in a room whose walls are screens → a tiny mechanical bee above a flower",
+  "image": "blackmirror.webp"
  }
 ]

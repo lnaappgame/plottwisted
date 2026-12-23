@@ -131,7 +131,7 @@ void main() {
       // 20/12 : + 8 Storyboards repris (reprises 10d), validés par Damien le 20/12, en réserve eux aussi : 180.
       // 20/12 : + 6 Storyboards de la tournée 11 (Sabrina, Flash, The Artist, Amadeus, Ben-Hur, Le Pont de la rivière Kwaï), validés par Damien le 20/12, en réserve : 186.
       // 21/12 : + 11 Storyboards de la tournée 12 (7 repris : Arrow, À couteaux tirés, Hulk, Power Rangers, Sacré Graal, The Office, La vie est belle ; 4 nouveaux : Carrie, Les Griffes de la nuit, Lucifer, Poltergeist), validés par Damien le 21/12, en réserve : 197.
-      expect(data.pictos, hasLength(197));
+      expect(data.pictos, hasLength(198));
       final zones = data.map.zones.where((z) => z.isPictos).toList();
       expect(zones.where(data.isComingSoon), isEmpty);
       for (final z in zones.where((z) => !data.isComingSoon(z))) {

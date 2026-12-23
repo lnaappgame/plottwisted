@@ -195,5 +195,6 @@
   "carrie": {"fr": ["Christine", "Simetierre", "Le Bal de l'horreur"], "en": ["Christine", "Pet Sematary", "Prom Night"]},
   "griffesnuit": {"fr": ["Halloween", "Jeu d'enfant", "Candyman"], "en": ["Halloween", "Child's Play", "Candyman"]},
   "lucifer": {"fr": ["Supernatural", "Good Omens", "Castle"], "en": ["Supernatural", "Good Omens", "Castle"]},
-  "poltergeist": {"fr": ["Amityville, la maison du diable", "Paranormal Activity", "Insidious"], "en": ["The Amityville Horror", "Paranormal Activity", "Insidious"]}
+  "poltergeist": {"fr": ["Amityville, la maison du diable", "Paranormal Activity", "Insidious"], "en": ["The Amityville Horror", "Paranormal Activity", "Insidious"]},
+  "blackmirror": {"fr": ["Mr. Robot", "Love, Death & Robots", "La Quatrième Dimension"], "en": ["Mr. Robot", "Love, Death & Robots", "The Twilight Zone"]}
 }
