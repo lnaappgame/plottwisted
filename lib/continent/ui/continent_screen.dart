@@ -131,10 +131,14 @@ class _ContinentScreenState extends State<ContinentScreen> {
       // Ancien joueur de la v1 : d'abord le message de reprise, puis les bulles.
       if (_progress.v1WelcomePending) await _showV1Welcome();
       if (!mounted) return;
-      if (!_progress.coachDone) {
+      // Les bulles sont pour le joueur qui n'a encore conquis aucune zone : la 3e présente « ta première zone ».
+      // Un joueur de la v1 repris avec des zones conquises (ou un ancien joueur) ne les voit pas ; elles restent
+      // à « Revoir les bulles d'aide » (relecture 23/12).
+      if (!_progress.coachDone && _game.rules.conquered.isEmpty) {
         setState(() => _coachIndex = 0);
         return;
       }
+      if (!_progress.coachDone) _progress.setCoachDone();
       // Reprise : l'appli revient sur le dernier gros plan ouvert (le continent
       // reste à un toucher, bouton retour).
       final last = _game.data.map.regionById[_progress.lastRegionId ?? -1];
@@ -183,14 +187,17 @@ class _ContinentScreenState extends State<ContinentScreen> {
   /// Bouton « Continuer » : droit à la prochaine énigme de la zone conseillée
   /// (celle de la flèche « ICI »), comme le « Jouer » de l'accueil de la v1
   /// (retour de Thierry, 06/12 : « revenir quand on veut »).
-  void _continue() {
+  ///
+  /// [measure] faux : on lance la zone sans compter un toucher du bouton (la dernière bulle d'aide fait la même
+  /// chose, mais ce n'est pas un toucher de CONTINUER : relecture 23/12).
+  void _continue({bool measure = true}) {
     final z = _game.rules.recommendedZone(lastZoneId: _progress.lastZoneId);
     final r = z == null ? null : _game.data.map.regionById[z.regionId];
     // Trace locale (logcat, tag flutter) : un toucher « sans effet » sur le
     // OnePlus le 06/12, non reproduit ; ce qui suit le dira s'il revient.
     debugPrint('[continuer] zone=${z?.id} région=${r?.id} cadre=${r?.frame != null} en_cours=$_entering');
     if (z == null || r == null || r.frame == null) return;
-    context.read<GameState>().analytics.logMapContinue(zone: z.id, region: r.id);
+    if (measure) context.read<GameState>().analytics.logMapContinue(zone: z.id, region: r.id);
     _enterRegion(r, continueZone: z.id);
   }
 
@@ -312,7 +319,7 @@ class _ContinentScreenState extends State<ContinentScreen> {
     final firstTime = !_progress.coachDone;
     setState(() => _coachIndex = null);
     _progress.setCoachDone();
-    if (firstTime) _continue();
+    if (firstTime) _continue(measure: false);
   }
 
   void _openHelp() {
