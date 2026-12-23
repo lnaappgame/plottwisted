@@ -238,6 +238,21 @@ void main() {
       expect(find.text('Which movie do these pictures tell? 2 tries.'), findsOneWidget);
     });
 
+    testWidgets('après un premier piège, la consigne dit « Encore un essai » (FR et EN)', (tester) async {
+      for (final locale in ['fr', 'en']) {
+        await tester.pumpWidget(const SizedBox());
+        final s = await pump(tester, locale: locale);
+        final qcm = s.picto.qcmFor(locale);
+        await tapChoice(tester, qcm.answer == 0 ? 1 : 0);
+        final expected = locale == 'fr'
+            ? 'Quel film racontent ces images ? Encore un essai.'
+            : 'Which movie do these pictures tell? One more try.';
+        expect(find.text(expected), findsOneWidget);
+        expect(find.textContaining('2 essais'), findsNothing);
+        expect(find.textContaining('2 tries'), findsNothing);
+      }
+    });
+
     testWidgets('deux pièges : le Storyboard est raté, la bonne réponse est montrée', (tester) async {
       final s = await pump(tester);
       final qcm = s.picto.qcmFor('fr');

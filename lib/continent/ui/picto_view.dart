@@ -227,8 +227,12 @@ class _PictoRiddleViewState extends State<PictoRiddleView> {
               children: [
                 Text(
                     _outcome == _Outcome.playing
-                        ? tr(context, 'Quel film racontent ces images ? $kPictoAttempts essais.',
-                            'Which movie do these pictures tell? $kPictoAttempts tries.')
+                        ? (_left < kPictoAttempts
+                            // Après un piège : les essais restants, pas le total de départ (kPictoAttempts = 2).
+                            ? tr(context, 'Quel film racontent ces images ? Encore un essai.',
+                                'Which movie do these pictures tell? One more try.')
+                            : tr(context, 'Quel film racontent ces images ? $kPictoAttempts essais.',
+                                'Which movie do these pictures tell? $kPictoAttempts tries.'))
                         : tr(context, 'Quel film racontent ces images ?', 'Which movie do these pictures tell?'),
                     key: const ValueKey('pictoQuestion'),
                     textAlign: TextAlign.center,
