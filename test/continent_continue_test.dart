@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -125,6 +126,11 @@ void main() {
     final previous = HttpOverrides.current;
     HttpOverrides.global = _NoNetwork();
     addTearDown(() => HttpOverrides.global = previous);
+    // Images de la carte gardées d'un test à l'autre (MapAssets) : chargées dans le vrai temps, avant d'afficher.
+    await tester.runAsync(() async {
+      await MapAssets.image(rootBundle, MapAssets.continentImage);
+      await MapAssets.mask(rootBundle, MapAssets.continentMask);
+    });
     await tester.pumpWidget(h.app());
     await _waitFor(tester, find.byKey(const ValueKey('continent-view')));
     expect(find.byKey(const ValueKey('continent-view')), findsOneWidget, reason: 'carte chargée');
@@ -148,6 +154,24 @@ void main() {
   // Un seul test d'écran pour les trois cas : les images de la carte sont
   // gardées en cache d'un cas à l'autre (comme continent_overlap_test).
   testWidgets('bouton « Continuer » : nouveau joueur, énigme passée, tout conquis', (tester) async {
+    // 0. Joueur neuf : les bulles s'affichent ; la dernière lance la 1re énigme, sans `map_continue`.
+    {
+      final h = _Harness()..progress.coachDone = false;
+      await pumpContinent(tester, h);
+      for (var i = 0; i < 40 && find.byType(CoachOverlay).evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(CoachOverlay), findsOneWidget, reason: 'aucune zone conquise : les bulles s\'affichent');
+      for (var i = 0; i < 4 && find.byType(CoachOverlay).evaluate().isNotEmpty; i++) {
+        await tester.tap(find.byType(CoachOverlay));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await _waitFor(tester, find.byType(RiddleRunner));
+      expect(find.byType(RiddleRunner), findsOneWidget, reason: 'la dernière bulle lance la zone');
+      expect(h.analytics.continues, isEmpty, reason: 'une bulle n\'est pas un toucher de CONTINUER');
+      await tearDownApp(tester);
+    }
     // 1. Nouveau joueur : la 1re énigme de la zone de départ.
     {
       final h = _Harness();
@@ -159,6 +183,7 @@ void main() {
       final runner = await tapContinue(tester);
       expect(runner.zone?.id, start.id);
       expect(runner.startIndex, 0);
+      expect(h.analytics.continues.length, 1, reason: 'le bouton CONTINUER est compté');
       await tearDownApp(tester);
     }
     // 1 bis. Un doigt posé sur la carte pendant le zoom vers la région : le zoom
@@ -231,36 +256,6 @@ void main() {
       await pumpContinent(tester, h);
       expect(h.continent.rules.recommendedZone(lastZoneId: h.progress.lastZoneId), isNull);
       expect(find.byKey(_continue), findsNothing);
-      await tearDownApp(tester);
-    }
-  });
-
-  testWidgets('bulles d\'aide : la dernière lance la zone sans compter un toucher de CONTINUER ; le bouton le compte',
-      (tester) async {
-    // Joueur neuf : les bulles s'affichent ; la dernière lance la 1re énigme, sans `map_continue`.
-    {
-      final h = _Harness()..progress.coachDone = false;
-      await pumpContinent(tester, h);
-      for (var i = 0; i < 40 && find.byType(CoachOverlay).evaluate().isEmpty; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byType(CoachOverlay), findsOneWidget, reason: 'aucune zone conquise : les bulles s\'affichent');
-      for (var i = 0; i < 4 && find.byType(CoachOverlay).evaluate().isNotEmpty; i++) {
-        await tester.tap(find.byType(CoachOverlay));
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      await _waitFor(tester, find.byType(RiddleRunner));
-      expect(find.byType(RiddleRunner), findsOneWidget, reason: 'la dernière bulle lance la zone');
-      expect(h.analytics.continues, isEmpty, reason: 'une bulle n\'est pas un toucher de CONTINUER');
-      await tearDownApp(tester);
-    }
-    // Le bouton CONTINUER, lui, est bien compté.
-    {
-      final h = _Harness();
-      await pumpContinent(tester, h);
-      await tapContinue(tester);
-      expect(h.analytics.continues.length, 1);
       await tearDownApp(tester);
     }
   });
