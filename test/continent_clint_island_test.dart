@@ -151,13 +151,8 @@ void main() {
       final h = _Harness('fr');
       await pumpContinent(tester, h);
       expect(count(find.byKey(_medal)) + count(find.byKey(_edge)), 1);
-      if (find.byKey(_medal).evaluate().isEmpty) {
-        await tester.tap(find.byKey(_edge));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 800));
-      }
-      expect(find.byKey(_medal), findsOneWidget);
-      await tester.tap(find.byKey(_medal));
+      // Hors champ, la flèche de bord ouvre l'île elle-même ; sinon on touche le médaillon.
+      await tester.tap(find.byKey(count(find.byKey(_medal)) == 0 ? _edge : _medal));
       await _waitFor(tester, find.byType(ClintIslandScreen));
       expect(find.byType(ClintIslandScreen), findsOneWidget, reason: 'hommage ouvert');
       expect(tester.takeException(), isNull);
