@@ -131,10 +131,14 @@ class _ContinentScreenState extends State<ContinentScreen> {
       // Ancien joueur de la v1 : d'abord le message de reprise, puis les bulles.
       if (_progress.v1WelcomePending) await _showV1Welcome();
       if (!mounted) return;
-      if (!_progress.coachDone) {
+      // Les bulles sont pour le joueur qui n'a encore conquis aucune zone : la 3e présente « ta première zone ».
+      // Un joueur de la v1 repris avec des zones conquises (ou un ancien joueur) ne les voit pas ; elles restent
+      // à « Revoir les bulles d'aide » (relecture 23/12).
+      if (!_progress.coachDone && _game.rules.conquered.isEmpty) {
         setState(() => _coachIndex = 0);
         return;
       }
+      if (!_progress.coachDone) _progress.setCoachDone();
       // Reprise : l'appli revient sur le dernier gros plan ouvert (le continent
       // reste à un toucher, bouton retour).
       final last = _game.data.map.regionById[_progress.lastRegionId ?? -1];

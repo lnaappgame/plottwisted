@@ -265,6 +265,19 @@ void main() {
     }
   });
 
+  testWidgets('bulles d\'aide : un joueur qui a déjà conquis une zone (reprise v1) ne les voit pas', (tester) async {
+    final h = _Harness()..progress.coachDone = false;
+    h.completeZone(h.data.map.startZone);
+    await pumpContinent(tester, h);
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(CoachOverlay), findsNothing);
+    expect(h.progress.coachDone, isTrue, reason: 'les bulles ne reviendront pas');
+    await tearDownApp(tester);
+  });
+
   test('en anglais, la zone conseillée n\'est jamais une mini-zone masquée', () {
     final data = _shared;
     final progress = MapProgress()..setOpenAll(true);
