@@ -1,0 +1,1668 @@
+{
+ "hommage": {
+  "titre": "Clint Eastwood",
+  "titreUs": "Clint Eastwood",
+  "texte": "Clint Eastwood (31 mai 1930 - 22 décembre 2026) a été acteur et réalisateur. Il a reçu l'Oscar du meilleur film et celui du meilleur réalisateur, deux fois : pour Impitoyable et pour Million Dollar Baby. Cette île réunit des questions sur ses films, ceux qu'il a joués comme ceux qu'il a mis en scène. Pour lui rendre hommage, revois-en un, ou découvre celui que tu n'as jamais vu.",
+  "texteUs": "Clint Eastwood (May 31, 1930 - December 22, 2026) was an actor and a director. He won the Oscars for Best Picture and Best Director twice, for Unforgiven and for Million Dollar Baby. This island gathers questions about his films, the ones he starred in and the ones he directed. To honor him, watch one again, or discover the one you have never seen."
+ },
+ "questions": [
+  {
+   "id": "monde",
+   "style": "enigme",
+   "film": "Un monde parfait",
+   "filmUs": "A Perfect World",
+   "annee": 1993,
+   "role": "les deux",
+   "pieges": [
+    "Dans la ligne de mire",
+    "Million Dollar Baby",
+    "Mystic River"
+   ],
+   "piegesUs": [
+    "In the Line of Fire",
+    "Million Dollar Baby",
+    "Mystic River"
+   ],
+   "pitch": "En 1963, au Texas, {p1}, évadé de prison, prend en otage un garçon de huit ans et file avec lui vers l'Alaska. À leurs trousses, {p2}, un vieux Texas Ranger, comprend peu à peu que cette cavale est plus compliquée qu'elle n'en a l'air.",
+   "pitchUs": "In 1963 Texas, {p1}, an escaped convict, takes an eight-year-old boy hostage and heads for Alaska. On their trail, {p2}, a veteran Texas Ranger, slowly realizes the chase is more complicated than it looks.",
+   "p1": {
+    "color": "red",
+    "real": "Butch Haynes",
+    "realUs": "Butch Haynes",
+    "actor": "Kevin Costner",
+    "actorUs": "Kevin Costner",
+    "decoy": "Robin des Bois",
+    "decoyUs": "Robin Hood",
+    "decoyFilm": "Robin des Bois, prince des voleurs",
+    "decoyFilmUs": "Robin Hood: Prince of Thieves",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "Red Garnett",
+    "realUs": "Red Garnett",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Walt Kowalski",
+    "decoyUs": "Walt Kowalski",
+    "decoyFilm": "Gran Torino",
+    "decoyFilmUs": "Gran Torino",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un garçon qui n'a jamais fêté Halloween, un costume de fantôme, et un fugitif plus tendre qu'il n'y paraît.",
+   "hintUs": "A boy who has never celebrated Halloween, a ghost costume, and a fugitive who is gentler than he looks.",
+   "reveal": "Kevin Costner tient la vedette ; Clint Eastwood, qui réalise le film, joue le Texas Ranger lancé à leur poursuite.",
+   "revealUs": "Kevin Costner is the lead; Clint Eastwood, who also directed the film, plays the Texas Ranger on their trail.",
+   "revelation": "Le film est sorti en 1993, un an après Impitoyable.",
+   "revelationUs": "The film came out in 1993, a year after Unforgiven."
+  },
+  {
+   "id": "invictus",
+   "style": "enigme",
+   "film": "Invictus",
+   "filmUs": "Invictus",
+   "annee": 2009,
+   "role": "realisateur",
+   "pieges": [
+    "Sully",
+    "American Sniper",
+    "L'Échange"
+   ],
+   "piegesUs": [
+    "Sully",
+    "American Sniper",
+    "Changeling"
+   ],
+   "pitch": "En 1995, quelques mois après son élection, {p1} s'appuie sur {p2}, capitaine de l'équipe nationale de rugby, pour réconcilier un pays encore divisé par l'apartheid, à la veille d'une Coupe du monde organisée chez lui.",
+   "pitchUs": "In 1995, a few months after his election, {p1} turns to {p2}, captain of the national rugby team, to unite a country still divided by apartheid, on the eve of a World Cup it is hosting.",
+   "p1": {
+    "color": "red",
+    "real": "Nelson Mandela",
+    "realUs": "Nelson Mandela",
+    "actor": "Morgan Freeman",
+    "actorUs": "Morgan Freeman",
+    "decoy": "Red",
+    "decoyUs": "Red",
+    "decoyFilm": "Les Évadés",
+    "decoyFilmUs": "The Shawshank Redemption",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "François Pienaar",
+    "realUs": "François Pienaar",
+    "actor": "Matt Damon",
+    "actorUs": "Matt Damon",
+    "decoy": "Jason Bourne",
+    "decoyUs": "Jason Bourne",
+    "decoyFilm": "La Mémoire dans la peau",
+    "decoyFilmUs": "The Bourne Identity",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un poème appris en prison, un maillot vert et or, et un stade qui retient son souffle pour une finale.",
+   "hintUs": "A poem learned in prison, a green and gold jersey, and a stadium holding its breath for a final.",
+   "reveal": "Morgan Freeman et Matt Damon ont tous deux été nommés à l'Oscar pour ce film. La finale de 1995 se joue contre la Nouvelle-Zélande.",
+   "revealUs": "Morgan Freeman and Matt Damon were both nominated for an Oscar for this film. The 1995 final is played against New Zealand.",
+   "revelation": "Nelson Mandela avait passé vingt-sept ans en prison avant d'être libéré en 1990.",
+   "revelationUs": "Nelson Mandela had spent twenty-seven years in prison before being released in 1990."
+  },
+  {
+   "id": "iwo",
+   "style": "enigme",
+   "film": "Lettres d'Iwo Jima",
+   "filmUs": "Letters from Iwo Jima",
+   "annee": 2006,
+   "role": "realisateur",
+   "pieges": [
+    "Mémoires de nos pères",
+    "Firefox, l'arme absolue",
+    "Sur la route de Madison"
+   ],
+   "piegesUs": [
+    "Flags of Our Fathers",
+    "Firefox",
+    "The Bridges of Madison County"
+   ],
+   "pitch": "En 1945, le général {p1} organise la défense d'une île volcanique du Pacifique contre l'armée américaine. Parmi ses hommes, {p2}, un jeune boulanger enrôlé malgré lui, ne rêve que de retrouver sa famille.",
+   "pitchUs": "In 1945, General {p1} organizes the defense of a volcanic Pacific island against the American army. Among his men, {p2}, a young baker drafted against his will, dreams only of getting back to his family.",
+   "p1": {
+    "color": "red",
+    "real": "Tadamichi Kuribayashi",
+    "realUs": "Tadamichi Kuribayashi",
+    "actor": "Ken Watanabe",
+    "actorUs": "Ken Watanabe",
+    "decoy": "Katsumoto",
+    "decoyUs": "Katsumoto",
+    "decoyFilm": "Le Dernier Samouraï",
+    "decoyFilmUs": "The Last Samurai",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "green",
+    "real": "Saigo",
+    "realUs": "Saigo",
+    "actor": "Kazunari Ninomiya",
+    "actorUs": "Kazunari Ninomiya",
+    "decoy": "",
+    "decoyUs": "",
+    "decoyFilm": "",
+    "decoyFilmUs": "",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un film américain tourné presque entièrement en japonais, qui raconte une bataille vue de l'autre côté.",
+   "hintUs": "An American film shot almost entirely in Japanese, telling a famous battle from the other side.",
+   "reveal": "Nommé à quatre Oscars, dont ceux du meilleur film et du meilleur réalisateur, il a remporté celui du montage sonore.",
+   "revealUs": "Nominated for four Oscars, including Best Picture and Best Director, it won the one for sound editing.",
+   "revelation": "Il fait pendant à Mémoires de nos pères, tourné la même année et raconté du côté américain.",
+   "revelationUs": "It is the companion to Flags of Our Fathers, shot the same year and told from the American side."
+  },
+  {
+   "id": "jewell",
+   "style": "enigme",
+   "film": "Le Cas Richard Jewell",
+   "filmUs": "Richard Jewell",
+   "annee": 2019,
+   "role": "realisateur",
+   "pieges": [
+    "La Mule",
+    "Le 15 h 17 pour Paris",
+    "Honkytonk Man"
+   ],
+   "piegesUs": [
+    "The Mule",
+    "The 15:17 to Paris",
+    "Honkytonk Man"
+   ],
+   "pitch": "Pendant les Jeux olympiques d'Atlanta, en 1996, un agent de sécurité repère un sac suspect et sauve des vies, avant d'être soupçonné par la presse et le FBI. {p1}, avocat indépendant, accepte de le défendre face à {p2}, un agent du FBI persuadé de sa culpabilité.",
+   "pitchUs": "During the 1996 Olympic Games in Atlanta, a security guard spots a suspicious bag and saves lives, before being suspected by the press and the FBI. {p1}, an independent lawyer, agrees to defend him against {p2}, an FBI agent convinced of his guilt.",
+   "p1": {
+    "color": "red",
+    "real": "Watson Bryant",
+    "realUs": "Watson Bryant",
+    "actor": "Sam Rockwell",
+    "actorUs": "Sam Rockwell",
+    "decoy": "Zaphod Beeblebrox",
+    "decoyUs": "Zaphod Beeblebrox",
+    "decoyFilm": "H2G2 : Le Guide du voyageur galactique",
+    "decoyFilmUs": "The Hitchhiker's Guide to the Galaxy",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "green",
+    "real": "Tom Shaw",
+    "realUs": "Tom Shaw",
+    "actor": "Jon Hamm",
+    "actorUs": "Jon Hamm",
+    "decoy": "",
+    "decoyUs": "",
+    "decoyFilm": "",
+    "decoyFilmUs": "",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un héros d'un jour devenu suspect numéro un, parce qu'il ressemble au profil du poseur de bombe solitaire.",
+   "hintUs": "A one-day hero turned prime suspect because he fits the profile of the lone bomber.",
+   "reveal": "Kathy Bates, qui joue la mère du héros, a été nommée à l'Oscar du meilleur second rôle.",
+   "revealUs": "Kathy Bates, who plays the hero's mother, was nominated for the Oscar for Best Supporting Actress.",
+   "revelation": "Le vrai poseur de bombe, Eric Rudolph, n'a été arrêté que des années plus tard.",
+   "revelationUs": "The real bomber, Eric Rudolph, was only arrested years later."
+  },
+  {
+   "id": "jure",
+   "style": "enigme",
+   "film": "Juré n° 2",
+   "filmUs": "Juror #2",
+   "annee": 2024,
+   "role": "realisateur",
+   "pieges": [
+    "Sur la route de Madison",
+    "La Mule",
+    "Mystic River"
+   ],
+   "piegesUs": [
+    "The Bridges of Madison County",
+    "The Mule",
+    "Mystic River"
+   ],
+   "pitch": "Sélectionné pour siéger au procès d'un meurtre, {p1} comprend avec effroi que l'affaire le concerne plus qu'il ne le croyait. {p2}, la procureure, est convaincue d'avoir devant elle le coupable.",
+   "pitchUs": "Selected to sit on a murder trial, {p1} realizes with horror that the case concerns him far more than he thought. {p2}, the prosecutor, is convinced she has the culprit in front of her.",
+   "p1": {
+    "color": "red",
+    "real": "Justin Kemp",
+    "realUs": "Justin Kemp",
+    "actor": "Nicholas Hoult",
+    "actorUs": "Nicholas Hoult",
+    "decoy": "Nux",
+    "decoyUs": "Nux",
+    "decoyFilm": "Mad Max: Fury Road",
+    "decoyFilmUs": "Mad Max: Fury Road",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "Faith Killebrew",
+    "realUs": "Faith Killebrew",
+    "actor": "Toni Collette",
+    "actorUs": "Toni Collette",
+    "decoy": "Annie Graham",
+    "decoyUs": "Annie Graham",
+    "decoyFilm": "Hérédité",
+    "decoyFilmUs": "Hereditary",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un procès, douze chaises, et un homme qui sait qu'il détient peut-être la clé du verdict.",
+   "hintUs": "A trial, twelve chairs, and a man who knows he may hold the key to the verdict.",
+   "reveal": "Le film est un drame judiciaire dans lequel un seul homme du groupe connaît une part de la vérité.",
+   "revealUs": "The film is a courtroom drama in which one man in the group knows part of the truth.",
+   "revelation": "Clint Eastwood avait 94 ans à la sortie du film, en 2024.",
+   "revelationUs": "Clint Eastwood was 94 when the film came out in 2024."
+  },
+  {
+   "id": "space",
+   "style": "enigme",
+   "film": "Space Cowboys",
+   "filmUs": "Space Cowboys",
+   "annee": 2000,
+   "role": "les deux",
+   "pieges": [
+    "Bronco Billy",
+    "Doux, dur et dingue",
+    "Une nouvelle chance"
+   ],
+   "piegesUs": [
+    "Bronco Billy",
+    "Every Which Way but Loose",
+    "Trouble with the Curve"
+   ],
+   "pitch": "En 1958, quatre pilotes d'essai de l'armée de l'air voient leur rêve de voler plus haut ruiné par la création de la NASA. Quarante ans plus tard, {p1} et {p2}, deux de ces vétérans, sont rappelés pour réparer un vieux satellite russe en orbite.",
+   "pitchUs": "In 1958, four Air Force test pilots see their dream of flying higher destroyed by the creation of NASA. Forty years later, {p1} and {p2}, two of those veterans, are called back to repair an old Russian satellite in orbit.",
+   "p1": {
+    "color": "red",
+    "real": "Frank Corvin",
+    "realUs": "Frank Corvin",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Walt Kowalski",
+    "decoyUs": "Walt Kowalski",
+    "decoyFilm": "Gran Torino",
+    "decoyFilmUs": "Gran Torino",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "Hawk Hawkins",
+    "realUs": "Hawk Hawkins",
+    "actor": "Tommy Lee Jones",
+    "actorUs": "Tommy Lee Jones",
+    "decoy": "Agent K",
+    "decoyUs": "Agent K",
+    "decoyFilm": "Men in Black",
+    "decoyFilmUs": "Men in Black",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Quatre anciens pilotes d'essai, de l'humour sur les rhumatismes, et une mission que les jeunes ne savent pas mener.",
+   "hintUs": "Four former test pilots, jokes about creaky joints, and a mission the young ones cannot handle.",
+   "reveal": "Tommy Lee Jones, Donald Sutherland et James Garner complètent l'équipe de vétérans.",
+   "revealUs": "Tommy Lee Jones, Donald Sutherland and James Garner round out the team of veterans.",
+   "revelation": "Eastwood a réalisé le film à près de soixante-dix ans.",
+   "revelationUs": "Eastwood directed the film when he was nearly seventy."
+  },
+  {
+   "id": "pleins",
+   "style": "enigme",
+   "film": "Les Pleins Pouvoirs",
+   "filmUs": "Absolute Power",
+   "annee": 1997,
+   "role": "les deux",
+   "pieges": [
+    "Dans la ligne de mire",
+    "Créance de sang",
+    "Un monde parfait"
+   ],
+   "piegesUs": [
+    "In the Line of Fire",
+    "Blood Work",
+    "A Perfect World"
+   ],
+   "pitch": "Cambrioleur de haut vol, {p1} voit depuis une pièce secrète, derrière un miroir sans tain, une femme tuée par deux agents des services secrets. Ils protègent {p2}, le président des États-Unis.",
+   "pitchUs": "A master thief, {p1} watches from a secret room behind a two-way mirror as a woman is killed by two Secret Service agents. They are protecting {p2}, the President of the United States.",
+   "p1": {
+    "color": "red",
+    "real": "Luther Whitney",
+    "realUs": "Luther Whitney",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Frank Horrigan",
+    "decoyUs": "Frank Horrigan",
+    "decoyFilm": "Dans la ligne de mire",
+    "decoyFilmUs": "In the Line of Fire",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "Alan Richmond",
+    "realUs": "Alan Richmond",
+    "actor": "Gene Hackman",
+    "actorUs": "Gene Hackman",
+    "decoy": "Little Bill Daggett",
+    "decoyUs": "Little Bill Daggett",
+    "decoyFilm": "Impitoyable",
+    "decoyFilmUs": "Unforgiven",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un miroir sans tain, une villa de milliardaire et un président qui a quelque chose à cacher.",
+   "hintUs": "A two-way mirror, a billionaire's mansion, and a President with something to hide.",
+   "reveal": "Clint Eastwood réalise le film et joue le cambrioleur ; Gene Hackman incarne le président.",
+   "revealUs": "Clint Eastwood directs the film and plays the thief; Gene Hackman plays the President.",
+   "revelation": "Eastwood et Hackman s'étaient déjà retrouvés dans Impitoyable, cinq ans plus tôt.",
+   "revelationUs": "Eastwood and Hackman had already worked together in Unforgiven, five years earlier."
+  },
+  {
+   "id": "maitre",
+   "style": "enigme",
+   "film": "Le Maître de guerre",
+   "filmUs": "Heartbreak Ridge",
+   "annee": 1986,
+   "role": "les deux",
+   "pieges": [
+    "Quand les aigles attaquent",
+    "Le Retour de l'inspecteur Harry",
+    "L'Évadé d'Alcatraz"
+   ],
+   "piegesUs": [
+    "Where Eagles Dare",
+    "Sudden Impact",
+    "Escape from Alcatraz"
+   ],
+   "pitch": "Vétéran de la Corée et du Vietnam, {p1} est chargé de transformer une section de recrues indisciplinées en vrais soldats. Parmi elles, {p2}, qui rêve de devenir rock-star, ne lui facilite pas la tâche.",
+   "pitchUs": "A veteran of Korea and Vietnam, {p1} is assigned to turn an undisciplined platoon of recruits into real soldiers. Among them, {p2}, who dreams of being a rock star, does not make it easy.",
+   "p1": {
+    "color": "red",
+    "real": "Tom Highway",
+    "realUs": "Tom Highway",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Frank Corvin",
+    "decoyUs": "Frank Corvin",
+    "decoyFilm": "Space Cowboys",
+    "decoyFilmUs": "Space Cowboys",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "green",
+    "real": "Stitch Jones",
+    "realUs": "Stitch Jones",
+    "actor": "Mario Van Peebles",
+    "actorUs": "Mario Van Peebles",
+    "decoy": "",
+    "decoyUs": "",
+    "decoyFilm": "",
+    "decoyFilmUs": "",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un sergent à la langue très imagée, une troupe de bleus, et une invasion en fin de parcours.",
+   "hintUs": "A sergeant with a very colorful tongue, a platoon of rookies, and an invasion at the end of the road.",
+   "reveal": "L'histoire se termine par l'invasion de la Grenade, en 1983.",
+   "revealUs": "The story ends with the invasion of Grenada in 1983.",
+   "revelation": "Le surnom « Gunny », donné aux sergents d'artillerie des Marines, est resté associé à son personnage.",
+   "revelationUs": "The nickname “Gunny”, given to Marine gunnery sergeants, stuck to his character."
+  },
+  {
+   "id": "aigles",
+   "style": "enigme",
+   "film": "Quand les aigles attaquent",
+   "filmUs": "Where Eagles Dare",
+   "annee": 1968,
+   "role": "acteur",
+   "pieges": [
+    "Firefox, l'arme absolue",
+    "Pendez-les haut et court",
+    "Un shérif à New York"
+   ],
+   "piegesUs": [
+    "Firefox",
+    "Hang 'Em High",
+    "Coogan's Bluff"
+   ],
+   "pitch": "Pendant la Seconde Guerre mondiale, {p1}, un lieutenant américain, et {p2}, un major britannique, mènent une équipe de commandos jusqu'à un château perché dans les Alpes bavaroises pour libérer un général prisonnier.",
+   "pitchUs": "During World War II, {p1}, an American lieutenant, and {p2}, a British major, lead a team of commandos to a castle perched in the Bavarian Alps to free a captured general.",
+   "p1": {
+    "color": "red",
+    "real": "Morris Schaffer",
+    "realUs": "Morris Schaffer",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Josey Wales",
+    "decoyUs": "Josey Wales",
+    "decoyFilm": "Josey Wales hors-la-loi",
+    "decoyFilmUs": "The Outlaw Josey Wales",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "John Smith",
+    "realUs": "John Smith",
+    "actor": "Richard Burton",
+    "actorUs": "Richard Burton",
+    "decoy": "Marc Antoine",
+    "decoyUs": "Mark Antony",
+    "decoyFilm": "Cléopâtre",
+    "decoyFilmUs": "Cleopatra",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un téléphérique, un château inaccessible dans la neige, et une réplique restée célèbre : « Broadsword calling Danny Boy ».",
+   "hintUs": "A cable car, an unreachable castle in the snow, and a line that became famous: “Broadsword calling Danny Boy.”",
+   "reveal": "Le scénario est d'Alistair MacLean, qui en a ensuite tiré un roman.",
+   "revealUs": "The screenplay is by Alistair MacLean, who later turned it into a novel.",
+   "revelation": "Une des scènes les plus célèbres est un combat sur le toit d'un téléphérique.",
+   "revelationUs": "One of its most famous scenes is a fight on top of a cable car."
+  },
+  {
+   "id": "josey",
+   "style": "enigme",
+   "film": "Josey Wales hors-la-loi",
+   "filmUs": "The Outlaw Josey Wales",
+   "annee": 1976,
+   "role": "les deux",
+   "pieges": [
+    "Impitoyable",
+    "Sierra torride",
+    "Les Proies"
+   ],
+   "piegesUs": [
+    "Unforgiven",
+    "Two Mules for Sister Sara",
+    "The Beguiled"
+   ],
+   "pitch": "Après le massacre de sa famille par des miliciens de l'Union, un fermier du Missouri rejoint la guérilla confédérée, puis prend la fuite, traqué par l'armée. Sur sa route, il croise {p1}, un vieux Cherokee pince-sans-rire, et {p2}, une jeune femme du Kansas qu'il aide à rejoindre un ranch.",
+   "pitchUs": "After his family is massacred by Union militiamen, a Missouri farmer joins the Confederate guerrillas, then goes on the run, hunted by the army. Along the way he meets {p1}, a deadpan old Cherokee, and {p2}, a young Kansas woman he helps reach a ranch.",
+   "p1": {
+    "color": "red",
+    "real": "Lone Watie",
+    "realUs": "Lone Watie",
+    "actor": "Chief Dan George",
+    "actorUs": "Chief Dan George",
+    "decoy": "Old Lodge Skins",
+    "decoyUs": "Old Lodge Skins",
+    "decoyFilm": "Little Big Man",
+    "decoyFilmUs": "Little Big Man",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "green",
+    "real": "Laura Lee",
+    "realUs": "Laura Lee",
+    "actor": "Sondra Locke",
+    "actorUs": "Sondra Locke",
+    "decoy": "",
+    "decoyUs": "",
+    "decoyFilm": "",
+    "decoyFilmUs": "",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Il crache du tabac sur les bottes de ses ennemis et ne se sépare jamais de ses deux revolvers.",
+   "hintUs": "He spits tobacco juice on his enemies' boots and never parts with his two revolvers.",
+   "reveal": "Eastwood a pris la réalisation en cours de tournage, après le départ du réalisateur prévu, Philip Kaufman.",
+   "revealUs": "Eastwood took over the direction during production, after the original director, Philip Kaufman, left.",
+   "revelation": "Le film est adapté d'un roman de Forrest Carter.",
+   "revelationUs": "The film is adapted from a novel by Forrest Carter."
+  },
+  {
+   "id": "bird",
+   "style": "enigme",
+   "film": "Bird",
+   "filmUs": "Bird",
+   "annee": 1988,
+   "role": "realisateur",
+   "pieges": [
+    "Jersey Boys",
+    "Autour de minuit",
+    "Ray"
+   ],
+   "piegesUs": [
+    "Jersey Boys",
+    "Round Midnight",
+    "Ray"
+   ],
+   "pitch": "Saxophoniste de génie, {p1} révolutionne le jazz new-yorkais des années 1940, tandis que {p2}, sa compagne, tente de le sauver de ses démons.",
+   "pitchUs": "A saxophone genius, {p1} revolutionizes New York jazz in the 1940s, while {p2}, his partner, tries to save him from his demons.",
+   "p1": {
+    "color": "red",
+    "real": "Charlie Parker",
+    "realUs": "Charlie Parker",
+    "actor": "Forest Whitaker",
+    "actorUs": "Forest Whitaker",
+    "decoy": "Idi Amin Dada",
+    "decoyUs": "Idi Amin",
+    "decoyFilm": "Le Dernier Roi d'Écosse",
+    "decoyFilmUs": "The Last King of Scotland",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "green",
+    "real": "Chan Parker",
+    "realUs": "Chan Parker",
+    "actor": "Diane Venora",
+    "actorUs": "Diane Venora",
+    "decoy": "",
+    "decoyUs": "",
+    "decoyFilm": "",
+    "decoyFilmUs": "",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Un saxophone alto, le bebop, et un surnom qui est aussi le titre du film.",
+   "hintUs": "An alto saxophone, bebop, and a nickname that doubles as the film's title.",
+   "reveal": "Forest Whitaker a reçu le prix d'interprétation masculine au Festival de Cannes en 1988.",
+   "revealUs": "Forest Whitaker won the Best Actor prize at the Cannes Film Festival in 1988.",
+   "revelation": "Eastwood, grand amateur de jazz, a réalisé ce film sans y jouer.",
+   "revelationUs": "Eastwood, a lifelong jazz fan, directed this film without appearing in it."
+  },
+  {
+   "id": "hang",
+   "style": "enigme",
+   "film": "Pendez-les haut et court",
+   "filmUs": "Hang 'Em High",
+   "annee": 1968,
+   "role": "acteur",
+   "pieges": [
+    "Et pour quelques dollars de plus",
+    "Le Bon, la Brute et le Truand",
+    "Sierra torride"
+   ],
+   "piegesUs": [
+    "For a Few Dollars More",
+    "The Good, the Bad and the Ugly",
+    "Two Mules for Sister Sara"
+   ],
+   "pitch": "Dans l'Ouest, {p1}, un éleveur innocent, est lynché par des justiciers à cheval, puis sauvé de justesse. Devenu marshal adjoint, il travaille pour {p2}, un juge sévère qui multiplie les exécutions publiques.",
+   "pitchUs": "In the West, {p1}, an innocent cattle rancher, is lynched by a posse, then rescued just in time. Now a deputy marshal, he works for {p2}, a stern judge who stages one public execution after another.",
+   "p1": {
+    "color": "red",
+    "real": "Jed Cooper",
+    "realUs": "Jed Cooper",
+    "actor": "Clint Eastwood",
+    "actorUs": "Clint Eastwood",
+    "decoy": "Philo Beddoe",
+    "decoyUs": "Philo Beddoe",
+    "decoyFilm": "Doux, dur et dingue",
+    "decoyFilmUs": "Every Which Way but Loose",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "p2": {
+    "color": "red",
+    "real": "Adam Fenton",
+    "realUs": "Adam Fenton",
+    "actor": "Pat Hingle",
+    "actorUs": "Pat Hingle",
+    "decoy": "Commissaire Gordon",
+    "decoyUs": "Commissioner Gordon",
+    "decoyFilm": "Batman",
+    "decoyFilmUs": "Batman",
+    "sameRoleActor": "",
+    "sameRoleActorUs": "",
+    "sameRoleFilm": "",
+    "sameRoleFilmUs": "",
+    "violet": "",
+    "violetUs": ""
+   },
+   "hint": "Une corde à un arbre, des justiciers à cheval, et un juge qui fait construire un immense échafaud.",
+   "hintUs": "A rope on a tree, a posse on horseback, and a judge who has a huge gallows built.",
+   "reveal": "C'est le premier western qu'Eastwood tourne aux États-Unis, après ses westerns italiens avec Sergio Leone.",
+   "revealUs": "It is the first western Eastwood made in the United States, after his Italian westerns with Sergio Leone.",
+   "revelation": "Le film est la première production de sa société, Malpaso.",
+   "revelationUs": "It was the first production of his company, Malpaso."
+  },
+  {
+   "id": "flags",
+   "style": "storyboard",
+   "film": "Mémoires de nos pères",
+   "filmUs": "Flags of Our Fathers",
+   "annee": 2006,
+   "role": "realisateur",
+   "pieges": [
+    "Pearl Harbor",
+    "Il faut sauver le soldat Ryan",
+    "Fury"
+   ],
+   "piegesUs": [
+    "Pearl Harbor",
+    "Saving Private Ryan",
+    "Fury"
+   ],
+   "texte": "des barges de débarquement sur une plage de sable noir, sous un ciel de fumée → des soldats qui hissent un drapeau américain au sommet d'une montagne volcanique → un stade comble, avec une montagne factice au milieu de la piste → des rangées de croix blanches dans un cimetière militaire",
+   "texteUs": "landing craft on a black sand beach under a sky of smoke → soldiers raising an American flag at the top of a volcanic mountain → a packed stadium with a fake mountain in the middle of the field → rows of white crosses in a military cemetery",
+   "revelation": "Le film suit les trois survivants de la célèbre photographie, envoyés en tournée pour vendre des bons de guerre.",
+   "revelationUs": "The film follows the three survivors of the famous photograph, sent on a tour to sell war bonds.",
+   "image": "sb_flags.webp"
+  },
+  {
+   "id": "frisson",
+   "style": "storyboard",
+   "film": "Un frisson dans la nuit",
+   "filmUs": "Play Misty for Me",
+   "annee": 1971,
+   "role": "les deux",
+   "pieges": [
+    "L'Inspecteur Harry",
+    "Un shérif à New York",
+    "Magnum Force"
+   ],
+   "piegesUs": [
+    "Dirty Harry",
+    "Coogan's Bluff",
+    "Magnum Force"
+   ],
+   "texte": "un micro et un casque posés sur une table de studio de radio, un disque vinyle qui tourne → une côte rocheuse du Pacifique, des cyprès, une route côtière déserte → un téléphone qui sonne sur une table de chevet, dans l'obscurité → un rideau, et derrière lui l'ombre d'une femme qui tient un couteau",
+   "texteUs": "a microphone and headphones on a radio studio desk, a vinyl record spinning → a rocky Pacific coast, cypress trees, an empty coastal road → a telephone ringing on a bedside table in the dark → a curtain, and behind it the shadow of a woman holding a knife",
+   "revelation": "C'est le premier film réalisé par Clint Eastwood.",
+   "revelationUs": "It was the first film Clint Eastwood directed.",
+   "image": "sb_frisson.webp"
+  },
+  {
+   "id": "grantorino",
+   "style": "storyboard",
+   "film": "Gran Torino",
+   "filmUs": "Gran Torino",
+   "annee": 2008,
+   "role": "les deux",
+   "pieges": [
+    "Cry Macho",
+    "Une nouvelle chance",
+    "Bullitt"
+   ],
+   "piegesUs": [
+    "Cry Macho",
+    "Trouble with the Curve",
+    "Bullitt"
+   ],
+   "texte": "une voiture américaine de 1972, vert sombre et rutilante, dans un garage bien rangé → un vieil homme de dos sur son perron, une bière à la main, sa vieille chienne à ses pieds → chez les voisins hmong, une grande fête de famille, une longue table couverte de plats → la voiture verte qui roule le long d'un lac, la chienne à la fenêtre du passager",
+   "texteUs": "a gleaming dark green 1972 American car in a tidy garage → an old man seen from behind on his porch, a beer in his hand, his old dog at his feet → at the Hmong neighbours', a big family party, a long table covered with dishes → the green car driving along a lake, the dog at the passenger window",
+   "revelation": "Il y joue Walt Kowalski, vétéran de la guerre de Corée et ancien ouvrier de chez Ford.",
+   "revelationUs": "He plays Walt Kowalski, a Korean War veteran and former Ford worker.",
+   "image": "sb_grantorino.webp"
+  },
+  {
+   "id": "trouble",
+   "style": "storyboard",
+   "film": "Une nouvelle chance",
+   "filmUs": "Trouble with the Curve",
+   "annee": 2012,
+   "role": "acteur",
+   "pieges": [
+    "Le Stratège",
+    "Jusqu'au bout du rêve",
+    "Million Dollar Baby"
+   ],
+   "piegesUs": [
+    "Moneyball",
+    "Field of Dreams",
+    "Million Dollar Baby"
+   ],
+   "texte": "un vieux gant de base-ball et une balle usée posés sur un banc de bois de gradins → un stade vide au crépuscule, les projecteurs qui s'allument un à un → un pistolet radar sur un trépied au bord du terrain → un lanceur sur son monticule, vu de très loin dans la lumière du soir",
+   "texteUs": "an old baseball glove and a worn ball lying on a wooden bleacher bench → an empty stadium at dusk, the floodlights turning on one by one → a radar gun on a tripod at the edge of the field → a pitcher on his mound, seen from very far away in the evening light",
+   "revelation": "Eastwood y joue sans le réaliser, une première dans un grand rôle depuis Dans la ligne de mire, en 1993.",
+   "revelationUs": "He acts in it without directing, his first major role in a film he did not direct since In the Line of Fire in 1993.",
+   "image": "sb_trouble.webp"
+  },
+  {
+   "id": "hereafter",
+   "style": "storyboard",
+   "film": "Au-delà",
+   "filmUs": "Hereafter",
+   "annee": 2010,
+   "role": "realisateur",
+   "pieges": [
+    "Invictus",
+    "Sixième Sens",
+    "Ghost"
+   ],
+   "piegesUs": [
+    "Invictus",
+    "The Sixth Sense",
+    "Ghost"
+   ],
+   "texte": "une vague géante qui s'engouffre dans un marché de bord de mer, des étals renversés → un vieux roman relié de cuir et des lunettes de lecture sur une table de cuisine → une casquette grise qui roule sur le quai d'une station de métro à Londres → des bols et de la farine sur une table en bois, pour un cours de cuisine",
+   "texteUs": "a giant wave rushing into a seaside market, overturned stalls → an old leather-bound novel and reading glasses on a kitchen table → a grey cap rolling along the platform of a London subway station → bowls and flour on a wooden table for a cooking class",
+   "revelation": "Le film s'ouvre sur une reconstitution du tsunami de 2004 ; Matt Damon y joue un ancien médium, et Cécile de France une journaliste française.",
+   "revelationUs": "The film opens with a recreation of the 2004 tsunami; Matt Damon plays a former medium, and Cécile de France a French journalist.",
+   "image": "sb_hereafter.webp"
+  },
+  {
+   "id": "creance",
+   "style": "storyboard",
+   "film": "Créance de sang",
+   "filmUs": "Blood Work",
+   "annee": 2002,
+   "role": "les deux",
+   "pieges": [
+    "La Corde raide",
+    "Seven",
+    "Le Silence des agneaux"
+   ],
+   "piegesUs": [
+    "Tightrope",
+    "Se7en",
+    "The Silence of the Lambs"
+   ],
+   "texte": "un bloc opératoire, la grande lampe ronde au-dessus d'une table vide → un vieux bateau amarré dans un port, une seule fenêtre éclairée, au crépuscule → un mur couvert de cartes et de fils rouges dans une pièce sombre → un ruban jaune de scène de crime tendu devant un parking vide, des gyrophares au loin",
+   "texteUs": "an operating room, the big round lamp above an empty table → an old boat moored in a harbor, a single lit window, at dusk → a wall covered with maps and red strings in a dark room → yellow crime scene tape stretched in front of an empty parking lot, flashing lights in the distance",
+   "revelation": "Le film est adapté d'un roman de Michael Connelly.",
+   "revelationUs": "The film is adapted from a novel by Michael Connelly.",
+   "image": "sb_creance.webp"
+  },
+  {
+   "id": "pourquelques",
+   "style": "storyboard",
+   "film": "Et pour quelques dollars de plus",
+   "filmUs": "For a Few Dollars More",
+   "annee": 1965,
+   "role": "acteur",
+   "pieges": [
+    "Pour une poignée de dollars",
+    "Il était une fois dans l'Ouest",
+    "Les Sept Mercenaires"
+   ],
+   "piegesUs": [
+    "A Fistful of Dollars",
+    "Once Upon a Time in the West",
+    "The Magnificent Seven"
+   ],
+   "texte": "un avis de recherche déchiré qui claque sur un poteau, dans une rue poussiéreuse de l'Ouest → une montre à gousset en argent, ouverte, qui joue une petite mélodie → deux chasseurs de primes dans une rue, l'un en poncho, l'autre en long manteau noir : un chapeau vole en l'air, troué de balles → un duel au soleil couchant, deux longues ombres face à face, la montre ouverte posée au sol entre elles",
+   "texteUs": "a torn wanted poster flapping on a post in a dusty Western street → an open silver pocket watch playing a little tune → two bounty hunters in a street, one in a poncho, the other in a long black coat: a hat flies through the air, full of bullet holes → a duel at sunset, two long shadows facing each other, the open watch lying on the ground between them",
+   "revelation": "C'est le deuxième film de la trilogie du dollar de Sergio Leone, entre Pour une poignée de dollars et Le Bon, la Brute et le Truand.",
+   "revelationUs": "It is the second film in Sergio Leone's Dollars trilogy, between A Fistful of Dollars and The Good, the Bad and the Ugly.",
+   "image": "sb_pourquelques.webp"
+  },
+  {
+   "id": "sudden",
+   "style": "storyboard",
+   "film": "Le Retour de l'inspecteur Harry",
+   "filmUs": "Sudden Impact",
+   "annee": 1983,
+   "role": "les deux",
+   "pieges": [
+    "L'Évadé d'Alcatraz",
+    "Créance de sang",
+    "Le Flic de Beverly Hills"
+   ],
+   "piegesUs": [
+    "Escape from Alcatraz",
+    "Blood Work",
+    "Beverly Hills Cop"
+   ],
+   "texte": "un comptoir de snack avec une tasse de café noir et un énorme revolver posé à côté → un chevalet de peintre sur une terrasse face à l'océan → une petite ville côtière dans la brume, un phare au loin → les chevaux d'un manège forain, la nuit, dans le brouillard",
+   "texteUs": "a diner counter with a cup of black coffee and a huge revolver lying next to it → a painter's easel on a terrace facing the ocean → a small coastal town in the fog, a lighthouse in the distance → the horses of a fairground carousel at night, in the fog",
+   "revelation": "Eastwood est le seul de la série à avoir réalisé lui-même un épisode : c'est celui-ci. On y entend la réplique « Go ahead, make my day ».",
+   "revelationUs": "Eastwood is the only one in the series to have directed an installment himself: this one. It contains the line “Go ahead, make my day.”",
+   "image": "sb_sudden.webp"
+  },
+  {
+   "id": "doux",
+   "style": "storyboard",
+   "film": "Doux, dur et dingue",
+   "filmUs": "Every Which Way but Loose",
+   "annee": 1978,
+   "role": "acteur",
+   "pieges": [
+    "Honkytonk Man",
+    "Cours après moi, shérif",
+    "The Blues Brothers"
+   ],
+   "piegesUs": [
+    "Honkytonk Man",
+    "Smokey and the Bandit",
+    "The Blues Brothers"
+   ],
+   "texte": "un orang-outan assis à la place du passager d'un vieux pick-up, ceinture bouclée → un combat à mains nues dans une grange, des bottes de foin, un cercle de silhouettes → une scène de bar de country avec une guitare et un micro dans la fumée → une rangée de grosses motos garées devant un snack au bord de la route",
+   "texteUs": "an orangutan sitting in the passenger seat of an old pickup, seatbelt on → a bare-knuckle fight in a barn, hay bales, a circle of silhouettes → a country bar stage with a guitar and a microphone in the smoke → a row of big motorcycles parked outside a roadside diner",
+   "revelation": "Une suite, sortie en 1980, reprend l'orang-outan Clyde.",
+   "revelationUs": "A sequel released in 1980 brings back Clyde the orangutan.",
+   "image": "sb_doux.webp"
+  },
+  {
+   "id": "jedgar",
+   "style": "storyboard",
+   "film": "J. Edgar",
+   "filmUs": "J. Edgar",
+   "annee": 2011,
+   "role": "realisateur",
+   "pieges": [
+    "Lincoln",
+    "Aviator",
+    "Jersey Boys"
+   ],
+   "piegesUs": [
+    "Lincoln",
+    "The Aviator",
+    "Jersey Boys"
+   ],
+   "texte": "un grand meuble de bibliothèque à fiches, aux petits tiroirs de laiton → la façade d'une maison de brique éventrée par une explosion en 1919 → un classeur d'acier fermé par un lourd cadenas, dans un bureau sombre → un grand bâtiment de marbre à colonnes, sous la pluie, à Washington",
+   "texteUs": "a big library card catalog cabinet with small brass drawers → the brick front of a townhouse torn open by an explosion in 1919 → a steel filing cabinet closed with a heavy padlock in a dark office → a large marble building with columns, in the rain, in Washington",
+   "revelation": "Leonardo DiCaprio incarne Hoover ; le scénario est de Dustin Lance Black, oscarisé pour Harvey Milk.",
+   "revelationUs": "Leonardo DiCaprio plays Hoover; the screenplay is by Dustin Lance Black, an Oscar winner for Milk.",
+   "image": "sb_jedgar.webp"
+  },
+  {
+   "id": "sierra",
+   "style": "storyboard",
+   "film": "Sierra torride",
+   "filmUs": "Two Mules for Sister Sara",
+   "annee": 1970,
+   "role": "acteur",
+   "pieges": [
+    "Le Retour de l'inspecteur Harry",
+    "Le Canardeur",
+    "Le Bon, la Brute et le Truand"
+   ],
+   "piegesUs": [
+    "Sudden Impact",
+    "Thunderbolt and Lightfoot",
+    "The Good, the Bad and the Ugly"
+   ],
+   "texte": "un grand canyon aride, un feu de camp et un sac de couchage, un ciel immense → un voile blanc de religieuse et un chapelet noir posés sur un rocher, à côté d'un revolver → des bâtons de dynamite liés avec de la ficelle → un pont de chemin de fer en bois qui explose au-dessus d'un ravin",
+   "texteUs": "a big dry canyon, a campfire and a bedroll, a huge sky → a nun's white veil and a black rosary lying on a rock next to a revolver → sticks of dynamite tied together with string → a wooden railway bridge exploding over a ravine",
+   "revelation": "Le film est réalisé par Don Siegel, sur une musique d'Ennio Morricone, avec Shirley MacLaine dans le rôle de la religieuse.",
+   "revelationUs": "The film is directed by Don Siegel, with music by Ennio Morricone, and Shirley MacLaine as the nun.",
+   "image": "sb_sierra.webp"
+  },
+  {
+   "id": "coogan",
+   "style": "storyboard",
+   "film": "Un shérif à New York",
+   "filmUs": "Coogan's Bluff",
+   "annee": 1968,
+   "role": "acteur",
+   "pieges": [
+    "Un frisson dans la nuit",
+    "Quand les aigles attaquent",
+    "Magnum Force"
+   ],
+   "piegesUs": [
+    "Play Misty for Me",
+    "Where Eagles Dare",
+    "Magnum Force"
+   ],
+   "texte": "une jeep poussiéreuse sur une route de désert, un chapeau de cow-boy sur le tableau de bord → un chapeau de cow-boy au milieu d'une foule de Manhattan, des taxis jaunes → une salle de billard enfumée, les boules en désordre, des queues cassées → une moto qui fonce dans un grand parc, entre des arcades de pierre",
+   "texteUs": "a dusty jeep on a desert road, a cowboy hat on the dashboard → a cowboy hat in the middle of a Manhattan crowd, yellow cabs → a smoky pool hall, scattered balls, broken cues → a motorcycle racing through a big park between stone arches",
+   "revelation": "C'est le premier film de Clint Eastwood réalisé par Don Siegel, qui le dirigera ensuite dans Les Proies et L'Inspecteur Harry.",
+   "revelationUs": "It is the first Clint Eastwood film directed by Don Siegel, who would later direct him in The Beguiled and Dirty Harry.",
+   "image": "sb_coogan.webp"
+  },
+  {
+   "id": "clint-cv-1",
+   "style": "cv",
+   "bon": 0,
+   "fr": {
+    "q": "Le CV d'un de ses personnages : quel film ?",
+    "lignes": [
+     "Ancien tueur sans pitié",
+     "Veuf, éleveur de cochons",
+     "Père de deux enfants",
+     "Reprend les armes pour une dernière prime"
+    ],
+    "choix": [
+     "Impitoyable",
+     "Pale Rider",
+     "Josey Wales hors-la-loi",
+     "L'Homme des hautes plaines"
+    ],
+    "expl": "William Munny, dans Impitoyable (1992) : l'Oscar du meilleur film et du meilleur réalisateur."
+   },
+   "en": {
+    "q": "The CV of one of his characters: which film?",
+    "lignes": [
+     "Former merciless killer",
+     "Widower and pig farmer",
+     "Father of two",
+     "Takes up his gun for one last bounty"
+    ],
+    "choix": [
+     "Unforgiven",
+     "Pale Rider",
+     "The Outlaw Josey Wales",
+     "High Plains Drifter"
+    ],
+    "expl": "William Munny, in Unforgiven (1992): Best Picture and Best Director."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-cv-2",
+   "style": "cv",
+   "bon": 2,
+   "fr": {
+    "q": "Le CV d'un de ses personnages : quel film ?",
+    "lignes": [
+     "Agent du Secret Service",
+     "Était à Dallas avec John F. Kennedy",
+     "Pianiste de bar à ses heures",
+     "Protège le président"
+    ],
+    "choix": [
+     "Les Pleins Pouvoirs",
+     "L'Inspecteur Harry",
+     "Dans la ligne de mire",
+     "Le Maître de guerre"
+    ],
+    "expl": "Frank Horrigan, dans Dans la ligne de mire (1993). Piège : Les Pleins Pouvoirs, où un président est aussi au cœur de l'histoire."
+   },
+   "en": {
+    "q": "The CV of one of his characters: which film?",
+    "lignes": [
+     "Secret Service agent",
+     "Was in Dallas with John F. Kennedy",
+     "Plays piano in bars",
+     "Guards the president"
+    ],
+    "choix": [
+     "Absolute Power",
+     "Dirty Harry",
+     "In the Line of Fire",
+     "Heartbreak Ridge"
+    ],
+    "expl": "Frank Horrigan, in In the Line of Fire (1993). The trap: Absolute Power, which also revolves around a president."
+   },
+   "role": "acteur"
+  },
+  {
+   "id": "clint-cv-3",
+   "style": "cv",
+   "bon": 1,
+   "fr": {
+    "q": "Le CV d'un de ses personnages : quel film ?",
+    "lignes": [
+     "Photographe pour le National Geographic",
+     "De passage dans l'Iowa",
+     "Cherche des ponts couverts",
+     "Quatre jours, un seul amour"
+    ],
+    "choix": [
+     "Un monde parfait",
+     "Sur la route de Madison",
+     "Bronco Billy",
+     "Une nouvelle chance"
+    ],
+    "expl": "Robert Kincaid, face à Meryl Streep, dans Sur la route de Madison (1995)."
+   },
+   "en": {
+    "q": "The CV of one of his characters: which film?",
+    "lignes": [
+     "Photographer for National Geographic",
+     "Passing through Iowa",
+     "Looking for covered bridges",
+     "Four days, one great love"
+    ],
+    "choix": [
+     "A Perfect World",
+     "The Bridges of Madison County",
+     "Bronco Billy",
+     "Trouble with the Curve"
+    ],
+    "expl": "Robert Kincaid, opposite Meryl Streep, in The Bridges of Madison County (1995)."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-cv-4",
+   "style": "cv",
+   "bon": 3,
+   "fr": {
+    "q": "Le CV d'un de ses personnages : quel film ?",
+    "lignes": [
+     "Horticulteur, spécialiste des lis",
+     "Vétéran de la guerre de Corée",
+     "Passeur de drogue à plus de 80 ans",
+     "Jamais à l'heure pour sa famille"
+    ],
+    "choix": [
+     "Gran Torino",
+     "Cry Macho",
+     "Space Cowboys",
+     "La Mule"
+    ],
+    "expl": "Earl Stone, dans La Mule (2018). Piège : Walt Kowalski, dans Gran Torino, est lui aussi un vétéran de Corée."
+   },
+   "en": {
+    "q": "The CV of one of his characters: which film?",
+    "lignes": [
+     "Horticulturist, daylily expert",
+     "Korean War veteran",
+     "Drug courier in his eighties",
+     "Never on time for his family"
+    ],
+    "choix": [
+     "Gran Torino",
+     "Cry Macho",
+     "Space Cowboys",
+     "The Mule"
+    ],
+    "expl": "Earl Stone, in The Mule (2018). The trap: Walt Kowalski in Gran Torino is a Korean War veteran too."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-annonce-1",
+   "style": "annonce",
+   "bon": 0,
+   "fr": {
+    "q": "Qui a passé cette annonce ?",
+    "tete": "Avis aux voisins",
+    "texte": "Vétéran, retraité de l'usine Ford, prévient le quartier : la voiture de 1972 qui dort dans mon garage n'est pas à vendre. Et sortez de ma pelouse.",
+    "choix": [
+     "Walt Kowalski (Gran Torino)",
+     "Earl Stone (La Mule)",
+     "Frankie Dunn (Million Dollar Baby)",
+     "Mike Milo (Cry Macho)"
+    ],
+    "expl": "Walt Kowalski et sa Ford Gran Torino de 1972, dans Gran Torino (2008)."
+   },
+   "en": {
+    "q": "Who placed this ad?",
+    "tete": "Notice to the neighbours",
+    "texte": "Veteran, retired from the Ford plant, warns the street: the 1972 car sleeping in my garage is not for sale. And get off my lawn.",
+    "choix": [
+     "Walt Kowalski (Gran Torino)",
+     "Earl Stone (The Mule)",
+     "Frankie Dunn (Million Dollar Baby)",
+     "Mike Milo (Cry Macho)"
+    ],
+    "expl": "Walt Kowalski and his 1972 Ford Gran Torino, in Gran Torino (2008)."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-annonce-2",
+   "style": "annonce",
+   "bon": 1,
+   "fr": {
+    "q": "Qui a passé cette annonce ?",
+    "tete": "Recrutement",
+    "texte": "Inspecteur de San Francisco cherche coéquipier. Méthodes peu orthodoxes, Magnum .44 fourni. Seuls ceux qui se sentent chanceux peuvent se présenter.",
+    "choix": [
+     "Frank Horrigan (Dans la ligne de mire)",
+     "Harry Callahan (L'Inspecteur Harry)",
+     "Gunny Highway (Le Maître de guerre)",
+     "Frank Morris (L'Évadé d'Alcatraz)"
+    ],
+    "expl": "Harry Callahan, L'Inspecteur Harry (1971) et ses suites."
+   },
+   "en": {
+    "q": "Who placed this ad?",
+    "tete": "Wanted",
+    "texte": "San Francisco inspector seeks a partner. Unorthodox methods, .44 Magnum provided. Only those who feel lucky need apply.",
+    "choix": [
+     "Frank Horrigan (In the Line of Fire)",
+     "Harry Callahan (Dirty Harry)",
+     "Gunny Highway (Heartbreak Ridge)",
+     "Frank Morris (Escape from Alcatraz)"
+    ],
+    "expl": "Harry Callahan, from Dirty Harry (1971) and its sequels."
+   },
+   "role": "acteur"
+  },
+  {
+   "id": "clint-annonce-3",
+   "style": "annonce",
+   "bon": 2,
+   "fr": {
+    "q": "Qui a passé cette annonce ?",
+    "tete": "Salle de boxe",
+    "texte": "Vieil entraîneur, petite salle de quartier à Los Angeles. Je n'entraîne pas les filles. Inutile d'insister, même tous les soirs.",
+    "choix": [
+     "Walt Kowalski (Gran Torino)",
+     "Gunny Highway (Le Maître de guerre)",
+     "Frankie Dunn (Million Dollar Baby)",
+     "Earl Stone (La Mule)"
+    ],
+    "expl": "Frankie Dunn, qui finit par entraîner Maggie, dans Million Dollar Baby (2004)."
+   },
+   "en": {
+    "q": "Who placed this ad?",
+    "tete": "Boxing gym",
+    "texte": "Old trainer, small neighbourhood gym in Los Angeles. I don't train girls. No point asking, not even every night.",
+    "choix": [
+     "Walt Kowalski (Gran Torino)",
+     "Gunny Highway (Heartbreak Ridge)",
+     "Frankie Dunn (Million Dollar Baby)",
+     "Earl Stone (The Mule)"
+    ],
+    "expl": "Frankie Dunn, who ends up training Maggie, in Million Dollar Baby (2004)."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-annonce-4",
+   "style": "annonce",
+   "bon": 3,
+   "fr": {
+    "q": "Qui a passé cette annonce ?",
+    "tete": "Offre de services",
+    "texte": "Cavalier solitaire, poncho et cigarillo, propose ses services entre deux clans rivaux. Pas de nom. Le clan qui paiera le mieux aura mes services.",
+    "choix": [
+     "Josey Wales (Josey Wales hors-la-loi)",
+     "William Munny (Impitoyable)",
+     "Le Prédicateur (Pale Rider)",
+     "L'Homme sans nom (Pour une poignée de dollars)"
+    ],
+    "expl": "L'Homme sans nom, dans Pour une poignée de dollars (1964), de Sergio Leone."
+   },
+   "en": {
+    "q": "Who placed this ad?",
+    "tete": "Services offered",
+    "texte": "Lone rider, poncho and cigarillo, offers his services between two rival clans. No name. Whichever clan pays best gets my services.",
+    "choix": [
+     "Josey Wales (The Outlaw Josey Wales)",
+     "William Munny (Unforgiven)",
+     "The Preacher (Pale Rider)",
+     "The Man with No Name (A Fistful of Dollars)"
+    ],
+    "expl": "The Man with No Name, in Sergio Leone's A Fistful of Dollars (1964)."
+   },
+   "role": "acteur"
+  },
+  {
+   "id": "clint-casting-1",
+   "style": "casting",
+   "bon": 0,
+   "fr": {
+    "q": "Ils ont tous joué dans le même film de Clint Eastwood : lequel ?",
+    "noms": [
+     "Hilary Swank",
+     "Morgan Freeman",
+     "Jay Baruchel"
+    ],
+    "choix": [
+     "Million Dollar Baby",
+     "Impitoyable",
+     "Invictus",
+     "Gran Torino"
+    ],
+    "expl": "Million Dollar Baby (2004). Morgan Freeman est aussi dans Impitoyable et Invictus : ce sont les pièges."
+   },
+   "en": {
+    "q": "They were all in the same Clint Eastwood film: which one?",
+    "noms": [
+     "Hilary Swank",
+     "Morgan Freeman",
+     "Jay Baruchel"
+    ],
+    "choix": [
+     "Million Dollar Baby",
+     "Unforgiven",
+     "Invictus",
+     "Gran Torino"
+    ],
+    "expl": "Million Dollar Baby (2004). Morgan Freeman is also in Unforgiven and Invictus: those are the traps."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-casting-2",
+   "style": "casting",
+   "bon": 1,
+   "fr": {
+    "q": "Ils ont tous joué dans le même film de Clint Eastwood : lequel ?",
+    "noms": [
+     "Sean Penn",
+     "Tim Robbins",
+     "Kevin Bacon"
+    ],
+    "choix": [
+     "L'Échange",
+     "Mystic River",
+     "Le Cas Richard Jewell",
+     "Juré n° 2"
+    ],
+    "expl": "Mystic River (2003), qu'il a réalisé sans y jouer."
+   },
+   "en": {
+    "q": "They were all in the same Clint Eastwood film: which one?",
+    "noms": [
+     "Sean Penn",
+     "Tim Robbins",
+     "Kevin Bacon"
+    ],
+    "choix": [
+     "Changeling",
+     "Mystic River",
+     "Richard Jewell",
+     "Juror #2"
+    ],
+    "expl": "Mystic River (2003), which he directed without appearing in it."
+   },
+   "role": "realisateur"
+  },
+  {
+   "id": "clint-casting-3",
+   "style": "casting",
+   "bon": 2,
+   "fr": {
+    "q": "Ils ont tous joué dans le même film de Clint Eastwood : lequel ?",
+    "noms": [
+     "Eli Wallach",
+     "Lee Van Cleef"
+    ],
+    "choix": [
+     "Et pour quelques dollars de plus",
+     "L'Homme des hautes plaines",
+     "Le Bon, la Brute et le Truand",
+     "Un frisson dans la nuit"
+    ],
+    "expl": "Le Bon, la Brute et le Truand (1966). Lee Van Cleef est aussi dans Et pour quelques dollars de plus : c'est le piège."
+   },
+   "en": {
+    "q": "They were all in the same Clint Eastwood film: which one?",
+    "noms": [
+     "Eli Wallach",
+     "Lee Van Cleef"
+    ],
+    "choix": [
+     "For a Few Dollars More",
+     "High Plains Drifter",
+     "The Good, the Bad and the Ugly",
+     "Play Misty for Me"
+    ],
+    "expl": "The Good, the Bad and the Ugly (1966). Lee Van Cleef is also in For a Few Dollars More: that's the trap."
+   },
+   "role": "acteur"
+  },
+  {
+   "id": "clint-casting-4",
+   "style": "casting",
+   "bon": 3,
+   "fr": {
+    "q": "Ils ont tous joué dans le même film de Clint Eastwood : lequel ?",
+    "noms": [
+     "Angelina Jolie",
+     "John Malkovich",
+     "Jeffrey Donovan"
+    ],
+    "choix": [
+     "Sully",
+     "Le Cas Richard Jewell",
+     "Bird",
+     "L'Échange"
+    ],
+    "expl": "L'Échange (2008), qu'il a réalisé sans y jouer."
+   },
+   "en": {
+    "q": "They were all in the same Clint Eastwood film: which one?",
+    "noms": [
+     "Angelina Jolie",
+     "John Malkovich",
+     "Jeffrey Donovan"
+    ],
+    "choix": [
+     "Sully",
+     "Richard Jewell",
+     "Bird",
+     "Changeling"
+    ],
+    "expl": "Changeling (2008), which he directed without appearing in it."
+   },
+   "role": "realisateur"
+  },
+  {
+   "id": "clint-chiffres-1",
+   "style": "chiffres",
+   "bon": 0,
+   "fr": {
+    "q": "Quel film ?",
+    "nombres": [
+     [
+      "1 000",
+      "dollars de prime"
+     ],
+     [
+      "2",
+      "cow-boys recherchés"
+     ],
+     [
+      "1880",
+      "l'année"
+     ],
+     [
+      "4",
+      "Oscars"
+     ]
+    ],
+    "choix": [
+     "Impitoyable",
+     "Pendez-les haut et court",
+     "Pour une poignée de dollars",
+     "Pale Rider"
+    ],
+    "expl": "Impitoyable (1992)."
+   },
+   "en": {
+    "q": "Which film?",
+    "nombres": [
+     [
+      "1,000",
+      "dollar bounty"
+     ],
+     [
+      "2",
+      "wanted cowboys"
+     ],
+     [
+      "1880",
+      "the year"
+     ],
+     [
+      "4",
+      "Oscars"
+     ]
+    ],
+    "choix": [
+     "Unforgiven",
+     "Hang 'Em High",
+     "A Fistful of Dollars",
+     "Pale Rider"
+    ],
+    "expl": "Unforgiven (1992)."
+   },
+   "role": "les deux"
+  },
+  {
+   "id": "clint-chiffres-2",
+   "style": "chiffres",
+   "bon": 1,
+   "fr": {
+    "q": "Quel film ?",
+    "nombres": [
+     [
+      "1962",
+      "l'année"
+     ],
+     [
+      "3",
+      "évadés"
+     ],
+     [
+      "1",
+      "cuillère pour creuser"
+     ],
+     [
+      "0",
+      "corps retrouvé"
+     ]
+    ],
+    "choix": [
+     "Le Maître de guerre",
+     "L'Évadé d'Alcatraz",
+     "Les Pleins Pouvoirs",
+     "La Corde raide"
+    ],
+    "expl": "L'Évadé d'Alcatraz (1979), de Don Siegel : Clint Eastwood y joue Frank Morris."
+   },
+   "en": {
+    "q": "Which film?",
+    "nombres": [
+     [
+      "1962",
+      "the year"
+     ],
+     [
+      "3",
+      "escapees"
+     ],
+     [
+      "1",
+      "spoon for digging"
+     ],
+     [
+      "0",
+      "bodies found"
+     ]
+    ],
+    "choix": [
+     "Heartbreak Ridge",
+     "Escape from Alcatraz",
+     "Absolute Power",
+     "Tightrope"
+    ],
+    "expl": "Escape from Alcatraz (1979), by Don Siegel: Clint Eastwood plays Frank Morris."
+   },
+   "role": "acteur"
+  },
+  {
+   "id": "clint-chiffres-3",
+   "style": "chiffres",
+   "bon": 2,
+   "fr": {
+    "q": "Quel film ?",
+    "nombres": [
+     [
+      "155",
+      "personnes à bord"
+     ],
+     [
+      "208",
+      "secondes"
+     ],
+     [
+      "2",
+      "moteurs perdus"
+     ],
+     [
+      "0",
+      "mort"
+     ]
+    ],
+    "choix": [
+     "Juré n° 2",
+     "Space Cowboys",
+     "Sully",
+     "American Sniper"
+    ],
+    "expl": "Sully (2016) : le vol 1549 posé sur l'Hudson."
+   },
+   "en": {
+    "q": "Which film?",
+    "nombres": [
+     [
+      "155",
+      "people on board"
+     ],
+     [
+      "208",
+      "seconds"
+     ],
+     [
+      "2",
+      "engines lost"
+     ],
+     [
+      "0",
+      "fatalities"
+     ]
+    ],
+    "choix": [
+     "Juror #2",
+     "Space Cowboys",
+     "Sully",
+     "American Sniper"
+    ],
+    "expl": "Sully (2016): Flight 1549 landed on the Hudson."
+   },
+   "role": "realisateur"
+  },
+  {
+   "id": "clint-chiffres-4",
+   "style": "chiffres",
+   "bon": 3,
+   "fr": {
+    "q": "Quel film ?",
+    "nombres": [
+     [
+      "160",
+      "tirs confirmés"
+     ],
+     [
+      "4",
+      "missions en Irak"
+     ],
+     [
+      "1",
+      "tireur d'élite des Navy SEALs"
+     ],
+     [
+      "2014",
+      "l'année"
+     ]
+    ],
+    "choix": [
+     "Le 15 h 17 pour Paris",
+     "Mémoires de nos pères",
+     "Lettres d'Iwo Jima",
+     "American Sniper"
+    ],
+    "expl": "American Sniper (2014), avec Bradley Cooper en Chris Kyle."
+   },
+   "en": {
+    "q": "Which film?",
+    "nombres": [
+     [
+      "160",
+      "confirmed kills"
+     ],
+     [
+      "4",
+      "tours in Iraq"
+     ],
+     [
+      "1",
+      "Navy SEAL sniper"
+     ],
+     [
+      "2014",
+      "the year"
+     ]
+    ],
+    "choix": [
+     "The 15:17 to Paris",
+     "Flags of Our Fathers",
+     "Letters from Iwo Jima",
+     "American Sniper"
+    ],
+    "expl": "American Sniper (2014), with Bradley Cooper as Chris Kyle."
+   },
+   "role": "realisateur"
+  }
+ ]
+}

@@ -58,6 +58,7 @@ flutter:
     # Continent : carte (images, masques, map.json, iles.json) et Storyboards.
     - assets/continent/
     - assets/pictos/
+    - assets/ile_clint/
     # Mini-zones fun (Projet 1B) : questions des quiz.
     - assets/fun/
 
