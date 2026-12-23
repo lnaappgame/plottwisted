@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../continent/ui/common.dart' show tr, isEn;
 import '../continent/ui/qcm_widgets.dart';
 import '../models/puzzle.dart' show colorFromString;
+import '../services/app_settings.dart';
 import '../services/game_state.dart';
 import '../theme/app_theme.dart';
 import 'clint_data.dart';
@@ -76,10 +77,15 @@ class _ClintIslandScreenState extends State<ClintIslandScreen> {
     }
   }
 
+  /// Index de la question affichée. Il est fixé à l'ouverture ([_start]) et au passage à la suivante ([_next]),
+  /// jamais pendant la révélation : `record()` avance déjà `progress.current` à la question d'après.
+  int _index = 0;
+
   void _start() => setState(() {
         _wrong.clear();
         _revealed = false;
         _result = null;
+        _index = _progress!.current;
         _phase = _progress!.finished ? _Phase.end : _Phase.quiz;
       });
 
@@ -99,11 +105,14 @@ class _ClintIslandScreenState extends State<ClintIslandScreen> {
   }
 
   void _finishQuestion(ClintQuestion q, ClintResult r) {
+    final wasFinished = _progress!.finished;
     setState(() {
       _revealed = true;
       _result = r;
     });
     _progress!.record(q.id, r);
+    // Fin du parcours dès la réponse à la dernière question (pas seulement au toucher de « Terminer »).
+    if (!wasFinished && _progress!.finished) _logFinish();
   }
 
   void _next() {
@@ -111,14 +120,41 @@ class _ClintIslandScreenState extends State<ClintIslandScreen> {
       _wrong.clear();
       _revealed = false;
       _result = null;
+      _index = _progress!.current;
       if (_progress!.finished) {
         _phase = _Phase.end;
       }
     });
-    if (_progress!.finished) _logFinish();
   }
 
   Future<void> _restart() async {
+    // « Recommencer » efface le score : on demande d'abord.
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: _bg,
+        title: Text(tr(c, 'Recommencer l\'hommage ?', 'Start the tribute over?'),
+            style: AppTextStyles.body(size: 17, weight: FontWeight.w700, color: _gold)),
+        content: Text(
+            tr(c, 'Ton score de ${_progress!.score}/${_progress!.total} sera effacé.',
+                'Your score of ${_progress!.score}/${_progress!.total} will be erased.'),
+            style: AppTextStyles.body(color: _cream)),
+        actions: [
+          TextButton(
+            key: const ValueKey('clint-restart-cancel'),
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(tr(c, 'Annuler', 'Cancel'), style: AppTextStyles.body(color: _cream)),
+          ),
+          TextButton(
+            key: const ValueKey('clint-restart-confirm'),
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(tr(c, 'Recommencer', 'Start over'),
+                style: AppTextStyles.body(weight: FontWeight.w700, color: _gold)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
     await _progress!.reset();
     if (!mounted) return;
     setState(() {
@@ -144,10 +180,10 @@ class _ClintIslandScreenState extends State<ClintIslandScreen> {
         _Phase.hommage => _TributeView(island: island, progress: progress, onStart: _start, onRestart: _restart,
             onBackToEnd: progress.finished ? () => setState(() => _phase = _Phase.end) : null),
         _Phase.quiz => _QuizView(
-            key: ValueKey('q:${progress.current}'),
+            key: ValueKey('q:$_index'),
             island: island,
             progress: progress,
-            index: progress.current.clamp(0, island.questions.length - 1),
+            index: _index.clamp(0, island.questions.length - 1),
             wrong: _wrong,
             revealed: _revealed,
             result: _result,
@@ -402,7 +438,13 @@ class _PitchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const colors = AppColors(false);
+    var colorblind = false;
+    try {
+      colorblind = context.read<AppSettings>().colorblindMode; // mode daltonien des réglages
+    } catch (_) {
+      // Sans AppSettings (tests) : palette normale.
+    }
+    final colors = AppColors(false, colorblind: colorblind);
     final base = AppTextStyles.body(size: 15, color: _cream).copyWith(height: 1.5);
     final pitch = q.pitchFor(locale);
     final spans = <InlineSpan>[];

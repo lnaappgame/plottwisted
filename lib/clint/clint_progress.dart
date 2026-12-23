@@ -13,8 +13,12 @@ enum ClintResult { first, second, missed }
 class ClintProgress extends ChangeNotifier {
   static const String prefsKey = 'clint_island_v1';
 
-  final int total;
-  ClintProgress({this.total = 40});
+  /// Nombre de questions avant que [bindOrder] donne le vrai parcours (sous-titre de la carte au lancement).
+  final int _fallbackTotal;
+  ClintProgress({int total = 40}) : _fallbackTotal = total;
+
+  /// Nombre de questions du parcours : celles du fichier dès que [bindOrder] a été appelé (pas de 40 en dur).
+  int get total => _order.isNotEmpty ? _order.length : _fallbackTotal;
 
   /// Progression partagée entre la carte (sous-titre de l'île) et l'écran de
   /// l'île ; chargée une fois dans SharedPreferences.
@@ -41,8 +45,8 @@ class ClintProgress extends ChangeNotifier {
   Map<String, ClintResult> get results => Map.unmodifiable(_results);
   ClintResult? resultOf(String id) => _results[id];
 
-  /// Nombre de questions répondues (trouvées ou manquées).
-  int get answered => _results.length;
+  /// Nombre de questions répondues (trouvées ou manquées), parmi celles du parcours quand il est connu.
+  int get answered => _order.isEmpty ? _results.length : _order.where(_results.containsKey).length;
 
   /// Questions trouvées (au 1er ou au 2e essai) : le score sur [total].
   int get score => _results.values.where((r) => r != ClintResult.missed).length;

@@ -92,6 +92,64 @@ void main() {
     expect(_k('clint-reveal'), findsNothing);
   });
 
+  testWidgets('la révélation montre la question jouée, pas la suivante (relecture de Prime, 23/12)', (tester) async {
+    bigScreen(tester);
+    final p = fresh()..bindOrder([for (final q in _island.questions) q.id]);
+    await tester.pumpWidget(_app(p));
+    await tester.pumpAndSettle();
+    await tester.tap(_k('clint-start'));
+    await tester.pumpAndSettle();
+    final q0 = _island.questions[0], q1 = _island.questions[1];
+    expect(find.text('Question 1/40'), findsOneWidget);
+    await tester.tap(_k('clint-choice-${_good(0)}'));
+    await tester.pump();
+    expect(p.current, 1, reason: 'la progression est déjà passée à la question 2');
+    expect(find.text('Question 1/40'), findsOneWidget, reason: 'mais l\'écran montre toujours la 1re');
+    expect(find.text('Question 2/40'), findsNothing);
+    expect(find.text(q0.explanationFor('fr')), findsOneWidget, reason: 'explication de la 1re question');
+    if (q1.explanationFor('fr') != q0.explanationFor('fr')) {
+      expect(find.text(q1.explanationFor('fr')), findsNothing);
+    }
+    await tester.tap(_k('clint-next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2/40'), findsOneWidget);
+  });
+
+  testWidgets('« Recommencer » demande une confirmation avant d\'effacer le score', (tester) async {
+    bigScreen(tester);
+    final p = fresh()..bindOrder([for (final q in _island.questions) q.id]);
+    for (final q in _island.questions) {
+      await p.record(q.id, ClintResult.first);
+    }
+    expect(p.finished, isTrue);
+    await tester.pumpWidget(_app(p));
+    await tester.pumpAndSettle();
+    await tester.tap(_k('clint-review'));
+    await tester.pumpAndSettle();
+    await tester.tap(_k('clint-start')); // « Recommencer »
+    await tester.pumpAndSettle();
+    expect(_k('clint-restart-confirm'), findsOneWidget);
+    await tester.tap(_k('clint-restart-cancel'));
+    await tester.pumpAndSettle();
+    expect(p.finished, isTrue, reason: 'Annuler garde le score');
+    await tester.tap(_k('clint-start'));
+    await tester.pumpAndSettle();
+    await tester.tap(_k('clint-restart-confirm'));
+    await tester.pumpAndSettle();
+    expect(p.started, isFalse, reason: 'confirmé : le score est effacé');
+  });
+
+  test('le total suit le nombre réel de questions', () {
+    final p = ClintProgress(total: 40)..bindOrder(['a', 'b', 'c']);
+    expect(p.total, 3);
+    p.record('a', ClintResult.first);
+    p.record('b', ClintResult.missed);
+    expect(p.finished, isFalse);
+    p.record('c', ClintResult.second);
+    expect(p.finished, isTrue);
+    expect(p.score, 2);
+  });
+
   testWidgets('bonne réponse du 1er coup ; au 2e coup après une erreur', (tester) async {
     bigScreen(tester);
     final p = fresh();
@@ -142,6 +200,8 @@ void main() {
     expect(find.text('Recommencer'), findsOneWidget);
     await tester.tap(_k('clint-start'));
     await tester.pumpAndSettle();
+    await tester.tap(_k('clint-restart-confirm')); // confirmation demandée par Prime (23/12)
+    await tester.pumpAndSettle();
     expect(p.started, isFalse);
     expect(find.text('Commencer'), findsOneWidget);
   });
@@ -186,7 +246,7 @@ void main() {
         await tester.pumpAndSettle();
         final key = switch (q.style) {
           ClintStyle.enigme => 'clint-pitch',
-          ClintStyle.storyboard => 'clint-image-missing',
+          ClintStyle.storyboard => 'clint-storyboard', // les 12 images sont dans assets/ile_clint/ (721eebf)
           ClintStyle.cv => 'clint-cv',
           ClintStyle.annonce => 'clint-annonce',
           ClintStyle.casting => 'clint-casting',
