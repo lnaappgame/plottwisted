@@ -100,9 +100,17 @@ class CoachOverlay extends StatelessWidget {
                   children: [
                     Text(step.icon, style: const TextStyle(fontSize: 30, color: AppColors.goldBright)),
                     const SizedBox(height: 6),
-                    Text(step.text,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.body(size: 15, color: const Color(0xFFECE3D2)).copyWith(height: 1.45)),
+                    // « ★ » : la police du corps (400) ne le dessine pas, il faut une graisse 600 ou 700.
+                    Text.rich(
+                      TextSpan(children: [
+                        for (final part in RegExp('★|[^★]+').allMatches(step.text).map((m) => m[0]!))
+                          part == '★'
+                              ? TextSpan(text: part, style: const TextStyle(fontWeight: FontWeight.w700))
+                              : TextSpan(text: part),
+                      ]),
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.body(size: 15, color: const Color(0xFFECE3D2)).copyWith(height: 1.45),
+                    ),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

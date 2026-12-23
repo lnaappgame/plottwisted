@@ -102,6 +102,8 @@ void main() {
     if (load) await tester.runAsync(h.daily.load);
     await tester.pumpWidget(h.app());
     await tester.pump();
+    // La sauvegarde différée (600 ms) de la progression posée par le harnais doit partir avant la fin du test.
+    await tester.pump(const Duration(seconds: 1));
     return h;
   }
 
@@ -163,6 +165,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('dailyInvitePlay')));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500)); // la fenêtre se ferme, puis l'écran s'empile
       expect(sent['daily_invite'], {'choice': 'play'});
       expect(find.byType(DailyScreen), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));

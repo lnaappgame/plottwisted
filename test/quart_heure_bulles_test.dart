@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -118,6 +119,12 @@ void main() {
     final previous = HttpOverrides.current;
     HttpOverrides.global = _NoNetwork();
     addTearDown(() => HttpOverrides.global = previous);
+    // Les images de la carte sont gardées d'un test à l'autre (MapAssets) : un avenir né dans l'horloge simulée d'un
+    // test précédent ne se réveille plus dans le suivant. On les charge donc dans le vrai temps, avant d'afficher.
+    await tester.runAsync(() async {
+      await MapAssets.image(rootBundle, MapAssets.continentImage);
+      await MapAssets.mask(rootBundle, MapAssets.continentMask);
+    });
     if (h.withDaily) await tester.runAsync(h.daily.load);
     await tester.pumpWidget(h.app());
     await _waitFor(tester, find.byKey(const ValueKey('continent-view')));

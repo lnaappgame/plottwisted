@@ -150,6 +150,10 @@ void main() {
   setUpAll(() async {
     await loadVitrineFonts();
     _shared = await ContinentData.load(rootBundle);
+    // Images de la carte chargées une fois dans le vrai temps : MapAssets les garde d'un test à l'autre, et un avenir né
+    // dans l'horloge simulée d'un test précédent ne se réveille plus dans le suivant.
+    await MapAssets.image(rootBundle, MapAssets.continentImage);
+    await MapAssets.mask(rootBundle, MapAssets.continentMask);
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
