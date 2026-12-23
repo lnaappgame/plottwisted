@@ -25,8 +25,8 @@ class ResultOverlay extends StatelessWidget {
     return Container(
       key: const ValueKey('zoneGain'),
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.gold.withOpacity(0.10),
         borderRadius: BorderRadius.circular(10),
@@ -158,12 +158,12 @@ class ResultOverlay extends StatelessWidget {
     return Container(
       color: Colors.black.withOpacity(0.92),
       alignment: Alignment.center,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(gain != null ? 10 : 20),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),
         child: SingleChildScrollView(
         child: Container(
-          padding: const EdgeInsets.fromLTRB(22, 28, 22, 22),
+          padding: gain != null ? const EdgeInsets.fromLTRB(20, 14, 20, 14) : const EdgeInsets.fromLTRB(22, 28, 22, 22),
           decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                 colors: [colors.bgPanel2, colors.bgPanel]),
@@ -179,10 +179,10 @@ class ResultOverlay extends StatelessWidget {
                 Text('+ ${puzzle.extraAnswerFor(game.locale)}',
                     textAlign: TextAlign.center, style: AppTextStyles.display(size: 20, color: AppColors.goldBright)),
               Text(puzzle.year, style: AppTextStyles.body(size: 12, color: colors.muted)),
-              const SizedBox(height: 14),
+              SizedBox(height: gain != null ? 8 : 14),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(14),
+                padding: EdgeInsets.all(gain != null ? 10 : 14),
                 decoration: BoxDecoration(color: Colors.black.withOpacity(0.25), borderRadius: BorderRadius.circular(10)),
                 child: RichText(
                   textAlign: TextAlign.left,
@@ -193,7 +193,7 @@ class ResultOverlay extends StatelessWidget {
                 ),
               ),
               if (puzzle.revealNoteFor(game.locale).isNotEmpty) ...[
-                const SizedBox(height: 10),
+                SizedBox(height: gain != null ? 6 : 10),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -209,7 +209,7 @@ class ResultOverlay extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 14),
+              SizedBox(height: gain != null ? 8 : 14),
               if (puzzle.linkUrlFor(game.locale).isNotEmpty)
                 TextButton.icon(
                   onPressed: () => launchUrl(Uri.parse(puzzle.linkUrlFor(game.locale)), mode: LaunchMode.externalApplication),
@@ -246,7 +246,7 @@ class ResultOverlay extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: gain != null ? 6 : 10),
               ],
               SizedBox(
                 width: double.infinity,

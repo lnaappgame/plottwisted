@@ -144,7 +144,7 @@ void main() {
           'Chaque jour, une énigme du jour ici, la même pour tous. 30 secondes, 1 joker, et une série à faire grandir.');
       await _tapBubble(tester);
       final zone = h.data.zoneName(h.data.map.startZone, 'fr');
-      expect(_bubbleText(tester), 'Ta première zone : $zone. 5 titres trouvés = 5 ★ = zone conquise. Touche pour commencer !');
+      expect(_bubbleText(tester), 'Ta première zone : $zone.\n5 titres trouvés = 5 ★ = zone conquise. Touche pour commencer !');
       expect(find.byType(InstructionsScreen), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
@@ -163,7 +163,7 @@ void main() {
           'Every day, a daily riddle here, the same for everyone. 30 seconds, 1 joker, and a streak to grow.');
       await _tapBubble(tester);
       final zone = h.data.zoneName(h.data.map.startZone, 'en');
-      expect(_bubbleText(tester), 'Your first zone: $zone. 5 titles found = 5 ★ = zone conquered. Tap to start!');
+      expect(_bubbleText(tester), 'Your first zone: $zone.\n5 titles found = 5 ★ = zone conquered. Tap to start!');
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
     });

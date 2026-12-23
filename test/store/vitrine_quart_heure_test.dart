@@ -134,8 +134,10 @@ void _solve(GameState g) {
   }
 }
 
-Future<void> _boot(WidgetTester tester, _Harness h) async {
-  useDevice(tester, playPhone);
+const _small = StoreDevice('small', Size(360, 640), 2, top: 24, bottom: 0);
+
+Future<void> _boot(WidgetTester tester, _Harness h, {StoreDevice d = playPhone}) async {
+  useDevice(tester, d);
   await tester.pumpWidget(h.app());
   await tester.pump();
 }
@@ -161,8 +163,8 @@ void main() {
     final en = locale == 'en';
     final validate = en ? 'SUBMIT' : 'VALIDER';
 
-    Future<void> shot(WidgetTester tester, _Harness h, String name) => vitrineShot(tester,
-        shotKey: h.shotKey, d: playPhone, out: '$_out/$locale/$name', label: 'play $locale $name');
+    Future<void> shot(WidgetTester tester, _Harness h, String name, {StoreDevice d = playPhone}) => vitrineShot(tester,
+        shotKey: h.shotKey, d: d, out: '$_out/$locale/$name', label: 'play $locale $name');
 
     testWidgets('1. fin du tutoriel, $locale : le Continent s\'ouvre, cadeau de bienvenue', (tester) async {
       final previous = HttpOverrides.current;
@@ -235,6 +237,31 @@ void main() {
       expect(find.byKey(const ValueKey('zoneGain')), findsOneWidget);
       expect(find.byKey(const ValueKey('zoneGainLine')), findsOneWidget);
       await shot(tester, h, '3-revelation-etoile');
+      await _end(tester, h);
+      HttpOverrides.global = previous;
+    });
+
+    testWidgets('3b. révélation petit écran 360 x 640, $locale : étoile et avancée de la zone', (tester) async {
+      final previous = HttpOverrides.current;
+      HttpOverrides.global = _NoNetwork();
+      final h = _Harness(locale, home: const Scaffold(body: SizedBox()));
+      final zone = _shared.map.startZone;
+      // Une énigme déjà trouvée : celle-ci fait 2 / 5.
+      h.progress.setStatus(_shared.riddlesOf(zone.id).first.key, RiddleStatus.found);
+      await _boot(tester, h);
+      unawaited(RiddleRunner.open(tester.element(find.byType(Scaffold)),
+          zone: zone, index: 1, background: RegionScreen.backgroundFor(zone.regionId)));
+      await _waitFor(tester, find.text(validate));
+      await vitrineSettle(tester, frames: 3);
+      _solve(h.game);
+      await tester.pump();
+      await tester.tap(find.text(validate));
+      await tester.pump(const Duration(milliseconds: 1500));
+      useDevice(tester, _small); // la révélation sur un petit écran (le jeu, lui, se joue plus haut)
+      await vitrineSettle(tester, frames: 3);
+      expect(find.byKey(const ValueKey('zoneGain')), findsOneWidget);
+      expect(find.byKey(const ValueKey('zoneGainLine')), findsOneWidget);
+      await shot(tester, h, '3b-revelation-petit-ecran', d: _small);
       await _end(tester, h);
       HttpOverrides.global = previous;
     });
