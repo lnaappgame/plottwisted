@@ -105,6 +105,11 @@ class AnalyticsService {
   Future<void> logWelcomeJokers({required int reveal, required int eliminate, required int character}) =>
       _log('welcome_jokers', {'reveal': '$reveal', 'eliminate': '$eliminate', 'character': '$character'});
 
+  /// Île Clint Eastwood (2.2.0) : [step] = open ou finish ; [score] = questions trouvées sur 40 (texte : règle
+  /// GA4 du studio, un nombre en dimension s'affiche « (not set) »). Rien sur le joueur.
+  Future<void> logClintIsland({required String step, required int score}) =>
+      _log('clint_island', {'step': step, 'score': score});
+
   /// Reprise de la progression v1 sur la carte du Continent (une fois par
   /// appareil) : énigmes v1 reprises, ★ et zones conquises sur la carte.
   Future<void> logV1Migration({required int solved, required int stars, required int zones}) =>
@@ -339,7 +344,7 @@ class AnalyticsService {
   /// Déclarés par PT prime : world, level (14/11), step, joined, seconds (p90) ; prévus pour la carte : region, zone ;
   /// riddles (taille du contenu principal à la fin de toutes les énigmes, 17/12).
   /// Les autres nombres (stars, attempts, solved…) restent des nombres, pour des métriques.
-  static const dimensionParams = {'world', 'level', 'step', 'joined', 'seconds', 'region', 'zone', 'riddles'};
+  static const dimensionParams = {'world', 'level', 'step', 'joined', 'seconds', 'region', 'zone', 'riddles', 'score'};
 
   static Map<String, Object> asDimensions(Map<String, Object> params) => {
         for (final MapEntry(:key, :value) in params.entries)

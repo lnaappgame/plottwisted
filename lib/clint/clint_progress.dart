@@ -16,6 +16,18 @@ class ClintProgress extends ChangeNotifier {
   final int total;
   ClintProgress({this.total = 40});
 
+  /// Progression partagée entre la carte (sous-titre de l'île) et l'écran de
+  /// l'île ; chargée une fois dans SharedPreferences.
+  static final ClintProgress shared = ClintProgress();
+  Future<void>? _loading;
+  Future<void> ensureLoaded() => _loading ??= load();
+
+  @visibleForTesting
+  static void resetShared() {
+    shared._results.clear();
+    shared._loading = null;
+  }
+
   final Map<String, ClintResult> _results = {};
   final List<String> _order = []; // ids dans l'ordre du parcours (pour « en cours »)
 
