@@ -1,0 +1,333 @@
+{
+ "_note": "Titres exacts des films de saga, acceptés en plus du titre affiché (comparés sans accents, sans ponctuation, avec ou sans article, à une ou deux lettres près ; pas de forme raccourcie). Liste sûre de 2a (28/12/2026, titres-acceptes.json, parId) ; les cas à trancher par Damien n'y sont pas.",
+ "version": 1,
+ "parId": {
+  "w2-8": {
+   "fr": [
+    "Captain America : First Avenger",
+    "Captain America First Avenger",
+    "The First Avenger",
+    "Captain America: The First Avenger"
+   ],
+   "en": [
+    "Captain America: The First Avenger",
+    "Captain America : First Avenger",
+    "Captain America First Avenger",
+    "The First Avenger"
+   ]
+  },
+  "w4-3": {
+   "fr": [
+    "L'Empire contre-attaque",
+    "Star Wars : L'Empire contre-attaque",
+    "Star Wars, épisode V : L'Empire contre-attaque",
+    "Star Wars épisode V",
+    "Star Wars Episode V",
+    "Star Wars: Episode V – The Empire Strikes Back",
+    "The Empire Strikes Back"
+   ],
+   "en": [
+    "The Empire Strikes Back",
+    "L'Empire contre-attaque",
+    "Star Wars : L'Empire contre-attaque",
+    "Star Wars, épisode V : L'Empire contre-attaque",
+    "Star Wars épisode V",
+    "Star Wars Episode V",
+    "Star Wars: Episode V – The Empire Strikes Back"
+   ]
+  },
+  "w7-2": {
+   "fr": [
+    "Harry Potter à l'école des sorciers",
+    "Harry Potter and the Philosopher's Stone",
+    "Harry Potter 1",
+    "Harry Potter and the Sorcerer's Stone"
+   ],
+   "en": [
+    "Harry Potter and the Sorcerer's Stone",
+    "Harry Potter à l'école des sorciers",
+    "Harry Potter and the Philosopher's Stone",
+    "Harry Potter 1"
+   ]
+  },
+  "w7-3": {
+   "fr": [
+    "Le Seigneur des anneaux : La Communauté de l'anneau",
+    "La Communauté de l'anneau",
+    "The Fellowship of the Ring",
+    "The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "en": [
+    "The Lord of the Rings: The Fellowship of the Ring",
+    "Le Seigneur des anneaux : La Communauté de l'anneau",
+    "La Communauté de l'anneau",
+    "The Fellowship of the Ring"
+   ]
+  },
+  "w8-1": {
+   "fr": [
+    "Le Seigneur des anneaux : La Communauté de l'anneau",
+    "La Communauté de l'anneau",
+    "The Fellowship of the Ring",
+    "The Lord of the Rings: The Fellowship of the Ring"
+   ],
+   "en": [
+    "The Lord of the Rings: The Fellowship of the Ring",
+    "Le Seigneur des anneaux : La Communauté de l'anneau",
+    "La Communauté de l'anneau",
+    "The Fellowship of the Ring"
+   ]
+  },
+  "w7-4": {
+   "fr": [
+    "Pirates des Caraïbes : La Malédiction du Black Pearl",
+    "La Malédiction du Black Pearl",
+    "The Curse of the Black Pearl",
+    "Pirates of the Caribbean: The Curse of the Black Pearl"
+   ],
+   "en": [
+    "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "Pirates des Caraïbes : La Malédiction du Black Pearl",
+    "La Malédiction du Black Pearl",
+    "The Curse of the Black Pearl"
+   ]
+  },
+  "w7-5": {
+   "fr": [
+    "Twilight, chapitre 1 : Fascination",
+    "Twilight : Fascination",
+    "Fascination",
+    "Twilight chapitre 1",
+    "Twilight"
+   ],
+   "en": [
+    "Twilight",
+    "Twilight, chapitre 1 : Fascination",
+    "Twilight : Fascination",
+    "Fascination",
+    "Twilight chapitre 1"
+   ]
+  },
+  "w7-8": {
+   "fr": [
+    "Le Monde de Narnia, chapitre 1 : Le Lion, la Sorcière blanche et l'Armoire magique",
+    "Le Lion, la Sorcière blanche et l'Armoire magique",
+    "The Lion, the Witch and the Wardrobe",
+    "Narnia",
+    "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+   ],
+   "en": [
+    "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "Le Monde de Narnia, chapitre 1 : Le Lion, la Sorcière blanche et l'Armoire magique",
+    "Le Lion, la Sorcière blanche et l'Armoire magique",
+    "The Lion, the Witch and the Wardrobe",
+    "Narnia"
+   ]
+  },
+  "w9-4": {
+   "fr": [
+    "La Planète des singes : Les Origines",
+    "Rise of the Planet of the Apes"
+   ],
+   "en": [
+    "Rise of the Planet of the Apes",
+    "La Planète des singes : Les Origines"
+   ]
+  },
+  "w10-9": {
+   "fr": [
+    "Star Wars : Le Réveil de la Force",
+    "Le Réveil de la Force",
+    "The Force Awakens",
+    "Star Wars épisode VII",
+    "Star Wars Episode VII",
+    "Star Wars: The Force Awakens"
+   ],
+   "en": [
+    "Star Wars: The Force Awakens",
+    "Star Wars : Le Réveil de la Force",
+    "Le Réveil de la Force",
+    "The Force Awakens",
+    "Star Wars épisode VII",
+    "Star Wars Episode VII"
+   ]
+  },
+  "w12-9": {
+   "fr": [
+    "Jumanji : Bienvenue dans la jungle",
+    "Bienvenue dans la jungle",
+    "Welcome to the Jungle",
+    "Jumanji: Welcome to the Jungle"
+   ],
+   "en": [
+    "Jumanji: Welcome to the Jungle",
+    "Jumanji : Bienvenue dans la jungle",
+    "Bienvenue dans la jungle",
+    "Welcome to the Jungle"
+   ]
+  },
+  "w13-2": {
+   "fr": [
+    "Terminator 2 : Le Jugement dernier",
+    "Le Jugement dernier",
+    "Judgment Day",
+    "Terminator 2: Judgment Day"
+   ],
+   "en": [
+    "Terminator 2: Judgment Day",
+    "Terminator 2 : Le Jugement dernier",
+    "Le Jugement dernier",
+    "Judgment Day"
+   ]
+  },
+  "w16-2": {
+   "fr": [
+    "Fast and Furious",
+    "The Fast and the Furious",
+    "Fast & Furious"
+   ],
+   "en": [
+    "The Fast and the Furious",
+    "Fast and Furious",
+    "Fast & Furious"
+   ]
+  },
+  "w16-4": {
+   "fr": [
+    "Mad Max: Fury Road",
+    "Fury Road"
+   ],
+   "en": [
+    "Mad Max: Fury Road",
+    "Fury Road"
+   ]
+  },
+  "w16-7": {
+   "fr": [
+    "Kingsman : Services secrets",
+    "Kingsman Services secrets",
+    "Kingsman The Secret Service",
+    "Kingsman: The Secret Service"
+   ],
+   "en": [
+    "Kingsman: The Secret Service",
+    "Kingsman : Services secrets",
+    "Kingsman Services secrets",
+    "Kingsman The Secret Service"
+   ]
+  },
+  "w17-6": {
+   "fr": [
+    "Astérix & Obélix : Mission Cléopâtre",
+    "Mission Cléopâtre",
+    "Astérix et Obélix : Mission Cléopâtre"
+   ],
+   "en": [
+    "Instructions Not Included"
+   ]
+  },
+  "w17-9": {
+   "fr": [
+    "OSS 117 : Le Caire, nid d'espions",
+    "Le Caire, nid d'espions"
+   ],
+   "en": [
+    "Kung Fu Hustle"
+   ]
+  },
+  "w18-1": {
+   "fr": [
+    "La Guerre des étoiles",
+    "Star Wars : Un nouvel espoir",
+    "Star Wars, épisode IV : Un nouvel espoir",
+    "Un nouvel espoir",
+    "Star Wars épisode IV",
+    "A New Hope",
+    "Star Wars: Episode IV – A New Hope",
+    "Star Wars Episode IV",
+    "Star Wars"
+   ],
+   "en": [
+    "Star Wars",
+    "La Guerre des étoiles",
+    "Star Wars : Un nouvel espoir",
+    "Star Wars, épisode IV : Un nouvel espoir",
+    "Un nouvel espoir",
+    "Star Wars épisode IV",
+    "A New Hope",
+    "Star Wars: Episode IV – A New Hope",
+    "Star Wars Episode IV"
+   ]
+  },
+  "w18-9": {
+   "fr": [
+    "Avengers : Endgame",
+    "Endgame",
+    "Avengers Endgame",
+    "Avengers: Endgame"
+   ],
+   "en": [
+    "Avengers: Endgame",
+    "Avengers : Endgame",
+    "Endgame",
+    "Avengers Endgame"
+   ]
+  },
+  "w19-1": {
+   "fr": [
+    "Star Wars : Les Derniers Jedi",
+    "Les Derniers Jedi",
+    "The Last Jedi",
+    "Star Wars épisode VIII",
+    "Star Wars Episode VIII",
+    "Star Wars: The Last Jedi"
+   ],
+   "en": [
+    "Star Wars: The Last Jedi",
+    "Star Wars : Les Derniers Jedi",
+    "Les Derniers Jedi",
+    "The Last Jedi",
+    "Star Wars épisode VIII",
+    "Star Wars Episode VIII"
+   ]
+  },
+  "w27-1": {
+   "fr": [
+    "Les Aventuriers de l'arche perdue",
+    "Indiana Jones et les Aventuriers de l'arche perdue",
+    "Indiana Jones and the Raiders of the Lost Ark",
+    "Raiders of the Lost Ark"
+   ],
+   "en": [
+    "Raiders of the Lost Ark",
+    "Les Aventuriers de l'arche perdue",
+    "Indiana Jones et les Aventuriers de l'arche perdue",
+    "Indiana Jones and the Raiders of the Lost Ark"
+   ]
+  },
+  "w27-4": {
+   "fr": [
+    "Lara Croft : Tomb Raider",
+    "Lara Croft",
+    "Lara Croft: Tomb Raider"
+   ],
+   "en": [
+    "Lara Croft: Tomb Raider",
+    "Lara Croft : Tomb Raider",
+    "Lara Croft"
+   ]
+  },
+  "w27-6": {
+   "fr": [
+    "Benjamin Gates et le Trésor des Templiers",
+    "Le Trésor des Templiers",
+    "National Treasure"
+   ],
+   "en": [
+    "National Treasure",
+    "Benjamin Gates et le Trésor des Templiers",
+    "Le Trésor des Templiers"
+   ]
+  }
+ }
+}
