@@ -326,9 +326,9 @@ service cloud.firestore {
     }
 
     // ─── Mesure anonyme de l'énigme du jour web (docs/jouer) ───
-    // Préparé le 30/12/2026 sur la branche mesure-jouer, NON PUBLIÉ : à
-    // ajouter dans la console au oui de Damien, après avoir comparé avec
-    // les règles en ligne (ce fichier part de celles de release-2.2.0).
+    // Publié le 30/12/2026 dans la console Firebase, au oui de Damien.
+    // Les règles en ligne ont été comparées avant l'ajout : elles étaient
+    // identiques à celles de release-2.2.0, dont ce fichier part.
     // Un document par jour (date locale du joueur) et par langue :
     // web_jour/AAAA-MM-JJ_fr ou web_jour/AAAA-MM-JJ_en, fait seulement de
     // compteurs entiers. La page n'envoie que « +1 » sur un ou deux
