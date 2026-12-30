@@ -191,6 +191,56 @@
   $('ctaSmall').textContent = T.ctaSmall; $('legal').textContent = T.legal;
   $('ctaLink').href = '../go/?s=web-jour' + (fr ? '' : '-en');
 
+  // --- Mesure de fréquentation, anonyme et sans cookie ---
+  // Chaque événement ajoute 1 à un ou deux compteurs du jour (document web_jour/AAAA-MM-JJ_fr ou _en du projet
+  // Firebase du jeu). Rien n'est écrit sur l'appareil pour la mesure, aucun identifiant n'est envoyé, ni l'adresse
+  // de la page (no-referrer), ni cookie (credentials: omit). Coupée si la personne s'y est opposée (bouton de la page
+  // de confidentialité, clé pt_sans_mesure) ou si son navigateur demande de ne pas être suivi (Global Privacy Control).
+  var MESURE_URL = 'https://firestore.googleapis.com/v1/projects/plot-twisted-dd42d/databases/(default)/documents:commit';
+  var MESURE_DOC = 'projects/plot-twisted-dd42d/databases/(default)/documents/web_jour/';
+  var sansMesure = (function () {
+    try { if (localStorage.getItem('pt_sans_mesure') === '1') return true; } catch (e) {}
+    return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  })();
+  function deux(v) { return (v < 10 ? '0' : '') + v; }
+  function compter(champs, ensuite) {
+    var fini = false;
+    function suite() { if (!fini) { fini = true; if (ensuite) ensuite(); } }
+    if (sansMesure || !window.fetch) { suite(); return; }
+    var d = new Date(), doc = MESURE_DOC + d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()) + '_' + lang;
+    var corps = { writes: [{ update: { name: doc, fields: {} }, updateMask: { fieldPaths: [] },
+      updateTransforms: champs.map(function (c) { return { fieldPath: c, increment: { integerValue: '1' } }; }) }] };
+    try {
+      fetch(MESURE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
+        keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }).then(suite, suite);
+    } catch (e) { suite(); return; }
+    if (ensuite) setTimeout(suite, 400);
+  }
+  // Provenance : le domaine du site d'où l'on arrive, rien de plus (ni chemin, ni paramètre).
+  function provenance() {
+    var h = '';
+    try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+    if (!h) return 'ref_aucun';
+    if (h === location.hostname) return 'ref_lna';
+    var sites = [['ref_instagram', /(^|\.)instagram\.com$/], ['ref_facebook', /(^|\.)(facebook\.com|fb\.com|messenger\.com)$/],
+      ['ref_tiktok', /(^|\.)tiktok\.com$/], ['ref_youtube', /(^|\.)(youtube\.com|youtu\.be)$/], ['ref_x', /(^|\.)(x\.com|twitter\.com|t\.co)$/],
+      ['ref_recherche', /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|qwant\.com|ecosia\.org|yahoo\.com)$/]];
+    for (var i = 0; i < sites.length; i++) if (sites[i][1].test(h)) return sites[i][0];
+    return 'ref_autre';
+  }
+  function plateforme() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'store_iphone';
+    return /Android/i.test(ua) ? 'store_android' : 'store_autre';
+  }
+  compter(['visites', provenance()]);
+  $('ctaLink').addEventListener('click', function (e) {
+    var href = this.href;
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { compter([plateforme()]); return; }
+    e.preventDefault();
+    compter([plateforme()], function () { location.href = href; });
+  });
+
   // Jour local, comme Wordle : tout le monde change d'énigme à minuit chez soi.
   function dayNumber(epoch) {
     var e = epoch.split('-'), now = new Date();
@@ -306,14 +356,17 @@
       var v = $('guess').value.trim(); if (!v) return;
       if (st.g.some(function (x) { return strip(x) === strip(v); })) { toast(T.dup); return; }
       st.g.push(v); $('guess').value = '';
-      if (matches(v, p, extra)) finish(true);
-      else if (st.g.length >= MAX) finish(false);
+      var evts = st.g.length === 1 ? ['commencees'] : [];
+      if (matches(v, p, extra)) { finish(true); evts.push('trouvee_' + st.g.length); }
+      else if (st.g.length >= MAX) { finish(false); evts.push('ratees'); }
       else toast(T.wrong);
+      if (evts.length) compter(evts);
       store.days[day] = st; save(store); render();
       if (!st.done) $('guess').focus();
     });
     $('share').addEventListener('click', function () {
-      var text = T.shareHead(n) + '\n' + gridText() + '\n' + 'https://lnaappgame.github.io/plottwisted/jouer/' + (fr ? '' : '?lang=en');
+      compter(['partages']);
+      var text =T.shareHead(n) + '\n' + gridText() + '\n' + 'https://lnaappgame.github.io/plottwisted/jouer/' + (fr ? '' : '?lang=en');
       if (navigator.share) navigator.share({ text: text }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(T.copied); });
     });

@@ -254,6 +254,19 @@
     cursor: pointer;
   }
   footer.contact .copybtn:hover{ border-color: var(--gold-bright) }
+  .optout{
+    font-family: "Libre Franklin", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+  .optout:hover{ border-color: var(--gold-bright) }
+  .optout:disabled{ opacity: 0.6; cursor: default; }
 
   @media (max-width: 480px){
     .toc ol{ columns: 1; }
@@ -301,7 +314,7 @@
       Phone: +33 6 19 56 21 68 — Contact: lna.app.game@gmail.com<br>
       SIRET (French business ID): 790 346 076 00025<br>
       EU VAT number: FR 19790346076
-      <span class="updated">Last updated: December 11, 2026 (English translation: December 11, 2026)</span>
+      <span class="updated">Last updated: December 30, 2026 (English translation: December 30, 2026)</span>
     </div>
 
     <details class="toc">
@@ -377,8 +390,13 @@
     <h3>2.9 Party Mode (multiplayer board game)</h3>
     <p>With <strong>one phone</strong>, the whole game stays on your device: nothing is sent. With <strong>everyone on their own phone</strong>, players meet in an online room (Firebase Firestore), linked to the anonymous technical identifier described in section 2.2. The room stores the <strong>first name</strong> each player types, team names and colors, each player's role and the progress of the game (answers, buzzer, scores). This information is <strong>visible to the other players in the same room</strong>, which can only be joined with its code or QR code. It is <strong>automatically deleted about 25 hours</strong> after the game. Type a first name or a nickname, never your full name. <strong>The camera</strong> is only used to read a party's QR code, when you tap “Scan the QR code”: no picture is stored or sent.</p>
 
-    <h3>2.10 What we do not do</h3>
-    <p>LNA App does not sell any data to third parties, does not use any analytics or ad-targeting tool other than those listed above (Google AdMob, Firebase), does not use the data described in sections 2.2 to 2.4 and 2.9 for any purpose other than the one it was collected for, and has no access to your contacts, photos, camera (except to read a party's QR code, section 2.9), precise location or any other data on your device not mentioned in this policy.</p>
+    <h3 id="riddle-of-the-day-web">2.10 “Riddle of the day” web page</h3>
+    <p>The <a href="../jouer/?lang=en">Riddle of the day</a> page keeps your game of the day and your stats <strong>only on your device</strong> (the browser's local storage); it uses no cookies. It loads its fonts from Google Fonts (see section 2.7).</p>
+    <p>To know whether the page is used, it counts <strong>anonymously</strong>, day by day: page openings, games started, solved (and in how many guesses) or missed, taps on “Share” and on the link to the stores (iPhone, Android or other device), and the site people come from (its domain name only, for example instagram.com). Each event adds 1 to a daily total hosted by Google (Firebase Firestore, as a processor). Nothing is stored on your device for this, no identifier is created, and neither your IP address nor the full page address is kept by LNA App. These totals, which do not relate to anyone, are used only to measure how much the page is visited.</p>
+    <p>You can object to this counting on this device: <button type="button" class="optout" id="sansMesure">Stop counting my visits</button> <span id="sansMesureEtat" role="status"></span> This choice is kept in your browser. Counting is also turned off if your browser sends the “Global Privacy Control” signal.</p>
+
+    <h3>2.11 What we do not do</h3>
+    <p>LNA App does not sell any data to third parties, does not use any analytics or ad-targeting tool other than those listed above (Google AdMob, Firebase), does not use the data described in sections 2.2 to 2.4, 2.9 and 2.10 for any purpose other than the one it was collected for, and has no access to your contacts, photos, camera (except to read a party's QR code, section 2.9), precise location or any other data on your device not mentioned in this policy.</p>
 
     <h2 id="c3">3. Legal basis and purposes</h2>
     <ul>
@@ -710,6 +728,25 @@
       setTimeout(() => { btn.textContent = original; }, 1600);
     });
   });
+  // Opposition au comptage de la page web « L'énigme du jour » (point 2.10) : un simple drapeau dans le stockage
+  // local du navigateur (même site que la page de jeu), lu par la page de jeu avant toute mesure.
+  (function () {
+    const bouton = document.getElementById('sansMesure'), etat = document.getElementById('sansMesureEtat');
+    if (!bouton) return;
+    const T = { arreter: 'Stop counting my visits', reprendre: 'Count my visits again', arrete: 'Your visits are no longer counted on this device.', bloque: 'This browser does not allow keeping this choice.' };
+    const lire = () => { try { return localStorage.getItem('pt_sans_mesure') === '1'; } catch (e) { return null; } };
+    const montrer = () => {
+      const v = lire();
+      if (v === null) { bouton.disabled = true; etat.textContent = T.bloque; return; }
+      bouton.textContent = v ? T.reprendre : T.arreter;
+      etat.textContent = v ? T.arrete : '';
+    };
+    bouton.addEventListener('click', () => {
+      try { if (lire()) localStorage.removeItem('pt_sans_mesure'); else localStorage.setItem('pt_sans_mesure', '1'); } catch (e) {}
+      montrer();
+    });
+    montrer();
+  })();
 </script>
 
 </body>
